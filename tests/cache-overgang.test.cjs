@@ -1,15 +1,17 @@
 'use strict';
 // Overgang van een oude browsercache (basis 25-11, gelijk aan live) naar de kandidaat, daarna offline.
-// Draaien: node --test release-kandidaat-2026-11-27\tests\cache-overgang.test.cjs
+// Draaien: node --test tests/cache-overgang.test.cjs
+// De oude basis (update-25-11-2026-applinks) staat niet in de repo. Zet KRT_OLD_ROOT op de map met
+// Nederland/, Belgie/ en Duitsland/ om deze test te draaien; zonder die map wordt hij overgeslagen.
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const http = require('node:http');
 const fs = require('node:fs');
-const ROOT = path.resolve(__dirname, '../..');
 const K = path.join(__dirname, '..');
-const { chromium } = require(path.join(ROOT, 'France', 'node_modules/playwright-core'));
-function chromePath() { const c = [process.env.CHROME_PATH, process.env.KRT_CHROME, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean); return c.find((p) => fs.existsSync(p)) || null; }
+const ROOT = process.env.KRT_OLD_ROOT ? path.resolve(process.env.KRT_OLD_ROOT) : path.resolve(K, '..');
+const { chromium } = require(path.join(K, 'fr', 'node_modules/playwright-core'));
+function chromePath() { const c = [process.env.CHROME_PATH, process.env.KRT_CHROME, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean); return c.find((p) => fs.existsSync(p)) || undefined; }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 const SITES = {
   nl: { old: path.join(ROOT, 'Nederland/update-25-11-2026-applinks/public_html'), neu: path.join(K, 'nl/public_html'), cache: 'klusrekentools-v2026-11-28-rc-3', first: '/beton-berekenen/', offline: '/verf-berekenen/', field: '#oppervlakte', out: '#totalLiters', expect: /^8,8\sL$/ },

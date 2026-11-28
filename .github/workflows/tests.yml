@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: fr/package-lock.json
+
+      - name: FR dependencies
+        working-directory: fr
+        run: npm ci
+
+      - name: Chromium for browser tests
+        working-directory: fr
+        run: npx playwright-core install --with-deps chromium
+
+      - name: FR build
+        working-directory: fr
+        run: npm run build
+
+      - name: FR unit tests
+        working-directory: fr
+        run: npm test
+
+      - name: Root tests (NL / BE / DE)
+        run: node --test --test-concurrency=1 "tests/*.test.cjs"

@@ -1,20 +1,19 @@
 'use strict';
 // Gerichte regressies voor het herstel van 28-11-2026 (review Fable).
-// Draaien: node --test release-kandidaat-2026-11-27\tests\herstel-2026-11-28.test.cjs
+// Draaien: node --test tests/herstel-2026-11-28.test.cjs
 // Google Analytics wordt onderschept; er gaan geen events naar een meetaccount.
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { existsSync } = require('node:fs');
-const ROOT = path.resolve(__dirname, '../..');
 const K = path.join(__dirname, '..');
-const FR = path.join(ROOT, 'France');
+const FR = path.join(K, 'fr');
 const { chromium } = require(path.join(FR, 'node_modules/playwright-core'));
 const DIR = { nl: path.join(K, 'nl/public_html'), be: path.join(K, 'be/public_html'), de: path.join(K, 'de/public_html') };
 const KEY = { nl: 'klusrekentools_consent_v1', be: 'klusrekentools_consent_v1', de: 'heimwerkrechner_consent_v1' };
 
-function chromePath() { const c = [process.env.CHROME_PATH, process.env.KRT_CHROME, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean); return c.find((p) => existsSync(p)) || null; }
+function chromePath() { const c = [process.env.CHROME_PATH, process.env.KRT_CHROME, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean); return c.find((p) => existsSync(p)) || undefined; }
 async function waitFor(url) { for (let i = 0; i < 80; i++) { try { await fetch(url); return; } catch { await new Promise((r) => setTimeout(r, 100)); } } throw new Error('server start failed'); }
 async function withSite(market, fn) {
   const port = 21000 + Math.floor(Math.random() * 400);
