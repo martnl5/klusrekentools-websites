@@ -1,0 +1,33 @@
+{
+  "name": "calcubati",
+  "version": "3.0.0-rc.1",
+  "description": "CalcuBati — Franse calculators voor de root van een eigen domein (statische site + optioneel PHP-endpoint)",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "node build.mjs --production",
+    "preview": "node build.mjs && node scripts/serve.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:backend": "node --test tests/backend/*.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.mjs",
+    "audit": "node scripts/site-audit.mjs",
+    "audit:prod": "node scripts/site-audit.mjs dist/production",
+    "screenshots": "node scripts/screenshots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "qa": "npm run build && npm test && npm run test:backend && npm run audit && npm run test:browser",
+    "release": "node scripts/release.mjs",
+    "release:source": "node scripts/release.mjs --source",
+    "check:live": "node scripts/check-live.mjs",
+    "check:package": "node scripts/check-package.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/space-mono": "^5.3.0",
+    "axe-core": "^4.14.1",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "^1.63.0"
+  },
+  "type": "module",
+  "private": true
+}

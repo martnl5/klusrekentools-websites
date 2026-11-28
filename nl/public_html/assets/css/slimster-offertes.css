@@ -1,0 +1,29 @@
+/* Alleen de nieuwe offerteformulieren; calculators en warmtepomp blijven gelijk. */
+[data-slimster-offerte] { margin-top: 28px; margin-bottom: 28px; }
+[data-slimster-offerte] .lead-cta { box-sizing: border-box; width: 100%; }
+[data-slimster-offerte] .lead-form,
+[data-slimster-offerte] .lead-form-field { min-width: 0; }
+[data-slimster-offerte] .lead-form input:not([type="checkbox"]),
+[data-slimster-offerte] .lead-form select,
+[data-slimster-offerte] .lead-form textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid #c5cbd2;
+  border-radius: 8px;
+  background: #fff;
+  color: #17212b;
+  font: inherit;
+  font-size: 16px;
+}
+[data-slimster-offerte] .lead-form [hidden] { display: none !important; }
+[data-slimster-offerte] .offerte-choices { min-width: 0; margin: 0; padding: 12px; border: 1px solid #c5cbd2; border-radius: 8px; }
+[data-slimster-offerte] .offerte-choices legend { max-width: 100%; padding: 0 4px; font-weight: 800; font-size: 14px; }
+[data-slimster-offerte] .offerte-choices label { margin: 8px 0; font-weight: 400; }
+[data-slimster-offerte] .lead-form-consent { overflow-wrap: anywhere; }
+[data-slimster-offerte] .lead-form [aria-invalid="true"] { outline: 2px solid #b42318; outline-offset: 2px; }
+[data-slimster-offerte] .lead-form :focus-visible { outline: 3px solid #9b6800; outline-offset: 3px; }
+[data-slimster-offerte] .lead-form details summary { cursor: pointer; font-weight: 700; }

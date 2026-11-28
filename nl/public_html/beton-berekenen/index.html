@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#081321">
+    <title>Beton berekenen: volume en materialen | Klusrekentools</title>
+    <meta name="description" content="Bereken betonvolume, cement, zand en grind voor je vloer, fundering of tuinproject.">
+    <link rel="canonical" href="https://klusrekentools.nl/beton-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/beton-berekenen/">
+    <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/beton-berekenen/">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/result-placeholder.js?v=20261128-rc-3" defer></script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "Hoe bereken je het volume beton?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Vermenigvuldig lengte, breedte en diepte in meters. De calculator voegt daarna reserve toe."
+                }
+            }, {
+                "@type": "Question",
+                "name": "Waarom rekent de calculator met reserve?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Reserve vangt kleine afwijkingen in maatvoering, bekisting en verwerking op."
+                }
+            }, {
+                "@type": "Question",
+                "name": "Welke mengverhouding kies je?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "De keuzes zijn materiaalverhoudingen voor een indicatie en geen constructief voorschrift."
+                }
+            }, {
+                "@type": "Question",
+                "name": "Is dit een sterkteberekening?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Nee. Een constructeur bepaalt sterkte, wapening en betondekking."
+                }
+            }, {
+                "@type": "Question",
+                "name": "Kan ik de berekening meenemen naar de bouwmarkt?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ja, de Excel-download bewaart invoer en materiaaluitkomst. Controleer verpakking en productinformatie."
+                }
+            }]
+        }
+    </script>
+<link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
+<link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/slimster-offertes.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
+<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/materiaal-overdracht.css?v=20261128-rc-3">
+<script src="/assets/js/mijn-klussen.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/materiaal-overdracht.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/app-material-list.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"beton",market:'nl',form:".calc-card",resultPanel:"#resultPanel",summary:[{"label":"Benodigd beton","output":"totalVolume"}],materials:{title:"Benodigde materialen",intro:"Indicatief op basis van je berekening. Controleer aantallen voor je bestelt.",buyLabel:"Bekijk koopoptie",commercialNote:"Kooplinks zijn commercieel (affiliate).",derive:function(doc){var txt=function(id){var el=doc.getElementById(id);return el?el.textContent.trim():'';};var num=function(id){var el=doc.getElementById(id);if(!el)return 0;var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)?v:0;};var numFrom=function(s){var m=String(s).match(/[\d.,]+/);return m?parseFloat(m[0].replace(/\./g,'').replace(',','.')):0;};var items=[];var vol=txt('totalVolume');if(/\d/.test(vol))items.push({category:'beton',label:"Beton (mengsel)",quantity:vol,note:"Zelf mengen: cement/zand/grind hieronder. Kant-en-klaar: koop ± dit volume stortklaar beton."});var cement=txt('cement');if(/\d/.test(cement))items.push({category:'cement',label:"Cement",quantity:cement,note:"Volgens de mengverhouding van de berekening."});var zand=txt('zand');if(/\d/.test(zand))items.push({category:'zand',label:"Zand",quantity:zand,note:"Volgens de mengverhouding van de berekening."});var grind=txt('grind');if(/\d/.test(grind))items.push({category:'grind',label:"Grind",quantity:grind,note:"Volgens de mengverhouding van de berekening."});return items;}}};</script>
+  <script src="/assets/js/calc-inline.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+
+<body class="light-page"><a class="skip-link" href="#main">Ga naar de inhoud</a>
+    <header class="platform-header">
+        <div class="wrap">
+            <div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
+                <nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav>
+            </div>
+            <div class="platform-nav-row">
+                <nav class="product-tabs" aria-label="Hoofdonderdelen"><a href="/duurzaam-wonen/">Duurzaam Rekenen</a><a aria-current="page" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a href="/digitale-waterpas/">Digitale waterpas</a></nav>
+            </div>
+        </div>
+    </header>
+    <main id="main">
+        <header class="calc-hero igx-hero">
+            <div class="wrap igx-hero-grid">
+                <div><span class="eyebrow">Materiaalcalculator</span>
+                    <h1>Beton berekenen: hoeveel m³ heb je nodig?</h1>
+                    <p>Bereken volume, cement, zand en grind voor een vloer, fundering of tuinproject.</p>
+
+                </div>
+                <aside class="igx-hero-note" aria-label="Rekenbasis"><strong>Rekenbasis 2026</strong><span>Bronnen gecontroleerd 8 september 2026</span><span>Indicatief volume en materiaal; geen sterkteberekening of wapeningsadvies</span></aside>
+            </div>
+        </header>
+        <section class="calc-section">
+            <div class="wrap">
+                <div class="calc-grid igx-calc-grid">
+                    <div class="calc-card igx-form">
+                        <h2>Jouw project</h2>
+                        <div class="field"><label for="lengte">Lengte</label><input type="number" id="lengte" step="0.01"><span class="unit">m</span></div>
+                        <div class="field"><label for="breedte">Breedte</label><input type="number" id="breedte" step="0.01"><span class="unit">m</span></div>
+                        <div class="field"><label for="diepte">Dikte (diepte of hoogte)</label><input type="number" id="diepte" step="0.01"><span class="unit">m</span><span class="calc-hint" id="diepteHint">Vul de dikte in meters in: 10 cm = 0,10.</span></div>
+                        <div class="field"><label for="kwaliteit">Betonkwaliteit (mengverhouding)</label><select id="kwaliteit">
+                                <option value="standard">Standaard (1:2:3) — algemeen gebruik</option>
+                                <option value="strong">Sterk (1:1,5:3) — fundering/zwaar</option>
+                                <option value="lean">Mager (1:3:5) — onderlaag/schoon</option>
+                            </select></div>
+                        <div class="field"><label for="complexiteit">Complexiteit project</label><select id="complexiteit">
+                                <option value="eenvoudig">Eenvoudig (rechte vormen, standaard dikte)</option>
+                                <option value="complex">Complex (veel hoeken, variabele dikte, obstakels)</option>
+                            </select></div><button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Bereken benodigdheden</button><button class="calc-btn secondary" onclick="downloadExcel()">Download Excel</button>
+                    </div>
+                    <aside class="calc-placeholder" data-result-placeholder="resultPanel"><span class="result-eyebrow">Jouw indicatie</span><p class="calc-placeholder-title">Vul je gegevens in</p><p>De uitkomst verschijnt hier.</p><p class="calc-placeholder-note">Je ziet dan het betonvolume en hoeveel cement, zand en grind je nodig hebt.</p></aside>
+            <aside id="resultPanel" class="calc-result igx-result" style="display:none"><span class="result-eyebrow">Jouw indicatie</span>
+                        <h2>Benodigd beton</h2>
+                        <div class="result-main" id="totalVolume">0,00 m³</div>
+                        <div class="result-list">
+                            <div class="result-row"><span>Cement (zakken 25kg)</span><strong id="cement">0 zakken</strong></div>
+                            <div class="result-row"><span>Zand</span><strong id="zand">0 kg</strong></div>
+                            <div class="result-row"><span>Grind</span><strong id="grind">0 kg</strong></div>
+                        </div>
+                    <p class="result-note" id="reserveNote"></p>
+                    </aside>
+                </div>
+                <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor een betonklus aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+<div class="lead-slot" data-slimster-offerte="beton" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-beton-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-beton-heading">Zoek je een aannemer voor een betonvloer of fundering?</h2><p class="lead-cta-text">Via Slimster kun je een aannemersaanvraag doen voor een betonvloer, fundering of verbouwing. Dit is geen bestelling van beton. Je vult eerst je wensen en contactgegevens in.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-beton-panel">Offerte voor een betonklus aanvragen</button><div class="lead-cta-panel" id="offerte-beton-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="app-material-list" aria-labelledby="app-material-list-title">
+  <h2 id="app-material-list-title">Je materiaallijst altijd bij de hand</h2>
+  <p>Reken je klus in de gratis app en neem de materiaallijst mee naar de bouwmarkt, ook offline.</p>
+  <a class="app-material-list__link" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener"><img src="/assets/images/google-play-badge-nl.png" alt="Download gratis op Google Play" width="646" height="250"></a>
+</section>
+<section class="calc-content igx-method">
+                    <h2>Hoe bereken je hoeveel beton je nodig hebt?</h2>
+                    <p>De basis is lengte maal breedte maal diepte. Omdat je alle maten in meters invult, levert de vermenigvuldiging kubieke meters op. De calculator voegt bij een eenvoudig project 10 procent reserve toe en bij een complex project 15 procent. Rechte bekisting met een vaste dikte laat zich beter meten dan een strook langs bochten, obstakels of een ondergrond met hoogteverschillen. Reserve is daarom een praktische buffer, geen oplossing voor een fout gemeten sleuf.</p>
+                    <p>Daarna vertaalt de tool volume naar een geschat totaalgewicht. De gekozen mengverhouding verdeelt dit gewicht over cement, zand en grind. Standaard beton gebruikt 1:2:3; sterk en mager beton verschuiven de verhouding. De uitkomst is een bestelhulp voor materiaal, geen recept voor een dragende constructie. Sterkte, water-cementfactor, milieuklasse, verdichting en wapening horen bij ontwerp en uitvoering, niet bij deze volumecheck.</p>
+                    <p>Meet de binnenmaten van bekisting of sleuf, niet alleen maten op een schets. Controleer diepte op meerdere plekken: een lokale kuil telt mee, een hoger deel van de ondergrond verlaagt de werkelijke dikte. Bij funderingen, vloeren die belasting dragen of werk rond wapening bepaalt een constructeur de noodzakelijke opbouw en betondekking.</p>
+                </section>
+                <section class="calc-content igx-method">
+                    <h2>Wat kost het benodigde beton?</h2>
+                    <p>De uitkomst toont cementzakken, zand en grind als uitgangspunt voor een boodschappenlijst of offerte. Prijzen verschillen per verpakking, product, levering en locatie; daarom geeft de calculator geen vaste projectprijs. Vergelijk niet alleen de zakprijs, maar ook de inhoud, verwerkingstijd en het vervoer naar de stortplaats.</p>
+                    <p>Voor een klein tuinproject kan zakgoed praktisch zijn. Bij een grotere stort kan verse betonmortel van een centrale beter passen, omdat veel zakken tijd kosten om te mengen en te verwerken. De tool kiest niet tussen die opties. Hij maakt alleen volume en materiaalverdeling inzichtelijk, zodat je beter kunt vergelijken.</p>
+                    <p>Neem ook bekisting, folie, afstandhouders en levering mee in je budget. Die veranderen de betonhoeveelheid niet, maar wel de voorbereiding. Controleer vóór je bestelt altijd het productblad: de verpakking en het recept van de fabrikant blijven leidend.</p>
+                </section>
+                <section class="calc-content igx-method">
+            <h2>Voor je bestelt</h2>
+            <p>Plan mengen en storten voordat je materiaal ophaalt. Droogbeton, zand en grind nemen ruimte in, terwijl aangemaakte specie binnen de beschikbare verwerkingstijd moet worden verwerkt. Zet bekisting, gereedschap en een route voor kruiwagens vooraf klaar. Dat verandert de volumeberekening niet, maar voorkomt dat de uitvoering onder tijdsdruk afwijkt van je plan.</p>
+            <p>Bij een grotere stort is het verstandig leverwijze, bereikbaarheid en benodigde hulp met een leverancier te bespreken. Betonmortel moet passen bij de manier waarop je stort en verdicht. De calculator kan die werkvoorbereiding niet beoordelen; hij geeft alleen een transparant startpunt voor de hoeveelheid materiaal.</p>
+        </section>
+        <section class="calc-content igx-method">
+            <h2>Praktijkvoorbeelden voor beton</h2>
+                    <article>
+                        <h3>Funderingsstrook</h3>
+                        <p>Bij een lange strook maken enkele centimeters extra diepte snel verschil. Laat draagkracht, wapening en maatvoering beoordelen vóór je een stort plant.</p>
+                    </article>
+                    <article>
+                        <h3>Vloerplaat in een schuur</h3>
+                        <p>Een rechthoekige plaat past meestal bij de eenvoudige reserve. De calculator zegt niets over ondergrond of belasting; dat blijft een constructieve vraag.</p>
+                    </article>
+                    <article>
+                        <h3>Tuinpad met randen</h3>
+                        <p>Bij bochten en wisselende breedte is de complexe keuze beter passend. Deel het pad voor het meten op in korte, overzichtelijke rechthoeken.</p>
+                    </article>
+                    <article>
+                        <h3>Onderlaag met mager beton</h3>
+                        <p>De mager-betonoptie verschuift de materiaalverdeling, maar niet de volumeberekening. Stem het werkelijke recept af op de toepassing.</p>
+                    </article>
+                    <article>
+                        <h3>Praktische reserve</h3>
+                        <p>Reserve voorkomt dat je tijdens een stort net tekortkomt door kleine afwijkingen. Bestel tegelijk niet blind te veel: restmateriaal is geen kwaliteitsmaatregel.</p>
+                    </article>
+                </section>
+                <section class="igx-sources">
+                    <h2>Bronnen en actualiteit</h2>
+                    <p>Gecontroleerd op 8 september 2026. Verwerking en prestaties vragen een passend betonrecept en vakkennis.</p>
+                    <ul>
+                        <li><a href="https://betonhuis.nl/betonmortel/betonmortel-bestellen" target="_blank" rel="noopener">Betonhuis — betonmortel bestellen</a></li>
+                        <li><a href="https://betonhuis.nl/betonhuis/uitvoering-van-beton" target="_blank" rel="noopener">Betonhuis — uitvoering van beton</a></li>
+                        <li><a href="https://betonhuis.nl/betonmortel/nabehandelen-van-beton" target="_blank" rel="noopener">Betonhuis — nabehandelen van beton</a></li>
+                    </ul>
+                </section>
+                <section class="igx-faq-section">
+                    <h2>Veelgestelde vragen</h2>
+                    <div class="faq">
+                        <details>
+                            <summary>
+                                <h3>Hoe bereken je het volume beton?</h3>
+                            </summary>
+                            <p>Vermenigvuldig lengte, breedte en diepte in meters. De calculator voegt daarna reserve toe.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Waarom rekent de calculator met reserve?</h3>
+                            </summary>
+                            <p>Reserve vangt kleine afwijkingen in maatvoering, bekisting en verwerking op.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Welke mengverhouding kies je?</h3>
+                            </summary>
+                            <p>De keuzes zijn materiaalverhoudingen voor een indicatie en geen constructief voorschrift.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Is dit een sterkteberekening?</h3>
+                            </summary>
+                            <p>Nee. Een constructeur bepaalt sterkte, wapening en betondekking.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Kan ik de berekening meenemen naar de bouwmarkt?</h3>
+                            </summary>
+                            <p>Ja, de Excel-download bewaart invoer en materiaaluitkomst. Controleer verpakking en productinformatie.</p>
+                        </details>
+                    </div>
+                </section>
+                <section class="calc-content igx-method">
+                    <p>Ga je na een betononderlaag verder met een terras of tuinpad? <a href="/klinkers-per-m2-berekenen/">Bereken hoeveel klinkers je nodig hebt</a>. Die stap is logisch wanneer onderbouw en bestrating elkaar opvolgen.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-bottom"><span>© 2026 Klusrekentools.nl</span><span>Meten is weten.</span></div>
+        </div>
+    </footer>
+    <script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+    <script>
+        function calculate() {
+            if (window.KrtCalcInline) KrtCalcInline.clear();
+            const l = parseFloat(lengte.value),
+                b = parseFloat(breedte.value),
+                d = parseFloat(diepte.value),
+                kwal = kwaliteit.value,
+                c = complexiteit.value;
+            if (!(l > 0) || !(b > 0) || !(d > 0)) {
+                KrtCalcInline.error('Vul alle afmetingen correct in.', KrtCalcInline.firstEmpty(['lengte', 'breedte', 'diepte']));
+                return
+            }
+            const nfDepth = (value) => String(Math.round(value * 10000) / 10000).replace('.', ',');
+            if (d > 3) {
+                const dTxt = nfDepth(d), cmTxt = nfDepth(d / 100);
+                KrtCalcInline.error('Een dikte van ' + dTxt + ' m is erg veel. Bedoel je ' + dTxt + ' cm? Vul dan ' + cmTxt + ' in.', 'diepte');
+                return false;
+            }
+            const v = l * b * d * (c === 'complex' ? 1.15 : 1.10);
+            let a, z, g;
+            if (kwal === 'standard') {
+                a = 1;
+                z = 2;
+                g = 3
+            } else if (kwal === 'strong') {
+                a = 1;
+                z = 1.5;
+                g = 3
+            } else {
+                a = 1;
+                z = 3;
+                g = 5
+            }
+            const w = v * 2400,
+                p = a + z + g;
+            totalVolume.innerHTML = v.toFixed(2).replace('.', ',') + ' m&sup3;';
+            cement.textContent = Math.ceil(w * a / p / 25) + ' zakken';
+            zand.textContent = Math.round(w * z / p).toLocaleString('nl-NL') + ' kg';
+            grind.textContent = Math.round(w * g / p).toLocaleString('nl-NL') + ' kg';
+            const pct = c === 'complex' ? 15 : 10, netTxt = (l * b * d).toFixed(2).replace('.', ',');
+            document.getElementById('reserveNote').textContent = 'Inclusief ' + pct + '% reserve. Netto volume: ' + netTxt + ' m³ (lengte × breedte × dikte).';
+            resultPanel.style.display = 'block';
+            resultPanel.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            })
+        }
+
+        function downloadExcel() {
+            const ws = XLSX.utils.aoa_to_sheet([
+                    ['BETON BEREKENING RESULTATEN'],
+                    ['Lengte (m)', lengte.value],
+                    ['Breedte (m)', breedte.value],
+                    ['Diepte / hoogte (m)', diepte.value],
+                    ['Totaal volume beton', totalVolume.textContent],
+                    ['Cement (zakken 25kg)', cement.textContent],
+                    ['Zand (kg)', zand.textContent],
+                    ['Grind (kg)', grind.textContent]
+                ]),
+                wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Beton Berekening');
+            XLSX.writeFile(wb, 'beton-berekening.xlsx')
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+.offerte-shortcut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 18px;
+}
+a.offerte-shortcut-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #f5be00;
+  border-radius: 10px;
+  background: #ffca05;
+  color: #081321;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+a.offerte-shortcut-link:hover { background: #ffdb4d; color: #081321; }
+.offerte-shortcut-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.offerte-shortcut-partner { color: #cbd5e1; font-size: 13px; line-height: 1.4; }
+#offerte-aanvraag { scroll-margin-top: 20px; }
+@media (max-width: 520px) {
+  .offerte-shortcut { justify-content: center; }
+}

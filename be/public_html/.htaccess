@@ -1,0 +1,79 @@
+Options -Indexes
+
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+AddDefaultCharset UTF-8
+
+# Eigen foutpagina; een onbekende URL blijft HTTP 404 (geen doorverwijzing).
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Keep one canonical waterpas page.
+RewriteRule ^digitale-waterpas-app/?$ https://klusrekentools.be/digitale-waterpas/ [R=301,L,NE]
+
+# Retired routes go directly to the canonical homepage.
+RewriteRule ^(?:ai-chatbot|kluscoach)(?:/.*)?$ https://klusrekentools.be/ [R=301,L,NE]
+
+# Remove explicit /index.html from public URLs.
+# Example: /laminaat-berekenen/index.html -> /laminaat-berekenen/
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[?\s]) [NC]
+RewriteRule ^(.*/)?index\.html$ https://klusrekentools.be/$1 [R=301,L,NE]
+
+# Existing folder without trailing slash: one redirect straight to the final HTTPS URL
+# (otherwise Apache adds the slash via http:// first). The query string is kept.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ https://klusrekentools.be/$1/ [R=301,L,NE]
+
+# Canonical host: redirect www to non-www.
+RewriteCond %{HTTP_HOST} !^klusrekentools\.be$ [NC]
+RewriteRule ^ https://klusrekentools.be%{REQUEST_URI} [R=301,L,NE]
+
+# Force HTTPS on the preferred host, proxy-aware.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://klusrekentools.be%{REQUEST_URI} [R=301,L,NE]
+
+# HSTS: browsers must use HTTPS for this domain for one year.
+# No includeSubDomains or preload yet.
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+# Browser caching voor statische assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|jpg|jpeg|png|svg|webp|woff2)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+# HTML altijd even bij de server controleren (304 als er niets veranderd is), zodat een update met nieuwe
+# versie-URL's voor CSS/JS niet blijft hangen in de browsercache.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# De serviceworker moet bij elk bezoek opnieuw gecontroleerd kunnen worden, anders blijven updates hangen.
+<Files "service-worker.js">
+    <IfModule mod_expires.c>
+        ExpiresActive Off
+    </IfModule>
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache"
+    </IfModule>
+</Files>

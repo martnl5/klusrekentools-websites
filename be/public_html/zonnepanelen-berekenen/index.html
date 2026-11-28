@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonnepanelen berekenen in Vlaanderen: rendabel of niet? | Klusrekentools</title>
+    <meta name="description" content="Simulatie voor Vlaanderen: hoeveel zonnepanelen passen op je dak, wat brengen ze op met de digitale meter en zijn ze rendabel? Met kostprijs en terugverdientijd.">
+    <link rel="canonical" href="https://klusrekentools.be/zonnepanelen-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/zonnepanelen-berekenen/">
+    <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/zonnepanelen-berekenen/">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Zonnepanelen Calculator",
+      "operatingSystem": "Web",
+      "applicationCategory": "UtilityApplication",
+      "description": "Bereken voor Vlaanderen hoeveel zonnepanelen op je dak passen, de opbrengst met digitale meter (zelfverbruik en injectie), de kostprijs en de terugverdientijd.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    }
+    </script>
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hoe bepaalt de calculator hoeveel zonnepanelen bij mijn dak passen?", "acceptedAnswer": {"@type": "Answer", "text": "De calculator gebruikt je dakoppervlak, paneeloppervlak, gekozen paneelvermogen en de ingestelde oriëntatie en hellingshoek. De uitkomst blijft een indicatie: plaatsing, obstakels en schaduw kunnen de werkelijke dakindeling beperken."}}, {"@type": "Question", "name": "Rekent de tool met een terugdraaiende teller?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Deze calculator is bedoeld voor een digitale meter die afname en injectie apart meet. Voor de algemene uitrol bij eigenaars van zonnepanelen liep het uitstel eind 2024 af; voor bepaalde exclusief-nachtmeters gelden uitzonderingen. Zelf verbruikte zonnestroom bespaart je variabele afnameprijs, geïnjecteerde stroom levert alleen de injectievergoeding uit je contract op."}}, {"@type": "Question", "name": "Wat levert geïnjecteerde zonnestroom op?", "acceptedAnswer": {"@type": "Answer", "text": "De injectievergoeding van je energieleverancier. Er is geen wettelijk minimum; de vergoeding verschilt per leverancier en contract. Fluvius rekent geen nettarief op injectie van installaties tot 10 kVA, maar sommige leveranciers rekenen wel injectiekosten. Vul de waarden uit je eigen contract in."}}, {"@type": "Question", "name": "Verlagen zonnepanelen mijn capaciteitstarief?", "acceptedAnswer": {"@type": "Answer", "text": "Meestal nauwelijks. Het capaciteitstarief hangt af van je hoogste kwartierverbruik per maand, en die piek valt vaak 's avonds of in de winter, wanneer de panelen weinig opwekken. De calculator rekent daarom geen besparing op het capaciteitstarief."}}, {"@type": "Question", "name": "Kan ik een offerte met een eigen berekening vergelijken?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. In de offertemodus vul je het aantal panelen en het totale offertebedrag in. Zonder offerte vergelijkt het model paneelaantallen binnen de gekozen beoordelingsperiode met de zichtbare kosten- en opbrengstaannames."}}, {"@type": "Question", "name": "Zijn extra zonnepanelen of een thuisbatterij gunstiger?", "acceptedAnswer": {"@type": "Answer", "text": "Dat hangt af van je verbruik, dakrichting, energiecontract en de prijs van de uitbreiding. Extra panelen leveren vooral meer injectie op, en die is weinig waard. Een thuisbatterij wekt niets op, maar verschuift zonnestroom die je anders injecteert naar later eigen verbruik. De vergelijking op deze pagina zet beide naast je huidige installatie en zegt het ook als geen van beide zich binnen de aannames terugverdient."}}]}</script>
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+    <style>
+        .advanced-settings { margin-top: 18px; border-top: 1px solid rgba(148, 163, 184, .25); padding-top: 14px; }
+        .calculator-mode { margin: 0 0 20px; padding: 0; border: 0; }
+        .calculator-mode legend { margin-bottom: 8px; font-weight: 700; }
+        .mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .mode-option { position: relative; display: block; }
+        .mode-option input { position: absolute; opacity: 0; pointer-events: none; }
+        .mode-option span { display: flex; min-height: 44px; align-items: center; justify-content: center; padding: 9px 12px; border: 1px solid rgba(148, 163, 184, .45); border-radius: 8px; cursor: pointer; text-align: center; font-weight: 700; }
+        .mode-option input:checked + span { border-color: #facc15; background: rgba(250, 204, 21, .12); }
+        .mode-option input:focus-visible + span { outline: 3px solid rgba(250, 204, 21, .45); outline-offset: 2px; }
+        .advanced-settings summary { cursor: pointer; font-weight: 700; }
+        .advanced-settings[open] summary { margin-bottom: 14px; }
+        .assumption-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .assumption-grid .field { min-width: 0; margin: 0; }
+        .assumption-grid .input-row, .assumption-grid input, .assumption-grid select { min-width: 0; max-width: 100%; }
+        .field-help { margin: 6px 0 0; color: #71717a; font-size: .82rem; line-height: 1.4; }
+        .check-row { display: flex; align-items: flex-start; gap: 9px; margin: 14px 0; }
+        .check-row input { width: auto; margin-top: 3px; }
+        .quote-fields[hidden], .exact-orientation[hidden] { display: none; }
+        .result-subheading { margin-top: 22px; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 10px; margin-bottom: 10px; color: #facc15; font-size: 1.1em; }
+        .result-explanation { margin: 10px 0 15px; }
+        .method-list { padding-left: 20px; }
+        .method-list li { margin-bottom: 8px; }
+        /* Vergelijking extra panelen of thuisbatterij */
+        .solar-compare { margin-top: 54px; padding-top: 44px; border-top: 1px solid var(--line-light); }
+        .solar-compare-head { max-width: 820px; margin-bottom: 22px; }
+        .solar-compare-eyebrow { display: block; margin-bottom: 8px; color: var(--muted-dark); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+        .solar-compare-head h2 { margin: 0 0 10px; color: var(--ink); font-family: var(--display); font-size: clamp(28px, 4vw, 38px); font-weight: 950; line-height: 1.08; }
+        .solar-compare-head p { margin: 0; color: #4b5563; line-height: 1.65; }
+        .solar-compare-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .solar-compare-fields fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+        .solar-compare-fields legend { margin-bottom: 12px; padding: 0; color: var(--ink); font-size: 15px; font-weight: 950; }
+        .solar-compare-basis { margin: 4px 0 14px; color: var(--muted-dark); font-size: 14px; }
+        .optional-label { color: var(--muted-dark); font-weight: 600; }
+        .solar-compare-actions .calc-btn { width: auto; padding-inline: 28px; }
+        .solar-compare-error { margin: 12px 0 0; color: #b42318; font-weight: 700; }
+        .solar-compare-error:empty { display: none; }
+        .solar-compare-result { margin-top: 26px; scroll-margin-top: 16px; }
+        .solar-compare-verdict { margin-bottom: 18px; padding: 18px 20px; border-left: 5px solid var(--yellow-deep); border-radius: 0 14px 14px 0; background: #fff6d7; color: var(--ink); }
+        .solar-compare-verdict p { margin: 6px 0 0; color: #4b5563; }
+        .solar-compare-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+        .solar-option { min-width: 0; padding: 22px; border: 1px solid var(--line-light); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: var(--soft-shadow); }
+        .solar-option[data-oordeel="gunstig"] { border-color: #128548; box-shadow: 0 0 0 1px #128548, var(--soft-shadow); }
+        .solar-option h3 { margin: 0 0 4px; font-family: var(--display); font-size: 21px; }
+        .solar-option-sub { margin: 0; color: var(--muted-dark); font-size: 14px; }
+        .solar-option-list { margin: 12px 0 0; }
+        .solar-option-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #e5e8ec; font-size: 14px; }
+        .solar-option-row dt { min-width: 0; color: var(--muted-dark); }
+        .solar-option-row dd { min-width: 0; margin: 0; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+        .solar-option-verdict { margin: 14px 0 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+        .solar-option-verdict[data-oordeel="gunstig"] { color: #0f6b3a; }
+        .solar-option-verdict[data-oordeel="onvoldoende"] { color: #9a3412; }
+        .solar-option-verdict[data-oordeel="uitgangspunt"], .solar-option-verdict[data-oordeel="niet-beschikbaar"] { color: var(--muted-dark); font-weight: 600; }
+        .solar-compare-assumptions { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--line-light); border-radius: 14px; background: #f8f9fb; }
+        .solar-compare-assumptions h3 { margin: 0 0 8px; font-size: 16px; }
+        .solar-compare-assumptions ul { margin: 0; padding-left: 20px; }
+        .solar-compare-assumptions li { margin-bottom: 6px; color: #4b5563; font-size: 14px; line-height: 1.55; }
+        .solar-compare-explain { margin-top: 34px; }
+        .solar-compare-explain h3 { margin: 0 0 10px; font-family: var(--display); font-size: 22px; }
+        .solar-compare-explain p { color: #4b5563; line-height: 1.7; }
+        @media (max-width: 900px) {
+            .solar-compare-fields, .solar-compare-cards { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .mode-options { grid-template-columns: minmax(0, 1fr); }
+            .assumption-grid { grid-template-columns: minmax(0, 1fr); }
+            .result-row { align-items: flex-start; gap: 10px; }
+            .result-row span, .result-row strong { min-width: 0; overflow-wrap: anywhere; }
+            .calc-btn { min-height: 44px; }
+        }
+    </style>
+    <meta name="theme-color" content="#081321">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/solar-comparison.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/vlaanderen-ui.js?v=20261128-rc-3" defer></script>
+
+<link rel="stylesheet" href="/assets/css/bobex-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/bobex-categorieen.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/bobex-offertes.js?v=20261128-rc-3" defer></script>
+<style id="solar-validation-styles">.solar-field-error{padding:.65rem .8rem;margin:.5rem 0;border:2px solid #b42318;border-radius:8px;background:#fff1f0;color:#7a1b12;font-size:.95rem;font-weight:600;line-height:1.45} [aria-invalid="true"]{outline:2px solid #b42318;outline-offset:2px}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Ga naar de inhoud</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Android-app</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav></div></div></header>
+
+<main id="main">
+<header class="calc-hero">
+    <div class="wrap">
+        <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
+        <span class="eyebrow">Duurzaam Rekenen</span>
+        <h1>Zijn zonnepanelen rendabel? Bereken het</h1>
+        <p>Bereken hoeveel zonnepanelen op je dak passen, wat ze met de digitale meter opleveren en wanneer ze zich hebben terugverdiend. Zo zie je of zonnepanelen voor jouw woning rendabel zijn. De berekening volgt de Vlaamse situatie: zelfverbruik bespaart je afnameprijs, injectie levert alleen de injectievergoeding op.</p>
+    </div>
+</header>
+
+<section class="calc-section">
+    <div class="wrap">
+        <div class="calc-grid igx-calc-grid">
+            <div class="calc-card igx-form">
+                <h2>Jouw rekenbasis</h2>
+                <fieldset class="calculator-mode">
+                    <legend>Berekenmodus</legend>
+                    <div class="mode-options">
+                        <label class="mode-option" for="modusSnel">
+                            <input type="radio" id="modusSnel" name="calculatorModus" value="snel" checked>
+                            <span>Snel</span>
+                        </label>
+                        <label class="mode-option" for="modusOfferte">
+                            <input type="radio" id="modusOfferte" name="calculatorModus" value="offerte">
+                            <span>Offerte controleren</span>
+                        </label>
+                    </div>
+                    <p id="modusUitleg" class="field-help"></p>
+                </fieldset>
+                <div class="field">
+                    <label for="oppervlak">Dakoppervlak</label>
+                    <div class="input-row"><input type="number" id="oppervlak" step="0.01" placeholder="0,00"><span class="unit">m&sup2;</span></div>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="orientatie">Ori&euml;ntatie</label>
+                        <select id="orientatie">
+                            <option value="0" selected>Zuid</option>
+                            <option value="45">Zuidwest</option>
+                            <option value="90">West</option>
+                            <option value="135">Noordwest</option>
+                            <option value="180">Noord</option>
+                            <option value="-135">Noordoost</option>
+                            <option value="-90">Oost</option>
+                            <option value="-45">Zuidoost</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="hellingshoek">Hellingshoek dak</label>
+                        <div class="input-row"><input type="number" id="hellingshoek" step="1" min="0" max="90" value="30"><span class="unit">&deg;</span></div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="verbruik">Energieverbruik per jaar</label>
+                    <div class="input-row"><input type="number" id="verbruik" step="10" placeholder="3500" value="3500"><span class="unit">kWh</span></div>
+                </div>
+                <div class="field" id="paneelTypeVeld">
+                    <label for="paneelType">Type zonnepanelen</label>
+                    <select id="paneelType">
+                        <option value="standard">Standaard (370W &mdash; &euro;220/stuk)</option>
+                        <option value="premium">Premium (450W &mdash; &euro;300/stuk)</option>
+                        <option value="economisch">Economisch (320W &mdash; &euro;180/stuk)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="verbruiksprofiel">Verbruiksprofiel</label>
+                    <select id="verbruiksprofiel">
+                        <option value="20">Overdag meestal weg</option>
+                        <option value="30" selected>Gemiddeld huishouden</option>
+                        <option value="40">Veel overdag thuis</option>
+                        <option value="35">Warmtepomp</option>
+                        <option value="50">Elektrische auto vooral overdag laden</option>
+                        <option value="custom">Zelf percentage instellen</option>
+                    </select>
+                    <p class="field-help">Indicatieve profielwaarde. Controleer en wijzig deze onder Tarieven en aannames op basis van je eigen verbruikspatroon.</p>
+                </div>
+
+                <details class="advanced-settings" id="uitgebreideInstellingen">
+                    <summary>Tarieven en aannames</summary>
+                    <p class="field-help">Alle bedragen en percentages zijn zichtbare rekenwaarden. Pas ze aan aan je energiecontract en offerte.</p>
+
+                    <div class="check-row">
+                        <input type="checkbox" id="exactOrientatieAan">
+                        <label for="exactOrientatieAan">Exacte ori&euml;ntatiehoek gebruiken (0&deg; = zuid, oost = &minus;90&deg;, west = 90&deg;)</label>
+                    </div>
+                    <div id="exactOrientatieVelden" class="exact-orientation" hidden>
+                        <div class="field">
+                            <label for="exactOrientatie">Exacte ori&euml;ntatie</label>
+                            <div class="input-row"><input type="number" id="exactOrientatie" min="-180" max="180" step="1" value="0"><span class="unit">&deg;</span></div>
+                        </div>
+                    </div>
+
+                    <div class="assumption-grid">
+                        <div class="field">
+                            <label for="stroomprijs">Afnameprijs elektriciteit (variabel)</label>
+                            <div class="input-row"><input type="number" id="stroomprijs" min="0" step="0.001" value="0.35"><span class="unit">&euro;/kWh</span></div>
+                            <p class="field-help">Energieprijs + nettarief per kWh + heffingen, incl. 6% btw; zonder capaciteitstarief en vaste kosten. Instelbare rekenaanname <span data-vl-waarde="ENERGIE.afnameprijsPerKwh">0,35 €/kWh</span>; vervang door je eigen variabele tarief.</p>
+                        </div>
+                        <div class="field">
+                            <label for="terugleververgoeding">Injectievergoeding</label>
+                            <div class="input-row"><input type="number" id="terugleververgoeding" step="0.001" value="0.03"><span class="unit">&euro;/kWh</span></div>
+                            <p class="field-help">Vergoeding van je leverancier per geïnjecteerde kWh. Er is geen wettelijk minimum; vul de waarde uit je contract in.</p>
+                        </div>
+                        <div class="field">
+                            <label for="terugleverkostenVast">Vaste injectiekosten leverancier</label>
+                            <div class="input-row"><input type="number" id="terugleverkostenVast" min="0" step="1" value="0"><span class="unit">&euro;/jaar</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="terugleverkostenPerKwh">Injectiekosten per kWh</label>
+                            <div class="input-row"><input type="number" id="terugleverkostenPerKwh" min="0" step="0.001" value="0"><span class="unit">&euro;/kWh</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="zelfconsumptiePct">Profielgrens direct eigen gebruik</label>
+                            <div class="input-row"><input type="number" id="zelfconsumptiePct" min="0" max="100" step="1" value="30"><span class="unit">% verbruik</span></div>
+                            <p class="field-help">Maximaal deel van het jaarverbruik dat volgens het gekozen profiel gelijktijdig met de zonproductie kan worden gedekt.</p>
+                        </div>
+                        <div class="field">
+                            <label for="directMaxPct">Direct bruikbaar bij lage opwek</label>
+                            <div class="input-row"><input type="number" id="directMaxPct" min="0" max="100" step="1" value="90"><span class="unit">% opwek</span></div>
+                            <p class="field-help">Voorkomt dat bij weinig panelen alle productie als injectie wordt behandeld.</p>
+                        </div>
+                        <div class="field">
+                            <label for="specifiekeOpbrengst">Specifieke opbrengst zuid 30&ndash;35&deg;</label>
+                            <div class="input-row"><input type="number" id="specifiekeOpbrengst" min="1" step="1" value="900"><span class="unit">kWh/kWp/jaar</span></div>
+                            <p class="field-help">Instelbare Belgische referentiewaarde; geen adresgebonden voorspelling. Ken je de opbrengst uit je omvormer-app, vul die dan in.</p>
+                        </div>
+                        <div class="field">
+                            <label for="paneelOppervlak">Oppervlak per paneel</label>
+                            <div class="input-row"><input type="number" id="paneelOppervlak" min="0.1" step="0.1" value="1.9"><span class="unit">m&sup2;</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="paneelPrijs">Paneelprijs</label>
+                            <div class="input-row"><input type="number" id="paneelPrijs" min="0" step="1" value="220"><span class="unit">&euro;/stuk</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="vasteInstallatiekosten">Vaste installatiekosten</label>
+                            <div class="input-row"><input type="number" id="vasteInstallatiekosten" min="0" step="1" value="1000"><span class="unit">&euro;</span></div>
+                            <p class="field-help">Gedocumenteerde standaardwaarde voor de snelle modelberekening; vervang door je offertewaarde.</p>
+                        </div>
+                        <div class="field">
+                            <label for="installatiePerPaneel">Installatiekosten per paneel</label>
+                            <div class="input-row"><input type="number" id="installatiePerPaneel" min="0" step="1" value="100"><span class="unit">&euro;/stuk</span></div>
+                            <p class="field-help">Gedocumenteerde standaardwaarde voor de snelle modelberekening; vervang door je offertewaarde.</p>
+                        </div>
+                        <div class="field">
+                            <label for="meterkastkosten">Extra kosten elektrische installatie</label>
+                            <div class="input-row"><input type="number" id="meterkastkosten" min="0" step="1" value="0"><span class="unit">&euro;</span></div>
+                            <p class="field-help">Bijvoorbeeld een aanpassing van je verdeelkast. Vraag na of de verplichte AREI-keuring in de offerte zit.</p>
+                        </div>
+                        <div class="field">
+                            <label for="afschrijfTermijn">Beoordelingsperiode</label>
+                            <div class="input-row"><input type="number" id="afschrijfTermijn" min="1" max="40" step="1" value="15"><span class="unit">jaar</span></div>
+                            <p class="field-help">Aanname die bepaalt over welke termijn aantallen panelen economisch worden vergeleken.</p>
+                        </div>
+                    </div>
+
+                    <div class="check-row">
+                        <input type="checkbox" id="gebruikOfferte">
+                        <label for="gebruikOfferte">Ik heb een totaal offertebedrag</label>
+                    </div>
+                    <div id="offerteVelden" class="quote-fields assumption-grid" hidden>
+                        <div class="field">
+                            <label for="offerteBedrag">Totaal offertebedrag</label>
+                            <div class="input-row"><input type="number" id="offerteBedrag" min="0" step="1" placeholder="Bijvoorbeeld 5500"><span class="unit">&euro;</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="offerteAantalPanelen">Aantal panelen in offerte</label>
+                            <div class="input-row"><input type="number" id="offerteAantalPanelen" min="1" step="1" placeholder="Bijvoorbeeld 10"><span class="unit">stuks</span></div>
+                        </div>
+                    </div>
+                </details>
+                <button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Bereken rendement</button>
+            </div>
+
+            <div id="resultPanel" class="result-card igx-result" style="display:none;">
+                
+                <div id="oppervlakWarning" class="result-note" style="display:none; color: #b7410e; font-weight: 600; margin-bottom: 15px;"></div>
+                <div id="dakLimitNote" class="result-note" style="display:none; font-style: italic; margin-bottom: 15px; border-left: 3px solid #facc15; padding-left: 10px;"></div>
+                
+                <div id="tariefGuardMessage" class="result-note" style="display:none; margin-bottom: 15px; color: #b7410e; font-weight: 600; padding: 10px; background: rgba(183, 65, 14, 0.1); border-radius: 6px;"></div>
+
+                <div class="result-list" id="financialDataGroup">
+                    <div class="result-row"><span>Modeladvies</span><strong id="adviesPanelen">0 panelen</strong></div>
+                    <div class="result-row"><span>Theoretisch maximum op basis van dakoppervlak</span><strong id="maxPanelen">0 panelen</strong></div>
+                    <div id="adviesUitleg" class="result-note result-explanation"></div>
+                    <div id="dakGeometrieUitleg" class="result-note result-explanation">Het theoretische maximum houdt geen rekening met dakvorm, randen, dakkapel, schoorsteen, ventilatiepijpen, schaduw of andere obstakels.</div>
+
+                    <!-- VLAANDEREN: DIGITALE METER -->
+                    <div class="result-subheading"><strong>Vlaanderen &mdash; digitale meter</strong></div>
+                    <div class="result-row"><span>Doorgerekend aantal</span><strong id="panelenVl">0 panelen</strong></div>
+                    <div class="result-row"><span>Benodigd dakoppervlak</span><strong id="oppervlakVl">0 m²</strong></div>
+                    <div class="result-row"><span>Totale installatiekosten</span><strong id="kostenVl">&euro; 0</strong></div>
+                    <div class="result-row"><span>Ge&iuml;nstalleerd vermogen</span><strong id="kwpVl">0 kWp</strong></div>
+                    <div class="result-row"><span>Jaarlijkse opbrengst</span><strong id="opbrengstVl">0 kWh</strong></div>
+                    <div class="result-row"><span style="padding-left:15px; color:#a1a1aa;">&bull; Direct zelf verbruikt</span><strong id="eigenVl" style="font-weight:normal; color:#a1a1aa;">0 kWh</strong></div>
+                    <div class="result-row"><span style="padding-left:15px; color:#a1a1aa;">&bull; Ge&iuml;njecteerd</span><strong id="injectieVl" style="font-weight:normal; color:#a1a1aa;">0 kWh</strong></div>
+                    <div class="result-row"><span>Zelfconsumptie van de opwek</span><strong id="zelfconsumptieUitkomst">0%</strong></div>
+                    <div class="result-row"><span>Zelfvoorzieningsgraad</span><strong id="zelfvoorzieningUitkomst">0%</strong></div>
+                    <div class="result-row"><span>Waarde zelfverbruik</span><strong id="waardeEigenVl">&euro; 0</strong></div>
+                    <div class="result-row"><span>Injectievergoeding</span><strong id="injectiewaardeVl">&euro; 0</strong></div>
+                    <div class="result-row"><span>Injectiekosten</span><strong id="injectiekostenVl">− € 0</strong></div>
+                    <div class="result-row" style="margin-top:5px;"><span>Netto jaarlijkse besparing</span><strong id="besparingVl">&euro; 0</strong></div>
+                    <div class="result-row"><span>Terugverdientijd</span><strong id="tvtVl">0 jaar</strong></div>
+
+                    <div class="result-subheading"><strong>Gebruikte aannames</strong></div>
+                    <div id="gebruikteAannames" class="result-note"></div>
+                </div>
+                
+                <button class="calc-btn secondary" onclick="downloadExcel()" style="margin-top: 20px; width: 100%;">Download Excel</button>
+                <div class="result-note" style="margin-top: 15px;">* Alle uitkomsten zijn indicatief. Het model vergelijkt ieder paneelaantal tot en met de theoretische daklimiet; werkelijke plaatsing, productie, kosten en contracttarieven kunnen afwijken.</div>
+            </div>
+        </div>
+
+        <p class="calc-source">Indicatieve opbrengstberekening op basis van een instelbare Belgische referentiewaarde en een 2D-correctiematrix voor ori&euml;ntatie en hellingshoek. Werkelijke opbrengst hangt onder meer af van locatie, schaduw, weer, installatie en systeemverliezen. Tarieven en regels gecontroleerd op 7 november 2026.</p>
+
+        <section class="solar-compare" id="vergelijk-uitbreiding" aria-labelledby="vergelijk-uitbreiding-title">
+            <div class="solar-compare-head">
+                <span class="solar-compare-eyebrow">Heb je al zonnepanelen?</span>
+                <h2 id="vergelijk-uitbreiding-title">Extra panelen of een thuisbatterij?</h2>
+                <p>Vergelijk je huidige installatie met extra zonnepanelen of een thuisbatterij, gerekend met de digitale meter. De vergelijking gebruikt je jaarverbruik, dakrichting, hellingshoek, verbruiksprofiel en tarieven uit <a href="#oppervlak">Jouw rekenbasis</a> hierboven; dakoppervlak is hier niet nodig.</p>
+            </div>
+            <form id="vergelijkForm" class="calc-card solar-compare-form" data-analytics-action="calculate" novalidate>
+                <div class="solar-compare-fields">
+                    <fieldset>
+                        <legend>Je huidige installatie</legend>
+                        <div class="field">
+                            <label for="vgBestaandePanelen">Aantal bestaande panelen</label>
+                            <div class="input-row"><input type="number" id="vgBestaandePanelen" inputmode="numeric" min="1" max="200" step="1" value="10"><span class="unit">stuks</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="vgBestaandVermogen">Vermogen per bestaand paneel</label>
+                            <div class="input-row"><input type="number" id="vgBestaandVermogen" inputmode="numeric" min="50" max="1000" step="5" value="370"><span class="unit">Wp</span></div>
+                            <p class="field-help">Staat op je factuur of het typeplaatje.</p>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Optie: extra zonnepanelen</legend>
+                        <div class="field">
+                            <label for="vgExtraOppervlak">Extra beschikbaar dakoppervlak</label>
+                            <div class="input-row"><input type="number" id="vgExtraOppervlak" inputmode="decimal" min="0" step="0.1" value="10"><span class="unit">m&sup2;</span></div>
+                            <p class="field-help">0 als er geen ruimte is. Nieuwe panelen volgen het paneeltype uit je rekenbasis.</p>
+                        </div>
+                        <div class="field">
+                            <label for="vgExtraOrientatie">Richting extra dakvlak</label>
+                            <select id="vgExtraOrientatie">
+                                <option value="" selected>Zelfde richting als hierboven</option>
+                                <option value="0">Zuid</option>
+                                <option value="45">Zuidwest</option>
+                                <option value="90">West</option>
+                                <option value="135">Noordwest</option>
+                                <option value="180">Noord</option>
+                                <option value="-135">Noordoost</option>
+                                <option value="-90">Oost</option>
+                                <option value="-45">Zuidoost</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="vgExtraOfferte">Offertebedrag extra panelen <span class="optional-label">(optioneel)</span></label>
+                            <div class="input-row"><input type="number" id="vgExtraOfferte" inputmode="decimal" min="0" step="1" placeholder="Leeg = schatting"><span class="unit">&euro;</span></div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Optie: thuisbatterij</legend>
+                        <div class="field">
+                            <label for="vgBatterijCapaciteit">Batterijcapaciteit</label>
+                            <div class="input-row"><input type="number" id="vgBatterijCapaciteit" inputmode="decimal" min="0" max="100" step="0.5" value="5"><span class="unit">kWh</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="vgBatterijPrijs">Prijs incl. installatie of offerte</label>
+                            <div class="input-row"><input type="number" id="vgBatterijPrijs" inputmode="decimal" min="0" step="50" value="3500"><span class="unit">&euro;</span></div>
+                        </div>
+                    </fieldset>
+                </div>
+                <p class="solar-compare-basis">Weet je je werkelijke jaaropwek uit je omvormer-app? Wijkt de berekende opwek daar sterk van af, pas dan de specifieke opbrengst aan onder Tarieven en aannames (modus Offerte controleren).</p>
+                <div class="solar-compare-actions">
+                    <button class="calc-btn" type="submit">Vergelijk de opties</button>
+                </div>
+                <p id="vergelijkFout" class="solar-compare-error" role="alert"></p>
+            </form>
+
+            <div id="vergelijkResultaat" class="solar-compare-result" hidden>
+                <div id="vergelijkConclusie" class="solar-compare-verdict" aria-live="polite"></div>
+                <div id="vergelijkKaarten" class="solar-compare-cards"></div>
+                <div class="solar-compare-assumptions">
+                    <h3>Gebruikte aannames</h3>
+                    <ul id="vergelijkAannames"></ul>
+                </div>
+                
+            </div>
+
+            <div class="calc-content-grid solar-compare-explain">
+                <div>
+                    <h3>Zuid of oost/west?</h3>
+                    <p>Een zuiddak levert over een heel jaar meestal de meeste stroom op. Panelen op oost en west leveren in totaal iets minder, maar verdelen hun opbrengst anders over de dag: meer in de ochtend en aan het eind van de middag. Ben je op die momenten thuis, dan kan een groter deel van de opwek direct worden gebruikt. Met de digitale meter is direct eigen verbruik veel meer waard dan injectie.</p>
+                    <p>Hoeveel dat scheelt, hangt af van je verbruik per uur. Deze calculator rekent met jaartotalen en een verbruiksprofiel, niet met een simulatie per uur. Hij telt de lagere jaaropbrengst van oost of west dus wel mee, maar rekent bewust geen extra eigen verbruik toe aan een oost-westligging. Wil je dat beoordelen, kijk dan in de gegevens van je digitale meter (via Mijn Fluvius) of omvormer hoeveel je verbruikt op de uren dat de panelen produceren.</p>
+                </div>
+                <div>
+                    <h3>Hoe werkt de vergelijking?</h3>
+                    <p>De huidige situatie is het uitgangspunt: je bestaande panelen met de digitale meter. Direct eigen verbruik bespaart je afnameprijs, injectie levert je injectievergoeding op en eventuele injectiekosten gaan eraf.</p>
+                    <p>Bij extra zonnepanelen rekent de tool met zoveel panelen als er op het opgegeven dakoppervlak passen. Je eigen gebruik blijft begrensd door je verbruiksprofiel, dus extra opwek wordt vooral geïnjecteerd. Een thuisbatterij wekt niets op: hij slaat stroom op die je anders injecteert en levert die later met wat verlies aan je eigen verbruik. De terugverdientijd is de investering gedeeld door de extra jaarlijkse besparing ten opzichte van nu. Verdient een optie zich niet terug binnen de beoordelingsperiode, dan zegt de tool dat ook.</p>
+                </div>
+            </div>
+        </section>
+<section class="calc-content igx-method" aria-labelledby="methode-title">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="methode-title">Hoe bereken je de opbrengst van zonnepanelen?</h2>
+                    <p>Zonnepanelen zijn een investering die je het best naast je verbruik &eacute;n je dak legt. De calculator rekent daarom eerst het ge&iuml;nstalleerde vermogen uit: aantal panelen maal Watt-piek per paneel, gedeeld door 1.000. Daarna vermenigvuldigt de tool dat vermogen met de ingestelde specifieke opbrengst en &eacute;&eacute;n gezamenlijke correctiefactor voor ori&euml;ntatie en hellingshoek.</p>
+                    <p>De standaardwaarde is 900 kWh per kWp per jaar voor een zuiddak van ongeveer 30&ndash;35&deg;. Dat is een zichtbare, instelbare Belgische referentiewaarde en geen voorspelling voor een specifiek adres. Ori&euml;ntatie, hellingshoek, schaduw, weer, installatie en systeemverliezen kunnen de werkelijke opbrengst veranderen. De lokale opbrengstmatrix blijft daarom een transparante indicatieve benadering, zonder nauwkeurigheidsclaim voor een individueel dak.</p>
+                </div>
+                <div>
+                    <h2>Welke invoer maakt het verschil?</h2>
+                    <ul>
+                        <li><strong>Ori&euml;ntatie:</strong> zuid = 100%, zuidoost/zuidwest circa 95%, oost/west circa 80&ndash;85% en noord circa 55&ndash;65% bij een gangbare hellingshoek. Op een bijna plat dak is het verschil tussen richtingen kleiner.</li>
+                        <li><strong>Hellingshoek:</strong> bij zuidori&euml;ntatie ligt de hoogste factor in dit model rond 30&ndash;40&deg;. Op platte daken staan panelen in de praktijk vaak op frames van ongeveer 10&ndash;15&deg;.</li>
+                        <li><strong>Paneelvermogen en oppervlak:</strong> Watt-piek bepaalt het vermogen per paneel; het beschikbare dakoppervlak begrenst hoeveel panelen de tool kan meenemen.</li>
+                    </ul>
+                    <p>De uitkomst toont jaarlijkse kWh-opbrengst, maar houdt die gescheiden van de waarde ervan. Zo zie je eerst de fysieke modeluitkomst en daarna pas wat jouw tarieven en eigen verbruik met de financi&euml;le indicatie doen.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="kosten-title">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="kosten-title">Hoeveel bespaar je met zonnepanelen en zijn ze rendabel?</h2>
+                    <p>Direct eigen verbruik vermijdt afname van het net. De calculator begrenst dat met je jaarverbruik, de gekozen profielgrens en het direct bruikbare deel van de opwek. Wat overblijft, gaat via de digitale meter naar het net. Er is in Vlaanderen geen terugdraaiende teller meer: die kWh wordt niet verrekend met je latere afname.</p><p>Zelfverbruik krijgt daarom de waarde van je variabele afnameprijs; injectie alleen de injectievergoeding uit je contract, min eventuele injectiekosten van je leverancier. Het verschil is groot: met de standaardwaarden is een zelf verbruikte kWh ruim tien keer zoveel waard als een geïnjecteerde. Het capaciteitstarief rekent de tool niet mee, omdat zonnepanelen je maandpiek meestal niet verlagen.</p><p>Daardoor komt het economische modeladvies in Vlaanderen vaak lager uit dan een installatie die je volledige jaarverbruik opwekt: extra panelen boven je zelfverbruik leveren vooral injectie op. Wil je toch groter bouwen, bijvoorbeeld voor een toekomstige warmtepomp of elektrische auto, verhoog dan je jaarverbruik en verbruiksprofiel of reken je offerte door in de modus Offerte controleren.</p>
+                </div>
+                <div>
+                    <div class="expert-tip"><strong>Let op:</strong> meer panelen dan je verbruik leveren nog steeds stroom op, maar een groter overschot gaat grotendeels naar het net tegen een lage injectievergoeding. Vergelijk daarom niet alleen de hoogste kWh-opbrengst, maar ook de terugverdientijd en de aannames eronder.</div>
+                    <p>Voor de investering gebruikt het model vaste kosten plus kosten per paneel, of het totale offertebedrag zonder dubbeltelling. Zonder offerte vergelijkt het ieder paneelaantal binnen de gekozen beoordelingsperiode. Met een offerte beoordeel je juist het ingevoerde aantal panelen en bedrag. Beide routes geven een indicatie, geen garantie voor een terugverdientijd.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="praktijk-title">
+            <h2 id="praktijk-title">Praktijkvoorbeelden voor zonnepanelen</h2>
+            <div class="calc-content-grid">
+                <div>
+                    <article><h3>Zuiddak rond 35 graden</h3><p>Bij 20 m&sup2; zuiddak op 35&deg; met panelen van 370 Wp komt het bestaande rekenvoorbeeld uit op circa 10 panelen, 3,7 kWp en ongeveer 3.300 kWh per jaar. Gebruik dit als controle op je invoer, niet als opbrengstbelofte voor je eigen adres.</p></article>
+                    <article><h3>Oost-westdak</h3><p>Een oost-westopstelling krijgt in de zichtbare matrix een lagere factor dan zuid, maar kan nog steeds goed bij je dagverbruik passen. Vul beide dakdelen of de passende gemiddelde ori&euml;ntatie zorgvuldig in voordat je aantallen vergelijkt.</p></article>
+                </div>
+                <div>
+                    <article><h3>Beperkt dakoppervlak</h3><p>Als het dak de theoretische limiet bepaalt, helpt een hoger paneelvermogen niet automatisch bij de plaatsing. Houd ruimte voor randen, obstakels en de werkelijke legplanning buiten deze indicatieve berekening.</p></article>
+                    <article><h3>Offerte naast eigen aannames</h3><p>Gebruik de offertemodus wanneer het aantal panelen en het totaalbedrag al vastliggen. Wil je eerst verkennen, laat het model dan de paneelaantallen binnen de gekozen periode naast de zichtbare kosten- en tariefaannames zetten.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="igx-sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Bronnen en actualiteit</h2>
+            <p>Gecontroleerd op 7 november 2026. Controleer v&oacute;&oacute;r aanschaf je offerte, je actuele energiecontract en de situatie op je eigen dak. Deze standaardwaarden gebruikt de calculator:</p>
+            <ul data-vl-overzicht="ENERGIE.afnameprijsPerKwh,ENERGIE.injectievergoedingPerKwh,ENERGIE.injectiekostenPerKwh,ZON.specifiekeOpbrengstKwhPerKwp"></ul>
+            <ul>
+                <li><a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/hoeveel-bedragen-de-distributienettarieven" target="_blank" rel="noopener">Vlaamse Nutsregulator &mdash; distributienettarieven 2026</a></li>
+                <li><a href="https://www.fluvius.be/nl/meters-en-meterstanden/weigeren" target="_blank" rel="noopener">Fluvius &mdash; digitale meter en uitzonderingen op uitstel</a></li>
+                <li><a href="https://www.vlaamsenutsregulator.be/cijfers/dashboard-terugleveringsvergoedingen-vooruitblik" target="_blank" rel="noopener">Vlaamse Nutsregulator &mdash; terugleveringsvergoedingen vergelijken</a></li>
+            </ul>
+        </section>
+
+        <section class="igx-faq-section" aria-labelledby="faq-title">
+            <h2 id="faq-title">Veelgestelde vragen</h2>
+            <div class="faq">
+                <details><summary><h3>Hoe bepaalt de calculator hoeveel zonnepanelen bij mijn dak passen?</h3></summary><p>De calculator gebruikt je dakoppervlak, paneeloppervlak, gekozen paneelvermogen en de ingestelde oriëntatie en hellingshoek. De uitkomst blijft een indicatie: plaatsing, obstakels en schaduw kunnen de werkelijke dakindeling beperken.</p></details>
+                <details><summary><h3>Rekent de tool met een terugdraaiende teller?</h3></summary><p>Nee. Deze calculator is bedoeld voor een digitale meter die afname en injectie apart meet. Voor de algemene uitrol bij eigenaars van zonnepanelen liep het uitstel eind 2024 af; voor bepaalde exclusief-nachtmeters gelden uitzonderingen. Zelf verbruikte zonnestroom bespaart je variabele afnameprijs, geïnjecteerde stroom levert alleen de injectievergoeding uit je contract op.</p></details>
+                <details><summary><h3>Wat levert geïnjecteerde zonnestroom op?</h3></summary><p>De injectievergoeding van je energieleverancier. Er is geen wettelijk minimum; de vergoeding verschilt per leverancier en contract. Fluvius rekent geen nettarief op injectie van installaties tot 10 kVA, maar sommige leveranciers rekenen wel injectiekosten. Vul de waarden uit je eigen contract in.</p></details>
+                <details><summary><h3>Verlagen zonnepanelen mijn capaciteitstarief?</h3></summary><p>Meestal nauwelijks. Het capaciteitstarief hangt af van je hoogste kwartierverbruik per maand, en die piek valt vaak 's avonds of in de winter, wanneer de panelen weinig opwekken. De calculator rekent daarom geen besparing op het capaciteitstarief.</p></details>
+                <details><summary><h3>Kan ik een offerte met een eigen berekening vergelijken?</h3></summary><p>Ja. In de offertemodus vul je het aantal panelen en het totale offertebedrag in. Zonder offerte vergelijkt het model paneelaantallen binnen de gekozen beoordelingsperiode met de zichtbare kosten- en opbrengstaannames.</p></details>
+                <details><summary><h3>Zijn extra zonnepanelen of een thuisbatterij gunstiger?</h3></summary><p>Dat hangt af van je verbruik, dakrichting, energiecontract en de prijs van de uitbreiding. Extra panelen leveren vooral meer injectie op, en die is weinig waard. Een thuisbatterij wekt niets op, maar verschuift zonnestroom die je anders injecteert naar later eigen verbruik. De vergelijking op deze pagina zet beide naast je huidige installatie en zegt het ook als geen van beide zich binnen de aannames terugverdient.</p></details>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-label="Gerelateerde duurzame calculators">
+            <p>Wil je geïnjecteerde zonnestroom ook naast opslag zetten? Bekijk <a href="/thuisbatterij-berekenen/">thuisbatterij berekenen</a> voor een indicatie op basis van je eigen opwek, verbruik en tarieven.</p>
+        </section>
+    </div>
+</section>
+<div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor zonnepanelen aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
+<section class="bobex-offertes" data-bobex-offertes aria-label="Offertes aanvragen via Bobex" hidden></section>
+
+
+<script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/vlaanderen-data.js?v=20261128-rc-3"></script>
+<script src="/assets/js/energy-rules.js?v=20261128-rc-3"></script>
+<script>
+    // Zichtbare standaardwaarden; de gebruiker kan ze in de calculator aanpassen.
+    // Tarieven en regels staan centraal in /assets/js/vlaanderen-data.js en /assets/js/energy-rules.js
+    // (gedeeld met de thuisbatterijcalculator). Vlaanderen: digitale meter, geen saldering.
+    const ENERGIEREGELS = globalThis.KlusEnergyRules;
+    const VLAANDEREN = globalThis.KlusVlaanderen;
+    const LEVERINGSTARIEF = ENERGIEREGELS.STANDAARD_TARIEVEN.afnameprijsPerKwh; // €/kWh, variabele afnameprijs incl. btw.
+    const TERUGLEVERVERGOEDING = ENERGIEREGELS.STANDAARD_TARIEVEN.injectievergoedingPerKwh; // €/kWh, injectievergoeding leverancier.
+    const EIGENVERBRUIKSFRACTIE = 0.30; // Profielgrens: maximaal deel van het jaarverbruik dat direct kan worden gedekt.
+    const DIRECT_MAX_FRACTIE = 0.90; // Bij lage opwek is standaard maximaal 90% van de productie direct bruikbaar.
+    const TERUGLEVERKOSTEN_JAAR = ENERGIEREGELS.STANDAARD_TARIEVEN.injectiekostenPerJaar;
+    const TERUGLEVERKOSTEN_PER_KWH = ENERGIEREGELS.STANDAARD_TARIEVEN.injectiekostenPerKwh;
+    const AFSCHRIJFTERMIJN_JAREN = 15; // Aanname: deze termijn bepaalt volledig over hoeveel jaren paneelaantallen economisch worden vergeleken.
+    const SPECIFIEKE_OPBRENGST = VLAANDEREN.ZON.specifiekeOpbrengstKwhPerKwp.waarde; // Belgische referentiewaarde in kWh/kWp/jaar.
+    const PANEEL_OPPERVLAK = 1.9;
+    const VASTE_INSTALLATIEKOSTEN = 1000;
+    const INSTALLATIEKOSTEN_PER_PANEEL = 100;
+    const METERKASTKOSTEN = 0;
+
+    const PANEELTYPES = Object.freeze({
+        standard: { naam: 'Standaard', vermogenWp: 370, prijs: 220 },
+        premium: { naam: 'Premium', vermogenWp: 450, prijs: 300 },
+        economisch: { naam: 'Economisch', vermogenWp: 320, prijs: 180 }
+    });
+
+    // Lokale 2D-matrix, afgeleid van de correcties en bandbreedtes die al in het
+    // aangeleverde bronbestand stonden. De matrix is niet als PVGIS-validatieset
+    // bewezen en wordt daarom uitsluitend als indicatieve modelaanname gepresenteerd.
+    const OPBRENGST_MATRIX = Object.freeze({
+        orientaties: Object.freeze([0, 45, 90, 135, 180]),
+        hellingen: Object.freeze([0, 15, 30, 35, 45, 60, 90]),
+        factoren: Object.freeze([
+            Object.freeze([0.900, 1.000, 1.000, 1.000, 1.000, 0.900, 0.900]),
+            Object.freeze([0.900, 0.974, 0.949, 0.941, 0.928, 0.826, 0.826]),
+            Object.freeze([0.900, 0.910, 0.826, 0.800, 0.753, 0.648, 0.648]),
+            Object.freeze([0.900, 0.846, 0.703, 0.659, 0.579, 0.470, 0.470]),
+            Object.freeze([0.900, 0.820, 0.652, 0.600, 0.507, 0.396, 0.396])
+        ])
+    });
+
+    function begrens(waarde, minimum, maximum) {
+        return Math.min(Math.max(waarde, minimum), maximum);
+    }
+
+    function controleerEindig(naam, waarde, minimum = 0) {
+        if (!Number.isFinite(waarde) || waarde < minimum) {
+            throw new RangeError(`${naam} moet een getal van minimaal ${minimum} zijn.`);
+        }
+        return waarde;
+    }
+
+    function normaliseerOrientatie(orientatie) {
+        controleerEindig('Oriëntatie', orientatie, -180);
+        if (orientatie > 180) throw new RangeError('Oriëntatie mag maximaal 180° zijn.');
+        return Math.abs(orientatie);
+    }
+
+    function vindInterval(ankers, waarde) {
+        if (waarde <= ankers[0]) return [0, 0, 0];
+        const laatste = ankers.length - 1;
+        if (waarde >= ankers[laatste]) return [laatste, laatste, 0];
+        for (let index = 0; index < laatste; index += 1) {
+            if (waarde >= ankers[index] && waarde <= ankers[index + 1]) {
+                const aandeel = (waarde - ankers[index]) / (ankers[index + 1] - ankers[index]);
+                return [index, index + 1, aandeel];
+            }
+        }
+        return [laatste, laatste, 0];
+    }
+
+    function meng(begin, einde, aandeel) {
+        return begin + (einde - begin) * aandeel;
+    }
+
+    function berekenOpbrengstfactor(orientatie, hellingshoek) {
+        const absoluteOrientatie = normaliseerOrientatie(orientatie);
+        controleerEindig('Hellingshoek', hellingshoek);
+        if (hellingshoek > 90) throw new RangeError('Hellingshoek mag maximaal 90° zijn.');
+
+        const [o0, o1, oa] = vindInterval(OPBRENGST_MATRIX.orientaties, absoluteOrientatie);
+        const [h0, h1, ha] = vindInterval(OPBRENGST_MATRIX.hellingen, hellingshoek);
+        const onder = meng(OPBRENGST_MATRIX.factoren[o0][h0], OPBRENGST_MATRIX.factoren[o1][h0], oa);
+        const boven = meng(OPBRENGST_MATRIX.factoren[o0][h1], OPBRENGST_MATRIX.factoren[o1][h1], oa);
+        return meng(onder, boven, ha);
+    }
+
+    function berekenEnergiesplitsing({
+        opbrengst,
+        verbruik,
+        zelfconsumptieFractie = EIGENVERBRUIKSFRACTIE,
+        directMaxFractie = DIRECT_MAX_FRACTIE
+    }) {
+        controleerEindig('Opbrengst', opbrengst);
+        controleerEindig('Jaarverbruik', verbruik);
+        return ENERGIEREGELS.splitsOpProfiel({ opbrengst, verbruik, zelfconsumptieFractie, directMaxFractie });
+    }
+
+    function berekenTerugleverkosten(geinjecteerd, vasteKosten, kostenPerKwh) {
+        return ENERGIEREGELS.berekenInjectiekosten(geinjecteerd, vasteKosten, kostenPerKwh);
+    }
+
+    // Vlaanderen, digitale meter: zelfverbruik tegen de afnameprijs, injectie tegen de injectievergoeding.
+    function berekenScenario({
+        opbrengst,
+        verbruik,
+        zelfconsumptieFractie = EIGENVERBRUIKSFRACTIE,
+        directMaxFractie = DIRECT_MAX_FRACTIE,
+        stroomprijs,
+        terugleververgoeding,
+        terugleverkostenVast = TERUGLEVERKOSTEN_JAAR,
+        terugleverkostenPerKwh = TERUGLEVERKOSTEN_PER_KWH
+    }) {
+        controleerEindig('Afnameprijs', stroomprijs);
+        if (!Number.isFinite(terugleververgoeding)) throw new RangeError('Injectievergoeding moet een getal zijn.');
+        const energie = berekenEnergiesplitsing({ opbrengst, verbruik, zelfconsumptieFractie, directMaxFractie });
+        return {
+            ...energie,
+            ...ENERGIEREGELS.waardeerDigitaleMeter({
+                eigenGebruik: energie.directZelfGebruikt,
+                geinjecteerd: energie.geinjecteerd,
+                afnameprijs: stroomprijs,
+                injectievergoeding: terugleververgoeding,
+                injectiekostenVast: terugleverkostenVast,
+                injectiekostenPerKwh: terugleverkostenPerKwh
+            })
+        };
+    }
+
+    function berekenInvestering({
+        aantalPanelen,
+        paneelPrijs,
+        vasteInstallatiekosten,
+        installatiePerPaneel,
+        meterkastkosten,
+        gebruikOfferte = false,
+        offerteBedrag = null,
+        offerteAantalPanelen = null
+    }) {
+        controleerEindig('Aantal panelen', aantalPanelen);
+        if (!Number.isInteger(aantalPanelen)) throw new RangeError('Aantal panelen moet een geheel getal zijn.');
+        if (aantalPanelen === 0) return 0;
+        if (gebruikOfferte) {
+            controleerEindig('Offertebedrag', offerteBedrag);
+            if (aantalPanelen !== offerteAantalPanelen) {
+                throw new RangeError('Het offertebedrag is alleen geldig voor het ingevoerde aantal offertepanelen.');
+            }
+            return offerteBedrag;
+        }
+        controleerEindig('Paneelprijs', paneelPrijs);
+        controleerEindig('Vaste installatiekosten', vasteInstallatiekosten);
+        controleerEindig('Installatiekosten per paneel', installatiePerPaneel);
+        controleerEindig('Meterkastkosten', meterkastkosten);
+        return vasteInstallatiekosten + meterkastkosten + aantalPanelen * (paneelPrijs + installatiePerPaneel);
+    }
+
+    function berekenTerugverdientijd(investering, nettoJaarbesparing) {
+        return ENERGIEREGELS.berekenTerugverdientijd(investering, nettoJaarbesparing);
+    }
+
+    function berekenConfiguratie(aantalPanelen, invoer, gebruikOfferte = false) {
+        const geinstalleerdKwp = aantalPanelen * invoer.vermogenWp / 1000;
+        const opbrengstfactor = berekenOpbrengstfactor(invoer.orientatie, invoer.hellingshoek);
+        const opbrengst = geinstalleerdKwp * invoer.specifiekeOpbrengst * opbrengstfactor;
+        const investering = berekenInvestering({
+            aantalPanelen,
+            paneelPrijs: invoer.paneelPrijs,
+            vasteInstallatiekosten: invoer.vasteInstallatiekosten,
+            installatiePerPaneel: invoer.installatiePerPaneel,
+            meterkastkosten: invoer.meterkastkosten,
+            gebruikOfferte,
+            offerteBedrag: invoer.offerteBedrag,
+            offerteAantalPanelen: invoer.offerteAantalPanelen
+        });
+        const financieel = {
+            opbrengst,
+            verbruik: invoer.verbruik,
+            stroomprijs: invoer.stroomprijs,
+            terugleververgoeding: invoer.terugleververgoeding,
+            terugleverkostenVast: invoer.terugleverkostenVast,
+            terugleverkostenPerKwh: invoer.terugleverkostenPerKwh
+        };
+        const scenario = berekenScenario({
+            ...financieel,
+            zelfconsumptieFractie: invoer.zelfconsumptieFractie,
+            directMaxFractie: invoer.directMaxFractie
+        });
+        return {
+            aantalPanelen,
+            benodigdOppervlak: aantalPanelen * invoer.paneelOppervlak,
+            geinstalleerdKwp,
+            opbrengstfactor,
+            opbrengst,
+            investering,
+            scenario: {
+                ...scenario,
+                terugverdientijd: berekenTerugverdientijd(investering, scenario.nettoJaarbesparing)
+            }
+        };
+    }
+
+    function zoekEconomischOptimum(maxPanelen, invoer) {
+        controleerEindig('Theoretisch maximum', maxPanelen);
+        if (!Number.isInteger(maxPanelen)) throw new RangeError('Theoretisch maximum moet een geheel getal zijn.');
+        const termijn = invoer.afschrijfTermijn;
+        const evaluaties = [];
+        let besteScore = 0;
+        let besteConfiguratie = berekenConfiguratie(0, invoer);
+        let vorigeConfiguratie = besteConfiguratie;
+
+        for (let aantal = 1; aantal <= maxPanelen; aantal += 1) {
+            const configuratie = berekenConfiguratie(aantal, invoer);
+            const score = configuratie.scenario.nettoJaarbesparing * termijn - configuratie.investering;
+            const marginaleBaten = configuratie.scenario.nettoJaarbesparing - vorigeConfiguratie.scenario.nettoJaarbesparing;
+            const marginaleInvestering = configuratie.investering - vorigeConfiguratie.investering;
+            const geaccepteerd = marginaleBaten * termijn >= marginaleInvestering;
+            evaluaties.push({ configuratie, score, marginaleBaten, marginaleInvestering, geaccepteerd });
+            if (score > besteScore) {
+                besteScore = score;
+                besteConfiguratie = configuratie;
+            }
+            vorigeConfiguratie = configuratie;
+        }
+
+        const marge = Math.abs(besteScore) * 0.01;
+        const bijnaGelijk = besteScore > 0
+            ? evaluaties.filter((item) => Math.abs(item.score - besteScore) <= marge).map((item) => item.configuratie.aantalPanelen)
+            : [];
+        return { besteConfiguratie, besteScore, bijnaGelijk, evaluaties };
+    }
+
+    globalThis.ZonnepanelenModel = Object.freeze({
+        PANEELTYPES,
+        berekenOpbrengstfactor,
+        berekenEnergiesplitsing,
+        berekenTerugleverkosten,
+        berekenScenario,
+        berekenInvestering,
+        berekenTerugverdientijd,
+        berekenConfiguratie,
+        zoekEconomischOptimum
+    });
+
+    let laatsteBerekening = null;
+
+    // Gedeelde invoer voor de vergelijking met extra panelen of een thuisbatterij (solar-comparison.js).
+    globalThis.ZonnepanelenInvoer = Object.freeze({
+        leesGedeeldeInvoer: () => leesInvoer({ zonderDak: true })
+    });
+
+
+    // Accessible feedback belongs next to the input; these helpers do not change the model.
+    const solarErrorFields = new Set();
+    function clearSolarFieldError(id) {
+        const input = document.getElementById(id), error = document.getElementById('solar-error-' + id);
+        if (error) error.remove();
+        if (input) {
+            input.removeAttribute('aria-invalid');
+            const ids = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(value => value && value !== 'solar-error-' + id);
+            if (ids.length) input.setAttribute('aria-describedby', ids.join(' ')); else input.removeAttribute('aria-describedby');
+        }
+        solarErrorFields.delete(id);
+    }
+    function clearSolarErrors() {
+        for (const id of [...solarErrorFields]) clearSolarFieldError(id);
+        const summary = document.getElementById('solar-error-summary');
+        if (summary) summary.remove();
+    }
+    function solarInputError(id, message) {
+        const error = new RangeError(message); error.fieldId = id; return error;
+    }
+    function showSolarError(error, fallbackId) {
+        const id = error.fieldId || fallbackId;
+        const input = id && document.getElementById(id);
+        const message = document.createElement('p');
+        message.className = 'solar-field-error';
+        message.setAttribute('role', 'alert');
+        message.textContent = error.message || 'Vul een geldig getal in.';
+        if (input) {
+            clearSolarFieldError(id);
+            message.id = 'solar-error-' + id;
+            (input.closest('.field') || input.parentElement).appendChild(message);
+            input.setAttribute('aria-invalid', 'true');
+            input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'),message.id].filter(Boolean).join(' '));
+            solarErrorFields.add(id);
+            if (!input.dataset.solarErrorListener) {
+                input.dataset.solarErrorListener = 'true';
+                input.addEventListener('input', () => clearSolarFieldError(id));
+                input.addEventListener('change', () => clearSolarFieldError(id));
+            }
+            input.focus();
+        } else {
+            const previous = document.getElementById('solar-error-summary'); if (previous) previous.remove();
+            message.id = 'solar-error-summary'; message.tabIndex = -1;
+            document.querySelector('[onclick="calculate()"]').insertAdjacentElement('afterend', message);
+            message.focus();
+        }
+    }
+
+    function leesGetal(id, label, minimum = 0, maximum = Infinity) {
+        const element = document.getElementById(id);
+        const waarde = Number.parseFloat(String(element.value).replace(',', '.'));
+        if (!Number.isFinite(waarde) || waarde < minimum || waarde > maximum) {
+            const number = value => String(value).replace('.', ',');
+            const message = maximum === Infinity ? `${label}: vul een getal van minimaal ${number(minimum)} in.` : `${label}: vul een getal tussen ${number(minimum)} en ${number(maximum)} in.`;
+            throw solarInputError(id, message);
+        }
+        return waarde;
+    }
+
+    function snelleModusActief() {
+        return document.getElementById('modusSnel').checked;
+    }
+
+    function stelModusIn(modus) {
+        const snel = modus === 'snel';
+        document.getElementById('modusSnel').checked = snel;
+        document.getElementById('modusOfferte').checked = !snel;
+        document.getElementById('paneelTypeVeld').hidden = snel;
+        const uitgebreid = document.getElementById('uitgebreideInstellingen');
+        uitgebreid.hidden = snel;
+        uitgebreid.open = !snel;
+        document.getElementById('modusUitleg').textContent = snel
+            ? `Snel gebruikt: standaardpaneel ${PANEELTYPES.standard.vermogenWp} Wp (${geldFormatter.format(PANEELTYPES.standard.prijs)}), ${String(PANEEL_OPPERVLAK).replace('.', ',')} m² per paneel, ${getalFormatter.format(SPECIFIEKE_OPBRENGST)} kWh/kWp, afnameprijs ${tariefFormatter.format(LEVERINGSTARIEF)}/kWh, injectievergoeding ${tariefFormatter.format(TERUGLEVERVERGOEDING)}/kWh, geen injectiekosten, 90% directe-opwekgrens, ${geldFormatter.format(VASTE_INSTALLATIEKOSTEN)} vaste installatiekosten, ${geldFormatter.format(INSTALLATIEKOSTEN_PER_PANEEL)} installatie per paneel en ${AFSCHRIJFTERMIJN_JAREN} jaar beoordeling. Het gekozen verbruiksprofiel bepaalt de profielgrens.`
+            : 'Offerte controleren toont alle invoer. Pas tarieven, profielgrenzen, opbrengst- en kostenaannames aan je contract en offerte aan.';
+    }
+
+    // opties.zonderDak: voor de vergelijking met een bestaande installatie. Leest dezelfde gedeelde
+    // invoer, maar zonder dakoppervlak en zonder offertevelden van de nieuwe installatie.
+    function leesInvoer(opties = {}) {
+        const zonderDak = opties.zonderDak === true;
+        const snel = snelleModusActief();
+        const profielElement = document.getElementById('verbruiksprofiel');
+        if (snel && profielElement.value === 'custom') {
+            throw solarInputError('verbruiksprofiel', 'Kies Offerte controleren om een eigen profielpercentage in te stellen.');
+        }
+
+        const paneelType = snel ? 'standard' : document.getElementById('paneelType').value;
+        const paneel = PANEELTYPES[paneelType];
+        const exacteOrientatie = !snel && document.getElementById('exactOrientatieAan').checked;
+        const gebruikOfferte = !zonderDak && !snel && document.getElementById('gebruikOfferte').checked;
+        const orientatie = exacteOrientatie
+            ? leesGetal('exactOrientatie', 'Exacte oriëntatie', -180, 180)
+            : leesGetal('orientatie', 'Oriëntatie', -180, 180);
+        const invoer = {
+            modus: snel ? 'Snel' : 'Offerte controleren',
+            oppervlak: zonderDak ? null : leesGetal('oppervlak', 'Dakoppervlak', 0.1),
+            orientatie,
+            orientatieNaam: exacteOrientatie
+                ? `${orientatie}\u00B0 van zuid`
+                : document.getElementById('orientatie').options[document.getElementById('orientatie').selectedIndex].text,
+            hellingshoek: leesGetal('hellingshoek', 'Hellingshoek', 0, 90),
+            verbruik: leesGetal('verbruik', 'Jaarverbruik', 0),
+            paneelType,
+            paneelNaam: paneel.naam,
+            vermogenWp: paneel.vermogenWp,
+            verbruiksprofiel: profielElement.options[profielElement.selectedIndex].text,
+            zelfconsumptieFractie: snel
+                ? Number.parseFloat(profielElement.value) / 100
+                : leesGetal('zelfconsumptiePct', 'Profielgrens direct eigen gebruik', 0, 100) / 100,
+            directMaxFractie: snel ? DIRECT_MAX_FRACTIE : leesGetal('directMaxPct', 'Direct bruikbaar bij lage opwek', 0, 100) / 100,
+            stroomprijs: snel ? LEVERINGSTARIEF : leesGetal('stroomprijs', 'Afnameprijs', 0),
+            terugleververgoeding: snel ? TERUGLEVERVERGOEDING : leesGetal('terugleververgoeding', 'Injectievergoeding', -10),
+            terugleverkostenVast: snel ? TERUGLEVERKOSTEN_JAAR : leesGetal('terugleverkostenVast', 'Vaste injectiekosten', 0),
+            terugleverkostenPerKwh: snel ? TERUGLEVERKOSTEN_PER_KWH : leesGetal('terugleverkostenPerKwh', 'Injectiekosten per kWh', 0),
+            specifiekeOpbrengst: snel ? SPECIFIEKE_OPBRENGST : leesGetal('specifiekeOpbrengst', 'Specifieke opbrengst', 1),
+            paneelOppervlak: snel ? PANEEL_OPPERVLAK : leesGetal('paneelOppervlak', 'Oppervlak per paneel', 0.1),
+            paneelPrijs: snel ? paneel.prijs : leesGetal('paneelPrijs', 'Paneelprijs', 0),
+            vasteInstallatiekosten: snel ? VASTE_INSTALLATIEKOSTEN : (gebruikOfferte ? 0 : leesGetal('vasteInstallatiekosten', 'Vaste installatiekosten', 0)),
+            installatiePerPaneel: snel ? INSTALLATIEKOSTEN_PER_PANEEL : (gebruikOfferte ? 0 : leesGetal('installatiePerPaneel', 'Installatiekosten per paneel', 0)),
+            meterkastkosten: snel ? METERKASTKOSTEN : leesGetal('meterkastkosten', 'Extra kosten elektrische installatie', 0),
+            afschrijfTermijn: snel ? AFSCHRIJFTERMIJN_JAREN : leesGetal('afschrijfTermijn', 'Beoordelingsperiode', 1, 40),
+            gebruikOfferte,
+            offerteBedrag: gebruikOfferte ? leesGetal('offerteBedrag', 'Offertebedrag', 0.01) : null,
+            offerteAantalPanelen: gebruikOfferte ? leesGetal('offerteAantalPanelen', 'Aantal offertepanelen', 1) : null
+        };
+        if (gebruikOfferte && !Number.isInteger(invoer.offerteAantalPanelen)) {
+            throw solarInputError('offerteAantalPanelen', 'Aantal offertepanelen moet een geheel getal zijn.');
+        }
+        return invoer;
+    }
+
+    const getalFormatter = new Intl.NumberFormat('nl-BE', { maximumFractionDigits: 0 });
+    const decimaalFormatter = new Intl.NumberFormat('nl-BE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const geldFormatter = new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const tariefFormatter = new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+    function zetTekst(id, tekst) {
+        document.getElementById(id).textContent = tekst;
+    }
+
+    function formatKwh(waarde) {
+        return `${getalFormatter.format(Math.round(waarde))} kWh`;
+    }
+
+    function formatGeld(waarde) {
+        return geldFormatter.format(waarde);
+    }
+
+    function formatTerugverdientijd(waarde) {
+        return waarde === null
+            ? 'Binnen deze aannames niet terugverdiend'
+            : `${decimaalFormatter.format(waarde)} jaar`;
+    }
+
+    function renderResultaat(configuratie, invoer, maxPanelen, advies) {
+        const sc = configuratie.scenario;
+        const aantalTekst = `${configuratie.aantalPanelen} panelen`;
+
+        zetTekst('adviesPanelen', advies.label);
+        zetTekst('maxPanelen', `${maxPanelen} panelen`);
+        zetTekst('adviesUitleg', advies.uitleg);
+
+        zetTekst('panelenVl', aantalTekst);
+        zetTekst('oppervlakVl', `${decimaalFormatter.format(configuratie.benodigdOppervlak)} m²`);
+        zetTekst('kostenVl', formatGeld(configuratie.investering));
+        zetTekst('kwpVl', `${decimaalFormatter.format(configuratie.geinstalleerdKwp)} kWp`);
+        zetTekst('opbrengstVl', formatKwh(configuratie.opbrengst));
+        zetTekst('eigenVl', formatKwh(sc.directZelfGebruikt));
+        zetTekst('injectieVl', formatKwh(sc.geinjecteerd));
+        zetTekst('zelfconsumptieUitkomst', `${decimaalFormatter.format(sc.zelfconsumptieFractieWerkelijk * 100)}%`);
+        zetTekst('zelfvoorzieningUitkomst', `${decimaalFormatter.format(sc.zelfvoorzieningsgraad * 100)}%`);
+        zetTekst('waardeEigenVl', formatGeld(sc.waardeZelfgebruik));
+        zetTekst('injectiewaardeVl', formatGeld(sc.waardeInjectie));
+        zetTekst('injectiekostenVl', `− ${formatGeld(sc.injectiekosten)}`);
+        zetTekst('besparingVl', formatGeld(sc.nettoJaarbesparing));
+        zetTekst('tvtVl', formatTerugverdientijd(sc.terugverdientijd));
+
+        const kostenModel = invoer.gebruikOfferte
+            ? `Totaal offertebedrag voor ${invoer.offerteAantalPanelen} panelen: ${formatGeld(invoer.offerteBedrag)}`
+            : `${formatGeld(invoer.vasteInstallatiekosten)} vast + ${formatGeld(invoer.meterkastkosten)} elektrische installatie + ${formatGeld(invoer.paneelPrijs + invoer.installatiePerPaneel)} per paneel`;
+        document.getElementById('gebruikteAannames').innerHTML = [
+            `<strong>Berekenmodus:</strong> ${invoer.modus}`,
+            `<strong>Regels:</strong> ${ENERGIEREGELS.regelsVoorJaar().label} (geen terugdraaiende teller, geen capaciteitsvoordeel gerekend)`,
+            `<strong>Afnameprijs:</strong> ${tariefFormatter.format(invoer.stroomprijs)}/kWh`,
+            `<strong>Injectievergoeding:</strong> ${tariefFormatter.format(invoer.terugleververgoeding)}/kWh`,
+            `<strong>Injectiekosten:</strong> ${formatGeld(invoer.terugleverkostenVast)}/jaar + ${tariefFormatter.format(invoer.terugleverkostenPerKwh)}/kWh injectie`,
+            `<strong>Profielgrens:</strong> ${decimaalFormatter.format(invoer.zelfconsumptieFractie * 100)}% van jaarverbruik; direct-opwekgrens ${decimaalFormatter.format(invoer.directMaxFractie * 100)}%`,
+            `<strong>Paneel:</strong> ${invoer.vermogenWp} Wp; specifieke opbrengst ${getalFormatter.format(invoer.specifiekeOpbrengst)} kWh/kWp/jaar; 2D-factor ${decimaalFormatter.format(configuratie.opbrengstfactor * 100)}%`,
+            `<strong>Investering:</strong> ${kostenModel}`,
+            `<strong>Economische vergelijking:</strong> ${getalFormatter.format(invoer.afschrijfTermijn)} jaar`
+        ].map((regel) => `<div>${regel}</div>`).join('');
+    }
+
+    function logIteraties(evaluaties) {
+        for (const item of evaluaties) {
+            const c = item.configuratie;
+            console.log(
+                `[Iteratie] Panelen: ${c.aantalPanelen}` +
+                ` | Opbrengst: ${c.opbrengst.toFixed(1)} kWh` +
+                ` | Zelfverbruik: ${c.scenario.directZelfGebruikt.toFixed(1)} kWh` +
+                ` | Injectie: ${c.scenario.geinjecteerd.toFixed(1)} kWh` +
+                ` | Marginale baten: € ${item.marginaleBaten.toFixed(2)}` +
+                ` | ${item.geaccepteerd ? 'geaccepteerd' : 'niet geaccepteerd'}`
+            );
+        }
+    }
+
+    function calculate() {
+        clearSolarErrors();
+        try {
+            const invoer = leesInvoer();
+            const maxPanelen = Math.floor(invoer.oppervlak / invoer.paneelOppervlak);
+            if (maxPanelen < 1) {
+                throw solarInputError('oppervlak', `Op dit dakoppervlak past volgens de oppervlaktegrens nog geen paneel van ${invoer.paneelOppervlak} m².`);
+            }
+
+            let configuratie;
+            let advies;
+            let optimalisatie = null;
+            if (invoer.gebruikOfferte) {
+                if (invoer.offerteAantalPanelen > maxPanelen) {
+                    throw solarInputError('offerteAantalPanelen', `De offerte bevat ${invoer.offerteAantalPanelen} panelen, maar de theoretische daklimiet is ${maxPanelen}.`);
+                }
+                configuratie = berekenConfiguratie(invoer.offerteAantalPanelen, invoer, true);
+                advies = {
+                    label: `${invoer.offerteAantalPanelen} panelen uit offerte`,
+                    uitleg: 'Het totale offertebedrag is zonder extra vaste of variabele installatiekosten doorgerekend. Voor een offerte wordt geen optimum voor andere aantallen gesuggereerd.'
+                };
+            } else {
+                optimalisatie = zoekEconomischOptimum(maxPanelen, invoer);
+                logIteraties(optimalisatie.evaluaties);
+                configuratie = optimalisatie.besteConfiguratie;
+                if (configuratie.aantalPanelen === 0) {
+                    advies = {
+                        label: 'Geen positief modeladvies',
+                        uitleg: `Geen paneelaantal levert binnen de gekozen ${getalFormatter.format(invoer.afschrijfTermijn)} jaar een positief netto modelresultaat op.`
+                    };
+                } else {
+                    const alternatieven = optimalisatie.bijnaGelijk.filter((aantal) => aantal !== configuratie.aantalPanelen);
+                    const bijnaGelijkTekst = alternatieven.length
+                        ? ` Binnen 1% van deze modeluitkomst vallen ook: ${alternatieven.join(', ')} panelen.`
+                        : '';
+                    advies = {
+                        label: `${configuratie.aantalPanelen} panelen`,
+                        uitleg: `Economisch gunstigste aantal binnen de ingevoerde aannames, bepaald op het netto resultaat met de digitale meter over ${getalFormatter.format(invoer.afschrijfTermijn)} jaar.${bijnaGelijkTekst}`
+                    };
+                }
+            }
+
+            const restOppervlak = invoer.oppervlak - maxPanelen * invoer.paneelOppervlak;
+            const warning = document.getElementById('oppervlakWarning');
+            warning.style.display = restOppervlak > 0 ? 'block' : 'none';
+            warning.textContent = restOppervlak > 0
+                ? `${decimaalFormatter.format(restOppervlak)} m² resteert; te weinig voor paneel ${maxPanelen + 1} (${decimaalFormatter.format(invoer.paneelOppervlak)} m² nodig).`
+                : '';
+            document.getElementById('dakLimitNote').style.display = 'none';
+
+            const guard = document.getElementById('tariefGuardMessage');
+            guard.style.display = configuratie.scenario.nettoJaarbesparing <= 0 ? 'block' : 'none';
+            guard.textContent = configuratie.scenario.nettoJaarbesparing <= 0
+                ? 'Binnen deze tarieven en kosten is de netto jaarlijkse besparing niet positief; daarom wordt geen numerieke terugverdientijd getoond.'
+                : '';
+
+            renderResultaat(configuratie, invoer, maxPanelen, advies);
+            laatsteBerekening = { invoer, maxPanelen, advies, configuratie, optimalisatie };
+            const resultaat = document.getElementById('resultPanel');
+            resultaat.style.display = 'block';
+            resultaat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (fout) {
+            laatsteBerekening = null;
+            document.getElementById('resultPanel').style.display = 'none';
+            showSolarError(fout);
+        }
+    }
+
+    function downloadExcel() {
+        if (!laatsteBerekening) {
+            showSolarError(new Error('Bereken eerst het rendement voordat je Excel downloadt.'), 'oppervlak');
+            return;
+        }
+        if (typeof XLSX === 'undefined' || !XLSX.utils) {
+            showSolarError(new Error('De Excel-module kon niet worden geladen. Probeer het later opnieuw.'));
+            return;
+        }
+
+        const { invoer, maxPanelen, configuratie, optimalisatie } = laatsteBerekening;
+        const sc = configuratie.scenario;
+        const rijen = [
+            ['Zonnepanelenberekening', 'Waarde', 'Eenheid'],
+            ['INVOER', '', ''],
+            ['Berekenmodus', invoer.modus, ''],
+            ['Dakoppervlak', invoer.oppervlak, 'm²'],
+            ['Oriëntatie', invoer.orientatieNaam, ''],
+            ['Exacte oriëntatie', invoer.orientatie, '° van zuid'],
+            ['Hellingshoek', invoer.hellingshoek, '°'],
+            ['Jaarverbruik', invoer.verbruik, 'kWh'],
+            ['Paneeltype', invoer.paneelNaam, ''],
+            ['Paneelvermogen', invoer.vermogenWp, 'Wp'],
+            ['Verbruiksprofiel', invoer.verbruiksprofiel, ''],
+            ['Profielgrens direct eigen gebruik', invoer.zelfconsumptieFractie * 100, '% jaarverbruik'],
+            ['Direct bruikbaar bij lage opwek', invoer.directMaxFractie * 100, '% opwek'],
+            ['Afnameprijs (variabel)', invoer.stroomprijs, '€/kWh'],
+            ['Injectievergoeding', invoer.terugleververgoeding, '€/kWh'],
+            ['Vaste injectiekosten', invoer.terugleverkostenVast, '€/jaar'],
+            ['Injectiekosten per kWh', invoer.terugleverkostenPerKwh, '€/kWh'],
+            ['Specifieke opbrengst', invoer.specifiekeOpbrengst, 'kWh/kWp/jaar'],
+            ['Opbrengstfactor 2D-matrix', configuratie.opbrengstfactor, 'fractie'],
+            ['Oppervlak per paneel', invoer.paneelOppervlak, 'm²'],
+            ['Paneelprijs', invoer.paneelPrijs, '€/stuk'],
+            ['Vaste installatiekosten', invoer.vasteInstallatiekosten, '€'],
+            ['Installatiekosten per paneel', invoer.installatiePerPaneel, '€/stuk'],
+            ['Extra kosten elektrische installatie', invoer.meterkastkosten, '€'],
+            ['Offerte gebruikt', invoer.gebruikOfferte ? 'Ja' : 'Nee', ''],
+            ['Totaal offertebedrag', invoer.offerteBedrag ?? '', '€'],
+            ['Aantal panelen in offerte', invoer.offerteAantalPanelen ?? '', 'stuks'],
+            ['Beoordelingsperiode', invoer.afschrijfTermijn, 'jaar'],
+            ['Theoretisch maximum op dakoppervlak', maxPanelen, 'panelen'],
+            ['', '', ''],
+            ['RESULTAAT — VLAANDEREN, DIGITALE METER', '', ''],
+            ['Aantal panelen', configuratie.aantalPanelen, 'stuks'],
+            ['Geïnstalleerd vermogen', configuratie.geinstalleerdKwp, 'kWp'],
+            ['Jaaropbrengst', configuratie.opbrengst, 'kWh'],
+            ['Direct zelf verbruikt', sc.directZelfGebruikt, 'kWh'],
+            ['Geïnjecteerd', sc.geinjecteerd, 'kWh'],
+            ['Zelfconsumptie van opwek', sc.zelfconsumptieFractieWerkelijk, 'fractie'],
+            ['Zelfvoorzieningsgraad', sc.zelfvoorzieningsgraad, 'fractie'],
+            ['Waarde zelfverbruik', sc.waardeZelfgebruik, '€'],
+            ['Injectievergoeding', sc.waardeInjectie, '€'],
+            ['Injectiekosten', sc.injectiekosten, '€'],
+            ['Netto besparing', sc.nettoJaarbesparing, '€/jaar'],
+            ['Investering', configuratie.investering, '€'],
+            ['Terugverdientijd', sc.terugverdientijd ?? 'Niet terugverdiend binnen aannames', 'jaar']
+        ];
+
+        const werkboek = XLSX.utils.book_new();
+        const samenvatting = XLSX.utils.aoa_to_sheet(rijen);
+        samenvatting['!cols'] = [{ wch: 42 }, { wch: 24 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(werkboek, samenvatting, 'Samenvatting');
+
+        if (optimalisatie) {
+            const detailRijen = [[
+                'Panelen', 'kWp', 'Opbrengst kWh', 'Zelfverbruik kWh', 'Injectie kWh',
+                'Investering €', 'Besparing €/jaar', 'TVT jaar',
+                `Netto resultaat ${invoer.afschrijfTermijn} jaar €`, 'Marginale baten €/jaar', 'Geaccepteerd'
+            ]];
+            for (const item of optimalisatie.evaluaties) {
+                const c = item.configuratie;
+                detailRijen.push([
+                    c.aantalPanelen, c.geinstalleerdKwp, c.opbrengst,
+                    c.scenario.directZelfGebruikt, c.scenario.geinjecteerd,
+                    c.investering, c.scenario.nettoJaarbesparing,
+                    c.scenario.terugverdientijd ?? 'Niet terugverdiend',
+                    item.score, item.marginaleBaten, item.geaccepteerd ? 'Ja' : 'Nee'
+                ]);
+            }
+            const details = XLSX.utils.aoa_to_sheet(detailRijen);
+            XLSX.utils.book_append_sheet(werkboek, details, 'Paneelaantallen');
+        }
+        XLSX.writeFile(werkboek, 'zonnepanelen-berekening.xlsx');
+    }
+
+    function initialiseerCalculator() {
+        document.getElementById('stroomprijs').value = LEVERINGSTARIEF;
+        document.getElementById('terugleververgoeding').value = TERUGLEVERVERGOEDING;
+        document.getElementById('terugleverkostenVast').value = TERUGLEVERKOSTEN_JAAR;
+        document.getElementById('terugleverkostenPerKwh').value = TERUGLEVERKOSTEN_PER_KWH;
+        document.getElementById('zelfconsumptiePct').value = EIGENVERBRUIKSFRACTIE * 100;
+        document.getElementById('directMaxPct').value = DIRECT_MAX_FRACTIE * 100;
+        document.getElementById('specifiekeOpbrengst').value = SPECIFIEKE_OPBRENGST;
+        document.getElementById('paneelOppervlak').value = PANEEL_OPPERVLAK;
+        document.getElementById('afschrijfTermijn').value = AFSCHRIJFTERMIJN_JAREN;
+        document.getElementById('vasteInstallatiekosten').value = VASTE_INSTALLATIEKOSTEN;
+        document.getElementById('installatiePerPaneel').value = INSTALLATIEKOSTEN_PER_PANEEL;
+        document.getElementById('meterkastkosten').value = METERKASTKOSTEN;
+
+        const modusSnel = document.getElementById('modusSnel');
+        const modusOfferte = document.getElementById('modusOfferte');
+        modusSnel.addEventListener('change', () => {
+            if (modusSnel.checked) stelModusIn('snel');
+        });
+        modusOfferte.addEventListener('change', () => {
+            if (modusOfferte.checked) stelModusIn('offerte');
+        });
+        stelModusIn('snel');
+
+        const profiel = document.getElementById('verbruiksprofiel');
+        const profielPercentage = document.getElementById('zelfconsumptiePct');
+        profiel.addEventListener('change', () => {
+            if (profiel.value === 'custom') {
+                if (snelleModusActief()) stelModusIn('offerte');
+                profielPercentage.focus();
+            } else {
+                profielPercentage.value = profiel.value;
+            }
+        });
+        profielPercentage.addEventListener('input', () => {
+            if (profiel.value !== 'custom' && String(profielPercentage.value) !== profiel.value) {
+                profiel.value = 'custom';
+            }
+        });
+
+        const paneelType = document.getElementById('paneelType');
+        paneelType.addEventListener('change', () => {
+            document.getElementById('paneelPrijs').value = PANEELTYPES[paneelType.value].prijs;
+        });
+
+        const exactAan = document.getElementById('exactOrientatieAan');
+        exactAan.addEventListener('change', () => {
+            document.getElementById('exactOrientatieVelden').hidden = !exactAan.checked;
+        });
+
+        const offerteAan = document.getElementById('gebruikOfferte');
+        offerteAan.addEventListener('change', () => {
+            document.getElementById('offerteVelden').hidden = !offerteAan.checked;
+        });
+    }
+
+    if (typeof document !== 'undefined' && document.getElementById('verbruiksprofiel')) {
+        initialiseerCalculator();
+    }
+
+</script>
+</main>
+
+<section class="app-download-strip">
+    <div>
+        <h2>Ook meten tijdens het klussen?</h2>
+        <p>Gebruik je Android-telefoon als digitale waterpas, hellingsmeter en loodlijn. Klus Rekentools bevat ook alle handige materiaalcalculators.</p>
+        <a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Download Klus Rekentools</a>
+        <small>Gratis voor Android &middot; Geen account nodig</small>
+    </div>
+    <img src="/assets/images/app/waterpas.webp" alt="Digitale waterpas in de Klus Rekentools app" loading="lazy">
+</section>
+
+</body>
+</html>

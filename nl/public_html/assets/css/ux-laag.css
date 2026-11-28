@@ -1,0 +1,50 @@
+/* UX-laag — "Snel berekenen / Berekening verfijnen", resultaatkop en materialenlijst.
+   Bestaande ontwerptokens uit site.css, met fallbacks (ook voor pagina's zonder site.css).
+   Geen nieuwe kleuren, geen redesign. Categorie is een echte knop; kooplinks commercieel. */
+
+.krt-advanced-toggle { display: inline-flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin: 4px 0 14px; padding: 12px 16px; border: 1px solid var(--line-light, #d4d8de); border-radius: 12px; background: #f8f9fb; color: var(--ink, #101927); cursor: pointer; font-size: 15px; font-weight: 900; text-align: left; }
+.krt-advanced-toggle::before { content: "+"; flex: 0 0 auto; color: var(--yellow-deep, #d99a00); font-size: 18px; font-weight: 950; }
+.krt-advanced-toggle[aria-expanded="true"]::before { content: "\2212"; }
+.krt-advanced-toggle:focus-visible { border-color: var(--yellow-deep, #d99a00); outline: none; box-shadow: 0 0 0 4px rgba(255, 196, 0, .2); }
+.krt-advanced-note { margin: 0 0 14px; color: var(--muted-dark, #4f5d6d); font-size: 13px; }
+.krt-advanced { margin: 0 0 8px; padding: 16px; border: 1px dashed var(--line-light, #d4d8de); border-radius: 14px; background: #fbfcfe; }
+.krt-advanced > :last-child { margin-bottom: 0; }
+
+.krt-summary { display: grid; gap: 10px; margin: 0 0 20px; padding: 16px 18px; border: 1px solid rgba(255, 196, 0, .45); border-radius: 16px; background: #fff6d7; }
+.krt-summary-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.krt-summary-label { color: var(--muted-dark, #4f5d6d); font-size: 14px; font-weight: 700; }
+.krt-summary-value { color: var(--ink, #101927); font-size: 17px; font-weight: 950; text-align: right; overflow-wrap: anywhere; }
+
+.krt-materials { margin: 22px 0 0; padding: 22px; border: 1px solid var(--line-light, #d4d8de); border-radius: 20px; background: var(--paper, #fffdfa); box-shadow: var(--soft-shadow, 0 12px 30px rgba(15, 25, 39, .09)); }
+.krt-materials h2 { margin: 0 0 6px; color: var(--ink, #101927); font-family: var(--display, "Arial Nova", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif); font-size: 22px; font-weight: 950; }
+.krt-materials-intro { margin: 0 0 14px; color: var(--muted-dark, #4f5d6d); font-size: 14px; }
+.krt-materials-disclosure { margin: 12px 0 0; color: var(--muted-dark, #4f5d6d); font-size: 12px; font-style: italic; }
+.krt-materials-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.krt-material { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border: 1px solid #e5e8ec; border-radius: 12px; background: #f8f9fb; }
+.krt-material-btn { flex: 1 1 200px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 4px 6px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; text-align: left; font: inherit; }
+.krt-material-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 196, 0, .35); }
+.krt-material-name { color: var(--ink, #101927); font-size: 15px; font-weight: 800; }
+.krt-material-name::after { content: " ▸"; color: var(--muted-dark, #4f5d6d); font-size: 12px; }
+.krt-material-btn[aria-expanded="true"] .krt-material-name::after { content: " ▾"; }
+.krt-material-qty { color: var(--yellow-deep, #d99a00); font-size: 15px; font-weight: 950; }
+.krt-material-detail { flex: 1 1 100%; margin: 2px 6px 4px; color: var(--muted-dark, #4f5d6d); font-size: 13px; line-height: 1.5; }
+.krt-material-buy { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 10px; background: var(--yellow, #ffc400); color: var(--ink, #101927); font-size: 14px; font-weight: 900; text-decoration: none; }
+.krt-material-buy:hover { transform: translateY(-1px); }
+.krt-material-buy:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 196, 0, .5); }
+
+@media (max-width: 520px) {
+  .krt-materials { padding: 18px; }
+  .krt-summary { padding: 14px; }
+  .krt-summary-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .krt-summary-value { text-align: left; }
+  .krt-material-buy { flex: 1 1 100%; justify-content: center; }
+}
+/* Keep scenario fields in their original layout and preserve the engine's hidden states. */
+[data-krt-advanced-open="false"] [data-krt-advanced-field] { display: none !important; }
+.krt-material-row { flex: 1 1 200px; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; padding: 4px 6px; }
+.krt-material-row .krt-material-qty { font-weight: 700; }
+.krt-material-row .krt-material-name::after { content: none; }
+.calc-inline-error { margin: 4px 0 12px; padding: 10px 12px; border-left: 4px solid #b7410e; border-radius: 8px; background: #fdf0ea; color: #7a2a08; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.calc-card [aria-invalid="true"], .field [aria-invalid="true"] { border-color: #b7410e; }
+.field .calc-hint, .calc-hint { display: block; flex: 1 1 100%; margin-top: 5px; color: var(--muted-dark, #4f5d6d); font-size: 13px; font-weight: 400; line-height: 1.45; }
+.calc-result .result-note, .result-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; opacity: .85; }

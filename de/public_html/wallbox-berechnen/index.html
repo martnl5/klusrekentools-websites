@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallbox berechnen: Ladezeit und Ladekosten zu Hause | HeimwerkRechner</title>
+    <meta name="description" content="Berechne Ladezeit und Ladekosten deines E-Autos an der Wallbox pro Ladevorgang, Monat und Jahr – mit Hinweisen zu Anmeldung und § 14a EnWG.">
+    <link rel="canonical" href="https://heimwerkrechner.de/wallbox-berechnen/">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <meta property="og:title" content="Wallbox-Rechner | HeimwerkRechner">
+    <meta property="og:description" content="Berechne Ladezeit und Ladekosten mit deinem Auto, Anschluss und Strompreis.">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": "Welche Ladeleistung passt zu meinem Hausanschluss?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt von Hausanschluss, Absicherung, Wallbox und Fahrzeug ab. Einphasig sind 3,7 kW (16 A) üblich; dreiphasig an 400 V sind 11 kW (16 A) der Standard für Wallboxen zu Hause, 22 kW (32 A) sind möglich. Auto, Wallbox und Anschluss müssen die gewählte Leistung alle drei können."}}, {"@type": "Question", "name": "Muss ich die Wallbox beim Netzbetreiber anmelden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Nach § 19 Abs. 2 NAV sind Ladeeinrichtungen für Elektrofahrzeuge dem Netzbetreiber vor der Inbetriebnahme mitzuteilen. Liegt die Summen-Bemessungsleistung über 12 kVA je elektrischer Anlage (zum Beispiel bei 22 kW), braucht die Inbetriebnahme zusätzlich seine Zustimmung."}}, {"@type": "Question", "name": "Was bedeutet § 14a EnWG für meine Wallbox?", "acceptedAnswer": {"@type": "Answer", "text": "Private Wallboxen mit mehr als 4,2 kW, die seit 2024 installiert werden, sind steuerbare Verbrauchseinrichtungen. Der Netzbetreiber darf den Bezug bei drohender Überlastung vorübergehend auf mindestens 4,2 kW drosseln; dafür erhältst du ein reduziertes Netzentgelt. Die Höhe hängt vom Netzgebiet und vom gewählten Modul ab und ist in diesem Rechner nicht enthalten."}}, {"@type": "Question", "name": "Was bedeutet ein dynamischer Stromtarif fürs Laden?", "acceptedAnswer": {"@type": "Answer", "text": "Bei einem dynamischen Tarif ändert sich der Preis je Stunde oder Viertelstunde. Trage für ein Szenario den Preis ein, den du vergleichen möchtest; der Rechner sagt keine künftigen Preise voraus."}}, {"@type": "Question", "name": "Ist das Ergebnis eine Installationsberatung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Lass Anschluss, Absicherung, Wallbox und Installation immer von einem eingetragenen Elektrofachbetrieb planen und ausführen."}}, {"@type": "Question", "name": "Wie vergleiche ich das Laden zu Hause mit einer anderen Ladesituation?", "acceptedAnswer": {"@type": "Answer", "text": "Gib optional eine Vergleichsleistung und einen Vergleichspreis ein. Der Rechner zeigt dann Ladezeit und Kosten pro Ladevorgang für dieses zweite Szenario neben deinem Hauptszenario."}}]}</script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <meta name="theme-color" content="#081321">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-de.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"laadpaal",market:'de',form:"#evForm",readySelector:"#result",advanced:{fields:["efficiency","tariffType","price","comparisonPower","comparisonPrice"],toggleLabel:"Berechnung verfeinern",hideLabel:"Erweiterte Einstellungen ausblenden",note:"Technische Annahmen und Tarife. Es wird mit üblichen Standardwerten gerechnet; passe sie hier an deine Situation an."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+
+<body><a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <header class="platform-header">
+        <div class="wrap">
+            <div class="platform-topbar"><a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a><nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav></div>
+            <div class="platform-nav-row">
+                <nav class="product-tabs" aria-label="Hauptbereiche"><a data-analytics-cta="sustainable_living" data-section="duurzaam" aria-current="page" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav>
+            </div>
+        </div>
+    </header>
+    <main id="main">
+        <header class="calc-hero">
+            <div class="wrap igx-hero-layout"><div><a href="/nachhaltig-wohnen/" class="back-link">&larr; Zurück zu Nachhaltig Wohnen</a><span class="eyebrow">Nachhaltig Wohnen</span>
+                <h1>Wallbox-Rechner</h1><p>Berechne Netzenergie, Ladezeit und Kosten pro Ladevorgang, Monat und Jahr mit deinem eigenen Auto, Anschluss und Strompreis.</p></div>
+                <aside class="igx-hero-note" aria-label="Rechenbasis"><strong>Rechenbasis 2026</strong><span>Regeln für Deutschland geprüft am 7. November 2026</span><span>Richtwert, keine Installationsplanung</span></aside>
+            </div>
+        </header>
+        <section class="calc-section">
+            <div class="wrap">
+                <div class="calc-grid igx-calc-grid">
+                    <form class="calc-card igx-form" id="evForm" data-analytics-action="calculate">
+                        <h2>Deine Rechenbasis</h2>
+                        <div class="field"><label for="capacity">Akkukapazität des Fahrzeugs</label>
+                            <div class="input-row"><input id="capacity" type="number" value="60" min="1"><span class="unit">kWh</span></div>
+                        </div>
+                        <div class="field"><label for="start">Ladestand zu Beginn</label>
+                            <div class="input-row"><input id="start" type="number" value="20" min="0" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="end">Gewünschter Ladestand am Ende</label>
+                            <div class="input-row"><input id="end" type="number" value="80" min="0" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="power">Anschluss und Ladeleistung</label><select id="power">
+                                <option value="3.7">1-phasig 230 V, 16 A &mdash; 3,7 kW</option>
+                                <option value="11" selected>3-phasig 400 V, 16 A &mdash; 11 kW</option>
+                                <option value="22">3-phasig 400 V, 32 A &mdash; 22 kW (zustimmungspflichtig)</option>
+                            </select></div>
+                        <div class="field"><label for="efficiency">Ladewirkungsgrad</label>
+                            <div class="input-row"><input id="efficiency" type="number" value="90" min="1" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="tariffType">Tarifart</label><select id="tariffType">
+                                <option>Eintarif</option>
+                                <option>Zweitarif (HT/NT)</option>
+                                <option>Dynamischer Tarif</option>
+                            </select></div>
+                        <div class="field"><label for="price">Arbeitspreis Strom</label>
+                            <div class="input-row"><input id="price" type="number" value="0.35" step="0.0001" min="0"><span class="unit">&euro;/kWh</span></div>
+                            <span class="hint">Arbeitspreis je kWh inkl. MwSt. laut Vertrag; Beispielwert <span data-ld-waarde="ENERGIE.afnameprijsPerKwh">0,35 €/kWh</span>. Trag deinen eigenen Eintarif-, NT- oder dynamischen Preis ein. Nutzt du Modul 2 nach § 14a EnWG mit eigenem Zähler, gilt dein reduzierter Preis für diesen Zähler.</span>
+                        </div>
+                        <div class="field"><label for="sessions">Ladevorgänge pro Monat</label><input id="sessions" type="number" value="8" min="0"></div>
+                        <h2>Vergleich</h2>
+                        <div class="field"><label for="comparisonPower">Vergleichsleistung</label>
+                            <div class="input-row"><input id="comparisonPower" type="number" step="0.1"><span class="unit">kW</span></div>
+                        </div>
+                        <div class="field"><label for="comparisonPrice">Vergleichspreis</label>
+                            <div class="input-row"><input id="comparisonPrice" type="number" step="0.01" min="0"><span class="unit">&euro;/kWh</span></div>
+                        </div><button class="calc-btn">Richtwert berechnen</button>
+                    </form>
+                    <aside class="calc-result igx-result" aria-live="polite"><span class="result-eyebrow">Dein Richtwert</span>
+                        <h2>Ladevorgang im Überblick</h2>
+                        <dl id="result">
+                            <dt>Gib deine Rechenbasis ein</dt>
+                            <dd>Das Ergebnis erscheint hier.</dd>
+                        </dl>
+                        <div class="igx-caution"><strong>Was der Rechner nicht kann</strong>
+                            <p>Richtwert für Ladezeit und Kosten. Auto, Wallbox, Temperatur, Lastmanagement und eine Drosselung nach § 14a EnWG können Leistung und Ladeverluste beeinflussen. Lass die Installation von einem eingetragenen Elektrofachbetrieb planen; die Wallbox muss vor Inbetriebnahme beim Netzbetreiber angemeldet werden.</p>
+                        </div>
+                    </aside>
+                </div>
+<section class="calc-content igx-method">
+                    <div class="calc-content-grid">
+                        <div>
+                            <h2>Wie berechnet man Ladezeit und Kosten einer Wallbox?</h2>
+                            <p>Die Berechnung beginnt nicht an der Wallbox, sondern bei dem, was der Akku braucht. Die Akkukapazität wird mit der Differenz zwischen Anfangs- und Endladestand multipliziert. Ein Auto mit 60 kWh, das von 20 auf 80 Prozent lädt, braucht im Akku 36 kWh. Weil Laden nicht verlustfrei ist, teilt der Rechner diese Energie durch den eingegebenen Ladewirkungsgrad. Bei 90 Prozent werden für diese 36 kWh also 40 kWh aus dem Netz gerechnet.</p>
+                            <p>Danach teilt das Modell die Netzenergie durch die gewählte Ladeleistung. Ein einphasiges Szenario mit 3,7 kW ergibt dadurch eine längere Ladezeit als 11 kW. Das ist kein Versprechen für das Auto am Kabel: Bordlader, Hausanschluss und Wallbox müssen die gewählte Leistung auch liefern können. Viele Fahrzeuge laden an Wechselstrom höchstens mit 11 kW, manche nur einphasig.</p>
+                        </div>
+                        <div>
+                            <p>Temperatur, Ladekurve und gleichzeitiger Verbrauch im Haus können die Praxis verändern. Ein Lastmanagement kann die Leistung zurückregeln, wenn das Haus gerade viel Strom braucht, und bei steuerbaren Verbrauchseinrichtungen darf der Netzbetreiber die Leistung zeitweise auf mindestens 4,2 kW begrenzen. Der Rechner nimmt dafür keinen versteckten Durchschnitt an; er zeigt, was deine eingegebene Leistung und dein Wirkungsgrad bedeuten.</p>
+                            <p>Das Vergleichsfeld ist bewusst optional. Gib zum Beispiel eine andere Leistung ein, um das Laden zu Hause neben eine zweite Situation zu stellen. Ein abweichender Preis zeigt außerdem, dass Ladezeit und Kosten pro Ladevorgang zwei getrennte Fragen sind.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="calc-content igx-method">
+                    <div class="calc-content-grid">
+                        <div>
+                            <h2>Was kostet das Laden an der eigenen Wallbox?</h2>
+                            <p>Die Kosten pro Ladevorgang ergeben sich aus der benötigten Netzenergie mal deinem Arbeitspreis. Monats- und Jahressumme multiplizieren diesen Betrag mit der Anzahl der Ladevorgänge. Wähle Eintarif, Zweitarif oder dynamischen Tarif als Orientierung, trag aber immer den Preis ein, den du für das Szenario prüfen willst. Der Rechner ruft keine aktuellen Preise ab und sagt keinen dynamischen Markt voraus.</p><p>In Deutschland gibt es für Haushalte kein leistungsabhängiges Netzentgelt, das durch das Laden steigt. Wallboxen über 4,2 kW gelten seit 2024 aber als steuerbare Verbrauchseinrichtung nach § 14a EnWG: Du erhältst ein reduziertes Netzentgelt, entweder pauschal (Modul 1, laut Bundesnetzagentur je nach Netzgebiet etwa 110 bis 190 € pro Jahr, Stand 2023) oder als um 60 % reduzierten Netzentgelt-Arbeitspreis mit eigenem Zähler (Modul 2). Weil die Beträge je Netzbetreiber verschieden sind, rechnet das Tool sie nicht automatisch ein.</p>
+                            <p id="stromsteuer-2027"><strong>Stromsteuer 2027:</strong> Der Bundestag hat einer Senkung zugestimmt. Laut Beschluss soll die Steuerentlastung für Haushalte rund 2,3 Cent pro kWh inklusive Mehrwertsteuer betragen. Stand 27. November 2026 steht die amtliche Verkündung noch aus. Trage den Arbeitspreis aus deinem Vertrag oder Tarifangebot ein. Der Rechner zieht die Entlastung nicht zusätzlich ab. <a href="https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-dritte-lesung-1232350" target="_blank" rel="noopener noreferrer">Beschluss des Bundestags</a>.</p>
+                            <p>Ein niedrigerer Preis verändert die Kosten pro kWh, nicht die Energie, die der Akku braucht. Eine höhere Ladeleistung kann die Zeit verkürzen, macht dieselbe Netzenergie aber nicht automatisch günstiger. Deshalb lohnt es sich, Leistung und Preis getrennt zu vergleichen.</p>
+                        </div>
+                        <div>
+                            <div class="igx-caution"><strong>Keine feste Kostenaussage</strong>
+                                <p>Das Ergebnis enthält die Energie für die eingegebenen Ladevorgänge. Installationskosten, Grundpreis, Zählergebühren, eine § 14a-Reduzierung, Parkkosten und Preise unterwegs gehören nicht stillschweigend in dieses Modell.</p>
+                            </div>
+                            <p>Nutze eine zweite Leistung und einen zweiten Preis für eine konkrete Alternative. So bleibt sichtbar, welcher Teil des Unterschieds aus der Ladezeit und welcher aus dem Preis pro kWh kommt.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="calc-content igx-method" aria-labelledby="geig-2027">
+                    <h2 id="geig-2027">Ladepunkte am Wohngebäude ab 2027</h2>
+                    <p>Ab 1. Januar 2027 gelten nach dem GEIG neue Vorgaben für die Ladeinfrastruktur bei neuen Wohngebäuden und bei bestimmten größeren Renovierungen. Bei Neubauten mit mehr als drei Stellplätzen im Gebäude oder mehr als drei angrenzenden Stellplätzen ist unter anderem mindestens ein Ladepunkt vorgesehen. Betrifft eine größere Renovierung den Parkplatz oder die zugehörige Elektrik, können Vorgaben für die Vorbereitung der Stellplätze greifen. Bei einem konkreten Vorhaben prüft der Fachbetrieb mit dir die Anforderungen und Übergangsregeln. <a href="https://recht.bund.de/bgbl/1/2026/226/VO.html" target="_blank" rel="noopener noreferrer">GEIG-Änderung im Bundesgesetzblatt, Artikel 7 und 9</a>.</p>
+                    <p>Die Antragsfrist für die Bundesförderung von Ladeinfrastruktur an Mehrparteienhäusern ist am 10. November 2026 abgelaufen. <a href="https://www.bundesregierung.de/breg-de/aktuelles/ladeinfrastruktur-mehrparteienhaeuser-2420690" target="_blank" rel="noopener noreferrer">Förderprogramm der Bundesregierung</a>.</p>
+                </section>
+                <section class="calc-content igx-method">
+                    <h2>Praxisbeispiele für deine Wallbox</h2>
+                    <div class="calc-content-grid">
+                        <div>
+                            <article><h3>Von 20 auf 80 Prozent</h3><p>Bei einem 60-kWh-Akku sind das 36 kWh im Akku. Mit 90 Prozent Wirkungsgrad rechnet der Rechner 40 kWh aus dem Netz, egal ob du einphasig oder dreiphasig lädst.</p></article>
+                            <article><h3>Einphasig gegenüber dreiphasig</h3><p>Dieselbe Netzenergie dauert bei 3,7 kW länger als bei 11 kW. Ob die schnellere Variante zu Hause passt, ist eine Installationsfrage und kein Ergebnis dieses Rechners.</p></article>
+                        </div>
+                        <div>
+                            <article><h3>Dynamisch laden</h3><p>Ein dynamischer Tarif kann je nach Zeitpunkt schwanken. Trag den Preis eines gewählten Ladezeitpunkts ein und vergleiche ihn mit deinem Szenario zu Hause, statt einen Jahresdurchschnitt als sicher zu behandeln.</p></article>
+                            <article><h3>Kleine tägliche Nachladungen</h3><p>Wer oft nur einen Teil des Akkus nachlädt, passt die Anzahl der Ladevorgänge pro Monat an. Monats- und Jahreskosten verschieben sich dann, ohne dass der Rechner so tut, als hätte jeder Ladevorgang denselben Zeitpunkt.</p></article>
+                            <article><h3>Lastmanagement oder Drosselung aktiv</h3><p>Die gewählte Ladeleistung ist eine Rechengröße. Wird die Wallbox zu Hause zurückgeregelt oder nach § 14a EnWG vorübergehend gedrosselt, wähle ein niedrigeres Szenario, um zu sehen, was das für die geschätzte Ladezeit bedeutet.</p></article>
+                        </div>
+                    </div>
+                </section>
+                <section class="igx-sources">
+                    <h2>Quellen und Aktualität</h2>
+                    <p>Geprüft am 7. November 2026. Prüfe vor Kauf oder Installation immer Auto, Hausanschluss, Wallbox und Vertragsbedingungen. Diesen Beispielwert nutzt der Rechner:</p>
+                    <ul data-ld-overzicht="ENERGIE.afnameprijsPerKwh"></ul>
+                    <ul>
+                        <li><a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html" target="_blank" rel="noopener">Bundesnetzagentur &mdash; § 14a EnWG: steuerbare Verbrauchseinrichtungen</a></li>
+                        <li><a href="https://www.gesetze-im-internet.de/nav/__19.html" target="_blank" rel="noopener">§ 19 NAV &mdash; Mitteilungs- und Zustimmungspflicht für Ladeeinrichtungen</a></li>
+                    </ul>
+                </section>
+                <section class="igx-faq-section">
+                    <h2>Häufige Fragen</h2>
+                    <div class="faq"><details><summary><h3>Welche Ladeleistung passt zu meinem Hausanschluss?</h3></summary><p>Das hängt von Hausanschluss, Absicherung, Wallbox und Fahrzeug ab. Einphasig sind 3,7 kW (16 A) üblich; dreiphasig an 400 V sind 11 kW (16 A) der Standard für Wallboxen zu Hause, 22 kW (32 A) sind möglich. Auto, Wallbox und Anschluss müssen die gewählte Leistung alle drei können.</p></details><details><summary><h3>Muss ich die Wallbox beim Netzbetreiber anmelden?</h3></summary><p>Ja. Nach § 19 Abs. 2 NAV sind Ladeeinrichtungen für Elektrofahrzeuge dem Netzbetreiber vor der Inbetriebnahme mitzuteilen. Liegt die Summen-Bemessungsleistung über 12 kVA je elektrischer Anlage (zum Beispiel bei 22 kW), braucht die Inbetriebnahme zusätzlich seine Zustimmung.</p></details><details><summary><h3>Was bedeutet § 14a EnWG für meine Wallbox?</h3></summary><p>Private Wallboxen mit mehr als 4,2 kW, die seit 2024 installiert werden, sind steuerbare Verbrauchseinrichtungen. Der Netzbetreiber darf den Bezug bei drohender Überlastung vorübergehend auf mindestens 4,2 kW drosseln; dafür erhältst du ein reduziertes Netzentgelt. Die Höhe hängt vom Netzgebiet und vom gewählten Modul ab und ist in diesem Rechner nicht enthalten.</p></details><details><summary><h3>Was bedeutet ein dynamischer Stromtarif fürs Laden?</h3></summary><p>Bei einem dynamischen Tarif ändert sich der Preis je Stunde oder Viertelstunde. Trage für ein Szenario den Preis ein, den du vergleichen möchtest; der Rechner sagt keine künftigen Preise voraus.</p></details><details><summary><h3>Ist das Ergebnis eine Installationsberatung?</h3></summary><p>Nein. Lass Anschluss, Absicherung, Wallbox und Installation immer von einem eingetragenen Elektrofachbetrieb planen und ausführen.</p></details><details><summary><h3>Wie vergleiche ich das Laden zu Hause mit einer anderen Ladesituation?</h3></summary><p>Gib optional eine Vergleichsleistung und einen Vergleichspreis ein. Der Rechner zeigt dann Ladezeit und Kosten pro Ladevorgang für dieses zweite Szenario neben deinem Hauptszenario.</p></details></div>
+                </section>
+                <section class="calc-content igx-method" aria-label="Verwandte Energie-Rechner">
+                    <p>Erzeugst du eigenen Strom? Sieh dir auch <a href="/photovoltaik-berechnen/">Photovoltaik berechnen</a> für Erzeugung und Eigenverbrauch an.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="/assets/js/ev-charger-calculator.js?v=20261128-rc-3"></script>
+    <script>
+        const n = id => Number(document.getElementById(id).value),
+            money = v => new Intl.NumberFormat('de-DE', {
+                style: 'currency',
+                currency: 'EUR'
+            }).format(v);
+        // Beispielpreis aus den zentralen Deutschland-Daten (landdaten-de.js), sofern der Nutzer noch nichts eingetragen hat.
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = globalThis.KlusLanddaten;
+            if (!data) return;
+            const zet = (id, waarde) => { const veld = document.getElementById(id); if (veld.value === veld.defaultValue) { veld.defaultValue = String(waarde); veld.value = String(waarde); } };
+            zet('price', data.ENERGIE.afnameprijsPerKwh.waarde);
+        });
+        document.getElementById('evForm').addEventListener('submit', e => {
+            e.preventDefault();
+            try {
+                const x = EvChargerCalculator.calculate({
+                    batteryCapacityKwh: n('capacity'),
+                    startPercentage: n('start'),
+                    endPercentage: n('end'),
+                    chargingPowerKw: n('power'),
+                    efficiencyPercentage: n('efficiency'),
+                    electricityPricePerKwh: n('price'),
+                    sessionsPerMonth: n('sessions'),
+                    comparisonPowerKw: document.getElementById('comparisonPower').value ? n('comparisonPower') : null,
+                    comparisonPricePerKwh: document.getElementById('comparisonPrice').value ? n('comparisonPrice') : null
+                });
+                const dec = v => v.toFixed(1).replace('.', ',');
+                document.getElementById('result').innerHTML = '<dt>Netzenergie</dt><dd>' + dec(x.netEnergyKwh) + ' kWh</dd><dt>Ladezeit</dt><dd>' + dec(x.chargeTimeHours) + ' Stunden</dd><dt>Kosten pro Ladevorgang</dt><dd>' + money(x.costPerSession) + '</dd><dt>Kosten pro Monat</dt><dd>' + money(x.monthlyCost) + '</dd><dt>Kosten pro Jahr (Energie)</dt><dd>' + money(x.yearlyCost) + '</dd>' + (x.comparisonChargeTimeHours == null ? '' : '<dt>Vergleich</dt><dd>' + dec(x.comparisonChargeTimeHours) + ' Stunden / ' + money(x.comparisonCostPerSession) + '</dd>');
+            } catch (err) {
+                const melding = /must|cannot|positive/.test(err.message) ? 'Prüfe die eingegebenen Zahlen: positive Werte und ein Endladestand über dem Anfangsladestand.' : err.message;
+                document.getElementById('result').innerHTML = '<dt>Prüfe deine Eingaben</dt><dd>' + melding + '</dd>';
+            }
+        });
+    </script>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+
+</html>

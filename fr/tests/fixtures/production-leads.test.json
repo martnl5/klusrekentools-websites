@@ -1,0 +1,6 @@
+{
+  "_uitleg": "Alleen voor tests (met --allow-test-origin): leads aan om formulier en API te testen.",
+  "origin": "https://calcubati.test",
+  "hosting": { "name": "Testhost B.V.", "address": "Teststraat 1, 0000 AA Teststad, Pays-Bas" },
+  "leads": { "enabled": true }
+}

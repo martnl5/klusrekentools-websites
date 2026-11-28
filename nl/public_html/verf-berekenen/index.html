@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verf berekenen: hoeveel liter heb je nodig? | Klusrekentools</title>
+    <meta name="description" content="Bereken hoeveel liter verf je nodig hebt voor muren of plafonds, inclusief lagen, ondergrond en reserve.">
+    <link rel="canonical" href="https://klusrekentools.nl/verf-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/verf-berekenen/">
+    <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/verf-berekenen/">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Verf Calculator",
+      "operatingSystem": "Web",
+      "applicationCategory": "UtilityApplication",
+      "description": "Een professionele calculator voor het berekenen van verfverbruik op basis van oppervlakte, ondergrond en aantal lagen.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+    <meta name="theme-color" content="#081321">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3"><script src="/assets/js/consent.js?v=20261128-rc-3" defer></script><script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script><script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script><script src="/assets/js/result-placeholder.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
+<link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/slimster-offertes.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
+<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/materiaal-overdracht.css?v=20261128-rc-3">
+<script src="/assets/js/mijn-klussen.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/materiaal-overdracht.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/app-material-list.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"verf",market:'nl',form:".calc-card",resultPanel:"#resultPanel",summary:[{"label":"Benodigde verf","output":"totalLiters"},{"label":"Aantal lagen","output":"resLagen"}],materials:{title:"Benodigde materialen",intro:"Indicatief op basis van je berekening. Controleer aantallen voor je bestelt.",buyLabel:"Bekijk koopoptie",commercialNote:"Kooplinks zijn commercieel (affiliate).",derive:function(doc){var txt=function(id){var el=doc.getElementById(id);return el?el.textContent.trim():'';};var num=function(id){var el=doc.getElementById(id);if(!el)return 0;var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)?v:0;};var numFrom=function(s){var m=String(s).match(/[\d.,]+/);return m?parseFloat(m[0].replace(/\./g,'').replace(',','.')):0;};var liters=txt('totalLiters');var area=num('oppervlakte');var items=[];if(/\d/.test(liters))items.push({category:'verf',label:"Verf",quantity:liters});if(area>0){var m2=Math.ceil(area);items.push({category:'primer',label:"Primer (indien nodig)",quantity:"voor ±"+m2+" m²"});items.push({category:'afdekmateriaal',label:"Afdekmateriaal",quantity:"voor ±"+m2+" m²"});}items.push({category:'rollers',label:"Rollers",quantity:"±1–2"});items.push({category:'kwasten',label:"Kwasten",quantity:"±1–2"});items.push({category:'tape',label:"Afplaktape",quantity:"±1 rol"});return items;}}};</script>
+  <script src="/assets/js/calc-inline.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ga naar de inhoud</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav></div></div></header>
+
+<main id="main">
+<header class="calc-hero">
+    <div class="wrap">
+        <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
+        <span class="eyebrow">Materiaalcalculator</span>
+        <h1>Verf berekenen: hoeveel liter heb je nodig?</h1>
+        <p>Vul je oppervlakte in en zie hoeveel liter verf je moet kopen, inclusief het aantal lagen en 10% reserve.</p>
+
+    </div>
+</header>
+
+<section class="calc-section">
+    <div class="wrap">
+        <div class="calc-grid">
+            <div class="calc-card">
+                <h2>Jouw ruimte</h2>
+                <div class="field">
+                    <label for="room">Type ruimte</label>
+                    <select id="room">
+                        <option value="woonkamer">Woonkamer / slaapkamer</option>
+                        <option value="badkamer">Badkamer / toilet (vochtbestendig)</option>
+                        <option value="keuken">Keuken (vetbestendig)</option>
+                        <option value="kozijnen">Kozijnen / deuren (lak)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="colorIntensity">Kleurintensiteit</label>
+                    <select id="colorIntensity">
+                        <option value="light">Lichte kleur (2 lagen)</option>
+                        <option value="dark">Donkere kleur / contrast (3 lagen)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="oppervlakte">Totale oppervlakte</label>
+                    <div class="input-row">
+                        <input type="number" id="oppervlakte" step="0.1" placeholder="0,0">
+                        <span class="unit">m&sup2;</span>
+                    </div>
+                </div>
+                <div class="field" id="ondergrond-group">
+                    <label for="ondergrond">Ondergrond</label>
+                    <select id="ondergrond">
+                        <option value="glad">Glad (gips/stuc)</option>
+                        <option value="zuigend">Sterk zuigend (baksteen/ruw)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="complexiteit">Complexiteit schilderwerk</label>
+                    <select id="complexiteit">
+                        <option value="eenvoudig">Eenvoudig (gladde muren, weinig details)</option>
+                        <option value="complex">Complex (veel hoeken, plinten, radiatoren)</option>
+                    </select>
+                </div>
+                <button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Bereken verbruik</button>
+                <button class="calc-btn secondary" onclick="downloadExcel()">Download Excel</button>
+            </div>
+
+            <aside class="calc-placeholder" data-result-placeholder="resultPanel"><span class="result-eyebrow">Jouw indicatie</span><p class="calc-placeholder-title">Vul je gegevens in</p><p>De uitkomst verschijnt hier.</p><p class="calc-placeholder-note">Je ziet dan hoeveel liter verf je nodig hebt, inclusief lagen en reserve.</p></aside>
+            <div id="resultPanel" class="result-card" style="display:none;">
+                <span class="eyebrow-label">Totaal benodigd (incl. reserve)</span>
+                <div class="result-main" id="totalLiters">0,0 L</div>
+                <div class="result-list">
+                    <div class="result-row"><span>Aantal lagen</span><strong id="resLagen">0</strong></div>
+                    <div class="result-row"><span>Schatting rendement</span><strong id="rendement">0 m&sup2;</strong></div>
+                    <div class="result-row"><span>Te schilderen (oppervlakte × lagen)</span><strong id="totalSchilderen">0,00 m&sup2;</strong></div>
+                </div>
+                <div id="adviceBox" class="expert-tip" style="margin-top:22px;"></div>
+                <div class="result-note">* Berekening inclusief standaard 10% reserve voor knoeien en zuiging.</div>
+            </div>
+        </div>
+
+        <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor schilderwerk aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+<div class="lead-slot" data-slimster-offerte="verf" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-verf-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-verf-heading">Wil je het schilderwerk laten uitvoeren?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor schilderwerk. Je geeft zelf aan welke werkzaamheden je wilt uitbesteden. Je vult eerst je wensen en contactgegevens in.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-verf-panel">Offerte voor schilderwerk aanvragen</button><div class="lead-cta-panel" id="offerte-verf-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="app-material-list" aria-labelledby="app-material-list-title">
+  <h2 id="app-material-list-title">Je materiaallijst altijd bij de hand</h2>
+  <p>Reken je klus in de gratis app en neem de materiaallijst mee naar de bouwmarkt, ook offline.</p>
+  <a class="app-material-list__link" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener"><img src="/assets/images/google-play-badge-nl.png" alt="Download gratis op Google Play" width="646" height="250"></a>
+</section>
+<section class="calc-content">
+            <div class="calc-content-grid">
+                <div>
+                    <h2>Hoeveel verf heb je per m² nodig?</h2>
+                    <p>Niets is frustrerender dan halverwege de laatste muur ontdekken dat je pot verf leeg is. Zeker bij mengkleuren is het bijna onmogelijk om exact dezelfde tint te krijgen bij een tweede aankoop.</p>
+                    <div class="expert-tip">
+                        <strong>Tip:</strong> Gebruik voorstrijk op nieuwe of sterk zuigende muren. Dan trekt de muurverf minder in de muur en heb je voor de toplaag minder verf nodig.
+                    </div>
+                    <p>Onze calculator houdt rekening met het rendement van de verf, wat sterk varieert per type ondergrond en verfsoort.</p>
+                </div>
+                <div>
+                    <h2>Hoe meet je jouw muren correct op?</h2>
+                    <p>Volg dit stappenplan voor de meest accurate resultaten:</p>
+                    <ul>
+                        <li><strong>Stap 1:</strong> Meet de totale breedte en hoogte van elke muur.</li>
+                        <li><strong>Stap 2:</strong> Bereken de oppervlakte (breedte &times; hoogte).</li>
+                        <li><strong>Stap 3:</strong> Trek ramen en deuren af van het totaal.</li>
+                        <li><strong>Stap 4:</strong> Tel alle muren bij elkaar op voor het totale aantal m&sup2;.</li>
+                    </ul>
+                    <div class="formula-block">(oppervlakte &times; lagen) / rendement &times; 1,10 (reserve)</div>
+                </div>
+            </div>
+
+            <div class="faq" style="margin-top:40px;">
+                <h2 style="margin-bottom:16px;">Veelgestelde vragen</h2>
+                <details>
+                    <summary>Hoeveel lagen verf heb ik echt nodig?</summary>
+                    <p>Gemiddeld zijn 2 lagen voldoende voor een egaal resultaat. Echter, bij een zeer donkere kleur op een lichte muur (of andersom) is vaak een 3e laag nodig voor volledige dekking.</p>
+                </details>
+                <details>
+                    <summary>Wat is het verschil tussen gladde en zuigende muren?</summary>
+                    <p>Een gladde stucwand neemt minder verf op. Een ruwe bakstenen muur of onbehandeld gips zuigt de verf als een spons, waardoor je tot 30% meer verbruik hebt.</p>
+                </details>
+                <details>
+                    <summary>Kan ik deze calculator ook gebruiken voor lakverf?</summary>
+                    <p>Ja, selecteer "Kozijnen / deuren (lak)" bij het type ruimte. De calculator past dan automatisch het rendement aan naar de standaard voor lakken.</p>
+                </details>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+<script>
+    function calculate() {
+            if (window.KrtCalcInline) KrtCalcInline.clear();
+        const room = document.getElementById('room').value;
+        const intensity = document.getElementById('colorIntensity').value;
+        const opp = parseFloat(document.getElementById('oppervlakte').value);
+        const ondergrond = document.getElementById('ondergrond').value;
+        const complexiteit = document.getElementById('complexiteit').value;
+
+        if (!(opp > 0)) {
+            KrtCalcInline.error('Vul een geldige oppervlakte in.', 'oppervlakte');
+            return;
+        }
+
+        let lagen = (intensity === 'dark') ? 3 : 2;
+
+        let rendement;
+        if (room === 'kozijnen') {
+            rendement = 12;
+        } else {
+            rendement = (ondergrond === 'glad') ? 10 : 7;
+        }
+
+        const totaalSchilderen = opp * lagen;
+        let reservePercentage = 1.10;
+        if (complexiteit === 'complex') {
+            reservePercentage = 1.15;
+        }
+        const benodigd = (totaalSchilderen / rendement) * reservePercentage;
+
+        let advice = "";
+        if (room === 'badkamer') {
+            advice = "<strong>Advies:</strong> Voor badkamers en toiletten raden we sterk <strong>vochtbestendige verf</strong> (schimmelwerend) aan om bladderen te voorkomen.";
+        } else if (room === 'keuken') {
+            advice = "<strong>Advies:</strong> In de keuken is een <strong>schrobvaste verf</strong> ideaal voor muren bij het fornuis vanwege vetspatten.";
+        } else {
+            advice = "<strong>Advies:</strong> Gebruik een kwalitatieve muurverf met een matte finish voor het mooiste resultaat.";
+        }
+
+        document.getElementById('totalSchilderen').innerHTML = totaalSchilderen.toFixed(2).replace('.', ',') + ' m&sup2;';
+        document.getElementById('rendement').innerHTML = rendement + ' m&sup2;';
+        document.getElementById('resLagen').textContent = lagen;
+        document.getElementById('totalLiters').textContent = benodigd.toFixed(1).replace('.', ',') + ' L';
+        document.getElementById('adviceBox').innerHTML = advice;
+
+        const panel = document.getElementById('resultPanel');
+        panel.style.display = 'block';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    document.getElementById('room').addEventListener('change', function() {
+        const group = document.getElementById('ondergrond-group');
+        group.style.display = this.value === 'kozijnen' ? 'none' : 'block';
+    });
+
+    function downloadExcel() {
+        const inputData = {
+            "Type ruimte": document.getElementById('room').options[document.getElementById('room').selectedIndex].text,
+            "Kleurintensiteit": document.getElementById('colorIntensity').options[document.getElementById('colorIntensity').selectedIndex].text,
+            "Totale oppervlakte (m2)": document.getElementById('oppervlakte').value,
+            "Ondergrond": document.getElementById('ondergrond') ? document.getElementById('ondergrond').options[document.getElementById('ondergrond').selectedIndex].text : "N.v.t. (lak)",
+            "Complexiteit schilderwerk": document.getElementById('complexiteit').options[document.getElementById('complexiteit').selectedIndex].text
+        };
+
+        const resultData = {
+            "Totale oppervlakte (schilderen)": document.getElementById('totalSchilderen').textContent,
+            "Rendement (m2)": document.getElementById('rendement').textContent,
+            "Aantal lagen": document.getElementById('resLagen').textContent,
+            "Totaal benodigd (incl. reserve)": document.getElementById('totalLiters').textContent
+        };
+
+        const wsData = [
+            ["VERF BEREKENING RESULTATEN"],
+            [],
+            ["INPUT WAARDEN"],
+            ...Object.entries(inputData).map(([key, value]) => [key, value]),
+            [],
+            ["RESULTATEN"],
+            ...Object.entries(resultData).map(([key, value]) => [key, value])
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Verf Berekening");
+        XLSX.writeFile(wb, "verf-berekening.xlsx");
+    }
+</script>
+</main>
+<section class="app-download-strip"><div><h2>Ook meten tijdens het klussen?</h2><p>Gebruik je Android-telefoon als digitale waterpas, hellingsmeter en loodlijn. Klus Rekentools bevat ook alle handige materiaalcalculators.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Download Klus Rekentools</a><small>Gratis voor Android &middot; Geen account nodig</small></div><img src="/assets/images/app/waterpas.webp" alt="Digitale waterpas in de Klus Rekentools app" loading="lazy"></section>
+</body>
+</html>

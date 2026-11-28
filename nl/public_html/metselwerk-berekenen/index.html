@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stenen berekenen voor een muur | Klusrekentools</title>
+    <meta name="description" content="Bereken hoeveel stenen en hoeveel specie je ongeveer nodig hebt voor een muur, inclusief voeg en snijverlies.">
+    <link rel="canonical" href="https://klusrekentools.nl/metselwerk-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/metselwerk-berekenen/">
+    <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/metselwerk-berekenen/">
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+    <meta name="theme-color" content="#081321">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/result-placeholder.js?v=20261128-rc-3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoe bereken je stenen voor een muur?","acceptedAnswer":{"@type":"Answer","text":"De calculator deelt het muuroppervlak door de effectieve steenmaat: steenlengte en steenhoogte plus voeg."}},{"@type":"Question","name":"Waarom telt de voeg mee?","acceptedAnswer":{"@type":"Answer","text":"De voeg neemt ruimte in tussen de stenen en verandert daardoor het aantal stenen per vierkante meter."}},{"@type":"Question","name":"Waarom is reserve nodig?","acceptedAnswer":{"@type":"Answer","text":"Reserve vangt snijwerk, hoeken en kleine afwijkingen in het verband op."}},{"@type":"Question","name":"Is halfsteens hetzelfde als steens metselwerk?","acceptedAnswer":{"@type":"Answer","text":"Nee. De calculator telt stenen op het zichtvlak; wanddikte en constructie vragen een apart ontwerp."}},{"@type":"Question","name":"Is specie in de uitkomst exact?","acceptedAnswer":{"@type":"Answer","text":"Nee. Specie blijft een schatting; voegdiepte, verwerking en product bepalen de werkelijke hoeveelheid."}}]}</script><link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
+<link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/slimster-offertes.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
+<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/materiaal-overdracht.css?v=20261128-rc-3">
+<script src="/assets/js/mijn-klussen.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/materiaal-overdracht.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/app-material-list.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"metselwerk",market:'nl',form:".calc-card",resultPanel:"#resultPanel",summary:[{"label":"Aantal stenen","output":"totalStones"},{"label":"Mortel (schatting)","output":"specie"}],materials:{title:"Benodigde materialen",intro:"Indicatief op basis van je berekening. Controleer aantallen voor je bestelt.",buyLabel:"Bekijk koopoptie",commercialNote:"Kooplinks zijn commercieel (affiliate).",derive:function(doc){var txt=function(id){var el=doc.getElementById(id);return el?el.textContent.trim():'';};var num=function(id){var el=doc.getElementById(id);if(!el)return 0;var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)?v:0;};var numFrom=function(s){var m=String(s).match(/[\d.,]+/);return m?parseFloat(m[0].replace(/\./g,'').replace(',','.')):0;};var items=[];var stones=txt('totalStones');if(/\d/.test(stones))items.push({category:'metselstenen',label:"Metselstenen",quantity:stones});var specie=txt('specie');if(/\d/.test(specie))items.push({category:'mortel',label:"Mortel (specie)",quantity:specie,note:"Schatting ca. 25 kg/m²; controleer met het product."});return items;}}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Ga naar de inhoud</a>
+    <header class="platform-header">
+        <div class="wrap">
+            <div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
+                <nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav>
+            </div>
+            <div class="platform-nav-row">
+                <nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" aria-current="page" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+<header class="calc-hero igx-hero">
+    <div class="wrap igx-hero-grid">
+                <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
+                <span class="eyebrow">Materiaalcalculator</span>
+                <h1>Hoeveel stenen heb je nodig voor een muur?</h1>
+        <p>Bereken hoeveel stenen en specie je indicatief nodig hebt voor je muur, inclusief voeg en praktische reserve.</p>
+
+    </div><aside class="igx-hero-note" aria-label="Rekenbasis"><strong>Rekenbasis 2026</strong><span>Bronnen gecontroleerd 8 september 2026</span><span>Indicatieve hoeveelheid; controleer steenmaat en verband met de leverancier</span></aside><div>
+            </div>
+        </header>
+
+        <section class="calc-section">
+            <div class="wrap">
+        <div class="calc-grid igx-calc-grid">
+            <div class="calc-card igx-form">
+                        <h2>Jouw muur</h2>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="lengte">Lengte muur</label>
+                                <div class="input-row"><input type="number" id="lengte" step="0.01" placeholder="0,00"><span class="unit">m</span></div>
+                            </div>
+                            <div class="field">
+                                <label for="hoogte">Hoogte muur</label>
+                                <div class="input-row"><input type="number" id="hoogte" step="0.01" placeholder="0,00"><span class="unit">m</span></div>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="steenType">Type steen</label>
+                            <select id="steenType">
+                                <option value="waalformaat">Waalformaat (21x10x5 cm)</option>
+                                <option value="nf">NF (22x10x5 cm)</option>
+                                <option value="blokken">Betonblokken (20x20x10 cm)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="voeg">Voegbreedte</label>
+                            <div class="input-row"><input type="number" id="voeg" step="0.1" value="1.0" placeholder="1,0"><span class="unit">cm</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="complexiteit">Complexiteit muur</label>
+                            <select id="complexiteit">
+                                <option value="eenvoudig">Eenvoudig (rechte muren, weinig openingen)</option>
+                                <option value="complex">Complex (veel hoeken, openingen, nissen)</option>
+                            </select>
+                        </div>
+                        <button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Bereken materiaal</button>
+                        <button class="calc-btn secondary" onclick="downloadExcel()">Download Excel</button>
+                    </div>
+
+            <aside class="calc-placeholder" data-result-placeholder="resultPanel"><span class="result-eyebrow">Jouw indicatie</span><p class="calc-placeholder-title">Vul je gegevens in</p><p>De uitkomst verschijnt hier.</p><p class="calc-placeholder-note">Je ziet dan het aantal stenen inclusief snijverlies en een schatting van de specie.</p></aside>
+            <div id="resultPanel" class="calc-result igx-result" style="display:none;">
+                        <span class="eyebrow-label">Totaal aantal stenen (incl. 10% verlies)</span>
+                        <div class="result-main" id="totalStones">0 stuks</div>
+                        <div class="result-list">
+                            <div class="result-row"><span>Netto oppervlakte</span><strong id="netSqm">0,00 m&sup2;</strong></div>
+                            <div class="result-row"><span>Schatting specie</span><strong id="specie">0 kg</strong></div>
+                        </div>
+                        <div class="result-note">* Berekening inclusief standaard 10% snijverlies voor hoeken en afwerking.</div>
+                    </div>
+                </div>
+
+                <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor metselwerk aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+<div class="lead-slot" data-slimster-offerte="metselwerk" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-metselwerk-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-metselwerk-heading">Wil je metselwerk laten uitvoeren?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor metselwerk aan je woning of in de tuin. Je vult eerst je wensen en contactgegevens in.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-metselwerk-panel">Offerte voor metselwerk aanvragen</button><div class="lead-cta-panel" id="offerte-metselwerk-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="app-material-list" aria-labelledby="app-material-list-title">
+  <h2 id="app-material-list-title">Je materiaallijst altijd bij de hand</h2>
+  <p>Reken je klus in de gratis app en neem de materiaallijst mee naar de bouwmarkt, ook offline.</p>
+  <a class="app-material-list__link" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener"><img src="/assets/images/google-play-badge-nl.png" alt="Download gratis op Google Play" width="646" height="250"></a>
+</section>
+<section class="calc-content">
+                    <div class="calc-content-grid">
+                        <div>
+                            <h2>Waarom precisie bij metselwerk essentieel is</h2>
+                            <p>Een muur die scheef staat of waar stenen tekort zijn, is een nachtmerrie voor elke klusser. Het correct berekenen van het aantal stenen voorkomt dat je midden in je project moet stoppen omdat je laatste pallet stenen uit een andere batch komt en afwijkt in kleur.</p>
+                            <div class="expert-tip">
+                                <strong>Expert Tip:</strong> Gebruik altijd een waterpas en controleer elke drie lagen je verticaliteit. Een kleine afwijking onderaan wordt een groot probleem bovenaan.
+                            </div>
+                            <p>Onze calculator houdt rekening met de exacte afmetingen van de steen &eacute;n de voegbreedte, waardoor je resultaat tot op de steen nauwkeurig is.</p>
+                            <p>Voor bestrating werkt de maatvoering anders: steenformaat, voeg en snijverlies vragen om een eigen berekening.</p>
+                        </div>
+                        <div>
+                            <h2>Hoe werkt de berekening?</h2>
+                            <p>We berekenen het aantal stenen op basis van de effectieve maat (steen + voeg):</p>
+                            <div class="formula-block">effectieve_oppervlakte = (lengte_steen + voeg) &times; (hoogte_steen + voeg)<br>aantal = (muur_oppervlakte / effectieve_oppervlakte) &times; 1,10 (verlies)</div>
+                            <p>De specie-berekening gebruikt een vaste, grove aanname van 25 kg per m² muur. Het werkelijke verbruik hangt af van het product, het steenformaat en de verwerking. Controleer het verbruik bij de leverancier.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+<section class="calc-section"><div class="wrap"><section class="calc-content igx-method"><h2>Hoe bereken je hoeveel stenen je nodig hebt?</h2><p>De calculator begint met het muuroppervlak: lengte maal hoogte. Daarna telt hij de steenmaat en voegdikte samen tot de effectieve maat van één steen in het zichtvlak. Door het muuroppervlak door die effectieve oppervlakte te delen, ontstaat een eerste aantal stenen. De ingestelde reserve van 10 procent bij een eenvoudige muur of 15 procent bij een complexe muur vangt snijwerk, hoeken, openingen en kleine meetverschillen op.</p><p>De voeg is geen detail. Een bredere voeg maakt de effectieve maat groter en verlaagt dus het aantal stenen per vierkante meter. Ook steenformaten verschillen. Waalformaat, NF en betonblokken hebben elk een andere lengte en hoogte; kies daarom nooit op de naam alleen, maar meet de verpakking of technische productinformatie na. Batch, tolerantie en gekozen verband beïnvloeden de praktische bestelling.</p><p>De berekening telt het zichtvlak. Hij bepaalt geen wanddikte, draagkracht, lateien, isolatie, dilataties of constructieve aansluiting. Halfsteens en steens metselwerk vragen een andere opbouw, ook wanneer dezelfde gevelsteen zichtbaar is. Gebruik deze uitkomst als inkoopindicatie en laat een constructieve muur of fundering beoordelen door een vakpersoon.</p></section><section class="calc-content igx-method"><h2>Wat kost het benodigde metselwerk?</h2><p>Het aantal stenen helpt bij het vergelijken van pakketten, pallets en leveringen. De prijs per steen staat niet vast: formaat, kleur, partij, levering en retourvoorwaarden verschillen per leverancier. De soort specie, hulpmiddelen en steigerwerk zitten niet in de getoonde aantallen. Bekijk de uitkomst daarom naast een offerte, niet als complete projectprijs.</p><p>Een lagere prijs per steen kan minder gunstig uitpakken wanneer je door een extra pallet veel restmateriaal overhoudt. Andersom voorkomt te krap bestellen kleurverschil door een latere batch. Vraag bij een zichtmuur naar kleur- en leveringsadvies voordat je bestelt.</p></section><section class="calc-content igx-method"><h2>Praktijkvoorbeelden voor metselwerk</h2><article><h3>Een rechte tuinmuur</h3><p>Bij een vlakke muur met weinig openingen past de eenvoudige reserve vaak als vertrekpunt. Meet wel de werkelijke lengte tussen de eindpunten van de bekisting of fundering.</p></article><article><h3>Een gevel met ramen</h3><p>Openingen verlagen het bruto oppervlak, maar vragen tegelijk snijwerk en details rond lateien. Reken niet blind openingen af zonder het verband rond de dagkanten te bekijken.</p></article><article><h3>Waalformaat of NF</h3><p>Een klein verschil in steenlengte telt honderden keren mee op een groot vlak. Kies het formaat uit de bestelling en niet uit een oude tekening.</p></article><article><h3>Halfsteens of steens</h3><p>Het aantal zichtstenen vertelt niet alles over de wandopbouw. Een dikkere, constructieve muur vraagt een ontwerp voor de volledige doorsnede.</p></article><article><h3>Voegdikte</h3><p>Een voeg van tien millimeter vult over een hele muur veel ruimte. Houd dezelfde maat aan als de leverancier en het gewenste metselverband voorschrijven.</p></article></section><section class="igx-sources"><h2>Bronnen en actualiteit</h2><p>Gecontroleerd op 8 september 2026. Controleer altijd steen, verband en verwerking met de leverancier.</p><ul><li><a href="https://www.knb-keramiek.nl/" target="_blank" rel="noopener">Koninklijke Nederlandse Bouwkeramiek — keramische bouwmaterialen</a></li><li><a href="https://www.betonhuis.nl/" target="_blank" rel="noopener">Betonhuis — kennis over betonproducten</a></li></ul></section><section class="igx-faq-section"><h2>Veelgestelde vragen</h2><div class="faq"><details><summary><h3>Hoe bereken je stenen voor een muur?</h3></summary><p>De calculator deelt het muuroppervlak door de effectieve steenmaat: steenlengte en steenhoogte plus voeg.</p></details><details><summary><h3>Waarom telt de voeg mee?</h3></summary><p>De voeg neemt ruimte in tussen de stenen en verandert daardoor het aantal stenen per vierkante meter.</p></details><details><summary><h3>Waarom is reserve nodig?</h3></summary><p>Reserve vangt snijwerk, hoeken en kleine afwijkingen in het verband op.</p></details><details><summary><h3>Is halfsteens hetzelfde als steens metselwerk?</h3></summary><p>Nee. De calculator telt stenen op het zichtvlak; wanddikte en constructie vragen een apart ontwerp.</p></details><details><summary><h3>Is specie in de uitkomst exact?</h3></summary><p>Nee. Specie blijft een schatting; voegdiepte, verwerking en product bepalen de werkelijke hoeveelheid.</p></details></div></section><section class="calc-content igx-method"><p>Ga je een tuinpad of terras aanleggen? <a href="/klinkers-per-m2-berekenen/">Bereken je klinkers</a>. De link past bij projecten waarin metselwerk en bestrating samen in een tuinontwerp voorkomen.</p></section></div></section>
+        <script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+        <script>
+            function calculate() {
+                const l = parseFloat(document.getElementById('lengte').value);
+                const h = parseFloat(document.getElementById('hoogte').value);
+                const type = document.getElementById('steenType').value;
+                const v = parseFloat(document.getElementById('voeg').value) / 100;
+                const complexiteit = document.getElementById('complexiteit').value;
+
+                if (!l || !h) {
+                    alert('Vul lengte en hoogte in.');
+                    return;
+                }
+
+                let sL, sH;
+                if (type === 'waalformaat') {
+                    sL = 0.21;
+                    sH = 0.05;
+                } else if (type === 'nf') {
+                    sL = 0.22;
+                    sH = 0.05;
+                } else {
+                    sL = 0.20;
+                    sH = 0.20;
+                }
+
+                const netM2 = l * h;
+                const effL = sL + v;
+                const effH = sH + v;
+                const stoneArea = effL * effH;
+
+                let verliesPercentage = 1.10;
+                if (complexiteit === 'complex') verliesPercentage = 1.15;
+
+                const totalStones = Math.ceil((netM2 / stoneArea) * verliesPercentage);
+                const specie = Math.round(netM2 * 25);
+
+                document.getElementById('netSqm').innerHTML = netM2.toFixed(2).replace('.', ',') + ' m&sup2;';
+                document.getElementById('totalStones').textContent = totalStones + ' stuks';
+                document.getElementById('specie').textContent = specie.toLocaleString('nl-NL') + ' kg';
+
+                const panel = document.getElementById('resultPanel');
+                panel.style.display = 'block';
+                panel.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }
+
+            function downloadExcel() {
+                const inputData = {
+                    "Lengte muur (m)": document.getElementById('lengte').value,
+                    "Hoogte muur (m)": document.getElementById('hoogte').value,
+                    "Type steen": document.getElementById('steenType').options[document.getElementById('steenType').selectedIndex].text,
+                    "Voegbreedte (cm)": document.getElementById('voeg').value,
+                    "Complexiteit muur": document.getElementById('complexiteit').options[document.getElementById('complexiteit').selectedIndex].text
+                };
+
+                const resultData = {
+                    "Netto oppervlakte (m2)": document.getElementById('netSqm').textContent,
+                    "Totaal aantal stenen (incl. 10% verlies)": document.getElementById('totalStones').textContent,
+                    "Schatting specie (kg)": document.getElementById('specie').textContent
+                };
+
+                const wsData = [
+                    ["METSELWERK BEREKENING RESULTATEN"],
+                    [],
+                    ["INPUT WAARDEN"],
+                    ...Object.entries(inputData).map(([key, value]) => [key, value]),
+                    [],
+                    ["RESULTATEN"],
+                    ...Object.entries(resultData).map(([key, value]) => [key, value])
+                ];
+
+                const ws = XLSX.utils.aoa_to_sheet(wsData);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "Metselwerk Berekening");
+                XLSX.writeFile(wb, "metselwerk-berekening.xlsx");
+            }
+        </script>
+    </main>
+    <section class="app-download-strip">
+        <div>
+            <h2>Ook meten tijdens het klussen?</h2>
+            <p>Gebruik je Android-telefoon als digitale waterpas, hellingsmeter en loodlijn. Klus Rekentools bevat ook alle handige materiaalcalculators.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Download Klus Rekentools</a><small>Gratis voor Android &middot; Geen account nodig</small>
+        </div><img src="/assets/images/app/waterpas.webp" alt="Digitale waterpas in de Klus Rekentools app" loading="lazy">
+    </section>
+</body>
+
+</html>

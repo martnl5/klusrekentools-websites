@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laadpaal berekenen: laadtijd en kosten | Klusrekentools</title>
+    <meta name="description" content="Bereken netenergie, laadtijd en kosten van je laadpaal per sessie, maand en jaar.">
+    <link rel="canonical" href="https://klusrekentools.nl/laadpaal-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/laadpaal-berekenen/">
+    <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/laadpaal-berekenen/">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <meta property="og:title" content="Laadpaal Calculator | Klusrekentools">
+    <meta property="og:description" content="Bereken laadtijd en kosten met je eigen auto, laadvermogen en tarief.">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "Wat is het verschil tussen 1-fase en 3-fase laden?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "De tool vergelijkt het gekozen laadvermogen. Meer beschikbaar vermogen verkort in dit model de geschatte laadtijd; auto, aansluiting en laadpunt moeten dat vermogen wel ondersteunen."
+                }
+            }, {
+                "@type": "Question",
+                "name": "Wat betekent een dynamisch tarief voor laden?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Bij een dynamisch contract kan de prijs per moment veranderen. Vul voor een scenario het tarief in dat je wilt vergelijken; de calculator voorspelt geen toekomstige tarieven."
+                }
+            }, {
+                "@type": "Question",
+                "name": "Waarom kan load balancing de laadtijd verlengen?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Load balancing kan het laadvermogen beperken wanneer andere apparaten tegelijk stroom vragen. Daarom is de getoonde laadtijd een indicatie op basis van het ingevulde vermogen."
+                }
+            }, {
+                "@type": "Question",
+                "name": "Is deze uitkomst een installatieadvies?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Nee. Laat aansluiting, beveiliging, laadpunt, load balancing en installatie altijd veilig dimensioneren door een vakbekwame installateur."
+                }
+            }, {
+                "@type": "Question",
+                "name": "Hoe vergelijk ik thuisladen met een ander laadsituatie?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Vul optioneel een vergelijkingsvermogen en vergelijkingstarief in. De tool toont dan de laadtijd en sessiekosten voor dat tweede scenario naast je hoofdscenario."
+                }
+            }]
+        }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <meta name="theme-color" content="#081321">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
+<link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/slimster-offertes.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
+<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"laadpaal",market:'nl',form:"#evForm",readySelector:"#result",advanced:{fields:["efficiency","tariffType","price","comparisonPower","comparisonPrice"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+
+<body><a class="skip-link" href="#main">Ga naar de inhoud</a>
+    <header class="platform-header">
+        <div class="wrap">
+            <div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav></div>
+            <div class="platform-nav-row">
+                <nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" aria-current="page" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav>
+            </div>
+        </div>
+    </header>
+    <main id="main">
+        <header class="calc-hero">
+            <div class="wrap igx-hero-layout"><div><a href="/duurzaam-wonen/" class="back-link">&larr; Terug naar Duurzaam Rekenen</a><span class="eyebrow">Duurzaam Rekenen</span>
+                <h1>Laadpaal berekenen: laadtijd en kosten</h1><p>Bereken netenergie, laadtijd en kosten per sessie, maand en jaar met je eigen auto, laadvermogen en tarief.</p>
+</div>
+                <aside class="igx-hero-note" aria-label="Rekenbasis"><strong>Rekenbasis 2026</strong><span>Bronnen gecontroleerd 8 september 2026</span><span>Indicatie, geen installatie-ontwerp</span></aside>
+            </div>
+        </header>
+        <section class="calc-section">
+            <div class="wrap">
+                <div class="calc-grid igx-calc-grid">
+                    <form class="calc-card igx-form" id="evForm" data-analytics-action="calculate">
+                        <h2>Jouw rekenbasis</h2>
+                        <div class="field"><label for="capacity">Accucapaciteit voertuig</label>
+                            <div class="input-row"><input id="capacity" type="number" value="60" min="1"><span class="unit">kWh</span></div>
+                        </div>
+                        <div class="field"><label for="start">Beginpercentage</label>
+                            <div class="input-row"><input id="start" type="number" value="20" min="0" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="end">Gewenst eindpercentage</label>
+                            <div class="input-row"><input id="end" type="number" value="80" min="0" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="power">Aansluiting en laadvermogen</label><select id="power">
+                                <option value="3.7">1-fase 3,7 kW</option>
+                                <option value="11" selected>3-fase 11 kW</option>
+                                <option value="22">3-fase 22 kW</option>
+                            </select></div>
+                        <div class="field"><label for="efficiency">Laadeffici&euml;ntie</label>
+                            <div class="input-row"><input id="efficiency" type="number" value="90" min="1" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="tariffType">Tariefsoort</label><select id="tariffType">
+                                <option>Thuis</option>
+                                <option>Dal</option>
+                                <option>Dynamisch</option>
+                            </select></div>
+                        <div class="field"><label for="price">Handmatig tarief</label>
+                            <div class="input-row"><input id="price" type="number" value="0.28" step="0.0001" min="0"><span class="unit">&euro;/kWh</span></div>
+                        </div>
+                        <div class="field"><label for="sessions">Laadsessies per maand</label><input id="sessions" type="number" value="8" min="0"></div>
+                        <h2>Vergelijking</h2>
+                        <div class="field"><label for="comparisonPower">Vergelijkingsvermogen</label>
+                            <div class="input-row"><input id="comparisonPower" type="number" step="0.1"><span class="unit">kW</span></div>
+                        </div>
+                        <div class="field"><label for="comparisonPrice">Vergelijkingstarief</label>
+                            <div class="input-row"><input id="comparisonPrice" type="number" step="0.01" min="0"><span class="unit">&euro;/kWh</span></div>
+                        </div><button class="calc-btn">Bereken indicatie</button>
+                    </form>
+                    <aside class="calc-result igx-result" aria-live="polite"><span class="result-eyebrow">Jouw indicatie</span>
+                        <h2>Laadsessie in beeld</h2>
+                        <dl id="result">
+                            <dt>Vul je rekenbasis in</dt>
+                            <dd>De uitkomst verschijnt hier.</dd>
+                        </dl>
+                        <div class="igx-caution"><strong>Wat deze berekening niet doet</strong>
+                            <p>Indicatieve laadtijd en kosten. Auto, laadpunt, temperatuur en load balancing kunnen vermogen en laadverlies beperken. Laat de installatie veilig dimensioneren.</p>
+                        </div>
+                    </aside>
+                </div>
+                <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor een laadpaal aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+<div class="lead-slot" data-slimster-offerte="laadpaal" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-laadpaal-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-laadpaal-heading">Wil je een laadpaal laten plaatsen?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor een laadpaal thuis of op een bedrijfslocatie. Je vult eerst je wensen en contactgegevens in.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-laadpaal-panel">Offerte voor een laadpaal aanvragen</button><div class="lead-cta-panel" id="offerte-laadpaal-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="calc-content igx-method">
+                    <div class="calc-content-grid">
+                        <div>
+                            <h2>Hoe bereken je de laadtijd en kosten van een laadpaal?</h2>
+                            <p>De berekening begint niet bij het laadpunt, maar bij wat de accu nodig heeft. De accucapaciteit wordt vermenigvuldigd met het verschil tussen begin- en eindpercentage. Een auto met 60 kWh die van 20 naar 80 procent gaat, vraagt in de accu 36 kWh. Omdat laden niet verliesvrij is, deelt de tool die energie door de ingevulde laadeffici&euml;ntie. Bij 90 procent wordt voor die 36 kWh dus 40 kWh uit het net gerekend.</p>
+                            <p>Daarna deelt het model de netenergie door het gekozen laadvermogen. Een 1-fase scenario van 3,7 kW geeft daardoor een langere indicatieve tijd dan 11 of 22 kW. Dat is geen belofte voor de auto aan de kabel: de boordlader, de aansluiting en het laadpunt moeten het gekozen vermogen ook kunnen leveren.</p>
+                        </div>
+                        <div>
+                            <p>Temperatuur, laadcurve en gelijktijdig verbruik in huis kunnen de praktijk veranderen. Load balancing kan het vermogen terugregelen als de woning op dat moment al veel stroom vraagt. De tool houdt geen verborgen gemiddelde voor zulke omstandigheden aan; hij laat zien wat jouw ingevoerde vermogen en rendement betekenen.</p>
+                            <p>Het vergelijkingsveld is bewust optioneel. Vul bijvoorbeeld een ander vermogen in om thuisladen naast een tweede situatie te zetten. Een afwijkend tarief laat daarnaast zien dat laadtijd en sessiekosten twee afzonderlijke vragen zijn.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="calc-content igx-method">
+                    <div class="calc-content-grid">
+                        <div>
+                            <h2>Hoeveel kost laden met een eigen laadpaal?</h2>
+                            <p>De sessiekosten volgen uit de benodigde netenergie maal het handmatige tarief. Het maand- en jaartotaal vermenigvuldigen dat bedrag met het aantal laadsessies. Kies thuis, dal of dynamisch als herkenbare tariefsoort, maar vul altijd het tarief in dat je voor het scenario wilt onderzoeken. De tool haalt geen actuele prijzen op en voorspelt dus geen dynamische markt.</p>
+                            <p>Een lager tarief verandert de kosten per kWh, niet de energie die de accu nodig heeft. Een hoger laadvermogen kan de tijd verkorten, maar maakt dezelfde netenergie niet vanzelf goedkoper. Daardoor is het nuttig om vermogen en tarief apart te vergelijken.</p>
+                        </div>
+                        <div>
+                            <div class="igx-caution"><strong>Geen vaste kostenclaim</strong>
+                                <p>De uitkomst bevat alleen energie voor de ingevulde sessies. Installatiekosten, abonnementen, parkeerkosten en eventuele tarieven onderweg horen niet stilzwijgend in dit model.</p>
+                            </div>
+                            <p>Gebruik een tweede vermogen en tarief voor een concreet alternatief. Zo blijft zichtbaar welk deel van het verschil uit de laadtijd komt en welk deel uit de prijs per kWh.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="calc-content igx-method">
+                    <h2>Praktijkvoorbeelden voor je laadpaal</h2>
+                    <div class="calc-content-grid">
+                        <div>
+                            <article>
+                                <h3>Van 20 naar 80 procent</h3>
+                                <p>Bij een 60 kWh-accu is dat 36 kWh in de accu. Met 90 procent efficiëntie rekent de tool 40 kWh uit het net, ongeacht of je 1-fase of 3-fase kiest.</p>
+                            </article>
+                            <article>
+                                <h3>1-fase tegenover 3-fase</h3>
+                                <p>Dezelfde netenergie duurt bij 3,7 kW langer dan bij 11 kW. Of die snellere optie thuis past, is een installatievraag en geen uitkomst van deze calculator.</p>
+                            </article>
+                        </div>
+                        <div>
+                            <article>
+                                <h3>Dynamisch laden</h3>
+                                <p>Een dynamisch tarief kan per moment verschillen. Vul het tarief van een gekozen laadmoment in en vergelijk het met je thuisscenario, in plaats van een jaargemiddelde als zekerheid te behandelen.</p>
+                            </article>
+                            <article>
+                                <h3>Kleine dagelijkse top-ups</h3>
+                                <p>Wie vaak een beperkt accubereik bijlaadt, kan het aantal sessies per maand aanpassen. Daardoor schuiven de maand- en jaarkosten mee zonder dat de tool doet alsof iedere sessie hetzelfde moment heeft.</p>
+                            </article>
+                            <article>
+                                <h3>Load balancing actief</h3>
+                                <p>De ingestelde 11 kW is een rekenvermogen. Wordt het laadpunt thuis teruggeregeld, kies dan een lager scenario om te zien wat dat met de geschatte tijd doet.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+                <section class="igx-sources">
+                    <h2>Bronnen en actualiteit</h2>
+                    <p>Gecontroleerd op 8 september 2026. Controleer voor aanschaf of installatie altijd auto, meterkast, laadpunt en contractvoorwaarden.</p>
+                    <ul>
+                        <li><a href="https://www.rvo.nl/onderwerpen/elektrisch-rijden" target="_blank" rel="noopener">RVO &mdash; elektrisch rijden</a></li>
+                        <li><a href="https://www.milieucentraal.nl/duurzaam-vervoer/elektrische-auto/opladen-elektrische-auto/" target="_blank" rel="noopener">Milieu Centraal &mdash; opladen elektrische auto</a></li>
+                        <li><a href="https://www.anwb.nl/auto/elektrisch-rijden/laadpalen" target="_blank" rel="noopener">ANWB &mdash; laadpalen en laden</a></li>
+                    </ul>
+                </section>
+                <section class="igx-faq-section">
+                    <h2>Veelgestelde vragen</h2>
+                    <div class="faq">
+                        <details>
+                            <summary>
+                                <h3>Wat is het verschil tussen 1-fase en 3-fase laden?</h3>
+                            </summary>
+                            <p>De tool vergelijkt het gekozen laadvermogen. Meer beschikbaar vermogen verkort in dit model de geschatte laadtijd; auto, aansluiting en laadpunt moeten dat vermogen wel ondersteunen.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Wat betekent een dynamisch tarief voor laden?</h3>
+                            </summary>
+                            <p>Bij een dynamisch contract kan de prijs per moment veranderen. Vul voor een scenario het tarief in dat je wilt vergelijken; de calculator voorspelt geen toekomstige tarieven.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Waarom kan load balancing de laadtijd verlengen?</h3>
+                            </summary>
+                            <p>Load balancing kan het laadvermogen beperken wanneer andere apparaten tegelijk stroom vragen. Daarom is de getoonde laadtijd een indicatie op basis van het ingevulde vermogen.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Is deze uitkomst een installatieadvies?</h3>
+                            </summary>
+                            <p>Nee. Laat aansluiting, beveiliging, laadpunt, load balancing en installatie altijd veilig dimensioneren door een vakbekwame installateur.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Hoe vergelijk ik thuisladen met een ander laadsituatie?</h3>
+                            </summary>
+                            <p>Vul optioneel een vergelijkingsvermogen en vergelijkingstarief in. De tool toont dan de laadtijd en sessiekosten voor dat tweede scenario naast je hoofdscenario.</p>
+                        </details>
+                    </div>
+                </section>
+                <section class="calc-content igx-method" aria-label="Gerelateerde duurzame calculators">
+                    <p>Wek je eigen stroom op? Bekijk ook <a href="/zonnepanelen-berekenen/">zonnepanelen berekenen</a> voor je opwek en eigen verbruik.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="/assets/js/ev-charger-calculator.js?v=20261128-rc-3"></script>
+    <script>
+        const n = id => Number(document.getElementById(id).value),
+            money = v => new Intl.NumberFormat('nl-NL', {
+                style: 'currency',
+                currency: 'EUR'
+            }).format(v);
+        document.getElementById('evForm').addEventListener('submit', e => {
+            e.preventDefault();
+            try {
+                const x = EvChargerCalculator.calculate({
+                    batteryCapacityKwh: n('capacity'),
+                    startPercentage: n('start'),
+                    endPercentage: n('end'),
+                    chargingPowerKw: n('power'),
+                    efficiencyPercentage: n('efficiency'),
+                    electricityPricePerKwh: n('price'),
+                    sessionsPerMonth: n('sessions'),
+                    comparisonPowerKw: document.getElementById('comparisonPower').value ? n('comparisonPower') : null,
+                    comparisonPricePerKwh: document.getElementById('comparisonPrice').value ? n('comparisonPrice') : null
+                });
+                document.getElementById('result').innerHTML = '<dt>Netenergie</dt><dd>' + x.netEnergyKwh.toFixed(1) + ' kWh</dd><dt>Laadtijd</dt><dd>' + x.chargeTimeHours.toFixed(1) + ' uur</dd><dt>Kosten per sessie</dt><dd>' + money(x.costPerSession) + '</dd><dt>Kosten per maand</dt><dd>' + money(x.monthlyCost) + '</dd><dt>Kosten per jaar</dt><dd>' + money(x.yearlyCost) + '</dd>' + (x.comparisonChargeTimeHours == null ? '' : '<dt>Vergelijking</dt><dd>' + x.comparisonChargeTimeHours.toFixed(1) + ' uur / ' + money(x.comparisonCostPerSession) + '</dd>');
+            } catch (err) {
+                document.getElementById('result').innerHTML = '<dt>Controleer je invoer</dt><dd>' + err.message + '</dd>';
+            }
+        });
+    </script>
+</body>
+
+</html>

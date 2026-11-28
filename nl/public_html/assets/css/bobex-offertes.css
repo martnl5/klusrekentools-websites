@@ -1,0 +1,15 @@
+/* NL-offerteblok; gebruikt de bestaande leadkaart zonder calculatorstijlen te wijzigen. */
+.bobex-offertes { margin-block: 28px; min-width: 0; }
+.bobex-offertes .lead-cta { box-sizing: border-box; width: 100%; max-width: none; }
+.bobex-offertes [hidden] { display: none !important; }
+.bobex-offertes .bobex-disclosure { margin: 0 0 18px; color: var(--muted-dark, #4b5563); font-size: 14px; line-height: 1.6; }
+.bobex-offertes .bobex-links { margin: 14px 0 0; line-height: 1.6; overflow-wrap: anywhere; }
+.bobex-offertes a { color: var(--ink, #17212b); text-decoration: underline; text-underline-offset: 3px; }
+.bobex-offertes :focus-visible { outline: 3px solid #9b6800; outline-offset: 4px; }
+.bobex-panel { margin-top: 18px; min-width: 0; }
+.bobex-frame { display: block; width: 100%; height: 900px; border: 0; border-radius: 8px; background: #fff; }
+.bobex-status { margin: 12px 0 0; color: var(--muted-dark, #4b5563); font-size: 14px; line-height: 1.6; }
+@media (max-width: 767px) {
+  .bobex-frame { height: 1100px; }
+  .bobex-offertes .lead-cta-button { width: 100%; white-space: normal; }
+}

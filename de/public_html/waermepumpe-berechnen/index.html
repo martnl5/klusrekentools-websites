@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>Wärmepumpe berechnen: Verbrauch, Kosten und Förderung | HeimwerkRechner</title>
+  <meta name="description" content="Berechne Leistung, Stromverbrauch und Betriebskosten einer Wärmepumpe gegenüber Gas oder Heizöl, mit einer Einschätzung der KfW-Heizungsförderung 2026.">
+  <link rel="canonical" href="https://heimwerkrechner.de/waermepumpe-berechnen/">
+  <meta property="og:title" content="Wärmepumpen-Rechner | HeimwerkRechner">
+  <meta property="og:description" content="Vergleiche hybrid und vollelektrisch mit deinem Gas- oder Heizölverbrauch, deinen Heizflächen und deinen Preisen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heimwerkrechner.de/waermepumpe-berechnen/">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wärmepumpen-Rechner", "inLanguage": "de-DE", "url": "https://heimwerkrechner.de/waermepumpe-berechnen/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Indikativer Rechner für Leistung, Stromverbrauch und Betriebskosten einer Wärmepumpe gegenüber Erdgas oder Heizöl in Deutschland.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": "Rechnet der Rechner mit meinem Verbrauch oder mit der Wohnfläche?", "acceptedAnswer": {"@type": "Answer", "text": "Ein eingetragener Jahresverbrauch an Erdgas (in kWh, wie auf der Gasrechnung) oder Heizöl (in Litern) hat Vorrang. Lässt du das Feld leer, schätzt der Rechner den Wärmebedarf aus beheizter Wohnfläche und gewähltem Baujahr. Eine eingetragene 0 bedeutet bekannten Nullverbrauch und ergibt keine Flächenschätzung."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen hybrid und vollelektrisch?", "acceptedAnswer": {"@type": "Answer", "text": "In diesem Modell elektrifiziert eine Hybrid-Wärmepumpe nur den eingestellten Anteil der Raumheizung; das Warmwasser bleibt beim Kessel. Bei vollelektrisch übernimmt die Wärmepumpe Raumheizung und Warmwasser."}}, {"@type": "Question", "name": "Warum ändert sich der Verbrauch mit den Heizflächen?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner nutzt je Heizflächenart eine sichtbare Annahme für die Jahresarbeitszahl (JAZ): Fußbodenheizung oder Niedertemperatur 4,0, Niedertemperatur-Heizkörper 3,5 und Hochtemperatur-Heizkörper 3,0."}}, {"@type": "Question", "name": "Ist die angezeigte Leistung eine Empfehlung des Installateurs?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Leistung folgt aus der geschätzten jährlichen Raumwärme und den gewählten Volllaststunden. Für die endgültige Auswahl braucht es eine raumweise Heizlastberechnung."}}, {"@type": "Question", "name": "Wie viel Förderung gibt es für eine Wärmepumpe?", "acceptedAnswer": {"@type": "Answer", "text": "Die KfW-Heizungsförderung (Programm 458) bietet derzeit 30 % Grundförderung. Selbstnutzende Eigentümer können unter bestimmten Voraussetzungen zusätzlich einen Klima- und einen Einkommensbonus erhalten. Je nach Einkommen sind insgesamt bis zu 70 % bzw. 80 % möglich. Bis 31. Januar 2027 gilt für die erste Wohneinheit eine Höchstgrenze von 28.000 € an förderfähigen Kosten. Vom 1. Februar bis 31. Juli 2027 sind es 27.250 € und der Klimageschwindigkeits-Bonus sinkt von 16 auf 12 Prozentpunkte. Vom 1. August 2027 bis 31. Januar 2028 sind es 26.500 € und 8 Prozentpunkte. Die Umstellung der Grundförderung mit Wertschöpfungs-Bonus ist für das erste Quartal 2027 vorgesehen. Der genaue Starttermin ist noch offen."}}]}</script>
+
+  <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261128-rc-3">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/landdaten-de.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/energy-rules.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/heat-pump-calculator.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/heat-pump-expert.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/aroundhome.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"warmtepomp",market:'de',form:"#heatPumpForm",readySelector:"#heatPumpResult",advanced:{fields:["hotWaterShare","boilerEfficiency","hybridShare","hotWaterCop","fullLoadHours","electricityPrice","fuelPrice","subsidyOwner","subsidyIncome","subsidyChild","subsidyClimate","subsidyCost"],toggleLabel:"Berechnung verfeinern",hideLabel:"Erweiterte Einstellungen ausblenden",note:"Technische Annahmen und Tarife. Es wird mit üblichen Standardwerten gerechnet; passe sie hier an deine Situation an."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body class="light-page igx-page">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="platform-header">
+    <div class="wrap">
+      <div class="platform-topbar">
+        <a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a>
+        <nav class="utility-nav" aria-label="Weitere Navigation">
+          <a href="/informationen/">Informationen</a>
+          <a href="/webapp/">Web-App</a>
+          <a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a>
+        </nav>
+      </div>
+      <div class="platform-nav-row">
+        <nav class="product-tabs" aria-label="Hauptbereiche">
+          <a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a>
+          <a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a>
+          <a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="calc-hero igx-hero">
+      <div class="wrap igx-hero-layout">
+        <div>
+          <a href="/nachhaltig-wohnen/" class="back-link">← Zurück zu Nachhaltig Wohnen</a>
+          <span class="eyebrow">Heizung durchrechnen</span>
+          <h1>Wärmepumpen-Rechner</h1>
+          <p>Vergleiche eine Hybrid- und eine vollelektrische Wärmepumpe mit deinem heutigen Gas- oder Ölkessel: Leistung, Stromverbrauch, Betriebskosten und eine Einschätzung der KfW-Heizungsförderung. Jede Annahme bleibt sichtbar und anpassbar.</p>
+
+        </div>
+        <aside class="igx-hero-note" aria-label="Rechenbasis">
+          <strong>Rechenbasis 2026</strong>
+          
+          <span>Fördersätze geprüft am 27. November 2026; Preise einstellbar</span>
+          <span>Richtwert für die Leistung, keine Heizlastberechnung</span>
+        </aside>
+      </div>
+    </header>
+    <section class="calc-section igx-calculator-section" aria-labelledby="calculator-title">
+      <div class="wrap">
+        <div class="igx-caution" id="foerderung-2027" style="margin-bottom:24px;"><strong>Wärmepumpen-Förderung 2027</strong><p>Für die erste Wohneinheit sind bis 31. Januar 2027 höchstens 28.000 € an Kosten förderfähig. Vom 1. Februar bis 31. Juli sind es 27.250 €, ab 1. August 26.500 €. Der Klimageschwindigkeits-Bonus sinkt bei erfüllten Voraussetzungen an denselben Stichtagen von 16 auf 12 und dann auf 8 Prozentpunkte. Für die Schätzung setzt der Rechner das heutige Datum als Antragsdatum an.</p><p>Für das erste Quartal 2027 ist eine Grundförderung von 15 % mit einem möglichen Herkunftsbonus von weiteren 15 Prozentpunkten angekündigt. Der genaue Starttermin und die Nachweise stehen laut KfW noch aus (Stand 27. November 2026). Für den Austausch bestimmter älterer Heizungen sieht die Richtlinie ab diesem Quartal zudem eine eigene Kostenregel vor. Der Rechner verwendet 30 % Grundförderung als Rechenannahme. Prüfe vor dem Antrag, welcher Satz und welche Kosten für dich gelten. <a href="https://www.kfw.de/inlandsfoerderung/Bundesf%C3%B6rderung-f%C3%BCr-effiziente-Geb%C3%A4ude/Anpassungen-2026/" target="_blank" rel="noopener noreferrer">Aktuelle KfW-Förderbedingungen</a>.</p></div>
+        <div class="igx-section-intro">
+          <h2 id="calculator-title">Haus und Heizung eingeben</h2>
+          <p>Nutze deinen Jahresverbrauch an Erdgas (in kWh, wie auf der Jahresabrechnung) oder Heizöl, wenn du ihn hast. Andernfalls schätzt der Rechner aus Wohnfläche und Baujahr einen ersten Wärmebedarf.</p>
+        </div>
+        <div class="calc-grid igx-calc-grid">
+          <form id="heatPumpForm" class="calc-card igx-form" novalidate>
+            <fieldset class="igx-step">
+              <legend><span>1</span>Haus und Wärmebedarf</legend>
+              <div class="field igx-field">
+                <label for="buildingPeriod">Baujahr oder Dämmstandard</label>
+                <select id="buildingPeriod">
+                  <option data-fallback="140">Vor 1978 (140 kWh/m²·a)</option>
+                  <option data-fallback="100" selected>1978–1994 (100 kWh/m²·a)</option>
+                  <option data-fallback="75">1995–2013 (75 kWh/m²·a)</option>
+                  <option data-fallback="50">Ab 2014 (50 kWh/m²·a)</option>
+                </select>
+                <span class="hint">Rechenannahme, nur genutzt, wenn der Jahresverbrauch leer ist. Eine eingetragene 0 bleibt Nullverbrauch.</span>
+              </div>
+              <div class="field igx-field">
+                <label for="floorArea">Beheizte Wohnfläche</label>
+                <div class="input-row"><input id="floorArea" type="text" inputmode="decimal" value="120"><span class="unit">m²</span></div>
+              </div>
+              <div class="field igx-field">
+                <label for="fuelType">Heutige Heizung</label>
+                <select id="fuelType">
+                  <option value="gas" selected>Gaskessel</option>
+                  <option value="oil">Ölkessel (Heizöl EL)</option>
+                </select>
+              </div>
+              <div class="field igx-field">
+                <label id="fuelUseLabel" for="fuelUse">Gasverbrauch pro Jahr (laut Abrechnung)</label>
+                <div class="input-row"><input id="fuelUse" type="text" inputmode="decimal" value="17000"><span id="fuelUseUnit" class="unit">kWh</span></div>
+                <span class="hint">Steht auf deiner Jahresabrechnung (Gas in kWh: m³ × Brennwert × Zustandszahl) oder ergibt sich aus deinen Heizöllieferungen. Leer lassen für eine Schätzung aus Wohnfläche und Baujahr. Eine eingetragene 0 bleibt Nullverbrauch.</span>
+              </div>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="hotWaterShare">Warmwasser</label>
+                  <div class="input-row"><input id="hotWaterShare" type="text" inputmode="decimal" value="25"><span class="unit">%</span></div>
+                </div>
+                <div class="field igx-field">
+                  <label for="boilerEfficiency">Nutzungsgrad heutiger Kessel</label>
+                  <div class="input-row"><input id="boilerEfficiency" type="text" inputmode="decimal" value="90"><span class="unit">%</span></div>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="igx-step">
+              <legend><span>2</span>Systemwahl</legend>
+              <div class="field igx-field">
+                <label for="emissionSystem">Vorhandene Heizflächen</label>
+                <select id="emissionSystem">
+                  <option data-scop="4">Fußbodenheizung/Niedertemperatur (JAZ 4,0)</option>
+                  <option data-scop="3.5" selected>Niedertemperatur-Heizkörper (JAZ 3,5)</option>
+                  <option data-scop="3">Hochtemperatur-Heizkörper (JAZ 3,0)</option>
+                </select>
+                <span class="hint">Die Jahresarbeitszahl ist eine Annahme des Rechners; sie richtet sich nach deinen Heizflächen. Für die BEG-Förderung muss die Anlage auf eine JAZ von mindestens 3,0 ausgelegt sein.</span>
+              </div>
+              <div class="igx-inline-choice" role="radiogroup" aria-label="Gewünschte Variante">
+                <label><input type="radio" name="heatPumpType" value="hybrid" checked><span>Hybrid</span></label>
+                <label><input type="radio" name="heatPumpType" value="allElectric"><span>Vollelektrisch</span></label>
+              </div>
+              <div id="hybridShareField" class="field igx-field">
+                <label for="hybridShare">Anteil Raumheizung durch die Wärmepumpe</label>
+                <div class="input-row"><input id="hybridShare" type="text" inputmode="decimal" value="65"><span class="unit">%</span></div>
+                <span class="hint">Bei Hybrid bleibt das Warmwasser in diesem Modell beim Kessel.</span>
+              </div>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="hotWaterCop">COP für Warmwasser</label>
+                  <input id="hotWaterCop" type="text" inputmode="decimal" value="2,5">
+                </div>
+                <div class="field igx-field">
+                  <label for="fullLoadHours">Volllaststunden</label>
+                  <div class="input-row"><input id="fullLoadHours" type="text" inputmode="decimal" value="1600"><span class="unit">Stunden</span></div>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="igx-step">
+              <legend><span>3</span>Preise</legend>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="electricityPrice">Arbeitspreis Strom</label>
+                  <div class="input-row"><input id="electricityPrice" type="text" inputmode="decimal" value="0,35"><span class="unit">€/kWh</span></div>
+                  <span class="hint">Arbeitspreis je kWh inkl. MwSt. laut Vertrag, ohne Grundpreis. Beispielwert; nutze am besten deinen eigenen (ggf. Wärmepumpentarif).</span>
+                </div>
+                <div class="field igx-field">
+                  <label id="fuelPriceLabel" for="fuelPrice">Arbeitspreis Erdgas</label>
+                  <div class="input-row"><input id="fuelPrice" type="text" inputmode="decimal" value="0,11"><span id="fuelPriceUnit" class="unit">€/kWh</span></div>
+                  <span class="hint">Einstellbare Rechenannahme. Nutze den Preis aus deinem Vertrag oder deiner letzten Lieferung.</span>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="igx-step">
+              <legend><span>4</span>KfW-Heizungsförderung (458)</legend>
+              <p class="igx-step-help">Einschätzung für eine Wärmepumpe in einem Einfamilienhaus bzw. der ersten Wohneinheit nach der BEG-Richtlinie vom 17. August 2026. Keine Förderzusage; der Betrag wird nicht automatisch abgezogen.</p>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="subsidyOwner">Selbstnutzende Eigentümerin oder selbstnutzender Eigentümer?</label>
+                  <select id="subsidyOwner"><option value="unknown" selected>Weiß ich nicht</option><option value="yes">Ja</option><option value="no">Nein (z. B. Vermietung)</option></select>
+                </div>
+                <div class="field igx-field">
+                  <label for="subsidyIncome">Zu versteuerndes Haushaltsjahreseinkommen</label>
+                  <select id="subsidyIncome"><option value="unknown" selected>Weiß ich nicht</option><option value="le30">bis 30.000 €</option><option value="le40">30.001–40.000 €</option><option value="le50">40.001–50.000 €</option><option value="le60">50.001–60.000 €</option><option value="gt60">über 60.000 €</option></select>
+                  <span class="hint">Maßgeblich ist der Durchschnitt aus dem zweiten und dritten Jahr vor Antragstellung laut Steuerbescheid.</span>
+                </div>
+              </div>
+              <label class="igx-check"><input id="subsidyChild" type="checkbox"><span><strong>Mindestens ein Kind unter 18 im Haushalt</strong><small>Das anzusetzende Einkommen sinkt einmalig um 10.000 €.</small></span></label>
+              <label class="igx-check"><input id="subsidyClimate" type="checkbox"><span><strong>Austausch einer funktionstüchtigen alten Heizung</strong><small>Öl-, Kohle-, Gas-Etagen- oder Nachtspeicherheizung, oder Gas- bzw. Biomasseheizung, die mindestens 20 Jahre alt ist (Klimageschwindigkeits-Bonus). Danach darf nicht mehr mit Gas oder fossil geheizt werden.</small></span></label>
+              <div class="field igx-field">
+                <label for="subsidyCost">Förderfähige Kosten (brutto) <small>(optional)</small></label>
+                <div class="input-row"><input id="subsidyCost" type="text" inputmode="decimal"><span class="unit">€</span></div>
+                <span class="hint">Wärmepumpe, Einbau und Umfeldmaßnahmen laut Angebot. <span id="subsidyCostCap">Maßgeblich ist die Höchstgrenze am Tag der Antragstellung.</span></span>
+              </div>
+            </fieldset>
+            <button class="btn btn-primary" type="submit">Richtwert berechnen</button>
+            <p id="heatPumpError" class="igx-error" aria-live="polite"></p>
+          </form>
+          <aside class="calc-result igx-result" aria-labelledby="result-title">
+            <span class="result-eyebrow">Dein Richtwert</span>
+            <h2 id="result-title">Wärmepumpe im Überblick</h2>
+
+
+            <dl id="heatPumpResult" aria-live="polite"></dl>
+            <a class="aroundhome-shortcut" data-offer-placement="result" href="#fachfirmen">Wärmepumpen-Angebote ansehen <span aria-hidden="true">↓</span></a>
+            <div class="igx-caution" style="color: var(--ink)"><strong>Was der Rechner nicht kann</strong><p>Indikative Entscheidungshilfe. Lass für eine endgültige Wahl immer eine raumweise Heizlastberechnung sowie eine Prüfung von Heizflächen, Schall und Elektroanschluss durch einen Fachbetrieb durchführen. Für die Förderung sind unter anderem ein hydraulischer Abgleich und eine Bestätigung zum Antrag (BzA) nötig.</p></div>
+          </aside>
+        </div>
+        <section id="fachfirmen" class="aroundhome-offer" aria-labelledby="aroundhome-title" tabindex="-1">
+  <p class="aroundhome-label">Werbung · Aroundhome</p>
+  <h2 id="aroundhome-title">Fachfirmen für deine Wärmepumpe finden</h2>
+  <p>Wähle im Heizungsfragebogen von Aroundhome als Heizart „Wärmepumpe“. Die Anfrage ist kostenlos und unverbindlich. Aroundhome kann dich telefonisch oder per E-Mail kontaktieren.</p>
+  <div class="aroundhome-actions">
+    <a class="btn btn-primary" href="https://www.awin1.com/awclick.php?gid=481334&amp;mid=68536&amp;awinaffid=3148166&amp;linkid=3550478&amp;clickref=heimwerk-de-waermepumpe&amp;cons=1" rel="sponsored" aria-describedby="aroundhome-hinweis">Wärmepumpe anfragen</a>
+  </div>
+  <p class="aroundhome-note" id="aroundhome-hinweis">Partnerlink: Mit dem Klick auf die Schaltfläche setzt das Affiliate-Netzwerk Awin ein Cookie, damit wir bei einer vermittelten Anfrage eine Provision erhalten. <a href="/datenschutz/#partnerlinks">Datenschutz</a></p>
+  <p class="aroundhome-direct"><a href="https://coop.aroundhome.de/heizung/" rel="noreferrer">Ohne Provisionsmessung direkt zu Aroundhome</a></p>
+</section>
+<section class="calc-content igx-method" aria-labelledby="methode-title">
+          <div class="calc-content-grid">
+            <div>
+              <h2 id="methode-title">Wie berechnet man die nötige Leistung einer Wärmepumpe?</h2>
+              <p>Der Rechner beginnt beim jährlichen Nutzwärmebedarf. Gibst du deinen Gas- oder Heizölverbrauch ein, rechnet das Modell ihn mit dem angenommenen Kesselnutzungsgrad auf Nutzwärme zurück. In Deutschland steht Gas in kWh auf der Rechnung (Zählerstand in m³ × Brennwert × Zustandszahl); Heizöl rechnet der Rechner mit etwa 10 kWh je Liter um. Lässt du den Verbrauch leer, nutzt der Rechner die beheizte Wohnfläche und das gewählte Baujahr. Eine eingetragene 0 bedeutet bekannten Nullverbrauch; dafür wird keine Flächenschätzung verwendet. Das ist ein Ausgangspunkt, keine Messung deines Hauses.</p>
+              <p>Danach teilt das Modell den Wärmebedarf in Raumheizung und Warmwasser auf. Bei Hybrid zählt nur der gewählte Anteil der Raumheizung für die Wärmepumpe; das Warmwasser bleibt beim Kessel. Bei vollelektrisch gehen beide Teile an die Wärmepumpe. Die nötige Heizleistung ergibt sich aus der jährlichen Raumwärme geteilt durch die eingegebenen Volllaststunden. Die angezeigte Bandbreite von minus und plus 20 Prozent macht die Unsicherheit einer solchen ersten Auswahl sichtbar.</p>
+            </div>
+            <div>
+              <h2>Warum zählen die Heizflächen mit?</h2>
+              <p>Eine Wärmepumpe liefert dieselbe Wärme nicht immer mit demselben Stromverbrauch. Der Rechner nutzt deshalb eine sichtbare Annahme für die Jahresarbeitszahl: 4,0 für Fußbodenheizung oder Niedertemperatur, 3,5 für Niedertemperatur-Heizkörper und 3,0 für Hochtemperatur-Heizkörper. Das sind Modellannahmen, um Szenarien zu vergleichen, keine Produktwerte eines bestimmten Geräts.</p>
+              <p>Das tatsächliche Ergebnis hängt unter anderem von Vorlauftemperatur, Dämmstandard, Regelung, Aufstellung und Nutzung ab. Ein Fachbetrieb kann mit einer Heizlastberechnung, der Prüfung von Heizkörpern oder Fußbodenheizung und einer Beurteilung von Schall und Elektroanschluss bestimmen, was technisch passt. Für die BEG-Förderung muss die Anlage auf eine Jahresarbeitszahl von mindestens 3,0 ausgelegt sein (Nachweis nach VDI 4650).</p>
+            </div>
+          </div>
+        </section>
+        <section class="calc-content igx-method" aria-labelledby="kosten-title">
+          <div class="calc-content-grid">
+            <div>
+              <h2 id="kosten-title">Wie viel spart man mit einer Wärmepumpe?</h2>
+              <p>Der Rechner vergleicht nur verbrauchsabhängige Energiekosten: den Gas- oder Heizölpreis mal deinem heutigen Verbrauch gegenüber dem Restverbrauch plus dem berechneten Stromverbrauch. Trag deshalb deine eigenen Preise ein, wenn du ein brauchbares Szenario willst. Der Unterschied pro Jahr ist kein Angebot und enthält keine Grundpreise, Wartung, Reparaturen, Finanzierung oder Investition.</p><p>Wärmepumpen mit mehr als 4,2 kW, die seit 2024 installiert werden, sind steuerbare Verbrauchseinrichtungen nach § 14a EnWG. Dafür gibt es ein reduziertes Netzentgelt, dessen Höhe vom Netzbetreiber abhängt; manche Versorger bieten zudem einen eigenen Wärmepumpentarif. Beides rechnet der Rechner nur über den Strompreis ein, den du selbst einträgst.</p>
+              <p id="stromsteuer-2027"><strong>Stromsteuer 2027:</strong> Der Bundestag hat einer Senkung zugestimmt. Laut Beschluss soll die Steuerentlastung für Haushalte rund 2,3 Cent pro kWh inklusive Mehrwertsteuer betragen. Stand 27. November 2026 steht die amtliche Verkündung noch aus. Trage den Arbeitspreis aus deinem Vertrag oder Tarifangebot ein. Der Rechner zieht die Entlastung nicht zusätzlich ab. <a href="https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-dritte-lesung-1232350" target="_blank" rel="noopener noreferrer">Beschluss des Bundestags</a>.</p>
+              <p>Eine Hybrid-Wärmepumpe ist meist ein kleinerer Eingriff in die Anlage, lässt in diesem Modell aber einen Teil des Wärmebedarfs und das gesamte Warmwasser beim Kessel. Die Einsparung an Gas oder Öl fällt dadurch geringer aus als bei vollelektrisch. Vollelektrisch kann mehr Brennstoff ersetzen, braucht aber passende Heizflächen, eine Warmwasserlösung und eine Prüfung der Hausinstallation. Vergleiche also nicht nur das Euro-Ergebnis, sondern auch die Annahmen dahinter.</p>
+            </div>
+            <div>
+              <div class="igx-caution"><strong>BEG-Heizungsförderung seit 21. Juli 2026</strong><p>Zur derzeitigen Grundförderung können für selbstnutzende Eigentümer ein Klima- und ein Einkommensbonus hinzukommen. Der Einkommensbonus beträgt 40 % bei bis zu 30.000 €, 30 % bei über 30.000 € bis 40.000 € und 10 % bei über 40.000 € bis 50.000 € zu versteuerndem Haushaltseinkommen. Insgesamt sind bis zu 70 % möglich, bei bis zu 30.000 € maßgeblichem Einkommen bis zu 80 %. Stelle den KfW-Antrag vor Vorhabenbeginn und nutze einen Vertrag mit Förderbedingung. Ein Rechtsanspruch besteht nicht.</p></div>
+              <p>Die Berechnung eignet sich zur Orientierung, bevor du Angebote einholst. Nimm Eingaben und Ergebnis mit ins Gespräch, lass aber Leistung, Produktwahl und Voraussetzungen vom ausführenden Betrieb begründen.</p>
+            </div>
+          </div>
+        </section>
+        <section class="calc-content igx-method" aria-labelledby="praktijk-title">
+          <h2 id="praktijk-title">Praxisbeispiele für deine Wärmepumpen-Entscheidung</h2>
+          <p>Nutze diese Beispiele, um deine Eingaben zu prüfen, nicht um ein Gerät auszuwählen. Eine kleine Änderung bei Verbrauch, Warmwasseranteil, Jahresarbeitszahl oder Preis kann den jährlichen Kostenvergleich spürbar verändern. Leg deshalb Jahresabrechnung, aktuelle Vorlauftemperatur und Angebot nebeneinander, wenn du Szenarien vergleichst.</p>
+          <p>Der Rechner arbeitet immer mit einer erkennbaren Situation. So siehst du zum Beispiel den Unterschied zwischen einem Hybrid-Zwischenschritt und vollelektrisch, ohne Investitionen oder Produktwerte, die noch nicht feststehen, als Scheingenauigkeit einzurechnen.</p>
+          <div class="calc-content-grid">
+            <div>
+              <article><h3>Gas oder Heizöl eingetragen</h3><p>Bei einem Haus mit brauchbarer Jahresabrechnung oder Lieferscheinen ist dein Verbrauch oft ein guter Ausgangspunkt. Prüfe aber, ob die Zahl vor allem Heizung und Warmwasser enthält; Kochen mit Gas oder ein ungewöhnlicher Winter machen den Vergleich ungenauer. Bei Heizöl addierst du am besten die Lieferungen mehrerer Jahre und teilst durch die Anzahl der Jahre.</p></article>
+              <article><h3>Kein Verbrauch verfügbar</h3><p>Kaufst du ein Haus oder fehlen Daten für ein ganzes Jahr, wähle das Baujahr, das dem Dämmstandard am nächsten kommt. Das Ergebnis ist dann bewusst gröber, zeigt aber, welche Annahme hinter dem Wärmebedarf steckt.</p></article>
+              <article><h3>Fußbodenheizung oder Niedertemperatur</h3><p>Bei niedrigerer Vorlauftemperatur nutzt das Modell eine höhere Jahresarbeitszahl als bei Hochtemperatur-Heizkörpern. Sieh das nicht als Versprechen: Kläre mit dem Fachbetrieb, ob deine vorhandenen Heizflächen die nötige Temperatur auch wirklich schaffen.</p></article>
+            </div>
+            <div>
+              <article><h3>Hybrid als Zwischenschritt</h3><p>Ein Hybrid-Szenario lässt in diesem Rechner das Warmwasser beim Kessel und ersetzt nur den eingetragenen Anteil der Raumheizung. Verändere diesen Anteil, um zu sehen, wie stark die gewählte Deckung Brennstoff und Strom beeinflusst. Gefördert wird bei Hybridgeräten nur der Wärmepumpenanteil, und den Klima-Bonus gibt es nicht, solange weiter mit Gas geheizt wird.</p></article>
+              <article><h3>Vollelektrisch</h3><p>Bei vollelektrisch geht auch der Warmwasserbedarf an die Wärmepumpe, mit eigener COP-Annahme. Der Stromverbrauch hängt damit nicht nur von Heizkörpern oder Fußbodenheizung ab, sondern auch von deinem Warmwasserverbrauch.</p></article>
+            </div>
+          </div>
+        </section>
+        <section class="igx-sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Quellen und Aktualität</h2>
+          <p>Geprüft am 7. November 2026. Prüfe vor Kauf und Ausführung immer Angebot, Produktunterlagen und die aktuellen Förderbedingungen. Diese Beispielwerte nutzt der Rechner:</p>
+          <ul data-ld-overzicht="ENERGIE.afnameprijsPerKwh,ENERGIE.gasprijsPerKwh,ENERGIE.stookolieprijsPerLiter,ENERGIE.stookolieKwhPerLiter"></ul>
+          <ul>
+            <li><a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-%28458%29/" target="_blank" rel="noopener">KfW — Heizungsförderung für Privatpersonen, Wohngebäude (458)</a></li>
+            <li><a href="https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf" target="_blank" rel="noopener">BMWE — Förderrichtlinie BEG Einzelmaßnahmen vom 17. August 2026 (Nr. 8.3–8.4, TMA Nr. 3.4)</a></li>
+            <li><a href="https://www.kfw.de/inlandsfoerderung/Bundesf%C3%B6rderung-f%C3%BCr-effiziente-Geb%C3%A4ude/Anpassungen-2026/" target="_blank" rel="noopener">KfW — Anpassungen der BEG 2026</a></li>
+            <li><a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html" target="_blank" rel="noopener">Bundesnetzagentur — § 14a EnWG: steuerbare Verbrauchseinrichtungen</a></li>
+          </ul>
+        </section>
+        <section class="igx-faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">Häufige Fragen</h2>
+          <div class="faq"><details><summary><h3>Rechnet der Rechner mit meinem Verbrauch oder mit der Wohnfläche?</h3></summary><p>Ein eingetragener Jahresverbrauch an Erdgas (in kWh, wie auf der Gasrechnung) oder Heizöl (in Litern) hat Vorrang. Lässt du das Feld leer, schätzt der Rechner den Wärmebedarf aus beheizter Wohnfläche und gewähltem Baujahr. Eine eingetragene 0 bedeutet bekannten Nullverbrauch und ergibt keine Flächenschätzung.</p></details><details><summary><h3>Was ist der Unterschied zwischen hybrid und vollelektrisch?</h3></summary><p>In diesem Modell elektrifiziert eine Hybrid-Wärmepumpe nur den eingestellten Anteil der Raumheizung; das Warmwasser bleibt beim Kessel. Bei vollelektrisch übernimmt die Wärmepumpe Raumheizung und Warmwasser.</p></details><details><summary><h3>Warum ändert sich der Verbrauch mit den Heizflächen?</h3></summary><p>Der Rechner nutzt je Heizflächenart eine sichtbare Annahme für die Jahresarbeitszahl (JAZ): Fußbodenheizung oder Niedertemperatur 4,0, Niedertemperatur-Heizkörper 3,5 und Hochtemperatur-Heizkörper 3,0.</p></details><details><summary><h3>Ist die angezeigte Leistung eine Empfehlung des Installateurs?</h3></summary><p>Nein. Die Leistung folgt aus der geschätzten jährlichen Raumwärme und den gewählten Volllaststunden. Für die endgültige Auswahl braucht es eine raumweise Heizlastberechnung.</p></details><details><summary><h3>Wie viel Förderung gibt es für eine Wärmepumpe?</h3></summary><p>Die KfW-Heizungsförderung (Programm 458) bietet derzeit 30 % Grundförderung. Selbstnutzende Eigentümer können unter bestimmten Voraussetzungen zusätzlich einen Klima- und einen Einkommensbonus erhalten. Je nach Einkommen sind insgesamt bis zu 70 % bzw. 80 % möglich. Bis 31. Januar 2027 gilt für die erste Wohneinheit eine Höchstgrenze von 28.000 € an förderfähigen Kosten. Vom 1. Februar bis 31. Juli 2027 sind es 27.250 € und der Klimageschwindigkeits-Bonus sinkt von 16 auf 12 Prozentpunkte. Vom 1. August 2027 bis 31. Januar 2028 sind es 26.500 € und 8 Prozentpunkte. Die Umstellung der Grundförderung mit Wertschöpfungs-Bonus ist für das erste Quartal 2027 vorgesehen. Der genaue Starttermin ist noch offen.</p></details></div>
+        </section>
+        <section class="calc-content igx-method" aria-label="Verwandte Energie-Rechner">
+          <p>Vervollständige deinen Energieplan mit <a href="/daemmung-berechnen/">Dämmung oder Fenster berechnen</a> und <a href="/photovoltaik-berechnen/">Photovoltaik berechnen</a>.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Airco berekenen: koelvermogen en kosten | Klusrekentools</title>
+    <meta name="description" content="Schat koelvermogen, BTU/h, stroomverbruik en jaarkosten van een airco.">
+    <link rel="canonical" href="https://klusrekentools.nl/airco-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/airco-berekenen/">
+    <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/airco-berekenen/">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <meta property="og:title" content="Airco Calculator | Klusrekentools">
+    <meta property="og:description" content="Schat koelvermogen en kosten met zichtbare scenariofactoren.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+    <style>
+        #airco .field-error { display: block; margin-top: 6px; color: #b42318; font-size: 14px; font-weight: 700; }
+        #airco [aria-invalid="true"] { border-color: #b42318; }
+        #airco .form-status { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #b42318; border-radius: 10px; background: #fff4f2; color: #7a1a10; font-size: 14px; font-weight: 700; }
+    </style>
+<link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
+<link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/slimster-offertes.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
+<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"airco",market:'nl',form:"#airco",readySelector:"#result",advanced:{fields:["extra","seer","hours","price"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+
+<body><a class="skip-link" href="#main">Ga naar de inhoud</a>
+    <header class="platform-header">
+        <div class="wrap">
+            <div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
+                <nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav>
+            </div>
+            <div class="platform-nav-row">
+                <nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" aria-current="page" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav>
+            </div>
+        </div>
+    </header>
+    <main id="main">
+        <header class="calc-hero igx-hero">
+            <div class="wrap igx-hero-layout">
+                <div><a href="/duurzaam-wonen/" class="back-link">&larr; Terug naar Duurzaam Rekenen</a><span class="eyebrow">Duurzaam Rekenen</span>
+                    <h1>Airco berekenen: welk vermogen heb je nodig?</h1>
+                    <p>Schat koelvermogen, BTU/h, stroomverbruik en een passende klasse met je eigen ruimte en gebruik.</p>
+
+                </div>
+                <aside class="igx-hero-note" aria-label="Rekenbasis"><strong>Rekenbasis 2026</strong><span>Bronnen gecontroleerd 8 september 2026</span><span>Indicatieve koellast, geen installatie-ontwerp</span></aside>
+            </div>
+        </header>
+        <section class="calc-section">
+            <div class="wrap">
+                <div class="calc-grid igx-calc-grid">
+                    <form class="calc-card igx-form" id="airco" data-analytics-action="calculate" novalidate>
+                        <h2>Jouw rekenbasis</h2>
+                        <div class="field"><label for="l">Lengte ruimte</label><input id="l" value="5" type="number" step="0.01" aria-describedby="l-error"><span class="unit">m</span><span class="field-error" id="l-error" hidden></span></div>
+                        <div class="field"><label for="b">Breedte ruimte</label><input id="b" value="4" type="number" step="0.01" aria-describedby="b-error"><span class="unit">m</span><span class="field-error" id="b-error" hidden></span></div>
+                        <div class="field"><label for="h">Hoogte ruimte</label><input id="h" value="2.5" type="number" step="0.01" aria-describedby="h-error"><span class="unit">m</span><span class="field-error" id="h-error" hidden></span></div>
+                        <div class="field"><label for="roomType">Type ruimte</label><select id="roomType"><option value="1">Woon-/slaapkamer</option><option value="1.1">Keuken</option><option value="1.15">Zolder/serre</option></select></div>
+                        <div class="field"><label for="load">Isolatieniveau</label><select id="load">
+                                <option value="30">Goed ge&iuml;soleerd</option>
+                                <option value="40" selected>Gemiddeld</option>
+                                <option value="50">Matig ge&iuml;soleerd</option>
+                            </select></div>
+                        <div class="field"><label for="sun">Zoninstraling</label><select id="sun">
+                                <option value="1">Weinig zon</option>
+                                <option value="1.1" selected>Normaal</option>
+                                <option value="1.2">Veel zon</option>
+                            </select></div>
+                        <div class="field"><label for="people">Aantal personen</label><input id="people" value="2" type="number" aria-describedby="people-error"><span class="field-error" id="people-error" hidden></span></div>
+                        <div class="field"><label for="extra">Extra warmtebronnen</label><input id="extra" value="0" type="number" aria-describedby="extra-error"><span class="unit">W</span><span class="field-error" id="extra-error" hidden></span></div>
+                        <div class="field"><label for="seer">SEER</label><input id="seer" value="5.4" type="number" step="0.01" aria-describedby="seer-error"><span class="field-error" id="seer-error" hidden></span></div>
+                        <div class="field"><label for="hours">Gebruiksuren per jaar</label><input id="hours" value="500" type="number" aria-describedby="hours-error"><span class="field-error" id="hours-error" hidden></span></div>
+                        <div class="field"><label for="price">Stroomprijs</label><input id="price" value="0.28" type="number" step="0.0001" aria-describedby="price-error"><span class="unit">&euro;/kWh</span><span class="field-error" id="price-error" hidden></span></div><p class="form-status" id="airco-status" role="alert" hidden></p><button class="calc-btn">Bereken indicatie</button>
+                    </form>
+                    <aside class="calc-result igx-result"><span class="result-eyebrow">Jouw indicatie</span>
+                        <h2>Koelen in beeld</h2>
+                        <dl id="result">
+                            <dt>Vul je rekenbasis in</dt>
+                            <dd>De uitkomst verschijnt hier.</dd>
+                        </dl>
+                    </aside>
+                </div>
+                <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor airco aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+<div class="lead-slot" data-slimster-offerte="airco" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-airco-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-airco-heading">Wil je een airco laten installeren of onderhouden?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor installatie, onderhoud of reparatie van een airco. Je vult eerst je wensen en contactgegevens in.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-airco-panel">Offerte voor airco aanvragen</button><div class="lead-cta-panel" id="offerte-airco-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="calc-content igx-method">
+                    <h2>Hoe bereken je het benodigde koelvermogen van een airco?</h2>
+                    <p>De calculator vermenigvuldigt lengte, breedte en hoogte tot het ruimtevolume. Dat volume krijgt een zichtbare scenariofactor van 30, 40 of 50 W per m³ voor het gekozen isolatieniveau. Type ruimte en zoninstraling passen de basiskoellast vervolgens aan; personen vanaf de tweede tellen ieder voor 100 W mee. Extra warmtebronnen, zoals computers of keukenapparatuur, komen er als afzonderlijke invoer bovenop.</p>
+                    <p>Dit is een scenario-inschatting, geen warmteverliesberekening. Zon, gebruik en warmtelast verschillen per dag. De tool toont daarom een band rond het benodigde koelvermogen en geen installatietekening. Laat capaciteit, leidingwerk, plaatsing en geluidsniveau definitief door een installateur bepalen.</p>
+                    <p>Het volume-model houdt de invoer begrijpelijk, maar vervangt geen opname van ramen, gevels of ventilatie. Twee kamers met dezelfde afmetingen kunnen anders reageren wanneer één ruimte lang middagzon krijgt of wanneer er veel warmte via het dak binnenkomt.</p>
+                    <p>Type ruimte maakt dat verschil zichtbaar zonder een verborgen toeslag: een woon- of slaapkamer houdt factor 1,00, een keuken 1,10 en een zolder of serre 1,15. Die factoren werken samen met zoninstraling en isolatieniveau; ze zijn geen keurmerk en geen voorspelling van de temperatuur op één specifieke dag.</p>
+                    <p>Begin met de afmetingen van de ruimte die je werkelijk wilt koelen. Een open verbinding met een gang of woonkamer kan de praktische koelvraag verhogen, terwijl een deur die meestal dicht blijft de berekening juist beter bij één kamer laat passen. De invoer is dus het startpunt voor vergelijken, niet een vervanging van een inspectie ter plaatse.</p>
+                </section>
+                <section class="calc-content igx-method">
+                    <h2>Hoeveel kost het gebruik van een airco?</h2>
+                    <p>SEER deelt de berekende koelvraag door de seizoenseffici&euml;ntie. Dat levert een indicatie van het stroomverbruik per uur; gebruiksuren en jouw stroomprijs vertalen dat naar jaarkosten. Een hogere SEER in de invoer verlaagt de modeluitkomst, maar het energielabel of EPREL van het daadwerkelijke apparaat blijft leidend.</p>
+                    <p>Incidenteel koelen en dagelijks koelen hebben dezelfde basisformule, maar een ander aantal uren. Vul daarom geen optimistisch jaargemiddelde in als je vooral tijdens warme weken draait.</p>
+                    <p>De uitkomst gaat over het geschatte koelvermogen dat de ruimte vraagt, niet over het opgenomen vermogen van een specifiek toestel. Bij een airco met een passende SEER is het geschatte verbruik daardoor lager dan de koelvraag; een lagere efficiëntie of een langere gebruiksduur vergroot de jaarkosten direct.</p>
+                    <p>Gebruik je eigen tarief en kijk ook naar wanneer je koelt. Wie alleen ’s avonds een slaapkamer gebruikt, heeft een ander urenpatroon dan een thuiswerkplek die op warme middagen draait. Vergelijk pas daarna toestellen met dezelfde capaciteit en controleer hun actuele energielabel.</p>
+                    <p>De kostenuitkomst helpt vooral om scenario’s naast elkaar te zetten. Verander één invoer tegelijk, bijvoorbeeld alleen de gebruiksuren of de stroomprijs, zodat je ziet welke aanname het verschil maakt. De berekening rekent niet met vaste contracttarieven, teruglevering of toekomstige prijsontwikkelingen.</p>
+                </section>
+                <section class="calc-content igx-method">
+                    <h2>Praktijkvoorbeelden voor airco</h2>
+                    <article>
+                        <h3>Goed of matig ge&iuml;soleerd</h3>
+                        <p>Bij hetzelfde volume gebruikt de tool 30 of 50 W per m³. Dat verschil is een zichtbare scenariofactor, geen oordeel over de hele woning. Een goed geïsoleerde slaapkamer kan dus lager uitkomen, terwijl een matig geïsoleerde ruimte met dezelfde afmetingen meer koelvermogen vraagt.</p>
+                    </article>
+                    <article>
+                        <h3>Zolder met veel zon</h3>
+                        <p>De zonnestand telt mee via de factor 1,20. Een dakraam, schaduw en werkelijk gebruik kunnen de praktijk alsnog anders maken. Kies bij een zolder of serre ook het juiste type ruimte, zodat de afzonderlijke factor 1,15 niet ongemerkt op 1,00 blijft staan.</p>
+                    </article>
+                    <article>
+                        <h3>Keuken met apparatuur</h3>
+                        <p>Vul warmte van koken of apparaten apart in wanneer die tijdens het koelen speelt. Zo wordt die belasting niet verstopt in een hogere isolatiefactor. De keukenfactor van 1,10 beschrijft het ruimtetype; een oven of apparatuur die tegelijk aanstaat is juist een extra, tijdelijke warmtelast.</p>
+                    </article>
+                    <article>
+                        <h3>Veel aanwezigen</h3>
+                        <p>Vanaf de tweede persoon rekent het model 100 W per persoon. Een rustige slaapkamer en een volle woonkamer krijgen daardoor niet dezelfde indicatie. Vul het aantal mensen in dat er tijdens het koelen normaal aanwezig is, niet het hoogste aantal dat slechts af en toe langskomt.</p>
+                    </article>
+                    <article>
+                        <h3>SEER naast gebruiksuren</h3>
+                        <p>Een efficiënt apparaat helpt pas in de jaarkosten wanneer je ook de uren realistisch invult. Het label van het gekozen toestel is de beste invoer voor dit veld. Een hoge SEER is geen reden om het vermogen te ruim te kiezen: de capaciteit blijft een eerste indicatie die een installateur controleert.</p>
+                    </article>
+                </section>
+                <section class="igx-sources">
+                    <h2>Bronnen en actualiteit</h2>
+                    <ul>
+                        <li><a href="https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/airco-en-ventilatoren/" target="_blank" rel="noopener">Milieu Centraal &mdash; airco en ventilatoren</a></li>
+                        <li><a href="https://eprel.ec.europa.eu/" target="_blank" rel="noopener">EPREL &mdash; productinformatie en energielabel</a></li>
+                    </ul>
+                </section>
+                <section class="igx-faq-section">
+                    <h2>Veelgestelde vragen</h2>
+                    <div class="faq">
+                        <details>
+                            <summary>
+                                <h3>Wat betekent SEER?</h3>
+                            </summary>
+                            <p>SEER is de seizoenseffici&euml;ntie die de tool gebruikt voor de stroominschatting. Gebruik het label van het apparaat dat je overweegt.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Waarom telt isolatie mee?</h3>
+                            </summary>
+                            <p>Het isolatieniveau bepaalt de zichtbare W per m³-scenariofactor en daarmee de basiskoellast.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Is dit een installatieadvies?</h3>
+                            </summary>
+                            <p>Nee. Laat plaatsing, leidingwerk, vermogen en geluid door een installateur bepalen.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Is dit een warmteverliesberekening?</h3>
+                            </summary>
+                            <p>Nee, de tool werkt met zichtbare scenariofactoren voor een eerste indicatie.</p>
+                        </details>
+                        <details>
+                            <summary>
+                                <h3>Wat kost een airco per jaar?</h3>
+                            </summary>
+                            <p>De calculator gebruikt koelvraag, SEER, gebruiksuren en jouw stroomprijs voor een indicatie.</p>
+                        </details>
+                    </div>
+                </section>
+                <section class="calc-content igx-method">
+                    <p>Betere isolatie kan de koellast beperken. Bekijk ook <a href="/isolatie-berekenen/">isolatie of glas berekenen</a> voor je woning.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="/assets/js/airco-calculator.js?v=20261128-rc-3"></script>
+    <script>
+        const v = id => Number(document.getElementById(id).value);
+        (() => {
+        const form = document.getElementById('airco');
+        const result = document.getElementById('result');
+        const statusBox = document.getElementById('airco-status');
+        // Geldigheid per veld. De rekenmotor (AircoCalculator) blijft ongewijzigd.
+        const TWO_DECIMALS = noun => 'Gebruik voor ' + noun + ' maximaal twee decimalen.';
+        const WHOLE = noun => 'Vul voor ' + noun + ' een heel getal in.';
+        const FIELDS = [
+            { id: 'l', noun: 'de lengte', positive: true, step: TWO_DECIMALS },
+            { id: 'b', noun: 'de breedte', positive: true, step: TWO_DECIMALS },
+            { id: 'h', noun: 'de hoogte', positive: true, step: TWO_DECIMALS },
+            { id: 'people', noun: 'het aantal personen', positive: false, step: WHOLE },
+            { id: 'extra', noun: 'de extra warmtebronnen', positive: false, step: WHOLE },
+            { id: 'seer', noun: 'de SEER-waarde', positive: true, step: TWO_DECIMALS },
+            { id: 'hours', noun: 'het aantal gebruiksuren', positive: false, step: WHOLE },
+            { id: 'price', noun: 'de stroomprijs', positive: false, step: noun => 'Gebruik voor ' + noun + ' maximaal vier decimalen, bijvoorbeeld 0,2834.' }
+        ];
+        const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
+        function fieldError(field) {
+            const input = document.getElementById(field.id);
+            if (input.validity.badInput) return 'Vul voor ' + field.noun + ' een getal in.';
+            if (input.value.trim() === '') return 'Vul ' + field.noun + ' in.';
+            const value = Number(input.value);
+            if (!Number.isFinite(value)) return 'Vul voor ' + field.noun + ' een getal in.';
+            if (field.positive && value <= 0) return cap(field.noun) + ' moet groter zijn dan 0.';
+            if (!field.positive && value < 0) return cap(field.noun) + ' kan niet negatief zijn.';
+            if (input.validity.stepMismatch) return field.step(field.noun);
+            return '';
+        }
+        function showError(field, message) {
+            const input = document.getElementById(field.id);
+            const error = document.getElementById(field.id + '-error');
+            error.textContent = message;
+            error.hidden = !message;
+            if (message) input.setAttribute('aria-invalid', 'true');
+            else input.removeAttribute('aria-invalid');
+        }
+        function showInvalid(message) {
+            // Geen oude uitkomst laten staan als actuele indicatie.
+            result.innerHTML = '<dt>Geen actuele uitkomst</dt><dd>Pas de gemarkeerde velden aan en klik opnieuw op Bereken indicatie.</dd>';
+            statusBox.hidden = false;
+            statusBox.textContent = message;
+        }
+        // Alleen presentatie: dezelfde afronding als voorheen, met Nederlandse notatie.
+        const nlDecimal = text => text.replace('.', ',');
+        const nlWhole = number => Number(number).toLocaleString('nl-NL');
+        FIELDS.forEach(field => document.getElementById(field.id).addEventListener('input', () => showError(field, '')));
+        form.onsubmit = e => {
+            e.preventDefault();
+            const errors = FIELDS.map(field => ({ field, message: fieldError(field) }));
+            errors.forEach(item => showError(item.field, item.message));
+            const invalid = errors.filter(item => item.message);
+            if (invalid.length) {
+                showInvalid(invalid.length === 1
+                    ? 'Er is nog geen uitkomst. ' + invalid[0].message
+                    : 'Er is nog geen uitkomst. Controleer ' + invalid.length + ' velden: ' + invalid.map(item => item.message).join(' '));
+                document.getElementById(invalid[0].field.id).focus();
+                return;
+            }
+            let r;
+            try {
+                r = AircoCalculator.calculate({
+                    lengthMeters: v('l'),
+                    widthMeters: v('b'),
+                    heightMeters: v('h'),
+                    baseLoadWattsPerCubicMeter: v('load'),
+                    roomTypeFactor: v('roomType'),
+                    solarGainFactor: v('sun'),
+                    occupants: v('people'),
+                    extraHeatWatts: v('extra'),
+                    seasonalEfficiency: v('seer'),
+                    usageHoursPerYear: v('hours'),
+                    electricityPricePerKwh: v('price')
+                });
+            } catch (error) {
+                showInvalid('Er is nog geen uitkomst. Controleer je invoer en bereken opnieuw.');
+                return;
+            }
+            statusBox.hidden = true;
+            statusBox.textContent = '';
+            result.innerHTML = '<dt>Koelvermogen</dt><dd>' + nlDecimal(r.requiredCoolingKw.toFixed(1)) + ' kW</dd><dt>BTU/h</dt><dd>' + nlWhole(Math.round(r.btuPerHour)) + '</dd><dt>Jaarverbruik</dt><dd>' + nlWhole(Math.round(r.electricityUseKwh)) + ' kWh</dd><dt>Jaarkosten</dt><dd>&euro; ' + nlWhole(r.yearlyElectricityCost.toFixed(0)) + '</dd>';
+        };
+        })();
+    </script>
+</body>
+
+</html>

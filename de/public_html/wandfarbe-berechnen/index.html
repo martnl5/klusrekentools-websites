@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wandfarbe berechnen: Wie viele Liter brauchst du? | HeimwerkRechner</title>
+    <meta name="description" content="Berechne, wie viele Liter Wandfarbe du für Wände oder Decken brauchst – mit Anstrichen, Untergrund und Reserve.">
+    <link rel="canonical" href="https://heimwerkrechner.de/wandfarbe-berechnen/">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Farbrechner",
+      "inLanguage": "de-DE",
+      "operatingSystem": "Web",
+      "applicationCategory": "UtilityApplication",
+      "description": "Rechner für den Farbverbrauch nach Fläche, Untergrund und Anzahl der Anstriche.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+    <meta name="theme-color" content="#081321">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3"><script src="/assets/js/consent.js?v=20261128-rc-3" defer></script><script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script><script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script><script src="/assets/js/result-placeholder.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-de.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/app-material-list.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"verf",market:'de',form:".calc-card",resultPanel:"#resultPanel",summary:[{"label":"Benötigte Farbe","output":"totalLiters"},{"label":"Anzahl Anstriche","output":"resLagen"}],materials:{title:"Benötigte Materialien",intro:"Richtwerte auf Basis deiner Berechnung. Prüfe die Mengen vor der Bestellung.",buyLabel:"Kaufoption ansehen",commercialNote:"Kauflinks sind kommerziell (Affiliate).",derive:function(doc){var txt=function(id){var el=doc.getElementById(id);return el?el.textContent.trim():'';};var num=function(id){var el=doc.getElementById(id);if(!el)return 0;var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)?v:0;};var numFrom=function(s){var m=String(s).match(/[\d.,]+/);return m?parseFloat(m[0].replace(/\./g,'').replace(',','.')):0;};var liters=txt('totalLiters');var area=num('oppervlakte');var items=[];if(/\d/.test(liters))items.push({category:'verf',label:"Farbe",quantity:liters});if(area>0){var m2=Math.ceil(area);items.push({category:'primer',label:"Grundierung (bei Bedarf)",quantity:"für ±"+m2+" m²"});items.push({category:'afdekmateriaal',label:"Abdeckmaterial",quantity:"für ±"+m2+" m²"});}items.push({category:'rollers',label:"Rollen",quantity:"±1–2"});items.push({category:'kwasten',label:"Pinsel",quantity:"±1–2"});items.push({category:'tape',label:"Malerkrepp",quantity:"±1 Rolle"});return items;}}};</script>
+  <script src="/assets/js/calc-inline.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a><nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hauptbereiche"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav></div></div></header>
+
+<main id="main">
+<header class="calc-hero">
+    <div class="wrap">
+        <a href="/" class="back-link">&larr; Zurück zur Startseite</a>
+        <span class="eyebrow">Materialrechner</span>
+        <h1>Farbrechner</h1>
+        <p>Berechne genau, wie viele Liter Farbe du brauchst. Vermeide Engpässe und unnötige Reste.</p>
+    </div>
+</header>
+
+<section class="calc-section">
+    <div class="wrap">
+        <div class="calc-grid">
+            <div class="calc-card">
+                <h2>Dein Raum</h2>
+                <div class="field">
+                    <label for="room">Raumart</label>
+                    <select id="room">
+                        <option value="woonkamer">Wohnzimmer / Schlafzimmer</option>
+                        <option value="badkamer">Bad / WC (feuchtraumgeeignet)</option>
+                        <option value="keuken">Küche (fettbeständig)</option>
+                        <option value="kozijnen">Fenster / Türen (Lack)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="colorIntensity">Farbintensität</label>
+                    <select id="colorIntensity">
+                        <option value="light">Helle Farbe (2 Anstriche)</option>
+                        <option value="dark">Dunkle Farbe / Kontrast (3 Anstriche)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="oppervlakte">Gesamtfläche</label>
+                    <div class="input-row">
+                        <input type="number" id="oppervlakte" step="0.1" placeholder="0,0">
+                        <span class="unit">m&sup2;</span>
+                    </div>
+                </div>
+                <div class="field" id="ondergrond-group">
+                    <label for="ondergrond">Untergrund</label>
+                    <select id="ondergrond">
+                        <option value="glad">Glatt (Putz/Gips)</option>
+                        <option value="zuigend">Stark saugend (Ziegel/rau)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="complexiteit">Aufwand der Malerarbeiten</label>
+                    <select id="complexiteit">
+                        <option value="eenvoudig">Einfach (glatte Wände, wenige Details)</option>
+                        <option value="complex">Aufwendig (viele Ecken, Sockelleisten, Heizkörper)</option>
+                    </select>
+                </div>
+                <button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Verbrauch berechnen</button>
+                <button class="calc-btn secondary" onclick="downloadExcel()">Excel herunterladen</button>
+            </div>
+
+            <aside class="calc-placeholder" data-result-placeholder="resultPanel"><span class="result-eyebrow">Dein Richtwert</span><p class="calc-placeholder-title">Gib deine Daten ein</p><p>Das Ergebnis erscheint hier.</p><p class="calc-placeholder-note">Du siehst dann, wie viele Liter Farbe du brauchst, inklusive Anstrichen und Reserve.</p></aside>
+<section class="app-material-list" aria-labelledby="app-material-list-title">
+  <h2 id="app-material-list-title">Deine Materialliste immer dabei</h2>
+  <p>Berechne dein Projekt in der kostenlosen App und nimm die Materialliste mit in den Baumarkt – auch offline.</p>
+  <a class="app-material-list__link app-material-list__link--text" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Kostenlos bei Google Play</a>
+</section>
+            <div id="resultPanel" class="result-card" style="display:none;">
+                <span class="eyebrow-label">Gesamtbedarf (inkl. Reserve)</span>
+                <div class="result-main" id="totalLiters">0,0 L</div>
+                <div class="result-list">
+                    <div class="result-row"><span>Anzahl Anstriche</span><strong id="resLagen">0</strong></div>
+                    <div class="result-row"><span>Geschätzte Ergiebigkeit</span><strong id="rendement">0 m&sup2;</strong></div>
+                    <div class="result-row"><span>Zu streichen (Fläche × Anstriche)</span><strong id="totalSchilderen">0,00 m&sup2;</strong></div>
+                </div>
+                <div id="adviceBox" class="expert-tip" style="margin-top:22px;"></div>
+                <div class="result-note">* Berechnung inklusive standardmäßig 10 % Reserve für Verluste und Saugfähigkeit.</div>
+            </div>
+        </div>
+<section class="calc-content">
+            <div class="calc-content-grid">
+                <div>
+                    <h2>Warum eine genaue Farbberechnung wichtig ist</h2>
+                    <p>Nichts ist ärgerlicher, als mitten an der letzten Wand festzustellen, dass der Eimer leer ist. Gerade bei gemischten Farbtönen ist es kaum möglich, beim Nachkauf exakt denselben Ton zu bekommen.</p>
+                    <div class="expert-tip">
+                        <strong>Profi-Tipp:</strong> Verwende auf neuen oder stark saugenden Wänden immer eine Grundierung (Tiefengrund). So zieht die Deckfarbe weniger in die Wand ein, und du brauchst für den Deckanstrich weniger Farbe.
+                    </div>
+                    <p>Unser Rechner berücksichtigt die Ergiebigkeit der Farbe, die je nach Untergrund und Farbsorte stark schwankt. Willst du tapezieren statt streichen? Dann hilft dir der <a href="/tapete-berechnen/">Tapetenrechner mit Rapport und Versatz</a>.</p>
+                </div>
+                <div>
+                    <h2>Wie misst du deine Wände richtig aus?</h2>
+                    <p>Folge diesen Schritten für möglichst genaue Ergebnisse:</p>
+                    <ul>
+                        <li><strong>Schritt 1:</strong> Miss Breite und Höhe jeder Wand.</li>
+                        <li><strong>Schritt 2:</strong> Berechne die Fläche (Breite &times; Höhe).</li>
+                        <li><strong>Schritt 3:</strong> Ziehe Fenster und Türen von der Summe ab.</li>
+                        <li><strong>Schritt 4:</strong> Addiere alle Wände zur Gesamtfläche in m&sup2;.</li>
+                    </ul>
+                    <div class="formula-block">(Fläche &times; Anstriche) / Ergiebigkeit &times; 1,10 (Reserve)</div>
+                </div>
+            </div>
+
+            <div class="faq" style="margin-top:40px;">
+                <h2 style="margin-bottom:16px;">Häufige Fragen</h2>
+                <details>
+                    <summary>Wie viele Anstriche brauche ich wirklich?</summary>
+                    <p>Meist reichen 2 Anstriche für ein gleichmäßiges Ergebnis. Bei einer sehr dunklen Farbe auf einer hellen Wand (oder umgekehrt) ist für volle Deckung oft ein dritter Anstrich nötig.</p>
+                </details>
+                <details>
+                    <summary>Was ist der Unterschied zwischen glatten und saugenden Wänden?</summary>
+                    <p>Eine glatte, verputzte Wand nimmt weniger Farbe auf. Rohes Mauerwerk oder unbehandelter Gips saugt die Farbe wie ein Schwamm auf; der Verbrauch steigt dann um bis zu 30 %.</p>
+                </details>
+                <details>
+                    <summary>Kann ich den Rechner auch für Lack nutzen?</summary>
+                    <p>Ja, wähle bei der Raumart „Fenster / Türen (Lack)“. Der Rechner passt die Ergiebigkeit dann automatisch an den Standardwert für Lacke an.</p>
+                </details>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+<script>
+    function calculate() {
+            if (window.KrtCalcInline) KrtCalcInline.clear();
+        const room = document.getElementById('room').value;
+        const intensity = document.getElementById('colorIntensity').value;
+        const opp = parseFloat(document.getElementById('oppervlakte').value);
+        const ondergrond = document.getElementById('ondergrond').value;
+        const complexiteit = document.getElementById('complexiteit').value;
+
+        if (!Number.isFinite(opp) || opp <= 0) {
+            document.getElementById('resultPanel').style.display = 'none';
+            KrtCalcInline.error('Gib eine gültige Fläche ein.', 'oppervlakte');
+            return false;
+        }
+
+        let lagen = (intensity === 'dark') ? 3 : 2;
+
+        let rendement;
+        if (room === 'kozijnen') {
+            rendement = 12;
+        } else {
+            rendement = (ondergrond === 'glad') ? 10 : 7;
+        }
+
+        const totaalSchilderen = opp * lagen;
+        let reservePercentage = 1.10;
+        if (complexiteit === 'complex') {
+            reservePercentage = 1.15;
+        }
+        const benodigd = (totaalSchilderen / rendement) * reservePercentage;
+
+        let advice = "";
+        if (room === 'badkamer') {
+            advice = "<strong>Tipp:</strong> Für Bad und WC empfehlen wir dringend eine <strong>feuchtraumgeeignete Farbe</strong> (schimmelhemmend), damit nichts abblättert.";
+        } else if (room === 'keuken') {
+            advice = "<strong>Tipp:</strong> In der Küche ist eine <strong>scheuerbeständige Farbe</strong> ideal für Wände am Herd, wegen Fettspritzern.";
+        } else {
+            advice = "<strong>Tipp:</strong> Verwende eine hochwertige Wandfarbe mit matter Oberfläche für das schönste Ergebnis.";
+        }
+
+        document.getElementById('totalSchilderen').innerHTML = totaalSchilderen.toFixed(2).replace('.', ',') + ' m&sup2;';
+        document.getElementById('rendement').innerHTML = rendement + ' m&sup2;';
+        document.getElementById('resLagen').textContent = lagen;
+        document.getElementById('totalLiters').textContent = benodigd.toFixed(1).replace('.', ',') + ' L';
+        document.getElementById('adviceBox').innerHTML = advice;
+
+        const panel = document.getElementById('resultPanel');
+        panel.style.display = 'block';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return true;
+    }
+
+    document.getElementById('room').addEventListener('change', function() {
+        const group = document.getElementById('ondergrond-group');
+        group.style.display = this.value === 'kozijnen' ? 'none' : 'block';
+    });
+
+    function downloadExcel() {
+        if (!calculate()) return;
+        const inputData = {
+            "Raumart": document.getElementById('room').options[document.getElementById('room').selectedIndex].text,
+            "Farbintensität": document.getElementById('colorIntensity').options[document.getElementById('colorIntensity').selectedIndex].text,
+            "Gesamtfläche (m²)": document.getElementById('oppervlakte').value,
+            "Untergrund": document.getElementById('room').value === 'kozijnen' ? "Entfällt (Lack)" : document.getElementById('ondergrond').options[document.getElementById('ondergrond').selectedIndex].text,
+            "Aufwand der Malerarbeiten": document.getElementById('complexiteit').options[document.getElementById('complexiteit').selectedIndex].text
+        };
+
+        const resultData = {
+            "Zu streichende Gesamtfläche": document.getElementById('totalSchilderen').textContent,
+            "Ergiebigkeit (m² je Liter)": document.getElementById('rendement').textContent,
+            "Anzahl Anstriche": document.getElementById('resLagen').textContent,
+            "Gesamtbedarf (inkl. Reserve)": document.getElementById('totalLiters').textContent
+        };
+
+        const wsData = [
+            ["FARBBERECHNUNG – ERGEBNISSE"],
+            [],
+            ["EINGABEWERTE"],
+            ...Object.entries(inputData).map(([key, value]) => [key, value]),
+            [],
+            ["ERGEBNISSE"],
+            ...Object.entries(resultData).map(([key, value]) => [key, value])
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Farbberechnung");
+        XLSX.writeFile(wb, "farbberechnung.xlsx");
+    }
+</script>
+</main>
+<section class="app-download-strip"><div><h2>Auch beim Heimwerken messen?</h2><p>Nutze dein Android-Smartphone als digitale Wasserwaage, Neigungsmesser und Lot. HeimwerkRechner enthält außerdem die Materialrechner.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">App bei Google Play ansehen</a><small>Kostenlos für Android &middot; Kein Konto nötig</small></div><img loading="lazy" src="/assets/images/heimwerkrechner/wasserwaage-appkarte.webp" width="648" height="720" alt="Digitale Wasserwaage mit Winkel X und Y in der Android-App HeimwerkRechner"></section>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+</html>

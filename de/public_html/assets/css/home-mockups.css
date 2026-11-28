@@ -1,0 +1,39 @@
+/* Links use percentages measured on the German 1080 × 1920 app screenshots. */
+.mockup-map { position: relative; display: block; container-type: inline-size; }
+.mockup-map > img { display: block; width: 100%; height: auto; }
+.screenshot-frame.crop-tall:has(.mockup-map):not(.hub-shot) {
+  width: 100%;
+  max-width: 368px;
+  justify-self: center;
+}
+
+.mockup-link {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border-radius: 12px;
+  border-radius: 2.5cqi;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+@media (hover: hover) {
+  .mockup-link:hover { background: rgba(255, 196, 0, .07); box-shadow: inset 0 0 0 2px rgba(255, 196, 0, .9); }
+}
+.mockup-link:active { background: rgba(255, 196, 0, .12); }
+/* Binnen het vlak (niet erbuiten, want het kader snijdt af); gele en donkere ring, zichtbaar op elke achtergrond. */
+.mockup-link:focus-visible { outline: 3px solid var(--yellow, #ffc400); outline-offset: -3px; box-shadow: inset 0 0 0 6px #101927; }
+@media (prefers-reduced-motion: reduce) { .mockup-link { transition: none; } }
+
+
+.mockup-tab-klus, .mockup-tab-waterpas, .mockup-tab-duurzaam, .mockup-folder { top: 4.7%; bottom: 81.2%; }
+.mockup-tab-klus { left: 4.2%; right: 61.9%; }
+.mockup-tab-waterpas { left: 38.1%; right: 41.6%; }
+.mockup-tab-duurzaam { left: 58.4%; right: 21.2%; }
+.mockup-folder { left: 82.5%; right: 3%; border-radius: 4cqi; }
+
+.mockup-level { top: 38%; bottom: 16.1%; left: 3.9%; right: 3.9%; border-radius: 3cqi; }
+.mockup-storage { top: 57.2%; bottom: 12.7%; left: 4.4%; right: 4.4%; border-radius: 4cqi; }
+.mockup-card-left { left: 4.4%; right: 51.2%; }
+.mockup-card-right { left: 51.2%; right: 4.4%; }
+.mockup-row-1 { top: 32.8%; bottom: 26.2%; }
+.mockup-row-2 { top: 75.2%; bottom: 3.3%; }

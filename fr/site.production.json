@@ -1,0 +1,22 @@
+{
+  "_uitleg": "Productieconfiguratie CalcuBati. Domein: registratie van calcubati.fr nog niet bevestigd (18-11-2026). Hosting: Vimexx (DirectAdmin). Hostinggegevens volgens de footer van vimexx.nl (18-11-2026); telefoonnummer daar niet vermeld.",
+  "origin": "https://calcubati.fr",
+  "contactEmail": "info@klusrekentools.nl",
+  "company": {
+    "phone": ""
+  },
+  "hosting": {
+    "name": "Vimexx",
+    "address": "Vondellaan 47, 2332 AA Leiden, Pays-Bas (KvK 70570078)",
+    "phone": ""
+  },
+  "ga4Required": true,
+  "ga4MeasurementId": "G-XMLZMX3RGT",
+  "leads": {
+    "enabled": false
+  },
+  "redirects": {
+    "forceHttpsAndHost": true
+  },
+  "googleSiteVerification": "gOOVYComEvgMTeQddJb2rv3cqJuALQbr3PEfWE8ApEw"
+}

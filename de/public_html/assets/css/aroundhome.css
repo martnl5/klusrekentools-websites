@@ -1,0 +1,119 @@
+.aroundhome-offer {
+  scroll-margin-top: 7rem;
+  margin: clamp(1.25rem, 4vw, 2.5rem) 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line-light);
+  border-inline-start: 4px solid var(--yellow);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.aroundhome-offer .aroundhome-label {
+  margin: 0 0 .4rem;
+  color: var(--muted-dark);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.aroundhome-offer h2 {
+  margin: 0 0 .5rem;
+  color: var(--ink);
+  font-size: clamp(1.125rem, 2.5vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.aroundhome-offer p {
+  margin: 0 0 .75rem;
+}
+
+.aroundhome-tracking {
+  margin-bottom: .8rem;
+  color: var(--muted-dark);
+  font-size: .875rem;
+}
+
+.aroundhome-tracking label {
+  display: flex;
+  width: fit-content;
+  min-height: 32px;
+  align-items: center;
+  gap: .55rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.aroundhome-tracking input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+.aroundhome-tracking p {
+  margin: 0;
+}
+
+.aroundhome-tracking a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.aroundhome-offer .btn {
+  color: var(--ink);
+  text-align: center;
+}
+
+.aroundhome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.aroundhome-shortcut {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: .35rem;
+  color: inherit;
+  font-size: .9375rem;
+  font-weight: 750;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+
+.aroundhome-shortcut:focus-visible,
+.aroundhome-offer:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.aroundhome-note,
+.aroundhome-direct {
+  margin: .6rem 0 0;
+  color: var(--muted-dark);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.aroundhome-direct {
+  margin-top: .35rem;
+}
+
+.aroundhome-note a,
+.aroundhome-direct a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.aroundhome-shortcut[data-offer-placement="intro"] {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #172235;
+}

@@ -1,0 +1,105 @@
+.krt-consent-banner {
+  --krt-consent-navy: #081321;
+  --krt-consent-white: #f8fafc;
+  --krt-consent-muted: #cbd5e1;
+  position: fixed;
+  z-index: 10000;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  max-width: 820px;
+  margin: 0 auto;
+  color: var(--krt-consent-white);
+  border: 1px solid rgba(248, 250, 252, .28);
+  border-radius: 12px;
+  background: var(--krt-consent-navy);
+  box-shadow: 0 8px 28px rgba(2, 8, 23, .35);
+  font-family: inherit;
+}
+
+.krt-consent-banner[hidden] { display: none; }
+
+.krt-consent-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+}
+
+.krt-consent-copy { flex: 1 1 auto; min-width: 0; }
+
+.krt-consent-copy p {
+  margin: 0;
+  color: var(--krt-consent-muted);
+  font-size: .84rem;
+  line-height: 1.4;
+}
+
+.krt-consent-copy a {
+  color: var(--krt-consent-white);
+  font-weight: 800;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* Accepteren en Weigeren zijn bewust identiek opgemaakt (zelfde grootte, kleur en gewicht). */
+.krt-consent-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.krt-consent-choice {
+  min-width: 104px;
+  min-height: 38px;
+  padding: 8px 14px;
+  color: var(--krt-consent-navy);
+  border: 2px solid var(--krt-consent-white);
+  border-radius: 8px;
+  background: var(--krt-consent-white);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.krt-consent-choice:hover { transform: translateY(-1px); }
+
+.krt-consent-choice:focus-visible,
+.krt-consent-settings:focus-visible,
+.krt-consent-copy a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.krt-consent-settings {
+  padding: 0;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.krt-consent-footer {
+  display: flex;
+  justify-content: center;
+  padding: 18px 24px;
+  background: #081321;
+  color: #f7f4ed;
+}
+
+@media (max-width: 600px) {
+  .krt-consent-banner { right: 8px; bottom: 8px; left: 8px; }
+  .krt-consent-inner { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
+  .krt-consent-actions { width: 100%; }
+  .krt-consent-choice { flex: 1 1 0; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .krt-consent-choice { transition: none; }
+  .krt-consent-choice:hover { transform: none; }
+}

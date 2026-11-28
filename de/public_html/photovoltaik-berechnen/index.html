@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photovoltaik berechnen: Ertrag, Eigenverbrauch und Amortisation | HeimwerkRechner</title>
+    <meta name="description" content="Berechne, wie viele PV-Module auf dein Dach passen, was sie mit Eigenverbrauch und EEG-Einspeisevergütung bringen und wann sich die Anlage amortisiert.">
+    <link rel="canonical" href="https://heimwerkrechner.de/photovoltaik-berechnen/">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Photovoltaik-Rechner",
+  "inLanguage": "de-DE",
+  "operatingSystem": "Web",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "Berechne, wie viele PV-Module auf dein Dach passen, welchen Ertrag sie mit Eigenverbrauch und EEG-Einspeisevergütung bringen, die Investition und die Amortisationszeit.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  }
+}
+    </script>
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": "Wie bestimmt der Rechner, wie viele PV-Module auf mein Dach passen?", "acceptedAnswer": {"@type": "Answer", "text": "Er nutzt deine Dachfläche, die Fläche je Modul, die gewählte Modulleistung sowie Ausrichtung und Neigung. Das Ergebnis bleibt ein Richtwert: Belegungsplan, Hindernisse und Verschattung können die tatsächliche Modulzahl begrenzen."}}, {"@type": "Question", "name": "Werden Bezug und Einspeisung miteinander verrechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. In Deutschland misst der Zähler Bezug und Einspeisung getrennt. Selbst genutzter Solarstrom spart deinen Arbeitspreis je kWh, eingespeister Überschuss bringt die EEG-Einspeisevergütung, die bei Inbetriebnahme für in der Regel 20 Jahre festgelegt wird."}}, {"@type": "Question", "name": "Wie hoch ist die Einspeisevergütung?", "acceptedAnswer": {"@type": "Answer", "text": "Für Anlagen auf Gebäuden mit Überschusseinspeisung und Inbetriebnahme vom 1. August bis 31. Dezember 2026: 7,70 Cent je kWh bis 10 kWp, 6,66 Cent für den Anteil bis 40 kWp und 5,44 Cent für den Anteil bis 100 kWp. Größere Anlagen bekommen einen anteilig gemischten Satz. Bei Volleinspeisung ist die Vergütung höher, dann nutzt du aber selbst keinen Solarstrom; diese Variante rechnet das Tool nicht."}}, {"@type": "Question", "name": "Bleibt die Einspeisevergütung 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Stand 17. November 2026: Nach Berichten über die Verhandlungen von Union und SPD soll die feste Einspeisevergütung für neue Anlagen bis 25 kW erhalten bleiben. Die endgültige Regelung und konkrete Tarife für 2027 sind noch nicht beschlossen. Für 2027 kannst du unter „Angebot prüfen“ einen eigenen Szenariowert eintragen. Der frühere Regierungsentwurf vom 7. September 2026 mit 5,2 Cent je kWh für höchstens 36 Monate bleibt nur als gesondertes, nicht beschlossenes Vergleichsszenario verfügbar."}}, {"@type": "Question", "name": "Fällt auf eine Photovoltaikanlage Umsatzsteuer an?", "acceptedAnswer": {"@type": "Answer", "text": "Lieferung und Installation einer Photovoltaikanlage mit Speicher auf oder nahe einem Wohngebäude sind in der Regel mit 0 % Umsatzsteuer belegt (§ 12 Abs. 3 UStG). Für Anlagen bis 30 kW Bruttoleistung laut Marktstammdatenregister gelten die Voraussetzungen als erfüllt."}}, {"@type": "Question", "name": "Kann ich ein Angebot mit einer eigenen Berechnung vergleichen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Im Modus „Angebot prüfen“ trägst du Modulzahl und Gesamtbetrag des Angebots ein. Ohne Angebot vergleicht das Modell die Modulzahlen innerhalb des gewählten Betrachtungszeitraums mit den sichtbaren Kosten- und Ertragsannahmen."}}, {"@type": "Question", "name": "Sind zusätzliche Module oder ein Stromspeicher günstiger?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt von Verbrauch, Dachausrichtung, Stromvertrag, Einspeisevergütung und Preis der Erweiterung ab. Zusätzliche Module bringen vor allem mehr Einspeisung. Ein Speicher erzeugt nichts, verschiebt aber Solarstrom, den du sonst einspeist, in den späteren Eigenverbrauch. Der Vergleich auf dieser Seite stellt beides deiner heutigen Anlage gegenüber und sagt es auch, wenn sich keine Option innerhalb der Annahmen rechnet."}}]}</script>
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+    <style>
+        .advanced-settings { margin-top: 18px; border-top: 1px solid rgba(148, 163, 184, .25); padding-top: 14px; }
+        .calculator-mode { margin: 0 0 20px; padding: 0; border: 0; }
+        .calculator-mode legend { margin-bottom: 8px; font-weight: 700; }
+        .mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .mode-option { position: relative; display: block; }
+        .mode-option input { position: absolute; opacity: 0; pointer-events: none; }
+        .mode-option span { display: flex; min-height: 44px; align-items: center; justify-content: center; padding: 9px 12px; border: 1px solid rgba(148, 163, 184, .45); border-radius: 8px; cursor: pointer; text-align: center; font-weight: 700; }
+        .mode-option input:checked + span { border-color: #facc15; background: rgba(250, 204, 21, .12); }
+        .mode-option input:focus-visible + span { outline: 3px solid rgba(250, 204, 21, .45); outline-offset: 2px; }
+        .advanced-settings summary { cursor: pointer; font-weight: 700; }
+        .advanced-settings[open] summary { margin-bottom: 14px; }
+        .assumption-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .assumption-grid .field { min-width: 0; margin: 0; }
+        .assumption-grid .input-row, .assumption-grid input, .assumption-grid select { min-width: 0; max-width: 100%; }
+        .field-help { margin: 6px 0 0; color: #71717a; font-size: .82rem; line-height: 1.4; }
+        .check-row { display: flex; align-items: flex-start; gap: 9px; margin: 14px 0; }
+        .check-row input { width: auto; margin-top: 3px; }
+        .quote-fields[hidden], .exact-orientation[hidden] { display: none; }
+        .result-subheading { margin-top: 22px; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 10px; margin-bottom: 10px; color: #facc15; font-size: 1.1em; }
+        .result-explanation { margin: 10px 0 15px; }
+        .method-list { padding-left: 20px; }
+        .method-list li { margin-bottom: 8px; }
+        /* Vergleich zusätzliche Module oder Stromspeicher */
+        .solar-compare { margin-top: 54px; padding-top: 44px; border-top: 1px solid var(--line-light); }
+        .solar-compare-head { max-width: 820px; margin-bottom: 22px; }
+        .solar-compare-eyebrow { display: block; margin-bottom: 8px; color: var(--muted-dark); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+        .solar-compare-head h2 { margin: 0 0 10px; color: var(--ink); font-family: var(--display); font-size: clamp(28px, 4vw, 38px); font-weight: 950; line-height: 1.08; }
+        .solar-compare-head p { margin: 0; color: #4b5563; line-height: 1.65; }
+        .solar-compare-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .solar-compare-fields fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+        .solar-compare-fields legend { margin-bottom: 12px; padding: 0; color: var(--ink); font-size: 15px; font-weight: 950; }
+        .solar-compare-basis { margin: 4px 0 14px; color: var(--muted-dark); font-size: 14px; }
+        .optional-label { color: var(--muted-dark); font-weight: 600; }
+        .solar-compare-actions .calc-btn { width: auto; padding-inline: 28px; }
+        .solar-compare-error { margin: 12px 0 0; color: #b42318; font-weight: 700; }
+        .solar-compare-error:empty { display: none; }
+        .solar-compare-result { margin-top: 26px; scroll-margin-top: 16px; }
+        .solar-compare-verdict { margin-bottom: 18px; padding: 18px 20px; border-left: 5px solid var(--yellow-deep); border-radius: 0 14px 14px 0; background: #fff6d7; color: var(--ink); }
+        .solar-compare-verdict p { margin: 6px 0 0; color: #4b5563; }
+        .solar-compare-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+        .solar-option { min-width: 0; padding: 22px; border: 1px solid var(--line-light); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: var(--soft-shadow); }
+        .solar-option[data-oordeel="gunstig"] { border-color: #128548; box-shadow: 0 0 0 1px #128548, var(--soft-shadow); }
+        .solar-option h3 { margin: 0 0 4px; font-family: var(--display); font-size: 21px; }
+        .solar-option-sub { margin: 0; color: var(--muted-dark); font-size: 14px; }
+        .solar-option-list { margin: 12px 0 0; }
+        .solar-option-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #e5e8ec; font-size: 14px; }
+        .solar-option-row dt { min-width: 0; color: var(--muted-dark); }
+        .solar-option-row dd { min-width: 0; margin: 0; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+        .solar-option-verdict { margin: 14px 0 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+        .solar-option-verdict[data-oordeel="gunstig"] { color: #0f6b3a; }
+        .solar-option-verdict[data-oordeel="onvoldoende"] { color: #9a3412; }
+        .solar-option-verdict[data-oordeel="uitgangspunt"], .solar-option-verdict[data-oordeel="niet-beschikbaar"] { color: var(--muted-dark); font-weight: 600; }
+        .solar-compare-assumptions { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--line-light); border-radius: 14px; background: #f8f9fb; }
+        .solar-compare-assumptions h3 { margin: 0 0 8px; font-size: 16px; }
+        .solar-compare-assumptions ul { margin: 0; padding-left: 20px; }
+        .solar-compare-assumptions li { margin-bottom: 6px; color: #4b5563; font-size: 14px; line-height: 1.55; }
+        .solar-compare-explain { margin-top: 34px; }
+        .solar-compare-explain h3 { margin: 0 0 10px; font-family: var(--display); font-size: 22px; }
+        .solar-compare-explain p { color: #4b5563; line-height: 1.7; }
+        @media (max-width: 900px) {
+            .solar-compare-fields, .solar-compare-cards { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .mode-options { grid-template-columns: minmax(0, 1fr); }
+            .assumption-grid { grid-template-columns: minmax(0, 1fr); }
+            .result-row { align-items: flex-start; gap: 10px; }
+            .result-row span, .result-row strong { min-width: 0; overflow-wrap: anywhere; }
+            .calc-btn { min-height: 44px; }
+        }
+    </style>
+    <meta name="theme-color" content="#081321">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/solar-comparison.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+<style id="solar-validation-styles">.solar-field-error{padding:.65rem .8rem;margin:.5rem 0;border:2px solid #b42318;border-radius:8px;background:#fff1f0;color:#7a1b12;font-size:.95rem;font-weight:600;line-height:1.45} [aria-invalid="true"]{outline:2px solid #b42318;outline-offset:2px}</style>
+  <link rel="stylesheet" href="/assets/css/aroundhome.css?v=20261128-rc-3">
+  </head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a><nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hauptbereiche"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav></div></div></header>
+
+<main id="main">
+<header class="calc-hero">
+    <div class="wrap">
+        <a href="/nachhaltig-wohnen/" class="back-link">&larr; Zurück zu Nachhaltig Wohnen</a>
+        <span class="eyebrow">Nachhaltig Wohnen</span>
+        <h1>Photovoltaik-Rechner</h1>
+        <p>Berechne, wie viele PV-Module auf dein Dach passen, was sie mit Eigenverbrauch und EEG-Einspeisevergütung bringen und wann sie sich amortisiert haben. Selbst genutzter Solarstrom spart deinen Arbeitspreis, eingespeister Überschuss bringt die Einspeisevergütung.</p>
+
+    </div>
+</header>
+
+<section class="calc-section">
+    <div class="wrap">
+        <div class="igx-caution" id="eeg-2027" style="margin-bottom:24px;"><strong>Lohnt sich Photovoltaik 2027 noch? Stand 17. November 2026</strong><p>Nach Berichten über die Verhandlungen von Union und SPD soll die feste Einspeisevergütung für neue Solaranlagen bis 25 kW erhalten bleiben. Die endgültige Regelung und die konkreten Vergütungssätze für 2027 sind noch <strong>nicht beschlossen</strong>. Die <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" target="_blank" rel="noopener noreferrer">Bundesnetzagentur</a> nennt die Nachfolgeregelung weiterhin in parlamentarischer Beratung. Die gemeldete Verständigung beschreibt einen Verhandlungsstand; Quelle: <a href="https://www.pv-magazine.de/2026/11/16/diese-aenderungen-am-eeg-entwurf-koennten-noch-kommen/" target="_blank" rel="noopener noreferrer">pv magazine vom 16. November</a>.</p><p>Die hier hinterlegten EEG-Tarife gelten für Inbetriebnahme vom 1. August bis 31. Dezember 2026. Für 2027 wählst du unter „Angebot prüfen“ einen <a href="#eegModus">eigenen Szenariowert</a>. Der frühere Regierungsentwurf vom 7. September mit 5,2 Cent für höchstens 36 Monate bleibt als gesondertes, nicht beschlossenes Szenario verfügbar; er bildet nicht den neuesten Verhandlungsstand ab.</p><p id="stromsteuer-2027"><strong>Stromsteuer 2027:</strong> Der Bundestag hat einer Senkung zugestimmt. Laut Beschluss soll die Steuerentlastung für Haushalte rund 2,3 Cent pro kWh inklusive Mehrwertsteuer betragen. Stand 27. November 2026 steht die amtliche Verkündung noch aus. Trage den Arbeitspreis aus deinem Vertrag oder Tarifangebot ein. Der Rechner zieht die Entlastung nicht zusätzlich ab. <a href="https://www.bundestag.de/dokumente/textarchiv/2026/kw48-de-haushaltsgesetz-2027-dritte-lesung-1232350" target="_blank" rel="noopener noreferrer">Beschluss des Bundestags</a>.</p></div>
+        <div class="calc-grid igx-calc-grid">
+            <div class="calc-card igx-form">
+                <h2>Deine Rechenbasis</h2>
+                <fieldset class="calculator-mode">
+                    <legend>Rechenmodus</legend>
+                    <div class="mode-options">
+                        <label class="mode-option" for="modusSnel">
+                            <input type="radio" id="modusSnel" name="calculatorModus" value="snel" checked>
+                            <span>Schnell</span>
+                        </label>
+                        <label class="mode-option" for="modusOfferte">
+                            <input type="radio" id="modusOfferte" name="calculatorModus" value="offerte">
+                            <span>Angebot prüfen</span>
+                        </label>
+                    </div>
+                    <p id="modusUitleg" class="field-help"></p>
+                </fieldset>
+                <div class="field">
+                    <label for="oppervlak">Dachfläche</label>
+                    <div class="input-row"><input type="number" id="oppervlak" step="0.01" placeholder="0,00"><span class="unit">m&sup2;</span></div>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="orientatie">Ausrichtung</label>
+                        <select id="orientatie">
+                            <option value="0" selected>Süd</option><option value="45">Südwest</option><option value="90">West</option><option value="135">Nordwest</option><option value="180">Nord</option><option value="-135">Nordost</option><option value="-90">Ost</option><option value="-45">Südost</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="hellingshoek">Dachneigung</label>
+                        <div class="input-row"><input type="number" id="hellingshoek" step="1" min="0" max="90" value="30"><span class="unit">&deg;</span></div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="verbruik">Stromverbrauch pro Jahr</label>
+                    <div class="input-row"><input type="number" id="verbruik" step="10" placeholder="3500" value="3500"><span class="unit">kWh</span></div>
+                </div>
+                <div class="field" id="paneelTypeVeld">
+                    <label for="paneelType">Modultyp</label>
+                    <select id="paneelType">
+                        <option value="standard">Standard (370 W &mdash; Beispielpreis 220 &euro;/Stück)</option>
+                        <option value="premium">Premium (450 W &mdash; Beispielpreis 300 &euro;/Stück)</option>
+                        <option value="economisch">Einfach (320 W &mdash; Beispielpreis 180 &euro;/Stück)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="verbruiksprofiel">Verbrauchsprofil</label>
+                    <select id="verbruiksprofiel">
+                        <option value="20">Tagsüber meist außer Haus</option>
+                        <option value="30" selected>Durchschnittlicher Haushalt</option>
+                        <option value="40">Tagsüber viel zu Hause</option>
+                        <option value="35">Wärmepumpe</option>
+                        <option value="50">E-Auto vor allem tagsüber laden</option>
+                        <option value="custom">Eigenen Prozentwert einstellen</option>
+                    </select>
+                    <p class="field-help">Richtwert je Profil. Prüfe und ändere ihn unter „Preise und Annahmen“ anhand deines eigenen Verbrauchsmusters.</p>
+                </div>
+
+                <details class="advanced-settings" id="uitgebreideInstellingen">
+                    <summary>Preise und Annahmen</summary>
+                    <p class="field-help">Alle Beträge und Prozentwerte sind sichtbare Rechenwerte. Passe sie an deinen Stromvertrag und dein Angebot an.</p>
+
+                    <div class="check-row">
+                        <input type="checkbox" id="exactOrientatieAan">
+                        <label for="exactOrientatieAan">Genauen Ausrichtungswinkel verwenden (0&deg; = Süd, Ost = &minus;90&deg;, West = 90&deg;)</label>
+                    </div>
+                    <div id="exactOrientatieVelden" class="exact-orientation" hidden>
+                        <div class="field">
+                            <label for="exactOrientatie">Genaue Ausrichtung</label>
+                            <div class="input-row"><input type="number" id="exactOrientatie" min="-180" max="180" step="1" value="0"><span class="unit">&deg;</span></div>
+                        </div>
+                    </div>
+
+                    <div class="assumption-grid">
+                        <div class="field">
+                            <label for="stroomprijs">Arbeitspreis Strom</label>
+                            <div class="input-row"><input type="number" id="stroomprijs" min="0" step="0.001" value="0.35"><span class="unit">&euro;/kWh</span></div>
+                            <p class="field-help">Arbeitspreis je kWh inkl. MwSt. laut Stromvertrag, ohne Grundpreis. Einstellbare Rechenannahme <span data-ld-waarde="ENERGIE.afnameprijsPerKwh">0,35 €/kWh</span>; ersetze sie durch deinen eigenen Arbeitspreis.</p>
+                        </div>
+                        <div class="field">
+                            <label for="eegModus">Einspeisevergütung</label>
+                            <select id="eegModus"><option value="auto" selected>EEG: Inbetriebnahme 1.8.–31.12.2026 (automatisch)</option><option value="entwurf">Früherer Entwurf vom 7.9.2026: 5,2 ct für 36 Monate (nicht beschlossen)</option><option value="eigen">Eigener Wert</option></select>
+                            <p class="field-help">Automatisch: Einspeisevergütung für Überschusseinspeisung je nach Anlagengröße, anteilig gestaffelt (bis 10 kWp <span data-ld-waarde="ENERGIE.injectievergoedingPerKwh">0,077 €/kWh</span>). Für 2027 ist noch kein endgültiger Tarif hinterlegt. Wähle einen eigenen Szenariowert. Der frühere Entwurf ist nur eine Vergleichsannahme; der Rechner berücksichtigt aufeinanderfolgende Zahlungsphasen.</p>
+                        </div>
+                        <div class="field">
+                            <label for="terugleververgoeding">Eigener Wert Einspeisevergütung</label>
+                            <div class="input-row"><input type="number" id="terugleververgoeding" min="0" max="1" step="0.001" value="0.077"><span class="unit">&euro;/kWh</span></div>
+                            <p class="field-help">Bei „Eigener Wert“: dein Vertragssatz oder eine ausdrücklich selbst gewählte Annahme für 2027. Beim früheren Entwurf: dein angenommener Erlös nach den 36 Monaten; 0 ist eine vorsichtige Annahme. Ein eigener Szenariowert ist kein amtlicher 2027-Tarif.</p>
+                        </div>
+                        <div class="field">
+                            <label for="terugleverkostenVast">Sonstige Einspeisekosten pro Jahr</label>
+                            <div class="input-row"><input type="number" id="terugleverkostenVast" min="0" step="1" value="0"><span class="unit">&euro;/Jahr</span></div>
+                            <p class="field-help">Bei der EEG-Vergütung meist 0. Zum Beispiel Kosten eines Direktvermarkters selbst eintragen.</p>
+                        </div>
+                        <div class="field">
+                            <label for="terugleverkostenPerKwh">Sonstige Einspeisekosten je kWh</label>
+                            <div class="input-row"><input type="number" id="terugleverkostenPerKwh" min="0" step="0.001" value="0"><span class="unit">&euro;/kWh</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="zelfconsumptiePct">Profilgrenze direkter Eigenverbrauch</label>
+                            <div class="input-row"><input type="number" id="zelfconsumptiePct" min="0" max="100" step="1" value="30"><span class="unit">% Verbrauch</span></div>
+                            <p class="field-help">Höchster Anteil des Jahresverbrauchs, der laut gewähltem Profil gleichzeitig mit der Solarerzeugung gedeckt werden kann.</p>
+                        </div>
+                        <div class="field">
+                            <label for="directMaxPct">Direkt nutzbar bei geringer Erzeugung</label>
+                            <div class="input-row"><input type="number" id="directMaxPct" min="0" max="100" step="1" value="90"><span class="unit">% Erzeugung</span></div>
+                            <p class="field-help">Verhindert, dass bei wenigen Modulen die gesamte Erzeugung als Einspeisung behandelt wird.</p>
+                        </div>
+                        <div class="field">
+                            <label for="specifiekeOpbrengst">Spezifischer Ertrag Süd 30&ndash;35&deg;</label>
+                            <div class="input-row"><input type="number" id="specifiekeOpbrengst" min="1" step="1" value="1000"><span class="unit">kWh/kWp/Jahr</span></div>
+                            <p class="field-help">Einstellbare Rechenannahme für Deutschland, keine Prognose für eine Adresse. PVGIS ergibt etwa 990 (Hamburg) bis 1.140 kWh/kWp (München). Kennst du den Ertrag aus deiner Wechselrichter-App, trag ihn ein.</p>
+                        </div>
+                        <div class="field">
+                            <label for="paneelOppervlak">Fläche je Modul</label>
+                            <div class="input-row"><input type="number" id="paneelOppervlak" min="0.1" step="0.1" value="1.9"><span class="unit">m&sup2;</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="paneelPrijs">Modulpreis</label>
+                            <div class="input-row"><input type="number" id="paneelPrijs" min="0" step="1" value="220"><span class="unit">&euro;/Stück</span></div>
+                            <p class="field-help">Beispielwert, kein Marktpreis; ersetze ihn durch deinen Angebotswert.</p>
+                        </div>
+                        <div class="field">
+                            <label for="vasteInstallatiekosten">Feste Installationskosten</label>
+                            <div class="input-row"><input type="number" id="vasteInstallatiekosten" min="0" step="1" value="1000"><span class="unit">&euro;</span></div>
+                            <p class="field-help">Dokumentierter Standardwert für die schnelle Modellrechnung; ersetze ihn durch deinen Angebotswert.</p>
+                        </div>
+                        <div class="field">
+                            <label for="installatiePerPaneel">Installationskosten je Modul</label>
+                            <div class="input-row"><input type="number" id="installatiePerPaneel" min="0" step="1" value="100"><span class="unit">&euro;/Stück</span></div>
+                            <p class="field-help">Dokumentierter Standardwert für die schnelle Modellrechnung; ersetze ihn durch deinen Angebotswert.</p>
+                        </div>
+                        <div class="field">
+                            <label for="meterkastkosten">Zusätzliche Kosten Elektroinstallation</label>
+                            <div class="input-row"><input type="number" id="meterkastkosten" min="0" step="1" value="0"><span class="unit">&euro;</span></div>
+                            <p class="field-help">Zum Beispiel ein Umbau des Zählerschranks. Frag nach, ob Anmeldung beim Netzbetreiber und Zählerwechsel im Angebot enthalten sind.</p>
+                        </div>
+                        <div class="field">
+                            <label for="afschrijfTermijn">Betrachtungszeitraum</label>
+                            <div class="input-row"><input type="number" id="afschrijfTermijn" min="1" max="40" step="1" value="15"><span class="unit">Jahre</span></div>
+                            <p class="field-help">Annahme, über welchen Zeitraum Modulzahlen wirtschaftlich verglichen werden.</p>
+                        </div>
+                    </div>
+
+                    <div class="check-row">
+                        <input type="checkbox" id="gebruikOfferte">
+                        <label for="gebruikOfferte">Ich habe einen Gesamtbetrag aus einem Angebot</label>
+                    </div>
+                    <div id="offerteVelden" class="quote-fields assumption-grid" hidden>
+                        <div class="field">
+                            <label for="offerteBedrag">Gesamtbetrag laut Angebot</label>
+                            <div class="input-row"><input type="number" id="offerteBedrag" min="0" step="1" placeholder="Zum Beispiel 5500"><span class="unit">&euro;</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="offerteAantalPanelen">Modulzahl im Angebot</label>
+                            <div class="input-row"><input type="number" id="offerteAantalPanelen" min="1" step="1" placeholder="Zum Beispiel 10"><span class="unit">Stück</span></div>
+                        </div>
+                    </div>
+                </details>
+                <button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Rendite berechnen</button>
+            </div>
+
+            <div id="resultPanel" class="result-card igx-result" style="display:none;">
+                
+                <div id="oppervlakWarning" class="result-note" style="display:none; color: #b7410e; font-weight: 600; margin-bottom: 15px;"></div>
+                <div id="dakLimitNote" class="result-note" style="display:none; font-style: italic; margin-bottom: 15px; border-left: 3px solid #facc15; padding-left: 10px;"></div>
+                
+                <div id="tariefGuardMessage" class="result-note" style="display:none; margin-bottom: 15px; color: #b7410e; font-weight: 600; padding: 10px; background: rgba(183, 65, 14, 0.1); border-radius: 6px;"></div>
+
+                <div class="result-list" id="financialDataGroup">
+                    <div class="result-row"><span>Modellempfehlung</span><strong id="adviesPanelen">0 Module</strong></div>
+<a class="aroundhome-shortcut" data-offer-placement="result" href="#fachfirmen">Solarangebote ansehen <span aria-hidden="true">↓</span></a>
+
+                    <div class="result-row"><span>Theoretisches Maximum nach Dachfläche</span><strong id="maxPanelen">0 Module</strong></div>
+                    <div id="adviesUitleg" class="result-note result-explanation"></div>
+                    <div id="dakGeometrieUitleg" class="result-note result-explanation">Das theoretische Maximum berücksichtigt keine Dachform, Ränder, Gauben, Schornsteine, Lüftungsrohre, Verschattung oder andere Hindernisse.</div>
+
+                    <!-- DEUTSCHLAND: ÜBERSCHUSSEINSPEISUNG -->
+                    <div class="result-subheading"><strong>Deutschland &mdash; Eigenverbrauch und Überschusseinspeisung</strong></div>
+                    <div class="result-row"><span>Berechnete Modulzahl</span><strong id="panelenVl">0 Module</strong></div>
+                    <div class="result-row"><span>Benötigte Dachfläche</span><strong id="oppervlakVl">0 m²</strong></div>
+                    <div class="result-row"><span>Gesamte Installationskosten</span><strong id="kostenVl">0 &euro;</strong></div>
+                    <div class="result-row"><span>Installierte Leistung</span><strong id="kwpVl">0 kWp</strong></div>
+                    <div class="result-row"><span>Jahresertrag</span><strong id="opbrengstVl">0 kWh</strong></div>
+                    <div class="result-row"><span style="padding-left:15px; color:#a1a1aa;">&bull; Direkt selbst genutzt</span><strong id="eigenVl" style="font-weight:normal; color:#a1a1aa;">0 kWh</strong></div>
+                    <div class="result-row"><span style="padding-left:15px; color:#a1a1aa;">&bull; Eingespeist</span><strong id="injectieVl" style="font-weight:normal; color:#a1a1aa;">0 kWh</strong></div>
+                    <div class="result-row"><span>Eigenverbrauchsquote</span><strong id="zelfconsumptieUitkomst">0 %</strong></div>
+                    <div class="result-row"><span>Autarkiegrad</span><strong id="zelfvoorzieningUitkomst">0 %</strong></div>
+                    <div class="result-row"><span>Wert des Eigenverbrauchs</span><strong id="waardeEigenVl">0 &euro;</strong></div>
+                    <div class="result-row"><span id="injectiewaardeLabel">Einspeisevergütung</span><strong id="injectiewaardeVl">0 &euro;</strong></div>
+                    <div class="result-row"><span>Sonstige Einspeisekosten</span><strong id="injectiekostenVl">− 0 €</strong></div>
+                    <div class="result-row" style="margin-top:5px;"><span id="besparingLabel">Jährliche Nettoersparnis</span><strong id="besparingVl">0 &euro;</strong></div>
+                    <div class="result-row"><span>Amortisationszeit</span><strong id="tvtVl">0 Jahre</strong></div>
+
+                    <div class="result-subheading"><strong>Verwendete Annahmen</strong></div>
+                    <div id="gebruikteAannames" class="result-note"></div>
+                </div>
+                
+                <button class="calc-btn secondary" onclick="downloadExcel()" style="margin-top: 20px; width: 100%;">Excel herunterladen</button>
+                <div class="result-note" style="margin-top: 15px;">* Alle Ergebnisse sind Richtwerte. Das Modell vergleicht jede Modulzahl bis zur theoretischen Dachgrenze; tatsächliche Belegung, Erzeugung, Kosten und Vertragspreise können abweichen.</div>
+            </div>
+        </div>
+
+        <p class="calc-source">Richtwert für den Ertrag auf Basis eines einstellbaren Referenzwerts für Deutschland und einer 2D-Korrekturmatrix für Ausrichtung und Neigung. Der tatsächliche Ertrag hängt unter anderem von Standort, Verschattung, Wetter, Installation und Systemverlusten ab. Preise und Regeln geprüft am 7. November 2026.</p>
+
+        <section id="fachfirmen" class="aroundhome-offer" aria-labelledby="aroundhome-title" tabindex="-1">
+  <p class="aroundhome-label">Werbung · Aroundhome</p>
+  <h2 id="aroundhome-title">Fachfirmen für deine Solaranlage finden</h2>
+  <p>Beschreibe deine geplante Photovoltaikanlage direkt im Fragebogen von Aroundhome. Die Anfrage ist kostenlos und unverbindlich. Aroundhome kann dich telefonisch oder per E-Mail kontaktieren.</p>
+  <div class="aroundhome-actions">
+    <a class="btn btn-primary" href="https://www.awin1.com/awclick.php?gid=481332&amp;mid=68536&amp;awinaffid=3148166&amp;linkid=3550467&amp;clickref=heimwerk-de-photovoltaik&amp;cons=1" rel="sponsored" aria-describedby="aroundhome-hinweis">Solaranlage anfragen</a>
+  </div>
+  <p class="aroundhome-note" id="aroundhome-hinweis">Partnerlink: Mit dem Klick auf die Schaltfläche setzt das Affiliate-Netzwerk Awin ein Cookie, damit wir bei einer vermittelten Anfrage eine Provision erhalten. <a href="/datenschutz/#partnerlinks">Datenschutz</a></p>
+  <p class="aroundhome-direct"><a href="https://coop.aroundhome.de/solaranlage/" rel="noreferrer">Ohne Provisionsmessung direkt zu Aroundhome</a></p>
+</section>
+<section class="solar-compare" id="vergelijk-uitbreiding" aria-labelledby="vergelijk-uitbreiding-title">
+            <div class="solar-compare-head">
+                <span class="solar-compare-eyebrow">Du hast schon eine PV-Anlage?</span>
+                <h2 id="vergelijk-uitbreiding-title">Zusätzliche Module oder ein Stromspeicher?</h2>
+                <p>Vergleiche deine heutige Anlage mit zusätzlichen PV-Modulen oder einem Stromspeicher. Der Vergleich nutzt Jahresverbrauch, Dachausrichtung, Neigung, Verbrauchsprofil und Preise aus <a href="#oppervlak">Deine Rechenbasis</a> oben; die Dachfläche wird hier nicht gebraucht.</p>
+            </div>
+            <form id="vergelijkForm" class="calc-card solar-compare-form" data-analytics-action="calculate" novalidate>
+                <div class="solar-compare-fields">
+                    <fieldset>
+                        <legend>Deine heutige Anlage</legend>
+                        <div class="field">
+                            <label for="vgBestaandePanelen">Anzahl vorhandener Module</label>
+                            <div class="input-row"><input type="number" id="vgBestaandePanelen" inputmode="numeric" min="1" max="200" step="1" value="10"><span class="unit">Stück</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="vgBestaandVermogen">Leistung je vorhandenem Modul</label>
+                            <div class="input-row"><input type="number" id="vgBestaandVermogen" inputmode="numeric" min="50" max="1000" step="5" value="370"><span class="unit">Wp</span></div>
+                            <p class="field-help">Steht auf der Rechnung oder dem Typenschild.</p>
+                        </div>
+                        <div class="field">
+                            <label for="vgBestandVerguetung">Einspeisevergütung deiner Anlage <span class="optional-label">(beim Entwurf erforderlich)</span></label>
+                            <div class="input-row"><input type="number" id="vgBestandVerguetung" inputmode="decimal" min="0" max="1" step="0.001" placeholder="Vertragssatz deiner Anlage"><span class="unit">&euro;/kWh</span></div>
+                            <p class="field-help">Satz aus deiner Jahresabrechnung; er hängt vom Inbetriebnahmedatum ab. Beim früheren Entwurf ist er erforderlich; bei den festen Tarifen darfst du das Feld leer lassen, um den Wert oben zu übernehmen.</p>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Option: zusätzliche PV-Module</legend>
+                        <div class="field">
+                            <label for="vgExtraOppervlak">Zusätzlich verfügbare Dachfläche</label>
+                            <div class="input-row"><input type="number" id="vgExtraOppervlak" inputmode="decimal" min="0" step="0.1" value="10"><span class="unit">m&sup2;</span></div>
+                            <p class="field-help">0, wenn kein Platz ist. Neue Module folgen dem Modultyp aus deiner Rechenbasis.</p>
+                        </div>
+                        <div class="field">
+                            <label for="vgExtraOrientatie">Ausrichtung der zusätzlichen Dachfläche</label>
+                            <select id="vgExtraOrientatie">
+                                <option value="" selected>Gleiche Ausrichtung wie oben</option>
+                                <option value="0">Süd</option><option value="45">Südwest</option><option value="90">West</option><option value="135">Nordwest</option><option value="180">Nord</option><option value="-135">Nordost</option><option value="-90">Ost</option><option value="-45">Südost</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="vgExtraOfferte">Angebotsbetrag zusätzliche Module <span class="optional-label">(optional)</span></label>
+                            <div class="input-row"><input type="number" id="vgExtraOfferte" inputmode="decimal" min="0" step="1" placeholder="Leer = Schätzung"><span class="unit">&euro;</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="vgExtraVerguetung">Einspeisevergütung der Erweiterung <span class="optional-label">(optional)</span></label>
+                            <div class="input-row"><input type="number" id="vgExtraVerguetung" inputmode="decimal" min="0" max="1" step="0.001" placeholder="Leer = Wert oben"><span class="unit">&euro;/kWh</span></div>
+                            <p class="field-help">Eine Erweiterung gilt meist als neue Anlage mit eigenem Satz zum Zeitpunkt ihrer Inbetriebnahme. Ein eigener Betrag hat Vorrang; bei leerem Feld wird die Einstellung oben einschließlich der Zahlungsphasen des früheren Entwurfs übernommen.</p>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Option: Stromspeicher</legend>
+                        <div class="field">
+                            <label for="vgBatterijCapaciteit">Speicherkapazität</label>
+                            <div class="input-row"><input type="number" id="vgBatterijCapaciteit" inputmode="decimal" min="0" max="100" step="0.5" value="5"><span class="unit">kWh</span></div>
+                        </div>
+                        <div class="field">
+                            <label for="vgBatterijPrijs">Preis inkl. Installation oder Angebot</label>
+                            <div class="input-row"><input type="number" id="vgBatterijPrijs" inputmode="decimal" min="0" step="50" value="3500"><span class="unit">&euro;</span></div>
+                            <p class="field-help">Beispielwert, kein Marktpreis.</p>
+                        </div>
+                    </fieldset>
+                </div>
+                <p class="solar-compare-basis">Kennst du deine tatsächliche Jahreserzeugung aus der Wechselrichter-App? Weicht die berechnete Erzeugung stark davon ab, passe den spezifischen Ertrag unter „Preise und Annahmen“ an (Modus „Angebot prüfen“).</p>
+                <div class="solar-compare-actions">
+                    <button class="calc-btn" type="submit">Optionen vergleichen</button>
+                </div>
+                <p id="vergelijkFout" class="solar-compare-error" role="alert"></p>
+            </form>
+
+            <div id="vergelijkResultaat" class="solar-compare-result" hidden>
+                <div id="vergelijkConclusie" class="solar-compare-verdict" aria-live="polite"></div>
+                <div id="vergelijkKaarten" class="solar-compare-cards"></div>
+                <div class="solar-compare-assumptions">
+                    <h3>Verwendete Annahmen</h3>
+                    <ul id="vergelijkAannames"></ul>
+                </div>
+                
+            </div>
+
+            <div class="calc-content-grid solar-compare-explain">
+                <div>
+                    <h3>Süd oder Ost/West?</h3>
+                    <p>Ein Süddach bringt übers Jahr meist den höchsten Ertrag. Module nach Ost und West erzeugen insgesamt etwas weniger, verteilen den Ertrag aber anders über den Tag: mehr am Morgen und am späten Nachmittag. Bist du zu diesen Zeiten zu Hause, kann ein größerer Teil direkt genutzt werden. Direkter Eigenverbrauch ist deutlich mehr wert als Einspeisung.</p>
+                    <p>Wie viel das ausmacht, hängt von deinem Verbrauch je Stunde ab. Dieser Rechner arbeitet mit Jahreswerten und einem Verbrauchsprofil, nicht mit einer Stundensimulation. Er berücksichtigt den geringeren Jahresertrag von Ost oder West, rechnet einer Ost-West-Anlage aber bewusst keinen zusätzlichen Eigenverbrauch zu. Willst du das beurteilen, sieh in deiner Wechselrichter-App oder den Daten deines intelligenten Messsystems nach, wie viel du in den Stunden verbrauchst, in denen die Module erzeugen.</p>
+                </div>
+                <div>
+                    <h3>Wie funktioniert der Vergleich?</h3>
+                    <p>Ausgangspunkt ist die heutige Situation: deine vorhandenen Module mit Eigenverbrauch und Einspeisung. Direkter Eigenverbrauch spart deinen Arbeitspreis, Einspeisung bringt deine Einspeisevergütung, sonstige Einspeisekosten gehen ab.</p>
+                    <p>Bei zusätzlichen Modulen rechnet das Tool mit so vielen Modulen, wie auf die angegebene Dachfläche passen. Dein Eigenverbrauch bleibt durch das Verbrauchsprofil begrenzt, zusätzliche Erzeugung wird also vor allem eingespeist. Ein Speicher erzeugt nichts: Er speichert Strom, den du sonst einspeist, und gibt ihn mit etwas Verlust später an deinen Verbrauch ab. Die Amortisationszeit ist die Investition geteilt durch die zusätzliche jährliche Ersparnis gegenüber heute. Rechnet sich eine Option nicht innerhalb des Betrachtungszeitraums, sagt das Tool auch das.</p>
+                </div>
+            </div>
+        </section>
+<section class="calc-content igx-method" aria-labelledby="methode-title">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="methode-title">Wie berechnest du den Ertrag einer Photovoltaikanlage?</h2>
+                    <p>Eine PV-Anlage ist eine Investition, die du am besten neben deinen Verbrauch <em>und</em> dein Dach legst. Der Rechner ermittelt deshalb zuerst die installierte Leistung: Modulzahl mal Watt-Peak je Modul, geteilt durch 1.000. Danach multipliziert er diese Leistung mit dem eingestellten spezifischen Ertrag und einem gemeinsamen Korrekturfaktor für Ausrichtung und Neigung.</p>
+                    <p>Der Standardwert ist 1.000 kWh je kWp und Jahr für ein Süddach mit etwa 30&ndash;35&deg;. Das ist eine sichtbare, einstellbare Rechenannahme für Deutschland und keine Prognose für eine bestimmte Adresse: PVGIS ergibt für Norddeutschland eher etwas weniger, für Süddeutschland mehr. Ausrichtung, Neigung, Verschattung, Wetter, Installation und Systemverluste können den tatsächlichen Ertrag verändern. Die Ertragsmatrix bleibt deshalb eine transparente Näherung ohne Genauigkeitsversprechen für ein einzelnes Dach.</p>
+                </div>
+                <div>
+                    <h2>Welche Eingaben machen den Unterschied?</h2>
+                    <ul>
+                        <li><strong>Ausrichtung:</strong> Süd = 100 %, Südost/Südwest etwa 95 %, Ost/West etwa 80&ndash;85 % und Nord etwa 55&ndash;65 % bei üblicher Neigung. Auf einem fast flachen Dach ist der Unterschied zwischen den Richtungen kleiner.</li>
+                        <li><strong>Neigung:</strong> Bei Südausrichtung liegt der höchste Faktor in diesem Modell bei etwa 30&ndash;40&deg;. Auf Flachdächern stehen Module in der Praxis oft auf Gestellen mit etwa 10&ndash;15&deg;.</li>
+                        <li><strong>Modulleistung und Fläche:</strong> Der Watt-Peak bestimmt die Leistung je Modul; die verfügbare Dachfläche begrenzt, wie viele Module das Tool berücksichtigen kann.</li>
+                    </ul>
+                    <p>Das Ergebnis zeigt den jährlichen Ertrag in kWh getrennt von seinem Wert. So siehst du zuerst das physikalische Modellergebnis und danach, was deine Preise und dein Eigenverbrauch daraus machen.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="kosten-title">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="kosten-title">Wie viel spart eine Photovoltaikanlage?</h2>
+                    <p>Direkter Eigenverbrauch ersetzt Strom aus dem Netz. Der Rechner begrenzt ihn durch deinen Jahresverbrauch, die gewählte Profilgrenze und den direkt nutzbaren Teil der Erzeugung. Der Rest wird eingespeist. Eine Verrechnung mit deinem späteren Bezug gibt es nicht.</p><p>Eigenverbrauch erhält daher den Wert deines Arbeitspreises, Einspeisung die EEG-Einspeisevergütung, abzüglich etwaiger sonstiger Einspeisekosten. Der Unterschied ist groß: Mit den Standardwerten ist eine selbst genutzte kWh gut viermal so viel wert wie eine eingespeiste. Bei neueren Anlagen entfällt die Vergütung zudem in Zeiten negativer Börsenpreise, sobald ein intelligentes Messsystem eingebaut ist (§ 51 EEG), und ohne Steuerungstechnik ist die Einspeiseleistung begrenzt (§ 9 EEG); beides rechnet das Tool nicht ein.</p><p>Deshalb fällt die wirtschaftliche Modellempfehlung oft kleiner aus als eine Anlage, die deinen ganzen Jahresverbrauch erzeugt: Zusätzliche Module über deinem Eigenverbrauch bringen vor allem Einspeisung. Planst du größer, etwa für eine künftige Wärmepumpe oder ein E-Auto, erhöhe Jahresverbrauch und Verbrauchsprofil oder rechne dein Angebot im Modus „Angebot prüfen“ nach.</p>
+                </div>
+                <div>
+                    <div class="expert-tip"><strong>Hinweis:</strong> Mehr Module als dein Verbrauch erzeugen weiterhin Strom, ein größerer Überschuss geht aber überwiegend zur Einspeisevergütung ins Netz. Vergleiche deshalb nicht nur den höchsten kWh-Ertrag, sondern auch die Amortisationszeit und die Annahmen dahinter.</div>
+                    <p>Für die Investition nutzt das Modell feste Kosten plus Kosten je Modul oder den Gesamtbetrag aus dem Angebot, ohne Doppelzählung. Lieferung und Installation von PV-Anlagen bis 30 kWp auf Wohngebäuden sind in der Regel mit 0 % Umsatzsteuer belegt (§ 12 Abs. 3 UStG). Ohne Angebot vergleicht das Modell jede Modulzahl im gewählten Betrachtungszeitraum. Mit Angebot bewertest du genau die eingegebene Modulzahl und den Betrag. Beide Wege liefern einen Richtwert, keine Garantie für eine Amortisationszeit.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="praktijk-title">
+            <h2 id="praktijk-title">Praxisbeispiele für Photovoltaik</h2>
+            <div class="calc-content-grid">
+                <div>
+                    <article><h3>Süddach mit etwa 35 Grad</h3><p>Bei 20 m² Süddach mit 35° und Modulen mit 370 Wp kommt das Rechenbeispiel auf etwa 10 Module, 3,7 kWp und rund 3.700 kWh pro Jahr. Nutze das zur Kontrolle deiner Eingaben, nicht als Ertragsversprechen für deine Adresse.</p></article>
+                    <article><h3>Ost-West-Dach</h3><p>Eine Ost-West-Anlage erhält in der Matrix einen niedrigeren Faktor als Süd, kann aber trotzdem gut zu deinem Tagesverbrauch passen. Gib beide Dachhälften oder eine passende mittlere Ausrichtung sorgfältig ein, bevor du Modulzahlen vergleichst.</p></article>
+                </div>
+                <div>
+                    <article><h3>Begrenzte Dachfläche</h3><p>Bestimmt das Dach die theoretische Grenze, hilft eine höhere Modulleistung nicht automatisch bei der Belegung. Plane Abstände zu Rändern, Hindernisse und den tatsächlichen Belegungsplan außerhalb dieses Richtwerts ein.</p></article>
+                    <article><h3>Angebot neben eigenen Annahmen</h3><p>Nutze den Angebotsmodus, wenn Modulzahl und Gesamtbetrag schon feststehen. Willst du zuerst erkunden, lass das Modell die Modulzahlen im gewählten Zeitraum neben die sichtbaren Kosten- und Preisannahmen stellen.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="igx-sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Quellen und Aktualität</h2>
+            <p>Geprüft am 7. November 2026. Prüfe vor dem Kauf dein Angebot, deinen aktuellen Stromvertrag und die Situation auf deinem eigenen Dach. Diese Standardwerte verwendet der Rechner:</p>
+            <ul data-ld-overzicht="ENERGIE.afnameprijsPerKwh,ENERGIE.injectievergoedingPerKwh,ENERGIE.injectiekostenPerKwh,ZON.specifiekeOpbrengstKwhPerKwp"></ul>
+            <ul>
+                <li><a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" target="_blank" rel="noopener">Bundesnetzagentur &mdash; EEG-Förderung und Fördersätze</a></li>
+                <li><a href="https://dserver.bundestag.de/btd/21/078/2107867.pdf" target="_blank" rel="noopener">Deutscher Bundestag &mdash; Drucksache 21/7867 (Regierungsentwurf EEG-Novelle)</a></li>
+                <li><a href="https://www.gesetze-im-internet.de/eeg_2014/__51.html" target="_blank" rel="noopener">§ 51 EEG &mdash; negative Preise</a> und <a href="https://www.gesetze-im-internet.de/eeg_2014/__9.html" target="_blank" rel="noopener">§ 9 EEG &mdash; technische Vorgaben</a></li>
+                <li><a href="https://www.gesetze-im-internet.de/ustg_1980/__12.html" target="_blank" rel="noopener">§ 12 Abs. 3 UStG &mdash; Nullsteuersatz für Photovoltaikanlagen</a></li>
+                <li><a href="https://re.jrc.ec.europa.eu/pvg_tools/de/" target="_blank" rel="noopener">Europäische Kommission, JRC &mdash; PVGIS</a></li>
+            </ul>
+        </section>
+
+        <section class="igx-faq-section" aria-labelledby="faq-title">
+            <h2 id="faq-title">Häufige Fragen</h2>
+            <div class="faq">
+                <details><summary><h3>Wie bestimmt der Rechner, wie viele PV-Module auf mein Dach passen?</h3></summary><p>Er nutzt deine Dachfläche, die Fläche je Modul, die gewählte Modulleistung sowie Ausrichtung und Neigung. Das Ergebnis bleibt ein Richtwert: Belegungsplan, Hindernisse und Verschattung können die tatsächliche Modulzahl begrenzen.</p></details><details><summary><h3>Werden Bezug und Einspeisung miteinander verrechnet?</h3></summary><p>Nein. In Deutschland misst der Zähler Bezug und Einspeisung getrennt. Selbst genutzter Solarstrom spart deinen Arbeitspreis je kWh, eingespeister Überschuss bringt die EEG-Einspeisevergütung, die bei Inbetriebnahme für in der Regel 20 Jahre festgelegt wird.</p></details><details><summary><h3>Wie hoch ist die Einspeisevergütung?</h3></summary><p>Für Anlagen auf Gebäuden mit Überschusseinspeisung und Inbetriebnahme vom 1. August bis 31. Dezember 2026: 7,70 Cent je kWh bis 10 kWp, 6,66 Cent für den Anteil bis 40 kWp und 5,44 Cent für den Anteil bis 100 kWp. Größere Anlagen bekommen einen anteilig gemischten Satz. Bei Volleinspeisung ist die Vergütung höher, dann nutzt du aber selbst keinen Solarstrom; diese Variante rechnet das Tool nicht.</p></details><details><summary><h3>Bleibt die Einspeisevergütung 2027?</h3></summary><p>Stand 17. November 2026: Nach Berichten über die Verhandlungen von Union und SPD soll die feste Einspeisevergütung für neue Anlagen bis 25 kW erhalten bleiben. Die endgültige Regelung und konkrete Tarife für 2027 sind noch nicht beschlossen. Für 2027 kannst du unter „Angebot prüfen“ einen eigenen Szenariowert eintragen. Der frühere Regierungsentwurf vom 7. September 2026 mit 5,2 Cent je kWh für höchstens 36 Monate bleibt nur als gesondertes, nicht beschlossenes Vergleichsszenario verfügbar.</p></details><details><summary><h3>Fällt auf eine Photovoltaikanlage Umsatzsteuer an?</h3></summary><p>Lieferung und Installation einer Photovoltaikanlage mit Speicher auf oder nahe einem Wohngebäude sind in der Regel mit 0 % Umsatzsteuer belegt (§ 12 Abs. 3 UStG). Für Anlagen bis 30 kW Bruttoleistung laut Marktstammdatenregister gelten die Voraussetzungen als erfüllt.</p></details><details><summary><h3>Kann ich ein Angebot mit einer eigenen Berechnung vergleichen?</h3></summary><p>Ja. Im Modus „Angebot prüfen“ trägst du Modulzahl und Gesamtbetrag des Angebots ein. Ohne Angebot vergleicht das Modell die Modulzahlen innerhalb des gewählten Betrachtungszeitraums mit den sichtbaren Kosten- und Ertragsannahmen.</p></details><details><summary><h3>Sind zusätzliche Module oder ein Stromspeicher günstiger?</h3></summary><p>Das hängt von Verbrauch, Dachausrichtung, Stromvertrag, Einspeisevergütung und Preis der Erweiterung ab. Zusätzliche Module bringen vor allem mehr Einspeisung. Ein Speicher erzeugt nichts, verschiebt aber Solarstrom, den du sonst einspeist, in den späteren Eigenverbrauch. Der Vergleich auf dieser Seite stellt beides deiner heutigen Anlage gegenüber und sagt es auch, wenn sich keine Option innerhalb der Annahmen rechnet.</p></details>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-label="Weitere Rechner für nachhaltiges Wohnen">
+            <p>Möchtest du eingespeisten Solarstrom mit einem Speicher vergleichen? Sieh dir <a href="/stromspeicher-berechnen/">Stromspeicher berechnen</a> für einen Richtwert auf Basis deiner Erzeugung, deines Verbrauchs und deiner Preise an.</p>
+        </section>
+    </div>
+</section>
+
+<script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-de.js?v=20261128-rc-3"></script>
+<script src="/assets/js/energy-rules.js?v=20261128-rc-3"></script>
+<script>
+    // Sichtbare Standardwerte; Nutzer können sie im Rechner ändern.
+    // Preise und Regeln stehen zentral in /assets/js/landdaten-de.js und /assets/js/energy-rules.js
+    // (gemeinsam mit dem Stromspeicher-Rechner). Deutschland: Überschusseinspeisung nach EEG, keine Verrechnung.
+    const ENERGIEREGELS = globalThis.KlusEnergyRules;
+    const LANDDATEN = globalThis.KlusLanddaten;
+    const LEVERINGSTARIEF = ENERGIEREGELS.STANDAARD_TARIEVEN.afnameprijsPerKwh; // €/kWh, Arbeitspreis inkl. MwSt.
+    const TERUGLEVERVERGOEDING = ENERGIEREGELS.STANDAARD_TARIEVEN.injectievergoedingPerKwh; // €/kWh, EEG bis 10 kWp (Basis für den Vergleich).
+    // Regierungsentwurf EEG 2027 (BT-Drs. 21/7867), nicht beschlossen: Übergangsvergütung laut Berichterstattung.
+    const ENTWURF_2027 = Object.freeze({ euroPerKwh: LANDDATEN.EEG.oudeOntwerp.euroPerKwh, monate: LANDDATEN.EEG.oudeOntwerp.maanden, unterKw: LANDDATEN.EEG.oudeOntwerp.onderKw });
+    const EEG_MAX_KWP = LANDDATEN.EEG.maxKwp; // Darüber Direktvermarktungspflicht; der Rechner rechnet höchstens bis hier.
+    const EIGENVERBRUIKSFRACTIE = 0.30; // Profilgrenze: höchster Anteil des Jahresverbrauchs, der direkt gedeckt werden kann.
+    const DIRECT_MAX_FRACTIE = 0.90; // Bei geringer Erzeugung standardmäßig höchstens 90 % der Erzeugung direkt nutzbar.
+    const TERUGLEVERKOSTEN_JAAR = ENERGIEREGELS.STANDAARD_TARIEVEN.injectiekostenPerJaar;
+    const TERUGLEVERKOSTEN_PER_KWH = ENERGIEREGELS.STANDAARD_TARIEVEN.injectiekostenPerKwh;
+    const AFSCHRIJFTERMIJN_JAREN = 15; // Annahme: über diesen Zeitraum werden Modulzahlen wirtschaftlich verglichen.
+    const SPECIFIEKE_OPBRENGST = LANDDATEN.ZON.specifiekeOpbrengstKwhPerKwp.waarde; // Rechenannahme Deutschland in kWh/kWp/Jahr.
+    const PANEEL_OPPERVLAK = 1.9;
+    const VASTE_INSTALLATIEKOSTEN = 1000;
+    const INSTALLATIEKOSTEN_PER_PANEEL = 100;
+    const METERKASTKOSTEN = 0;
+
+    const PANEELTYPES = Object.freeze({
+        standard: { naam: 'Standard', vermogenWp: 370, prijs: 220 },
+        premium: { naam: 'Premium', vermogenWp: 450, prijs: 300 },
+        economisch: { naam: 'Einfach', vermogenWp: 320, prijs: 180 }
+    });
+
+    // Lokale 2D-Matrix, abgeleitet aus den Korrekturen und Bandbreiten der ursprünglichen
+    // Quelldatei. Sie ist nicht als PVGIS-Validierung belegt und wird deshalb nur als
+    // indikative Modellannahme dargestellt.
+    const OPBRENGST_MATRIX = Object.freeze({
+        orientaties: Object.freeze([0, 45, 90, 135, 180]),
+        hellingen: Object.freeze([0, 15, 30, 35, 45, 60, 90]),
+        factoren: Object.freeze([
+            Object.freeze([0.900, 1.000, 1.000, 1.000, 1.000, 0.900, 0.900]),
+            Object.freeze([0.900, 0.974, 0.949, 0.941, 0.928, 0.826, 0.826]),
+            Object.freeze([0.900, 0.910, 0.826, 0.800, 0.753, 0.648, 0.648]),
+            Object.freeze([0.900, 0.846, 0.703, 0.659, 0.579, 0.470, 0.470]),
+            Object.freeze([0.900, 0.820, 0.652, 0.600, 0.507, 0.396, 0.396])
+        ])
+    });
+
+    function begrens(waarde, minimum, maximum) {
+        return Math.min(Math.max(waarde, minimum), maximum);
+    }
+
+    function controleerEindig(naam, waarde, minimum = 0) {
+        if (!Number.isFinite(waarde) || waarde < minimum) {
+            throw new RangeError(`${naam} muss eine Zahl von mindestens ${minimum} sein.`);
+        }
+        return waarde;
+    }
+
+    function normaliseerOrientatie(orientatie) {
+        controleerEindig('Ausrichtung', orientatie, -180);
+        if (orientatie > 180) throw new RangeError('Die Ausrichtung darf höchstens 180° betragen.');
+        return Math.abs(orientatie);
+    }
+
+    function vindInterval(ankers, waarde) {
+        if (waarde <= ankers[0]) return [0, 0, 0];
+        const laatste = ankers.length - 1;
+        if (waarde >= ankers[laatste]) return [laatste, laatste, 0];
+        for (let index = 0; index < laatste; index += 1) {
+            if (waarde >= ankers[index] && waarde <= ankers[index + 1]) {
+                const aandeel = (waarde - ankers[index]) / (ankers[index + 1] - ankers[index]);
+                return [index, index + 1, aandeel];
+            }
+        }
+        return [laatste, laatste, 0];
+    }
+
+    function meng(begin, einde, aandeel) {
+        return begin + (einde - begin) * aandeel;
+    }
+
+    function berekenOpbrengstfactor(orientatie, hellingshoek) {
+        const absoluteOrientatie = normaliseerOrientatie(orientatie);
+        controleerEindig('Neigung', hellingshoek);
+        if (hellingshoek > 90) throw new RangeError('Die Neigung darf höchstens 90° betragen.');
+
+        const [o0, o1, oa] = vindInterval(OPBRENGST_MATRIX.orientaties, absoluteOrientatie);
+        const [h0, h1, ha] = vindInterval(OPBRENGST_MATRIX.hellingen, hellingshoek);
+        const onder = meng(OPBRENGST_MATRIX.factoren[o0][h0], OPBRENGST_MATRIX.factoren[o1][h0], oa);
+        const boven = meng(OPBRENGST_MATRIX.factoren[o0][h1], OPBRENGST_MATRIX.factoren[o1][h1], oa);
+        return meng(onder, boven, ha);
+    }
+
+    function berekenEnergiesplitsing({
+        opbrengst,
+        verbruik,
+        zelfconsumptieFractie = EIGENVERBRUIKSFRACTIE,
+        directMaxFractie = DIRECT_MAX_FRACTIE
+    }) {
+        controleerEindig('Ertrag', opbrengst);
+        controleerEindig('Jahresverbrauch', verbruik);
+        return ENERGIEREGELS.splitsOpProfiel({ opbrengst, verbruik, zelfconsumptieFractie, directMaxFractie });
+    }
+
+    function berekenTerugleverkosten(geinjecteerd, vasteKosten, kostenPerKwh) {
+        return ENERGIEREGELS.berekenInjectiekosten(geinjecteerd, vasteKosten, kostenPerKwh);
+    }
+
+    // Deutschland: Eigenverbrauch zum Arbeitspreis, Überschuss zur Einspeisevergütung.
+    function berekenScenario({
+        opbrengst,
+        verbruik,
+        zelfconsumptieFractie = EIGENVERBRUIKSFRACTIE,
+        directMaxFractie = DIRECT_MAX_FRACTIE,
+        stroomprijs,
+        terugleververgoeding,
+        terugleverkostenVast = TERUGLEVERKOSTEN_JAAR,
+        terugleverkostenPerKwh = TERUGLEVERKOSTEN_PER_KWH
+    }) {
+        controleerEindig('Arbeitspreis', stroomprijs);
+        if (!Number.isFinite(terugleververgoeding)) throw new RangeError('Die Einspeisevergütung muss eine Zahl sein.');
+        const energie = berekenEnergiesplitsing({ opbrengst, verbruik, zelfconsumptieFractie, directMaxFractie });
+        return {
+            ...energie,
+            ...ENERGIEREGELS.waardeerDigitaleMeter({
+                eigenGebruik: energie.directZelfGebruikt,
+                geinjecteerd: energie.geinjecteerd,
+                afnameprijs: stroomprijs,
+                injectievergoeding: terugleververgoeding,
+                injectiekostenVast: terugleverkostenVast,
+                injectiekostenPerKwh: terugleverkostenPerKwh
+            })
+        };
+    }
+
+    function berekenInvestering({
+        aantalPanelen,
+        paneelPrijs,
+        vasteInstallatiekosten,
+        installatiePerPaneel,
+        meterkastkosten,
+        gebruikOfferte = false,
+        offerteBedrag = null,
+        offerteAantalPanelen = null
+    }) {
+        controleerEindig('Modulzahl', aantalPanelen);
+        if (!Number.isInteger(aantalPanelen)) throw new RangeError('Die Modulzahl muss eine ganze Zahl sein.');
+        if (aantalPanelen === 0) return 0;
+        if (gebruikOfferte) {
+            controleerEindig('Angebotsbetrag', offerteBedrag);
+            if (aantalPanelen !== offerteAantalPanelen) {
+                throw new RangeError('Der Angebotsbetrag gilt nur für die eingegebene Modulzahl aus dem Angebot.');
+            }
+            return offerteBedrag;
+        }
+        controleerEindig('Modulpreis', paneelPrijs);
+        controleerEindig('Feste Installationskosten', vasteInstallatiekosten);
+        controleerEindig('Installationskosten je Modul', installatiePerPaneel);
+        controleerEindig('Zusätzliche Kosten Elektroinstallation', meterkastkosten);
+        return vasteInstallatiekosten + meterkastkosten + aantalPanelen * (paneelPrijs + installatiePerPaneel);
+    }
+
+    function berekenTerugverdientijd(investering, nettoJaarbesparing) {
+        return ENERGIEREGELS.berekenTerugverdientijd(investering, nettoJaarbesparing);
+    }
+
+    function berekenConfiguratie(aantalPanelen, invoer, gebruikOfferte = false) {
+        const geinstalleerdKwp = aantalPanelen * invoer.vermogenWp / 1000;
+        const opbrengstfactor = berekenOpbrengstfactor(invoer.orientatie, invoer.hellingshoek);
+        const opbrengst = geinstalleerdKwp * invoer.specifiekeOpbrengst * opbrengstfactor;
+        const investering = berekenInvestering({
+            aantalPanelen,
+            paneelPrijs: invoer.paneelPrijs,
+            vasteInstallatiekosten: invoer.vasteInstallatiekosten,
+            installatiePerPaneel: invoer.installatiePerPaneel,
+            meterkastkosten: invoer.meterkastkosten,
+            gebruikOfferte,
+            offerteBedrag: invoer.offerteBedrag,
+            offerteAantalPanelen: invoer.offerteAantalPanelen
+        });
+        // EEG automatisch: anteilig gestaffelter Satz für die Größe dieser Konfiguration.
+        let terugleververgoeding = invoer.eegAutomatisch && geinstalleerdKwp > 0
+            ? ENERGIEREGELS.eegVerguetungGewichtet(geinstalleerdKwp)
+            : invoer.terugleververgoeding;
+        if (invoer.eegEntwurf) {
+            // Durchschnitt über den Betrachtungszeitraum: 36 Monate Übergangsvergütung, danach der eigene Wert.
+            const jahre = invoer.afschrijfTermijn;
+            const uebergangJahre = geinstalleerdKwp < ENTWURF_2027.unterKw ? Math.min(ENTWURF_2027.monate / 12, jahre) : 0;
+            terugleververgoeding = (uebergangJahre * ENTWURF_2027.euroPerKwh + (jahre - uebergangJahre) * invoer.terugleververgoeding) / jahre;
+        }
+        if (terugleververgoeding === null) {
+            throw new RangeError(`Der EEG-Satz ist im Rechner nur bis ${EEG_MAX_KWP} kWp hinterlegt.`);
+        }
+        const financieel = {
+            opbrengst,
+            verbruik: invoer.verbruik,
+            stroomprijs: invoer.stroomprijs,
+            terugleververgoeding,
+            terugleverkostenVast: invoer.terugleverkostenVast,
+            terugleverkostenPerKwh: invoer.terugleverkostenPerKwh
+        };
+        const scenario = berekenScenario({
+            ...financieel,
+            zelfconsumptieFractie: invoer.zelfconsumptieFractie,
+            directMaxFractie: invoer.directMaxFractie
+        });
+        let kasstromen = null;
+        if (invoer.eegEntwurf) {
+            const eersteJaren = geinstalleerdKwp < ENTWURF_2027.unterKw ? ENTWURF_2027.monate / 12 : 0;
+            const profiel = { zelfconsumptieFractie: invoer.zelfconsumptieFractie, directMaxFractie: invoer.directMaxFractie };
+            const eerste = berekenScenario({ ...financieel, ...profiel, terugleververgoeding: eersteJaren > 0 ? ENTWURF_2027.euroPerKwh : invoer.terugleververgoeding });
+            const later = berekenScenario({ ...financieel, ...profiel, terugleververgoeding: invoer.terugleververgoeding });
+            kasstromen = ENERGIEREGELS.berekenGefaseerdeKasstromen({ investering,
+                eersteJaarbesparing: eerste.nettoJaarbesparing, latereJaarbesparing: later.nettoJaarbesparing,
+                eersteJaren, termijn: invoer.afschrijfTermijn });
+        }
+        return {
+            kasstromen,
+            aantalPanelen,
+            benodigdOppervlak: aantalPanelen * invoer.paneelOppervlak,
+            geinstalleerdKwp,
+            opbrengstfactor,
+            opbrengst,
+            investering,
+            terugleververgoeding,
+            scenario: {
+                ...scenario,
+                terugverdientijd: kasstromen ? kasstromen.terugverdientijd : berekenTerugverdientijd(investering, scenario.nettoJaarbesparing)
+            }
+        };
+    }
+
+    function zoekEconomischOptimum(maxPanelen, invoer) {
+        controleerEindig('Theoretisches Maximum', maxPanelen);
+        if (!Number.isInteger(maxPanelen)) throw new RangeError('Das theoretische Maximum muss eine ganze Zahl sein.');
+        const termijn = invoer.afschrijfTermijn;
+        const evaluaties = [];
+        let besteScore = 0;
+        let besteConfiguratie = berekenConfiguratie(0, invoer);
+        let vorigeConfiguratie = besteConfiguratie;
+
+        for (let aantal = 1; aantal <= maxPanelen; aantal += 1) {
+            const configuratie = berekenConfiguratie(aantal, invoer);
+            const score = configuratie.scenario.nettoJaarbesparing * termijn - configuratie.investering;
+            const marginaleBaten = configuratie.scenario.nettoJaarbesparing - vorigeConfiguratie.scenario.nettoJaarbesparing;
+            const marginaleInvestering = configuratie.investering - vorigeConfiguratie.investering;
+            const geaccepteerd = marginaleBaten * termijn >= marginaleInvestering;
+            evaluaties.push({ configuratie, score, marginaleBaten, marginaleInvestering, geaccepteerd });
+            if (score > besteScore) {
+                besteScore = score;
+                besteConfiguratie = configuratie;
+            }
+            vorigeConfiguratie = configuratie;
+        }
+
+        const marge = Math.abs(besteScore) * 0.01;
+        const bijnaGelijk = besteScore > 0
+            ? evaluaties.filter((item) => Math.abs(item.score - besteScore) <= marge).map((item) => item.configuratie.aantalPanelen)
+            : [];
+        return { besteConfiguratie, besteScore, bijnaGelijk, evaluaties };
+    }
+
+    globalThis.ZonnepanelenModel = Object.freeze({
+        PANEELTYPES,
+        berekenOpbrengstfactor,
+        berekenEnergiesplitsing,
+        berekenTerugleverkosten,
+        berekenScenario,
+        berekenInvestering,
+        berekenTerugverdientijd,
+        berekenConfiguratie,
+        zoekEconomischOptimum
+    });
+
+    let laatsteBerekening = null;
+
+    // Gemeinsame Eingaben für den Vergleich mit zusätzlichen Modulen oder einem Stromspeicher (solar-comparison.js).
+    globalThis.ZonnepanelenInvoer = Object.freeze({
+        leesGedeeldeInvoer: () => leesInvoer({ zonderDak: true })
+    });
+
+
+    // Accessible feedback belongs next to the input; these helpers do not change the model.
+    const solarErrorFields = new Set();
+    function clearSolarFieldError(id) {
+        const input = document.getElementById(id), error = document.getElementById('solar-error-' + id);
+        if (error) error.remove();
+        if (input) {
+            input.removeAttribute('aria-invalid');
+            const ids = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(value => value && value !== 'solar-error-' + id);
+            if (ids.length) input.setAttribute('aria-describedby', ids.join(' ')); else input.removeAttribute('aria-describedby');
+        }
+        solarErrorFields.delete(id);
+    }
+    function clearSolarErrors() {
+        for (const id of [...solarErrorFields]) clearSolarFieldError(id);
+        const summary = document.getElementById('solar-error-summary');
+        if (summary) summary.remove();
+    }
+    function solarInputError(id, message) {
+        const error = new RangeError(message); error.fieldId = id; return error;
+    }
+    function showSolarError(error, fallbackId) {
+        const id = error.fieldId || fallbackId;
+        const input = id && document.getElementById(id);
+        const message = document.createElement('p');
+        message.className = 'solar-field-error';
+        message.setAttribute('role', 'alert');
+        message.textContent = error.message || 'Gib eine gültige Zahl ein.';
+        if (input) {
+            clearSolarFieldError(id);
+            message.id = 'solar-error-' + id;
+            (input.closest('.field') || input.parentElement).appendChild(message);
+            input.setAttribute('aria-invalid', 'true');
+            input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'),message.id].filter(Boolean).join(' '));
+            solarErrorFields.add(id);
+            if (!input.dataset.solarErrorListener) {
+                input.dataset.solarErrorListener = 'true';
+                input.addEventListener('input', () => clearSolarFieldError(id));
+                input.addEventListener('change', () => clearSolarFieldError(id));
+            }
+            input.focus();
+        } else {
+            const previous = document.getElementById('solar-error-summary'); if (previous) previous.remove();
+            message.id = 'solar-error-summary'; message.tabIndex = -1;
+            document.querySelector('[onclick="calculate()"]').insertAdjacentElement('afterend', message);
+            message.focus();
+        }
+    }
+
+    function leesGetal(id, label, minimum = 0, maximum = Infinity) {
+        const element = document.getElementById(id);
+        const waarde = Number.parseFloat(String(element.value).replace(',', '.'));
+        if (!Number.isFinite(waarde) || waarde < minimum || waarde > maximum) {
+            const number = value => String(value).replace('.', ',');
+            const message = maximum === Infinity ? `${label}: Gib eine Zahl von mindestens ${number(minimum)} ein.` : `${label}: Gib eine Zahl zwischen ${number(minimum)} und ${number(maximum)} ein.`;
+            throw solarInputError(id, message);
+        }
+        return waarde;
+    }
+
+    function snelleModusActief() {
+        return document.getElementById('modusSnel').checked;
+    }
+
+    function stelModusIn(modus) {
+        const snel = modus === 'snel';
+        document.getElementById('modusSnel').checked = snel;
+        document.getElementById('modusOfferte').checked = !snel;
+        document.getElementById('paneelTypeVeld').hidden = snel;
+        const uitgebreid = document.getElementById('uitgebreideInstellingen');
+        uitgebreid.hidden = snel;
+        uitgebreid.open = !snel;
+        document.getElementById('modusUitleg').textContent = snel
+            ? `„Schnell“ verwendet: Standardmodul ${PANEELTYPES.standard.vermogenWp} Wp (Beispielpreis ${geldFormatter.format(PANEELTYPES.standard.prijs)}), ${String(PANEEL_OPPERVLAK).replace('.', ',')} m² je Modul, ${getalFormatter.format(SPECIFIEKE_OPBRENGST)} kWh/kWp, Arbeitspreis ${tariefFormatter.format(LEVERINGSTARIEF)}/kWh, EEG-Einspeisevergütung bei Inbetriebnahme bis 31.12.2026 (bis 10 kWp ${tariefFormatter.format(TERUGLEVERVERGOEDING)}/kWh, darüber anteilig), keine sonstigen Einspeisekosten, 90 % Direktnutzungsgrenze, ${geldFormatter.format(VASTE_INSTALLATIEKOSTEN)} feste Installationskosten, ${geldFormatter.format(INSTALLATIEKOSTEN_PER_PANEEL)} Installation je Modul und ${AFSCHRIJFTERMIJN_JAREN} Jahre Betrachtung. Das gewählte Verbrauchsprofil bestimmt die Profilgrenze. Dieses Schnellmodell verwendet die 2026-Tarife; für Inbetriebnahme ab 2027 wähle „Angebot prüfen“ und einen eigenen Szenariowert.`
+            : '„Angebot prüfen“ zeigt alle Eingaben. Passe Preise, Einspeisevergütung, Profilgrenzen sowie Ertrags- und Kostenannahmen an deinen Vertrag und dein Angebot an.';
+    }
+
+    // opties.zonderDak: für den Vergleich mit einer bestehenden Anlage. Liest dieselben gemeinsamen
+    // Eingaben, aber ohne Dachfläche und ohne Angebotsfelder der neuen Anlage.
+    function leesInvoer(opties = {}) {
+        const zonderDak = opties.zonderDak === true;
+        const snel = snelleModusActief();
+        const profielElement = document.getElementById('verbruiksprofiel');
+        if (snel && profielElement.value === 'custom') {
+            throw solarInputError('verbruiksprofiel', 'Wähle „Angebot prüfen“, um einen eigenen Profilwert einzustellen.');
+        }
+
+        const paneelType = snel ? 'standard' : document.getElementById('paneelType').value;
+        const paneel = PANEELTYPES[paneelType];
+        const exacteOrientatie = !snel && document.getElementById('exactOrientatieAan').checked;
+        const eegAutomatisch = snel || document.getElementById('eegModus').value === 'auto';
+        const eegEntwurf = !snel && document.getElementById('eegModus').value === 'entwurf';
+        const gebruikOfferte = !zonderDak && !snel && document.getElementById('gebruikOfferte').checked;
+        const orientatie = exacteOrientatie
+            ? leesGetal('exactOrientatie', 'Genaue Ausrichtung', -180, 180)
+            : leesGetal('orientatie', 'Ausrichtung', -180, 180);
+        const invoer = {
+            modus: snel ? 'Schnell' : 'Angebot prüfen',
+            oppervlak: zonderDak ? null : leesGetal('oppervlak', 'Dachfläche', 0.1),
+            orientatie,
+            orientatieNaam: exacteOrientatie
+                ? `${orientatie}\u00B0 von Süd`
+                : document.getElementById('orientatie').options[document.getElementById('orientatie').selectedIndex].text,
+            hellingshoek: leesGetal('hellingshoek', 'Neigung', 0, 90),
+            verbruik: leesGetal('verbruik', 'Jahresverbrauch', 0),
+            paneelType,
+            paneelNaam: paneel.naam,
+            vermogenWp: paneel.vermogenWp,
+            verbruiksprofiel: profielElement.options[profielElement.selectedIndex].text,
+            zelfconsumptieFractie: snel
+                ? Number.parseFloat(profielElement.value) / 100
+                : leesGetal('zelfconsumptiePct', 'Profilgrenze direkter Eigenverbrauch', 0, 100) / 100,
+            directMaxFractie: snel ? DIRECT_MAX_FRACTIE : leesGetal('directMaxPct', 'Direkt nutzbar bei geringer Erzeugung', 0, 100) / 100,
+            stroomprijs: snel ? LEVERINGSTARIEF : leesGetal('stroomprijs', 'Arbeitspreis', 0),
+            eegAutomatisch,
+            eegEntwurf,
+            terugleververgoeding: eegAutomatisch ? TERUGLEVERVERGOEDING : leesGetal('terugleververgoeding', 'Eigener Wert Einspeisevergütung', 0, 1),
+            terugleverkostenVast: snel ? TERUGLEVERKOSTEN_JAAR : leesGetal('terugleverkostenVast', 'Sonstige Einspeisekosten pro Jahr', 0),
+            terugleverkostenPerKwh: snel ? TERUGLEVERKOSTEN_PER_KWH : leesGetal('terugleverkostenPerKwh', 'Sonstige Einspeisekosten je kWh', 0),
+            specifiekeOpbrengst: snel ? SPECIFIEKE_OPBRENGST : leesGetal('specifiekeOpbrengst', 'Spezifischer Ertrag', 1),
+            paneelOppervlak: snel ? PANEEL_OPPERVLAK : leesGetal('paneelOppervlak', 'Fläche je Modul', 0.1),
+            paneelPrijs: snel ? paneel.prijs : leesGetal('paneelPrijs', 'Modulpreis', 0),
+            vasteInstallatiekosten: snel ? VASTE_INSTALLATIEKOSTEN : (gebruikOfferte ? 0 : leesGetal('vasteInstallatiekosten', 'Feste Installationskosten', 0)),
+            installatiePerPaneel: snel ? INSTALLATIEKOSTEN_PER_PANEEL : (gebruikOfferte ? 0 : leesGetal('installatiePerPaneel', 'Installationskosten je Modul', 0)),
+            meterkastkosten: snel ? METERKASTKOSTEN : leesGetal('meterkastkosten', 'Zusätzliche Kosten Elektroinstallation', 0),
+            afschrijfTermijn: snel ? AFSCHRIJFTERMIJN_JAREN : leesGetal('afschrijfTermijn', 'Betrachtungszeitraum', 1, 40),
+            gebruikOfferte,
+            offerteBedrag: gebruikOfferte ? leesGetal('offerteBedrag', 'Angebotsbetrag', 0.01) : null,
+            offerteAantalPanelen: gebruikOfferte ? leesGetal('offerteAantalPanelen', 'Modulzahl im Angebot', 1) : null
+        };
+        if (gebruikOfferte && !Number.isInteger(invoer.offerteAantalPanelen)) {
+            throw solarInputError('offerteAantalPanelen', 'Die Modulzahl im Angebot muss eine ganze Zahl sein.');
+        }
+        return invoer;
+    }
+
+    const getalFormatter = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+    const getalFormatterKomma = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 });
+    const decimaalFormatter = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const geldFormatter = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const tariefFormatter = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+    function zetTekst(id, tekst) {
+        document.getElementById(id).textContent = tekst;
+    }
+
+    function formatKwh(waarde) {
+        return `${getalFormatter.format(Math.round(waarde))} kWh`;
+    }
+
+    function formatGeld(waarde) {
+        return geldFormatter.format(waarde);
+    }
+
+    function formatTerugverdientijd(waarde) {
+        return waarde === null
+            ? 'Innerhalb dieser Annahmen keine Amortisation'
+            : `${decimaalFormatter.format(waarde)} Jahre`;
+    }
+
+    function renderResultaat(configuratie, invoer, maxPanelen, advies) {
+        const sc = configuratie.scenario;
+        const aantalTekst = `${configuratie.aantalPanelen} Module`;
+
+        zetTekst('adviesPanelen', advies.label);
+        zetTekst('maxPanelen', `${maxPanelen} Module`);
+        zetTekst('adviesUitleg', advies.uitleg);
+
+        zetTekst('panelenVl', aantalTekst);
+        zetTekst('oppervlakVl', `${decimaalFormatter.format(configuratie.benodigdOppervlak)} m²`);
+        zetTekst('kostenVl', formatGeld(configuratie.investering));
+        zetTekst('kwpVl', `${decimaalFormatter.format(configuratie.geinstalleerdKwp)} kWp`);
+        zetTekst('opbrengstVl', formatKwh(configuratie.opbrengst));
+        zetTekst('eigenVl', formatKwh(sc.directZelfGebruikt));
+        zetTekst('injectieVl', formatKwh(sc.geinjecteerd));
+        zetTekst('zelfconsumptieUitkomst', `${decimaalFormatter.format(sc.zelfconsumptieFractieWerkelijk * 100)} %`);
+        zetTekst('zelfvoorzieningUitkomst', `${decimaalFormatter.format(sc.zelfvoorzieningsgraad * 100)} %`);
+        zetTekst('waardeEigenVl', formatGeld(sc.waardeZelfgebruik));
+        zetTekst('injectiewaardeLabel', invoer.eegEntwurf ? 'Einspeisevergütung (Durchschnitt/Jahr)' : 'Einspeisevergütung');
+        zetTekst('besparingLabel', invoer.eegEntwurf ? 'Nettoersparnis (Durchschnitt/Jahr)' : 'Jährliche Nettoersparnis');
+        zetTekst('injectiewaardeVl', formatGeld(sc.waardeInjectie));
+        zetTekst('injectiekostenVl', `− ${formatGeld(sc.injectiekosten)}`);
+        zetTekst('besparingVl', formatGeld(sc.nettoJaarbesparing));
+        zetTekst('tvtVl', formatTerugverdientijd(sc.terugverdientijd));
+
+        const kostenModel = invoer.gebruikOfferte
+            ? `Gesamtbetrag laut Angebot für ${invoer.offerteAantalPanelen} Module: ${formatGeld(invoer.offerteBedrag)}`
+            : `${formatGeld(invoer.vasteInstallatiekosten)} fest + ${formatGeld(invoer.meterkastkosten)} Elektroinstallation + ${formatGeld(invoer.paneelPrijs + invoer.installatiePerPaneel)} je Modul`;
+        const verguetungTekst = invoer.eegAutomatisch
+            ? `${tariefFormatter.format(configuratie.terugleververgoeding)}/kWh (EEG, Inbetriebnahme 1.8.–31.12.2026, ${decimaalFormatter.format(configuratie.geinstalleerdKwp)} kWp anteilig)`
+            : invoer.eegEntwurf
+            ? `${tariefFormatter.format(configuratie.terugleververgoeding)}/kWh im Durchschnitt über ${getalFormatter.format(invoer.afschrijfTermijn)} Jahre (früherer Regierungsentwurf vom 7.9.2026, nicht beschlossen: ${tariefFormatter.format(ENTWURF_2027.euroPerKwh)}/kWh für ${ENTWURF_2027.monate} Monate bei Anlagen unter ${ENTWURF_2027.unterKw} kW, danach ${tariefFormatter.format(invoer.terugleververgoeding)}/kWh; 50-%-Einspeisegrenze nicht eingerechnet)`
+            : `${tariefFormatter.format(configuratie.terugleververgoeding)}/kWh (eigener Wert)`;
+        document.getElementById('gebruikteAannames').innerHTML = [
+            `<strong>Rechenmodus:</strong> ${invoer.modus}`,
+            `<strong>Regeln:</strong> ${ENERGIEREGELS.regelsVoorJaar().label} (keine Verrechnung von Bezug und Einspeisung)`,
+            `<strong>Arbeitspreis:</strong> ${tariefFormatter.format(invoer.stroomprijs)}/kWh`,
+            `<strong>Einspeisevergütung:</strong> ${verguetungTekst}`,
+            `<strong>Sonstige Einspeisekosten:</strong> ${formatGeld(invoer.terugleverkostenVast)}/Jahr + ${tariefFormatter.format(invoer.terugleverkostenPerKwh)}/kWh Einspeisung`,
+            `<strong>Profilgrenze:</strong> ${decimaalFormatter.format(invoer.zelfconsumptieFractie * 100)} % des Jahresverbrauchs; Direktnutzungsgrenze ${decimaalFormatter.format(invoer.directMaxFractie * 100)} %`,
+            `<strong>Modul:</strong> ${invoer.vermogenWp} Wp; spezifischer Ertrag ${getalFormatter.format(invoer.specifiekeOpbrengst)} kWh/kWp/Jahr; 2D-Faktor ${decimaalFormatter.format(configuratie.opbrengstfactor * 100)} %`,
+            `<strong>Investition:</strong> ${kostenModel}`,
+            ...(configuratie.kasstromen ? [`<strong>Zahlungsphasen:</strong> ${configuratie.kasstromen.eersteJaren > 0 ? `in den ersten ${configuratie.kasstromen.eersteJaren} Jahren ${formatGeld(configuratie.kasstromen.eersteJaarbesparing)}/Jahr, danach ` : 'ohne Übergangsvergütung (ab 50 kW): '}${formatGeld(configuratie.kasstromen.latereJaarbesparing)}/Jahr Nettoersparnis. Amortisation aus den aufeinanderfolgenden Zahlungsströmen; Durchschnittswerte gelten nur für die gewählte Betrachtungszeit.${configuratie.kasstromen.latereJaarbesparing < 0 ? ' Spätere Verluste können eine erste Amortisation wieder aufheben.' : ''}`] : []),
+            `<strong>Wirtschaftlicher Vergleich:</strong> ${getalFormatter.format(invoer.afschrijfTermijn)} Jahre`
+        ].map((regel) => `<div>${regel}</div>`).join('');
+    }
+
+    function logIteraties(evaluaties) {
+        for (const item of evaluaties) {
+            const c = item.configuratie;
+            console.log(
+                `[Iteration] Module: ${c.aantalPanelen}` +
+                ` | Ertrag: ${c.opbrengst.toFixed(1)} kWh` +
+                ` | Eigenverbrauch: ${c.scenario.directZelfGebruikt.toFixed(1)} kWh` +
+                ` | Einspeisung: ${c.scenario.geinjecteerd.toFixed(1)} kWh` +
+                ` | Grenznutzen: ${item.marginaleBaten.toFixed(2)} €` +
+                ` | ${item.geaccepteerd ? 'angenommen' : 'nicht angenommen'}`
+            );
+        }
+    }
+
+    function calculate() {
+        clearSolarErrors();
+        try {
+            const invoer = leesInvoer();
+            const dakMaxPanelen = Math.floor(invoer.oppervlak / invoer.paneelOppervlak);
+            if (dakMaxPanelen < 1) {
+                throw solarInputError('oppervlak', `Auf diese Dachfläche passt nach der Flächengrenze noch kein Modul mit ${decimaalFormatter.format(invoer.paneelOppervlak)} m².`);
+            }
+            // EEG-Sätze sind nur bis 100 kWp hinterlegt; darüber gilt die Pflicht zur Direktvermarktung.
+            const eegMaxPanelen = invoer.eegAutomatisch ? Math.floor(EEG_MAX_KWP * 1000 / invoer.vermogenWp) : Infinity;
+            const maxPanelen = Math.min(dakMaxPanelen, eegMaxPanelen);
+
+            let configuratie;
+            let advies;
+            let optimalisatie = null;
+            if (invoer.gebruikOfferte) {
+                if (invoer.offerteAantalPanelen > maxPanelen) {
+                    throw solarInputError('offerteAantalPanelen', `Das Angebot enthält ${invoer.offerteAantalPanelen} Module, die theoretische Grenze liegt aber bei ${maxPanelen}.`);
+                }
+                configuratie = berekenConfiguratie(invoer.offerteAantalPanelen, invoer, true);
+                advies = {
+                    label: `${invoer.offerteAantalPanelen} Module laut Angebot`,
+                    uitleg: 'Der Gesamtbetrag des Angebots wurde ohne zusätzliche feste oder variable Installationskosten berechnet. Für ein Angebot schlägt der Rechner kein Optimum für andere Modulzahlen vor.'
+                };
+            } else {
+                optimalisatie = zoekEconomischOptimum(maxPanelen, invoer);
+                logIteraties(optimalisatie.evaluaties);
+                configuratie = optimalisatie.besteConfiguratie;
+                if (configuratie.aantalPanelen === 0) {
+                    advies = {
+                        label: 'Keine positive Modellempfehlung',
+                        uitleg: `Keine Modulzahl bringt innerhalb der gewählten ${getalFormatter.format(invoer.afschrijfTermijn)} Jahre ein positives Netto-Modellergebnis.`
+                    };
+                } else {
+                    const alternatieven = optimalisatie.bijnaGelijk.filter((aantal) => aantal !== configuratie.aantalPanelen);
+                    const bijnaGelijkTekst = alternatieven.length
+                        ? ` Innerhalb von 1 % dieses Modellergebnisses liegen auch: ${alternatieven.join(', ')} Module.`
+                        : '';
+                    advies = {
+                        label: `${configuratie.aantalPanelen} Module`,
+                        uitleg: `Wirtschaftlich günstigste Modulzahl innerhalb der eingegebenen Annahmen, bestimmt über das Nettoergebnis mit Eigenverbrauch und Einspeisung über ${getalFormatter.format(invoer.afschrijfTermijn)} Jahre.${bijnaGelijkTekst}`
+                    };
+                }
+            }
+
+            const restOppervlak = invoer.oppervlak - dakMaxPanelen * invoer.paneelOppervlak;
+            const warning = document.getElementById('oppervlakWarning');
+            warning.style.display = restOppervlak > 0 ? 'block' : 'none';
+            warning.textContent = restOppervlak > 0
+                ? `${decimaalFormatter.format(restOppervlak)} m² bleiben übrig; zu wenig für Modul ${dakMaxPanelen + 1} (${decimaalFormatter.format(invoer.paneelOppervlak)} m² nötig).`
+                : '';
+            const eegNote = document.getElementById('dakLimitNote');
+            eegNote.style.display = maxPanelen < dakMaxPanelen ? 'block' : 'none';
+            eegNote.textContent = maxPanelen < dakMaxPanelen
+                ? `Der Rechner berücksichtigt höchstens ${maxPanelen} Module (${getalFormatter.format(EEG_MAX_KWP)} kWp). Darüber gilt die Pflicht zur Direktvermarktung, die hier nicht abgebildet ist.`
+                : '';
+
+            const guard = document.getElementById('tariefGuardMessage');
+            guard.style.display = configuratie.scenario.nettoJaarbesparing <= 0 ? 'block' : 'none';
+            guard.textContent = configuratie.scenario.nettoJaarbesparing <= 0
+                ? (configuratie.kasstromen && configuratie.scenario.terugverdientijd !== null
+                    ? 'Die durchschnittliche Nettoersparnis im Betrachtungszeitraum ist nicht positiv. Eine erste Amortisation in der Anfangsphase kann durch spätere Verluste wieder aufgehoben werden.'
+                    : 'Mit diesen Preisen und Kosten ist die jährliche Nettoersparnis nicht positiv; deshalb wird keine Amortisationszeit angezeigt.')
+                : '';
+
+            renderResultaat(configuratie, invoer, maxPanelen, advies);
+            laatsteBerekening = { invoer, maxPanelen, advies, configuratie, optimalisatie };
+            const resultaat = document.getElementById('resultPanel');
+            resultaat.style.display = 'block';
+            resultaat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (fout) {
+            laatsteBerekening = null;
+            document.getElementById('resultPanel').style.display = 'none';
+            showSolarError(fout);
+        }
+    }
+
+    function downloadExcel() {
+        if (!laatsteBerekening) {
+            showSolarError(new Error('Berechne zuerst die Rendite, bevor du die Excel-Datei herunterlädst.'), 'oppervlak');
+            return;
+        }
+        if (typeof XLSX === 'undefined' || !XLSX.utils) {
+            showSolarError(new Error('Das Excel-Modul konnte nicht geladen werden. Bitte versuche es später erneut.'));
+            return;
+        }
+
+        const { invoer, maxPanelen, configuratie, optimalisatie } = laatsteBerekening;
+        const sc = configuratie.scenario;
+        const rijen = [
+            ['Photovoltaik-Berechnung', 'Wert', 'Einheit'],
+            ['EINGABEN', '', ''],
+            ['Rechenmodus', invoer.modus, ''],
+            ['Dachfläche', invoer.oppervlak, 'm²'],
+            ['Ausrichtung', invoer.orientatieNaam, ''],
+            ['Genaue Ausrichtung', invoer.orientatie, '° von Süd'],
+            ['Neigung', invoer.hellingshoek, '°'],
+            ['Jahresverbrauch', invoer.verbruik, 'kWh'],
+            ['Modultyp', invoer.paneelNaam, ''],
+            ['Modulleistung', invoer.vermogenWp, 'Wp'],
+            ['Verbrauchsprofil', invoer.verbruiksprofiel, ''],
+            ['Profilgrenze direkter Eigenverbrauch', invoer.zelfconsumptieFractie * 100, '% Jahresverbrauch'],
+            ['Direkt nutzbar bei geringer Erzeugung', invoer.directMaxFractie * 100, '% Erzeugung'],
+            ['Arbeitspreis Strom', invoer.stroomprijs, '€/kWh'],
+            ['Einspeisevergütung', invoer.eegAutomatisch ? 'EEG automatisch (Inbetriebnahme bis 31.12.2026)' : invoer.eegEntwurf ? 'Früherer Regierungsentwurf vom 7.9.2026 (nicht beschlossen), periodischer Durchschnitt' : 'Eigener Wert', ''],
+            [invoer.eegEntwurf ? 'Einspeisevergütung (Periodendurchschnitt)' : 'Einspeisevergütung (verwendet)', configuratie.terugleververgoeding, '€/kWh'],
+            ['Sonstige Einspeisekosten pro Jahr', invoer.terugleverkostenVast, '€/Jahr'],
+            ['Sonstige Einspeisekosten je kWh', invoer.terugleverkostenPerKwh, '€/kWh'],
+            ['Spezifischer Ertrag', invoer.specifiekeOpbrengst, 'kWh/kWp/Jahr'],
+            ['Ertragsfaktor 2D-Matrix', configuratie.opbrengstfactor, 'Anteil'],
+            ['Fläche je Modul', invoer.paneelOppervlak, 'm²'],
+            ['Modulpreis', invoer.paneelPrijs, '€/Stück'],
+            ['Feste Installationskosten', invoer.vasteInstallatiekosten, '€'],
+            ['Installationskosten je Modul', invoer.installatiePerPaneel, '€/Stück'],
+            ['Zusätzliche Kosten Elektroinstallation', invoer.meterkastkosten, '€'],
+            ['Angebot verwendet', invoer.gebruikOfferte ? 'Ja' : 'Nein', ''],
+            ['Gesamtbetrag laut Angebot', invoer.offerteBedrag ?? '', '€'],
+            ['Modulzahl im Angebot', invoer.offerteAantalPanelen ?? '', 'Stück'],
+            ['Betrachtungszeitraum', invoer.afschrijfTermijn, 'Jahre'],
+            ['Berücksichtigtes Maximum (Dachfläche, höchstens 100 kWp bei EEG automatisch)', maxPanelen, 'Module'],
+            ['', '', ''],
+            ['ERGEBNIS — DEUTSCHLAND, ÜBERSCHUSSEINSPEISUNG', '', ''],
+            ['Modulzahl', configuratie.aantalPanelen, 'Stück'],
+            ['Installierte Leistung', configuratie.geinstalleerdKwp, 'kWp'],
+            ['Jahresertrag', configuratie.opbrengst, 'kWh'],
+            ['Direkt selbst genutzt', sc.directZelfGebruikt, 'kWh'],
+            ['Eingespeist', sc.geinjecteerd, 'kWh'],
+            ['Eigenverbrauchsquote', sc.zelfconsumptieFractieWerkelijk, 'Anteil'],
+            ['Autarkiegrad', sc.zelfvoorzieningsgraad, 'Anteil'],
+            ['Wert des Eigenverbrauchs', sc.waardeZelfgebruik, '€'],
+            [invoer.eegEntwurf ? 'Einspeisevergütung (Durchschnitt/Jahr)' : 'Einspeisevergütung', sc.waardeInjectie, '€'],
+            ['Sonstige Einspeisekosten', sc.injectiekosten, '€'],
+            [invoer.eegEntwurf ? 'Nettoersparnis (Durchschnitt/Jahr)' : 'Nettoersparnis', sc.nettoJaarbesparing, '€/Jahr'],
+            ['Investition', configuratie.investering, '€'],
+            ['Amortisationszeit', sc.terugverdientijd ?? 'Keine Amortisation innerhalb der Annahmen', 'Jahre']
+        ];
+
+        const werkboek = XLSX.utils.book_new();
+        const samenvatting = XLSX.utils.aoa_to_sheet(rijen);
+        samenvatting['!cols'] = [{ wch: 42 }, { wch: 24 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(werkboek, samenvatting, 'Zusammenfassung');
+
+        if (configuratie.kasstromen) {
+            const k = configuratie.kasstromen;
+            const cashRows = [['Jahr', 'Jahresanteil', 'Einspeisetarif €/kWh', 'Nettoersparnis €', 'Kumuliert nach Investition €']];
+            for (const j of k.jaren) cashRows.push([j.jaar, j.duur, j.jaar <= k.eersteJaren ? ENTWURF_2027.euroPerKwh : invoer.terugleververgoeding, j.besparing, j.cumulatief]);
+            XLSX.utils.book_append_sheet(werkboek, XLSX.utils.aoa_to_sheet(cashRows), 'Zahlungsstroeme');
+        }
+        if (optimalisatie) {
+            const detailRijen = [[
+                'Module', 'kWp', 'Ertrag kWh', 'Eigenverbrauch kWh', 'Einspeisung kWh', invoer.eegEntwurf ? 'Einspeisevergütung Ø €/kWh' : 'Einspeisevergütung €/kWh',
+                'Investition €', invoer.eegEntwurf ? 'Ersparnis Ø €/Jahr' : 'Ersparnis €/Jahr', 'Amortisation Jahre',
+                `Nettoergebnis ${invoer.afschrijfTermijn} Jahre €`, 'Grenznutzen €/Jahr', 'Angenommen'
+            ]];
+            for (const item of optimalisatie.evaluaties) {
+                const c = item.configuratie;
+                detailRijen.push([
+                    c.aantalPanelen, c.geinstalleerdKwp, c.opbrengst,
+                    c.scenario.directZelfGebruikt, c.scenario.geinjecteerd, c.terugleververgoeding,
+                    c.investering, c.scenario.nettoJaarbesparing,
+                    c.scenario.terugverdientijd ?? 'Keine Amortisation',
+                    item.score, item.marginaleBaten, item.geaccepteerd ? 'Ja' : 'Nein'
+                ]);
+            }
+            const details = XLSX.utils.aoa_to_sheet(detailRijen);
+            XLSX.utils.book_append_sheet(werkboek, details, 'Modulzahlen');
+        }
+        XLSX.writeFile(werkboek, 'photovoltaik-berechnung.xlsx');
+    }
+
+    function initialiseerCalculator() {
+        document.getElementById('stroomprijs').value = LEVERINGSTARIEF;
+        document.getElementById('terugleververgoeding').value = TERUGLEVERVERGOEDING;
+        document.getElementById('terugleverkostenVast').value = TERUGLEVERKOSTEN_JAAR;
+        document.getElementById('terugleverkostenPerKwh').value = TERUGLEVERKOSTEN_PER_KWH;
+        document.getElementById('zelfconsumptiePct').value = EIGENVERBRUIKSFRACTIE * 100;
+        document.getElementById('directMaxPct').value = DIRECT_MAX_FRACTIE * 100;
+        document.getElementById('specifiekeOpbrengst').value = SPECIFIEKE_OPBRENGST;
+        document.getElementById('paneelOppervlak').value = PANEEL_OPPERVLAK;
+        document.getElementById('afschrijfTermijn').value = AFSCHRIJFTERMIJN_JAREN;
+        document.getElementById('vasteInstallatiekosten').value = VASTE_INSTALLATIEKOSTEN;
+        document.getElementById('installatiePerPaneel').value = INSTALLATIEKOSTEN_PER_PANEEL;
+        document.getElementById('meterkastkosten').value = METERKASTKOSTEN;
+
+        const modusSnel = document.getElementById('modusSnel');
+        const modusOfferte = document.getElementById('modusOfferte');
+        modusSnel.addEventListener('change', () => {
+            if (modusSnel.checked) stelModusIn('snel');
+        });
+        modusOfferte.addEventListener('change', () => {
+            if (modusOfferte.checked) stelModusIn('offerte');
+        });
+        stelModusIn('snel');
+
+        const profiel = document.getElementById('verbruiksprofiel');
+        const profielPercentage = document.getElementById('zelfconsumptiePct');
+        profiel.addEventListener('change', () => {
+            if (profiel.value === 'custom') {
+                if (snelleModusActief()) stelModusIn('offerte');
+                profielPercentage.focus();
+            } else {
+                profielPercentage.value = profiel.value;
+            }
+        });
+        profielPercentage.addEventListener('input', () => {
+            if (profiel.value !== 'custom' && String(profielPercentage.value) !== profiel.value) {
+                profiel.value = 'custom';
+            }
+        });
+
+        const paneelType = document.getElementById('paneelType');
+        paneelType.addEventListener('change', () => {
+            document.getElementById('paneelPrijs').value = PANEELTYPES[paneelType.value].prijs;
+        });
+
+        const exactAan = document.getElementById('exactOrientatieAan');
+        exactAan.addEventListener('change', () => {
+            document.getElementById('exactOrientatieVelden').hidden = !exactAan.checked;
+        });
+
+        const eegModus = document.getElementById('eegModus');
+        const eigenVerguetung = document.getElementById('terugleververgoeding');
+        let laatsteEegModus = 'auto';
+        let eigenWaardeIngevoerd = false;
+        eigenVerguetung.addEventListener('input', () => { eigenWaardeIngevoerd = true; });
+        const zetEegModus = () => {
+            eigenVerguetung.disabled = eegModus.value === 'auto';
+            // Ein selbst gewählter Zukunftswert muss ausdrücklich eingegeben werden.
+            if (!eigenWaardeIngevoerd && (eegModus.value === 'eigen' || (laatsteEegModus === 'auto' && eegModus.value === 'entwurf'))) {
+                eigenVerguetung.value = eegModus.value === 'entwurf' ? '0' : '';
+            }
+            laatsteEegModus = eegModus.value;
+        };
+        eegModus.addEventListener('change', zetEegModus);
+        zetEegModus();
+
+        const offerteAan = document.getElementById('gebruikOfferte');
+        offerteAan.addEventListener('change', () => {
+            document.getElementById('offerteVelden').hidden = !offerteAan.checked;
+        });
+    }
+
+    if (typeof document !== 'undefined' && document.getElementById('verbruiksprofiel')) {
+        initialiseerCalculator();
+    }
+
+</script>
+</main>
+
+<section class="app-download-strip"><div><h2>Auch beim Heimwerken messen?</h2><p>Nutze dein Android-Smartphone als digitale Wasserwaage, Neigungsmesser und Lot. HeimwerkRechner enthält außerdem die Materialrechner.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">App bei Google Play ansehen</a><small>Kostenlos für Android &middot; Kein Konto nötig</small></div><img loading="lazy" src="/assets/images/heimwerkrechner/wasserwaage-appkarte.webp" width="648" height="720" alt="Digitale Wasserwaage mit Winkel X und Y in der Android-App HeimwerkRechner"></section>
+
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+</html>

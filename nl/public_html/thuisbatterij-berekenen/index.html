@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thuisbatterij berekenen vanaf 2027 | Klusrekentools</title>
+    <meta name="description" content="Bereken met je eigen opwek, verbruik en tarieven of een thuisbatterij vanaf 2027 loont. Bekijk indicatieve kosten, besparing en terugverdientijd.">
+    <link rel="canonical" href="https://klusrekentools.nl/thuisbatterij-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/thuisbatterij-berekenen/">
+    <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/thuisbatterij-berekenen/">
+    <meta property="og:title" content="Thuisbatterij berekenen | Klusrekentools">
+    <meta property="og:description" content="Bereken wat het einde van salderen jou kost en of een thuisbatterij loont.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wanneer stopt de salderingsregeling?","acceptedAnswer":{"@type":"Answer","text":"De salderingsregeling voor zonnepanelen stopt per 1 januari 2027. Vanaf die datum wordt teruggeleverde stroom niet langer verrekend tegen het volledige leveringstarief."}},{"@type":"Question","name":"Wat krijg je nog voor teruggeleverde stroom na 2027?","acceptedAnswer":{"@type":"Answer","text":"Energieleveranciers zijn verplicht minimaal 50% van het kale leveringstarief te vergoeden voor teruggeleverde stroom, tot 2030."}},{"@type":"Question","name":"Welke gegevens heb je nodig voor deze berekening?","acceptedAnswer":{"@type":"Answer","text":"Gebruik je jaaropwek, jaarlijks stroomverbruik, direct eigen verbruik, stroomprijs, terugleververgoeding en eventuele vaste terugleverkosten. Voor de batterij vul je capaciteit, prijs, cycli en rendement in."}},{"@type":"Question","name":"Waarom verschilt de uitkomst per energiecontract?","acceptedAnswer":{"@type":"Answer","text":"De stroomprijs, terugleververgoeding en terugleverkosten komen uit je contract en kunnen veranderen. De tool laat zien hoe dat verschil de indicatieve jaarlijkse opbrengst van verschoven zonnestroom be\u00efnvloedt."}},{"@type":"Question","name":"Loont een thuisbatterij na het einde van salderen?","acceptedAnswer":{"@type":"Answer","text":"Dat hangt af van je opwek, verbruik, energieprijzen en de prijs van de batterij. Een thuisbatterij verschuift zelf opgewekte stroom naar momenten dat je hem zelf gebruikt, in plaats van hem voor een lage vergoeding terug te leveren."}}]}</script>
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
+    <style>
+        /* Alleen deze pagina: kort antwoord, voorbeeldtabel en regels. */
+        .tb-kort { margin: 0 0 28px; padding: 18px 20px; border: 1px solid #d4d8de; border-left: 5px solid var(--yellow-deep, #d99a00); border-radius: 12px; background: #fffdfa; color: #101927; }
+        .tb-kort h2 { margin: 0 0 8px; font-size: 22px; }
+        .tb-kort p { margin: 8px 0 0; line-height: 1.6; }
+        .tb-kort .tb-invoer { color: #4b5563; font-size: 14px; }
+        .tb-tabel { width: 100%; overflow-x: auto; margin-top: 16px; border: 1px solid #d4d8de; border-radius: 12px; }
+        .tb-tabel table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
+        .tb-tabel th, .tb-tabel td { padding: 10px 12px; border-bottom: 1px solid #d4d8de; text-align: left; vertical-align: top; }
+        .tb-tabel th { background: #0b1524; color: #f8fafc; }
+        .tb-tabel td { color: #101927; }
+        .tb-tabel tr:last-child td { border-bottom: 0; }
+        .tb-tabel .tb-getal { text-align: right; white-space: nowrap; }
+        .tb-regels li { margin-bottom: 8px; }
+        .lead-slot { margin-top: 24px; }
+    </style>
+    <meta name="theme-color" content="#081321">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3"><script src="/assets/js/consent.js?v=20261128-rc-3" defer></script><script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script><script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/slimster-offertes.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
+<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"thuisbatterij",market:'nl',form:".calc-card",resultPanel:"#resultPanel",advanced:{fields:["eigenVerbruik","stroomprijs","terugleverVergoeding","vasteKosten","cycli","rendement"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."},summary:[{"label":"Terugverdientijd","output":"terugverdientijd"},{"label":"Extra opbrengst batterij","output":"extraOpbrengst"}]};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ga naar de inhoud</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav></div></div></header>
+
+<main id="main">
+<header class="calc-hero">
+    <div class="wrap">
+        <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
+        <span class="eyebrow">Duurzaam Rekenen</span>
+        <h1>Thuisbatterij berekenen: loont het vanaf 2027?</h1>
+        <p>De salderingsregeling stopt per 1 januari 2027. Bereken wat dit jou kost en of een thuisbatterij dat verlies compenseert &mdash; met je eigen opwek, verbruik en energieprijzen.</p>
+
+        <div class="deadline-banner">&#9888;&nbsp; Salderen stopt op 1 januari 2027 &mdash; <a href="/salderen-stopt/">lees hier wat er verandert</a></div>
+    </div>
+</header>
+
+<section class="calc-section">
+    <div class="wrap">
+        <section class="tb-kort" aria-labelledby="kort-title">
+            <h2 id="kort-title">Kort antwoord</h2>
+            <p>In het standaardvoorbeeld van deze calculator levert een thuisbatterij vanaf 2027 <strong>&euro; 290 per jaar</strong> extra op en verdient hij zich in <strong>12,1 jaar</strong> terug. Het einde van salderen kost in dat voorbeeld &euro; 463 per jaar. Bij jouw opwek, verbruik en contract kan dit heel anders uitvallen: <a href="#calculator">bereken je eigen situatie</a>.</p>
+            <p class="tb-invoer">Voorbeeld, geen advies. Gebruikte invoer: 3.500 kWh opwek en 2.900 kWh verbruik per jaar, 30% direct eigen verbruik, stroomprijs &euro; 0,35 per kWh, terugleververgoeding &euro; 0,10 per kWh, geen vaste terugleverkosten, batterij van 5 kWh voor &euro; 3.500 inclusief installatie, 90% rendement en maximaal 270 cycli per jaar (in dit voorbeeld ca. 270 gebruikt).</p>
+        </section>
+        <div class="calc-grid igx-calc-grid" id="calculator">
+            <div class="calc-card igx-form">
+                <h2>Jouw rekenbasis</h2>
+                <div class="field">
+                    <label for="opwek">Jaarlijkse opwek zonnepanelen</label>
+                    <div class="input-row"><input type="number" id="opwek" step="10" placeholder="3500" value="3500"><span class="unit">kWh/jaar</span></div>
+                    <span class="hint">Staat op je omvormer-app of jaarafrekening.</span>
+                </div>
+                <div class="field">
+                    <label for="verbruik">Jaarlijks stroomverbruik</label>
+                    <div class="input-row"><input type="number" id="verbruik" step="10" placeholder="2900" value="2900"><span class="unit">kWh/jaar</span></div>
+                </div>
+                <div class="field">
+                    <label for="eigenVerbruik">Direct eigen verbruik</label>
+                    <div class="input-row"><input type="number" id="eigenVerbruik" step="1" min="0" max="100" placeholder="30" value="30"><span class="unit">% van opwek</span></div>
+                    <span class="hint">Deel van je zonnestroom dat je direct zelf gebruikt (typisch 25&ndash;35%).</span>
+                </div>
+                <div class="field">
+                    <label for="stroomprijs">Stroomprijs</label>
+                    <div class="input-row"><input type="number" id="stroomprijs" step="0.01" placeholder="0,35" value="0.35"><span class="unit">&euro;/kWh</span></div>
+                </div>
+                <div class="field">
+                    <label for="terugleverVergoeding">Terugleververgoeding na 2027</label>
+                    <div class="input-row"><input type="number" id="terugleverVergoeding" step="0.01" placeholder="0,10" value="0.10"><span class="unit">&euro;/kWh</span></div>
+                    <span class="hint">Wettelijk minimaal 50% van het kale leveringstarief (tot 2030).</span>
+                </div>
+                <div class="field">
+                    <label for="vasteKosten">Vaste terugleverkosten</label>
+                    <div class="input-row"><input type="number" id="vasteKosten" step="1" placeholder="0" value="0"><span class="unit">&euro;/jaar</span></div>
+                </div>
+
+                <h2 style="margin-top:28px;">Thuisbatterij</h2>
+                <div class="field">
+                    <label for="capaciteit">Batterijcapaciteit</label>
+                    <div class="input-row"><input type="number" id="capaciteit" step="0.5" placeholder="5" value="5"><span class="unit">kWh</span></div>
+                </div>
+                <div class="field">
+                    <label for="batterijPrijs">Prijs incl. installatie</label>
+                    <div class="input-row"><input type="number" id="batterijPrijs" step="50" placeholder="3500" value="3500"><span class="unit">&euro;</span></div>
+                </div>
+                <div class="field">
+                    <label for="cycli">Maximaal aantal cycli per jaar</label>
+                    <div class="input-row"><input type="number" id="cycli" step="10" placeholder="270" value="270"><span class="unit">cycli</span></div>
+                    <span class="hint">Buitengrens: met zonneoverschot laadt een batterij vooral van maart tot en met november (ongeveer 270 dagen). De berekening begrenst het werkelijke aantal ook per maand met je overschot, je verbruik per dag en de capaciteit.</span>
+                </div>
+                <div class="field">
+                    <label for="rendement">Rendement batterij</label>
+                    <div class="input-row"><input type="number" id="rendement" step="1" min="1" max="100" placeholder="90" value="90"><span class="unit">% round-trip</span></div>
+                </div>
+
+                <button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Bereken terugverdientijd</button>
+                <button class="calc-btn secondary" onclick="downloadExcel()">Download Excel</button>
+            </div>
+
+            <div id="resultPanel" class="result-card igx-result" style="display:none;">
+                <span class="eyebrow-label">Einde salderen kost jou per jaar</span>
+                <div class="result-main" id="verliesPerJaar">&euro; 0</div>
+                <div class="result-list">
+                    <div class="result-row"><span>Opbrengst met salderen (tot 2027)</span><strong id="opbrengstSalderen">&euro; 0</strong></div>
+                    <div class="result-row"><span>Opbrengst zonder batterij (vanaf 2027)</span><strong id="opbrengstNa2027">&euro; 0</strong></div>
+                    <div class="result-row"><span>Extra opbrengst m&eacute;t thuisbatterij</span><strong id="extraOpbrengst">&euro; 0</strong></div>
+                    <div class="result-row"><span>Terugverdientijd batterij</span><strong id="terugverdientijd">&mdash;</strong></div>
+                    <div class="result-row"><span>Gebruikte cycli per jaar (indicatief)</span><strong id="effectieveCycli">&mdash;</strong></div>
+                </div>
+                <div class="result-note">* Indicatieve berekening op basis van jouw invoer. Geen financieel advies. Tarieven verschillen per leverancier en contract.</div>
+            </div>
+        </div>
+        
+
+        <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor een thuisbatterij aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+<div class="lead-slot" data-slimster-offerte="thuisbatterij" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-thuisbatterij-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-thuisbatterij-heading">Wil je een vaste thuisbatterij laten installeren?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor een vaste thuisbatterij met installatie door een vakbedrijf. Je vult eerst je wensen en contactgegevens in. Een vakbedrijf neemt daarna contact met je op.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-thuisbatterij-panel">Offerte voor een thuisbatterij aanvragen</button><div class="lead-cta-panel" id="offerte-thuisbatterij-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="calc-content igx-method" aria-labelledby="methode-title">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="methode-title">Hoe bereken je of een thuisbatterij loont?</h2>
+                    <p>Een thuisbatterij wordt in deze tool niet beoordeeld op een algemene belofte, maar op de stroom die in jouw situatie kan verschuiven. De berekening begint daarom met je jaarlijkse zonnepaneelopwek, stroomverbruik en directe eigen verbruik. Stroom die je direct gebruikt, hoeft niet teruggeleverd of opgeslagen te worden. Van het deel dat op een zonnig moment overblijft, kan een batterij hooguit een deel bewaren voor een later moment.</p>
+                    <p>Daarna vergelijkt de tool de waarde van twee routes: terugleveren aan je energieleverancier of de stroom later zelf gebruiken. Het verschil tussen je stroomprijs en terugleververgoeding is daarbij zichtbaar in plaats van aangenomen. Vul ook vaste terugleverkosten in wanneer die op je contract staan. Zo blijft de uitkomst een indicatie op basis van jouw contract, niet op basis van een gemiddeld tarief dat misschien niet bij je past.</p>
+                    <p>De capaciteit, effectieve cycli en het rendement begrenzen samen hoeveel energie werkelijk kan verschuiven. Een grotere batterij kan niet meer zonnestroom gebruiken dan je teruglevert, en een volle cyclus is geen garantie voor iedere dag van het jaar. De rekentool zet die grenzen naast elkaar voordat hij de extra jaarlijkse opbrengst en de terugverdientijd toont.</p>
+                </div>
+                <div>
+                    <h2>Waarom verandert stoppen met salderen de vergelijking?</h2>
+                    <p>Tot en met 31 december 2026 kun je teruggeleverde stroom op jaarbasis nog verrekenen met afgenomen stroom. Vanaf 1 januari 2027 stopt die verrekening. Je ontvangt dan een terugleververgoeding, terwijl je voor stroom die je later van het net afneemt je eigen leveringstarief betaalt.</p>
+                    <div class="formula-block">per dag opgeslagen = min(capaciteit, zonneoverschot van die dag, resterend verbruik per dag &divide; rendement), met een gemiddelde dag per maand<br>opgeslagen kWh per jaar = som van de maanden, hoogstens capaciteit &times; maximaal aantal cycli<br>later zelf gebruikt = opgeslagen kWh &times; rendement<br>extra opbrengst = later zelf gebruikt &times; stroomprijs &minus; opgeslagen kWh &times; terugleververgoeding</div>
+                    <p>Daarom is direct gebruik of verschuiven naar de avond financieel iets anders dan terugleveren. De overheid noemt zelf opgewekte stroom die je direct gebruikt een manier om je energierekening te verlagen; de daadwerkelijke tarieven en terugleverkosten blijven echter contractafhankelijk. Gebruik de rekensom dus om scenario's te vergelijken en controleer je contract voordat je een aankoopbeslissing neemt.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="kosten-title">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="kosten-title">Hoeveel bespaar je met een thuisbatterij?</h2>
+                    <p>De tool toont eerst wat het einde van salderen in jouw ingevulde situatie per jaar verandert. Vervolgens berekent hij hoeveel van de teruggeleverde zonnestroom theoretisch via de batterij naar eigen gebruik kan verschuiven. De waarde daarvan is het verschil tussen wat je anders voor stroom zou betalen en wat je voor teruglevering ontvangt. Dat bedrag is de extra opbrengst per jaar in dit model.</p>
+                    <p>De terugverdientijd deelt de ingevoerde prijs inclusief installatie door die extra opbrengst. Het is dus geen offerte en ook geen garantie dat de batterij elk jaar hetzelfde presteert. Aanschaf, onderhoud, levensduur, financiering, toekomstige contractvoorwaarden en gebruikspatroon zitten niet als vaste waarheid in de uitkomst. Pas je eigen prijzen en cycli aan om te zien welke aannames de uitkomst het meest be&iuml;nvloeden.</p>
+                </div>
+                <div>
+                    <div class="igx-caution"><strong>Lees je energiecontract mee</strong><p>Terugleververgoeding en terugleverkosten kunnen per leverancier en contract verschillen. Bij een vast contract horen de afgesproken voorwaarden bij je vergelijking; bij een variabel of dynamisch contract kunnen tarieven wijzigen. De calculator vervangt die voorwaarden niet.</p></div>
+                    <p>Een korte terugverdientijd is alleen bruikbaar als de ingevoerde opwek, het eigen verbruik en de batterijprijs herkenbaar zijn. Vergelijk daarom liever meerdere eigen scenario's dan &eacute;&eacute;n standaardvoorbeeld. Als de uitkomst weinig extra opbrengst laat zien, is dat ook informatie: een grotere capaciteit maakt die grens niet automatisch gunstiger.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="voorbeelden-title">
+            <h2 id="voorbeelden-title">Voorbeelden: wanneer loont een thuisbatterij?</h2>
+            <p>Zes voorbeeldprofielen, doorgerekend met deze calculator. Alle voorbeelden gebruiken dezelfde tarieven als het standaardvoorbeeld: stroomprijs &euro; 0,35 per kWh, terugleververgoeding &euro; 0,10 per kWh, geen vaste terugleverkosten, 90% rendement en maximaal 270 cycli per jaar. De investering is per voorbeeld aangenomen en is geen marktprijs.</p>
+            <div class="tb-tabel" role="region" aria-label="Voorbeeldprofielen thuisbatterij" tabindex="0">
+                <table>
+                    <thead><tr><th scope="col">Voorbeeldprofiel</th><th scope="col">Opwek (kWh/jaar)</th><th scope="col">Verbruik (kWh/jaar)</th><th scope="col">Direct eigen verbruik</th><th scope="col">Batterij</th><th scope="col">Aangenomen investering</th><th scope="col">Extra opbrengst per jaar</th><th scope="col">Terugverdientijd</th></tr></thead>
+                    <tbody>
+                    <tr><td>Standaardvoorbeeld</td><td class="tb-getal">3.500</td><td class="tb-getal">2.900</td><td class="tb-getal">30%</td><td class="tb-getal">5 kWh</td><td class="tb-getal">&euro; 3.500</td><td class="tb-getal">&euro; 290</td><td class="tb-getal">12,1 jaar</td></tr>
+                    <tr><td>Meer opwek, lagere batterijprijs</td><td class="tb-getal">4.500</td><td class="tb-getal">3.500</td><td class="tb-getal">30%</td><td class="tb-getal">5 kWh</td><td class="tb-getal">&euro; 2.500</td><td class="tb-getal">&euro; 290</td><td class="tb-getal">8,6 jaar</td></tr>
+                    <tr><td>Grote installatie, hoog verbruik</td><td class="tb-getal">7.000</td><td class="tb-getal">6.000</td><td class="tb-getal">35%</td><td class="tb-getal">10 kWh</td><td class="tb-getal">&euro; 6.000</td><td class="tb-getal">&euro; 557</td><td class="tb-getal">10,8 jaar</td></tr>
+                    <tr><td>Weinig zonneoverschot</td><td class="tb-getal">2.000</td><td class="tb-getal">4.500</td><td class="tb-getal">60%</td><td class="tb-getal">5 kWh</td><td class="tb-getal">&euro; 3.500</td><td class="tb-getal">&euro; 172</td><td class="tb-getal">20,3 jaar</td></tr>
+                    <tr><td>Grote batterij, laag verbruik</td><td class="tb-getal">5.000</td><td class="tb-getal">1.800</td><td class="tb-getal">25%</td><td class="tb-getal">15 kWh</td><td class="tb-getal">&euro; 8.000</td><td class="tb-getal">&euro; 123</td><td class="tb-getal">65,3 jaar</td></tr>
+                    <tr><td>Alle zonnestroom direct gebruikt</td><td class="tb-getal">1.500</td><td class="tb-getal">4.000</td><td class="tb-getal">100%</td><td class="tb-getal">5 kWh</td><td class="tb-getal">&euro; 3.500</td><td class="tb-getal">&euro; 0</td><td class="tb-getal">Geen (geen extra opbrengst)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Een grotere batterij levert alleen meer op als er genoeg zonneoverschot &eacute;n genoeg later verbruik is. Wie vrijwel alle zonnestroom direct zelf gebruikt, heeft niets om op te slaan.</p>
+            <h3>Wat deze berekening niet meeneemt</h3>
+            <p>De calculator rekent met vaste prijzen per kWh en een gemiddelde dag per maand. Hij rekent niet met uurprijzen of een dynamisch energiecontract, en niet met opbrengsten uit handelen op de energiemarkt. Zulke opbrengsten zijn niet gegarandeerd en vallen buiten deze indicatie.</p>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="regels-title">
+            <h2 id="regels-title">Wat verandert er op 1 januari 2027?</h2>
+            <p>Gecontroleerd op 4 november 2026 bij de Rijksoverheid en ACM ConsuWijzer.</p>
+            <ul class="tb-regels">
+                <li>Tot en met 31 december 2026 kun je nog salderen. Vanaf 1 januari 2027 stopt de salderingsregeling.</li>
+                <li>Voor teruggeleverde stroom krijg je een vergoeding van je energieleverancier. Tot 1 januari 2030 is die minimaal 50% van het kale leveringstarief: de stroomprijs zonder energiebelasting en btw. Over de periode daarna noemen deze bronnen geen minimum.</li>
+                <li>Leveranciers rekenen vaak terugleverkosten. Volgens de Rijksoverheid mogen dat alleen kosten zijn die de leverancier maakt om de teruggeleverde stroom te verwerken; de ACM houdt hierop toezicht. Deze kosten kunnen soms hoger uitvallen dan de vergoeding voor de teruggeleverde stroom.</li>
+                <li>Bij een contract met een vast tarief mag je leverancier je terugleververgoeding niet wijzigen. Bij een variabel tarief kan de vergoeding veranderen, maar alleen als dat duidelijk in je contract of de algemene voorwaarden staat.</li>
+            </ul>
+            <p>Bronnen: <a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling" target="_blank" rel="noopener">Rijksoverheid &mdash; salderingsregeling</a> en <a href="https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen" target="_blank" rel="noopener">ACM ConsuWijzer &mdash; wat is salderen</a>.</p>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="praktijk-title">
+            <h2 id="praktijk-title">Praktijkvoorbeelden voor je thuisbatterij</h2>
+            <p>Deze situaties zijn geen voorschrift voor capaciteit of aanschaf. Ze helpen je om te herkennen welke invoer je eerst uit je jaarafrekening, omvormer-app en energiecontract wilt halen. De tool laat daarna zien wat die gegevens in dezelfde rekenbasis betekenen.</p>
+            <div class="calc-content-grid">
+                <div>
+                    <article><h3>Veel opwek, weinig direct gebruik</h3><p>Wie overdag weinig thuis verbruikt, levert vaak een groter deel van de zonnestroom terug. Vul dan niet alleen de totale opwek in, maar ook een realistisch percentage direct eigen verbruik; dat percentage bepaalt hoeveel stroom al zonder batterij waarde heeft.</p></article>
+                    <article><h3>Verbruik vooral in de avond</h3><p>Een huishouden dat na zonsondergang kookt, wast of laadt, kan de batterij gebruiken om een deel van dat moment met eigen zonnestroom te dekken. De rekentool begrenst dit wel met capaciteit, cycli en rendement, zodat de avondvraag niet als onbeperkte besparing verschijnt.</p></article>
+                    <article><h3>Opwek en verbruik liggen ver uit elkaar</h3><p>Een hoog jaarverbruik betekent niet vanzelf dat alle batterij-energie zelf gebruikt kan worden; het tijdstip van opwek en verbruik telt mee. Gebruik de uitkomst daarom als een jaarindicatie en kijk in je eigen meter- of appgegevens hoe je patroon over de dag verdeeld is.</p></article>
+                </div>
+                <div>
+                    <article><h3>Contract met terugleverkosten</h3><p>Staan er vaste terugleverkosten op je contract, vul die dan afzonderlijk in. Zo zie je het verschil tussen de waarde van teruglevering en eigen gebruik zonder die kosten stilzwijgend in een algemeen stroomtarief te verstoppen.</p></article>
+                    <article><h3>Capaciteit en prijs vergelijken</h3><p>Vergelijk twee offertes door per optie de capaciteit, prijs, cycli en rendement te wijzigen. Een duurdere of grotere batterij heeft alleen een betere indicatie wanneer er ook voldoende teruglevering en bruikbare verschuiving tegenover staat.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="igx-sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Bronnen en actualiteit</h2>
+            <p>Gecontroleerd op 8 september 2026. Controleer voor een beslissing altijd je actuele energiecontract, offerte en technische voorwaarden.</p>
+            <ul>
+                <li><a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling" target="_blank" rel="noopener">Rijksoverheid &mdash; salderingsregeling stopt in 2027</a></li>
+                <li><a href="https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen" target="_blank" rel="noopener">ACM ConsuWijzer &mdash; salderen en terugleveren</a></li>
+                <li><a href="https://www.rvo.nl/onderwerpen/zonne-energie/wetgeving" target="_blank" rel="noopener">RVO &mdash; wetgeving zonne-energie</a></li>
+            </ul>
+        </section>
+
+        <section class="igx-faq-section" aria-labelledby="faq-title">
+            <h2 id="faq-title">Veelgestelde vragen</h2>
+            <div class="faq">
+                <details><summary><h3>Wanneer stopt de salderingsregeling?</h3></summary><p>De salderingsregeling voor zonnepanelen stopt per 1 januari 2027. Vanaf die datum wordt teruggeleverde stroom niet langer verrekend tegen het volledige leveringstarief.</p></details>
+                <details><summary><h3>Wat krijg je nog voor teruggeleverde stroom na 2027?</h3></summary><p>Energieleveranciers zijn verplicht minimaal 50% van het kale leveringstarief te vergoeden voor teruggeleverde stroom, tot 2030.</p></details>
+                <details><summary><h3>Welke gegevens heb je nodig voor deze berekening?</h3></summary><p>Gebruik je jaaropwek, jaarlijks stroomverbruik, direct eigen verbruik, stroomprijs, terugleververgoeding en eventuele vaste terugleverkosten. Voor de batterij vul je capaciteit, prijs, cycli en rendement in.</p></details>
+                <details><summary><h3>Waarom verschilt de uitkomst per energiecontract?</h3></summary><p>De stroomprijs, terugleververgoeding en terugleverkosten komen uit je contract en kunnen veranderen. De tool laat zien hoe dat verschil de indicatieve jaarlijkse opbrengst van verschoven zonnestroom be&iuml;nvloedt.</p></details>
+                <details><summary><h3>Loont een thuisbatterij na het einde van salderen?</h3></summary><p>Dat hangt af van je opwek, verbruik, energieprijzen en de prijs van de batterij. Een thuisbatterij verschuift zelf opgewekte stroom naar momenten dat je hem zelf gebruikt, in plaats van hem voor een lage vergoeding terug te leveren.</p></details>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-label="Gerelateerde duurzame calculators">
+            <p>Wil je meer zonnestroom direct benutten? Bekijk ook <a href="/zonnepanelen-berekenen/">zonnepanelen berekenen</a> voor je opwek, opbrengst en eigen verbruik.</p>
+        </section>
+    </div>
+</section>
+
+<script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/energy-rules.js?v=20261128-rc-3"></script>
+<script src="/assets/js/lead-module.js?v=20261128-rc-3" defer></script>
+<script>
+    // Regels (2026 met saldering, 2027+ zonder), standaardtarieven en batterijlogica staan centraal
+    // in /assets/js/energy-rules.js en worden gedeeld met de zonnepanelencalculator.
+    const ENERGIEREGELS = globalThis.KlusEnergyRules;
+
+    // Zet de centrale standaardwaarden, maar laat door de browser herstelde of ingevulde waarden staan.
+    function zetStandaardwaarden() {
+        const tarieven = ENERGIEREGELS.STANDAARD_TARIEVEN;
+        const batterij = ENERGIEREGELS.BATTERIJ_AANNAMES;
+        const zet = (id, waarde) => {
+            const veld = document.getElementById(id);
+            if (veld.value !== veld.defaultValue) return;
+            veld.defaultValue = String(waarde);
+            veld.value = String(waarde);
+        };
+        zet('stroomprijs', tarieven.stroomprijsPerKwh);
+        zet('terugleverVergoeding', tarieven.terugleververgoedingPerKwh);
+        zet('vasteKosten', tarieven.terugleverkostenPerJaar);
+        zet('cycli', batterij.cycliPerJaar);
+        zet('rendement', Math.round(batterij.rendement * 100));
+    }
+    zetStandaardwaarden();
+
+    // Interesse-CTA via de bestaande leadmodule: alleen bij een uitkomst die zich binnen de bestaande
+    // beoordelingsgrens van de batterijvergelijking terugverdient (extra opbrengst > 0 en
+    // terugverdientijd <= BATTERIJ_AANNAMES.beoordelingsperiodeJaren). Anders geen CTA.
+    function meldLeadUitkomst(lead) {
+        window.dispatchEvent(new CustomEvent('klusrekentools:calculator-result', {
+            detail: { calculatorId: 'thuisbatterij', leads: lead ? [lead] : [], preferredLeadType: 'thuisbatterij' }
+        }));
+    }
+
+    function calculate() {
+        const opwek = parseFloat(document.getElementById('opwek').value);
+        const verbruik = parseFloat(document.getElementById('verbruik').value);
+        const eigenVerbruikPct = parseFloat(document.getElementById('eigenVerbruik').value) / 100;
+        const stroomprijs = parseFloat(document.getElementById('stroomprijs').value);
+        const terugleverVergoeding = parseFloat(document.getElementById('terugleverVergoeding').value);
+        const vasteKosten = parseFloat(document.getElementById('vasteKosten').value) || 0;
+        const capaciteit = parseFloat(document.getElementById('capaciteit').value);
+        const batterijPrijs = parseFloat(document.getElementById('batterijPrijs').value);
+        const cycli = parseFloat(document.getElementById('cycli').value);
+        const rendement = parseFloat(document.getElementById('rendement').value) / 100;
+
+        if (!opwek || !verbruik || eigenVerbruikPct < 0 || eigenVerbruikPct > 1) {
+            meldLeadUitkomst(null);
+            alert('Vul alle verplichte velden correct in (eigen verbruik tussen 0 en 100%).');
+            return;
+        }
+
+        let verliesPerJaar;
+        let opbrengstSalderen;
+        let opbrengstNa2027;
+        let extraOpbrengst;
+        let effectieveCycli;
+        let teruggeleverd;
+        try {
+            if (!Number.isFinite(batterijPrijs) || batterijPrijs < 0) {
+                throw new RangeError('Vul de prijs van de thuisbatterij inclusief installatie in.');
+            }
+            const tarieven = { stroomprijs, terugleververgoeding: terugleverVergoeding, terugleverkostenVast: vasteKosten, terugleverkostenPerKwh: 0 };
+            // Direct eigen verbruik als deel van de opwek, nooit meer dan het jaarverbruik.
+            const energie = ENERGIEREGELS.splitsOpAandeelOpwek({ opbrengst: opwek, verbruik, aandeelVanOpwek: eigenVerbruikPct });
+            teruggeleverd = energie.teruggeleverd;
+            opbrengstSalderen = ENERGIEREGELS.waardeerMetSaldering({
+                directZelfGebruikt: energie.directZelfGebruikt, teruggeleverd: energie.teruggeleverd, verbruik, ...tarieven
+            }).nettoJaarbesparing;
+            opbrengstNa2027 = ENERGIEREGELS.waardeerZonderSaldering({
+                eigenGebruik: energie.directZelfGebruikt, teruggeleverd: energie.teruggeleverd, ...tarieven
+            }).nettoJaarbesparing;
+            verliesPerJaar = opbrengstSalderen - opbrengstNa2027;
+
+            const verschuiving = ENERGIEREGELS.berekenBatterijverschuiving({
+                directZelfGebruikt: energie.directZelfGebruikt,
+                teruggeleverd: energie.teruggeleverd,
+                verbruik,
+                capaciteitKwh: capaciteit,
+                cycliPerJaar: cycli,
+                rendement
+            });
+            const metBatterij = ENERGIEREGELS.waardeerZonderSaldering({
+                eigenGebruik: verschuiving.eigenGebruik, teruggeleverd: verschuiving.teruggeleverd, ...tarieven
+            }).nettoJaarbesparing;
+            extraOpbrengst = metBatterij - opbrengstNa2027;
+            effectieveCycli = verschuiving.effectieveCycli;
+        } catch (fout) {
+            meldLeadUitkomst(null);
+            alert(fout.message);
+            return;
+        }
+
+        document.getElementById('verliesPerJaar').textContent = '\u20AC ' + Math.round(verliesPerJaar).toLocaleString('nl-NL');
+        document.getElementById('opbrengstSalderen').textContent = '\u20AC ' + Math.round(opbrengstSalderen).toLocaleString('nl-NL');
+        document.getElementById('opbrengstNa2027').textContent = '\u20AC ' + Math.round(opbrengstNa2027).toLocaleString('nl-NL');
+
+        const extraEl = document.getElementById('extraOpbrengst');
+        extraEl.textContent = '\u20AC ' + Math.round(extraOpbrengst).toLocaleString('nl-NL') + ' / jaar';
+        document.getElementById('effectieveCycli').textContent = 'ca. ' + Math.round(effectieveCycli).toLocaleString('nl-NL');
+
+        const terugverdientijdEl = document.getElementById('terugverdientijd');
+        if (extraOpbrengst <= 0) {
+            terugverdientijdEl.textContent = 'Niet rendabel';
+            terugverdientijdEl.className = 'bad';
+        } else {
+            const jaren = ENERGIEREGELS.berekenTerugverdientijd(batterijPrijs, extraOpbrengst);
+            terugverdientijdEl.textContent = jaren.toFixed(1).replace('.', ',') + ' jaar';
+            terugverdientijdEl.className = jaren <= 8 ? 'good' : (jaren <= 12 ? 'mid' : 'bad');
+        }
+
+        const jarenVoorCta = extraOpbrengst > 0 ? ENERGIEREGELS.berekenTerugverdientijd(batterijPrijs, extraOpbrengst) : null;
+        const gunstig = jarenVoorCta !== null && jarenVoorCta <= ENERGIEREGELS.BATTERIJ_AANNAMES.beoordelingsperiodeJaren;
+        meldLeadUitkomst(gunstig ? {
+            leadType: 'thuisbatterij',
+            variant: 'gunstig',
+            project: {
+                batterijCapaciteitKwh: capaciteit,
+                jaaropwekKwh: Math.round(opwek),
+                terugleveringKwh: Math.round(teruggeleverd),
+                jaarverbruikKwh: verbruik
+            }
+        } : null);
+
+        const panel = document.getElementById('resultPanel');
+        panel.style.display = 'block';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function downloadExcel() {
+        const inputData = {
+            "Jaarlijkse opwek (kWh)": document.getElementById('opwek').value,
+            "Jaarlijks verbruik (kWh)": document.getElementById('verbruik').value,
+            "Direct eigen verbruik (%)": document.getElementById('eigenVerbruik').value,
+            "Stroomprijs (EUR/kWh)": document.getElementById('stroomprijs').value,
+            "Terugleververgoeding na 2027 (EUR/kWh)": document.getElementById('terugleverVergoeding').value,
+            "Vaste terugleverkosten (EUR/jaar)": document.getElementById('vasteKosten').value,
+            "Batterijcapaciteit (kWh)": document.getElementById('capaciteit').value,
+            "Batterijprijs incl. installatie (EUR)": document.getElementById('batterijPrijs').value,
+            "Maximaal aantal cycli per jaar": document.getElementById('cycli').value,
+            "Rendement batterij (%)": document.getElementById('rendement').value
+        };
+
+        const resultData = {
+            "Einde salderen kost per jaar": document.getElementById('verliesPerJaar').textContent,
+            "Opbrengst met salderen": document.getElementById('opbrengstSalderen').textContent,
+            "Opbrengst zonder batterij (vanaf 2027)": document.getElementById('opbrengstNa2027').textContent,
+            "Extra opbrengst met batterij": document.getElementById('extraOpbrengst').textContent,
+            "Terugverdientijd batterij": document.getElementById('terugverdientijd').textContent,
+            "Gebruikte cycli per jaar (indicatief)": document.getElementById('effectieveCycli').textContent
+        };
+
+        const wsData = [
+            ["THUISBATTERIJ BEREKENING RESULTATEN"],
+            [],
+            ["INPUT WAARDEN"],
+            ...Object.entries(inputData).map(([key, value]) => [key, value]),
+            [],
+            ["RESULTATEN"],
+            ...Object.entries(resultData).map(([key, value]) => [key, value])
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Thuisbatterij Berekening");
+        XLSX.writeFile(wb, "thuisbatterij-berekening.xlsx");
+    }
+</script>
+</main>
+<section class="app-download-strip"><div><h2>Ook onderweg berekenen?</h2><p>De Thuisbatterij Calculator zit ook in de Klus Rekentools-app, samen met de digitale waterpas en alle andere materiaalcalculators.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Download Klus Rekentools</a><small>Gratis voor Android &middot; Geen account nodig</small></div><img src="/assets/images/app/waterpas.webp" alt="Klus Rekentools app" loading="lazy"></section>
+</body>
+</html>

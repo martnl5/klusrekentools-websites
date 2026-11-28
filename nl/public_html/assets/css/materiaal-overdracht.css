@@ -1,0 +1,9 @@
+.material-transfer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; padding: 18px; border: 1px solid #64758a; border-radius: 12px; background: #0b1726; color: #f8fafc; }
+.material-transfer-button { max-width: 100%; min-height: 46px; padding: 11px 16px; border: 1px solid #ffc400; border-radius: 10px; background: #ffc400; color: #081321; font: inherit; font-weight: 900; cursor: pointer; }
+.material-transfer-button:disabled { opacity: .6; cursor: default; }
+.material-transfer a { color: #ffc400; font-weight: 800; text-decoration: underline; }
+.material-transfer small { flex-basis: 100%; color: #c4cfdb; line-height: 1.5; }
+.material-transfer-status { flex-basis: 100%; margin: 0; color: #f8fafc; font-size: 14px; line-height: 1.5; }
+.material-transfer-status:empty { display: none; }
+.material-transfer :focus-visible { outline: 3px solid #f8fafc; outline-offset: 3px; }
+@media (max-width: 560px) { .material-transfer-button { width: 100%; } }

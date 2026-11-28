@@ -1,0 +1,26 @@
+{
+  "id": "/app/",
+  "name": "Klusrekentools",
+  "short_name": "Klusrekentools",
+  "description": "Digitale meetinstrumenten en rekentools voor klussen en duurzaam wonen.",
+  "lang": "nl-BE",
+  "dir": "ltr",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#081321",
+  "theme_color": "#081321",
+  "categories": ["utilities", "productivity", "lifestyle"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Klusgereedschappen", "short_name": "Klustools", "url": "/app/#klusgereedschappen" },
+    { "name": "Digitale waterpas", "short_name": "Waterpas", "url": "/app/#waterpas" },
+    { "name": "Duurzaam wonen", "short_name": "Duurzaam", "url": "/app/#duurzaam-wonen" }
+  ]
+}
+

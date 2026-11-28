@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de-DE">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Klimaanlage berechnen: Kühlleistung und Kosten | HeimwerkRechner</title>
+    <meta name="description" content="Schätze Kühlleistung, BTU/h, Stromverbrauch und Jahreskosten einer Klimaanlage mit sichtbaren Annahmen.">
+    <link rel="canonical" href="https://heimwerkrechner.de/klimaanlage-berechnen/">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <meta property="og:title" content="Klimaanlagen-Rechner | HeimwerkRechner">
+    <meta property="og:description" content="Kühlleistung und Kosten mit sichtbaren Szenariofaktoren schätzen.">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": "Was bedeutet SEER?", "acceptedAnswer": {"@type": "Answer", "text": "SEER ist die saisonale Energieeffizienz, die der Rechner für die Stromschätzung verwendet. Nutze den Wert vom Energielabel des Geräts, das du in Betracht ziehst."}}, {"@type": "Question", "name": "Warum zählt die Dämmung mit?", "acceptedAnswer": {"@type": "Answer", "text": "Der Dämmstandard bestimmt den sichtbaren Szenariofaktor in W pro m³ und damit die Grundkühllast."}}, {"@type": "Question", "name": "Ist das eine Installationsberatung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Aufstellung, Leitungen, Leistung und Schall sollte ein Fachbetrieb festlegen."}}, {"@type": "Question", "name": "Ist das eine Kühllastberechnung nach Norm?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, der Rechner arbeitet mit sichtbaren Szenariofaktoren für einen ersten Richtwert."}}, {"@type": "Question", "name": "Was kostet eine Klimaanlage pro Jahr im Betrieb?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner nutzt Kühlbedarf, SEER, Betriebsstunden und deinen Strompreis für einen Richtwert."}}]}</script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+    <style>
+        #airco .field-error { display: block; margin-top: 6px; color: #b42318; font-size: 14px; font-weight: 700; }
+        #airco [aria-invalid="true"] { border-color: #b42318; }
+        #airco .form-status { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #b42318; border-radius: 10px; background: #fff4f2; color: #7a1a10; font-size: 14px; font-weight: 700; }
+    </style>
+<script src="/assets/js/landdaten-de.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/aroundhome.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"airco",market:'de',form:"#airco",readySelector:"#result",advanced:{fields:["extra","seer","hours","price","load","sun"],toggleLabel:"Berechnung verfeinern",hideLabel:"Erweiterte Einstellungen ausblenden",note:"Technische Annahmen und Tarife. Es wird mit üblichen Standardwerten gerechnet; passe sie hier an deine Situation an."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+
+<body><a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <header class="platform-header">
+        <div class="wrap">
+            <div class="platform-topbar"><a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a>
+                <nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav>
+            </div>
+            <div class="platform-nav-row">
+                <nav class="product-tabs" aria-label="Hauptbereiche"><a data-analytics-cta="sustainable_living" data-section="duurzaam" aria-current="page" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav>
+            </div>
+        </div>
+    </header>
+    <main id="main">
+        <header class="calc-hero igx-hero">
+            <div class="wrap igx-hero-layout">
+                <div><a href="/nachhaltig-wohnen/" class="back-link">&larr; Zurück zu Nachhaltig Wohnen</a><span class="eyebrow">Nachhaltig Wohnen</span>
+                    <h1>Klimaanlagen-Rechner</h1>
+                    <p>Schätze Kühlleistung, BTU/h, Stromverbrauch und eine passende Geräteklasse für deinen Raum und deine Nutzung.</p>
+
+                </div>
+                <aside class="igx-hero-note" aria-label="Rechenbasis"><strong>Rechenbasis 2026</strong><span>Regeln für Deutschland geprüft am 7. November 2026</span><span>Richtwert für die Kühllast, keine Anlagenplanung</span></aside>
+            </div>
+        </header>
+        <section class="calc-section">
+            <div class="wrap">
+                <div class="calc-grid igx-calc-grid">
+                    <form class="calc-card igx-form" id="airco" data-analytics-action="calculate" novalidate>
+                        <h2>Deine Rechenbasis</h2>
+                        <div class="field"><label for="l">Raumlänge</label><input id="l" value="5" type="number" step="0.01" aria-describedby="l-error"><span class="unit">m</span><span class="field-error" id="l-error" hidden></span></div>
+                        <div class="field"><label for="b">Raumbreite</label><input id="b" value="4" type="number" step="0.01" aria-describedby="b-error"><span class="unit">m</span><span class="field-error" id="b-error" hidden></span></div>
+                        <div class="field"><label for="h">Raumhöhe</label><input id="h" value="2.5" type="number" step="0.01" aria-describedby="h-error"><span class="unit">m</span><span class="field-error" id="h-error" hidden></span></div>
+                        <div class="field"><label for="roomType">Raumart</label><select id="roomType"><option value="1">Wohn-/Schlafzimmer</option><option value="1.1">Küche</option><option value="1.15">Dachgeschoss/Wintergarten</option></select></div>
+                        <div class="field"><label for="load">Dämmstandard</label><select id="load">
+                                <option value="30">Gut gedämmt</option>
+                                <option value="40" selected>Durchschnittlich</option>
+                                <option value="50">Mäßig gedämmt</option>
+                            </select></div>
+                        <div class="field"><label for="sun">Sonneneinstrahlung</label><select id="sun">
+                                <option value="1">Wenig Sonne</option>
+                                <option value="1.1" selected>Normal</option>
+                                <option value="1.2">Viel Sonne</option>
+                            </select></div>
+                        <div class="field"><label for="people">Anzahl Personen</label><input id="people" value="2" type="number" aria-describedby="people-error"><span class="field-error" id="people-error" hidden></span></div>
+                        <div class="field"><label for="extra">Zusätzliche Wärmequellen</label><input id="extra" value="0" type="number" aria-describedby="extra-error"><span class="unit">W</span><span class="field-error" id="extra-error" hidden></span></div>
+                        <div class="field"><label for="seer">SEER</label><input id="seer" value="5.4" type="number" step="0.01" aria-describedby="seer-error"><span class="field-error" id="seer-error" hidden></span></div>
+                        <div class="field"><label for="hours">Betriebsstunden pro Jahr</label><input id="hours" value="500" type="number" aria-describedby="hours-error"><span class="field-error" id="hours-error" hidden></span></div>
+                        <div class="field"><label for="price">Arbeitspreis Strom</label><input id="price" value="0.35" data-ld-standaard="ENERGIE.afnameprijsPerKwh" type="number" step="0.0001" aria-describedby="price-error"><span class="unit">&euro;/kWh</span><span class="hint">Arbeitspreis je kWh inkl. MwSt. aus deinem Vertrag; Beispielwert <span data-ld-waarde="ENERGIE.afnameprijsPerKwh">0,35 €/kWh</span>.</span><span class="field-error" id="price-error" hidden></span></div><p class="form-status" id="airco-status" role="alert" hidden></p><button class="calc-btn">Richtwert berechnen</button>
+                    </form>
+                    <aside class="calc-result igx-result"><span class="result-eyebrow">Dein Richtwert</span>
+                        <h2>Kühlung im Überblick</h2>
+<a class="aroundhome-shortcut" data-offer-placement="result" href="#fachfirmen">Klimaanlagen-Angebote ansehen <span aria-hidden="true">↓</span></a>
+
+                        <dl id="result">
+                            <dt>Gib deine Rechenbasis ein</dt>
+                            <dd>Das Ergebnis erscheint hier.</dd>
+                        </dl>
+                    </aside>
+                </div>
+<section id="fachfirmen" class="aroundhome-offer" aria-labelledby="aroundhome-title" tabindex="-1">
+  <p class="aroundhome-label">Werbung · Aroundhome</p>
+  <h2 id="aroundhome-title">Fachfirmen für deine Klimaanlage finden</h2>
+  <p>Beschreibe den geplanten Einbau direkt im Klimaanlagen-Fragebogen von Aroundhome. Die Anfrage ist kostenlos und unverbindlich. Aroundhome kann dich telefonisch oder per E-Mail kontaktieren.</p>
+  <div class="aroundhome-actions">
+    <a class="btn btn-primary" href="https://www.awin1.com/awclick.php?gid=481354&amp;mid=68536&amp;awinaffid=3148166&amp;linkid=3550530&amp;clickref=heimwerk-de-klimaanlage&amp;cons=1" rel="sponsored" aria-describedby="aroundhome-hinweis">Klimaanlage anfragen</a>
+  </div>
+  <p class="aroundhome-note" id="aroundhome-hinweis">Partnerlink: Mit dem Klick auf die Schaltfläche setzt das Affiliate-Netzwerk Awin ein Cookie, damit wir bei einer vermittelten Anfrage eine Provision erhalten. <a href="/datenschutz/#partnerlinks">Datenschutz</a></p>
+  <p class="aroundhome-direct"><a href="https://www.aroundhome.de/klimaanlage/formular/" rel="noreferrer">Ohne Provisionsmessung direkt zu Aroundhome</a></p>
+</section>
+<section class="calc-content igx-method">
+                    <h2>Wie berechnet man die nötige Kühlleistung einer Klimaanlage?</h2>
+                    <p>Der Rechner multipliziert Länge, Breite und Höhe zum Raumvolumen. Dieses Volumen erhält einen sichtbaren Szenariofaktor von 30, 40 oder 50 W pro m³ für den gewählten Dämmstandard. Raumart und Sonneneinstrahlung passen die Grundkühllast anschließend an; Personen ab der zweiten zählen jeweils mit 100 W. Zusätzliche Wärmequellen wie Computer oder Küchengeräte kommen als eigene Eingabe hinzu.</p>
+                    <p>Das ist eine Szenario-Schätzung, keine Kühllastberechnung nach Norm. Sonne, Nutzung und Wärmelast schwanken von Tag zu Tag. Der Rechner zeigt deshalb einen Richtwert für die Kühlleistung und keinen Installationsplan. Leistung, Leitungsführung, Aufstellort und Schallpegel sollte ein Fachbetrieb endgültig festlegen.</p>
+                    <p>Das Volumenmodell hält die Eingabe verständlich, ersetzt aber keine Aufnahme von Fenstern, Fassaden oder Lüftung. Zwei gleich große Räume können sich unterschiedlich verhalten, wenn einer lange Nachmittagssonne bekommt oder viel Wärme über das Dach eindringt.</p>
+                    <p>Die Raumart macht diesen Unterschied ohne versteckten Aufschlag sichtbar: Wohn- oder Schlafzimmer behalten den Faktor 1,00, die Küche 1,10 und Dachgeschoss oder Wintergarten 1,15. Diese Faktoren wirken zusammen mit Sonneneinstrahlung und Dämmstandard; sie sind kein Gütesiegel und keine Vorhersage der Temperatur an einem bestimmten Tag.</p>
+                    <p>Beginne mit den Maßen des Raums, den du wirklich kühlen willst. Eine offene Verbindung zu Flur oder Wohnzimmer kann den praktischen Kühlbedarf erhöhen, während eine meist geschlossene Tür besser zur Berechnung für einen Raum passt. Die Eingabe ist also der Ausgangspunkt zum Vergleichen, kein Ersatz für eine Besichtigung vor Ort.</p>
+                </section>
+                <section class="calc-content igx-method">
+                    <h2>Was kostet der Betrieb einer Klimaanlage?</h2>
+                    <p>Der Rechner teilt den berechneten Kühlbedarf durch die saisonale Effizienz (SEER). Das ergibt einen Richtwert für den Stromverbrauch pro Stunde; Betriebsstunden und dein Strompreis machen daraus Jahreskosten. Ein höherer SEER senkt das Modellergebnis, maßgeblich bleibt aber das Energielabel bzw. der EPREL-Eintrag des tatsächlichen Geräts.</p>
+                    <p>Gelegentliches und tägliches Kühlen nutzen dieselbe Grundformel, aber eine andere Stundenzahl. Trage deshalb keinen zu optimistischen Jahresdurchschnitt ein, wenn das Gerät vor allem in heißen Wochen läuft.</p>
+                    <p>Das Ergebnis betrifft die geschätzte Kühlleistung, die der Raum braucht, nicht die Leistungsaufnahme eines bestimmten Geräts. Bei einer Klimaanlage mit passendem SEER liegt der geschätzte Verbrauch deshalb unter dem Kühlbedarf; eine geringere Effizienz oder eine längere Laufzeit erhöht die Jahreskosten direkt.</p>
+                    <p>Nutze deinen eigenen Arbeitspreis und achte darauf, wann du kühlst. Wer ein Schlafzimmer nur abends nutzt, hat ein anderes Stundenprofil als ein Homeoffice, das an heißen Nachmittagen läuft. Vergleiche erst danach Geräte gleicher Leistung und prüfe ihr aktuelles Energielabel.</p>
+                    <p>Das Kostenergebnis hilft vor allem, Szenarien nebeneinanderzustellen. Ändere jeweils nur eine Eingabe, etwa nur die Betriebsstunden oder den Strompreis, damit du siehst, welche Annahme den Unterschied macht. Der Rechner berücksichtigt keinen Grundpreis, keinen eigenen Solarstrom und keine künftigen Preisentwicklungen.</p>
+                <div class="igx-caution"><strong>Klimaanlage in Deutschland</strong><p>Split-Klimageräte und andere Anlagen mit fluorierten Kältemitteln (F-Gase) dürfen nach der EU-F-Gase-Verordnung (EU) 2024/573 nur von zertifiziertem Fachpersonal installiert werden, weil dabei der Kältekreis geschlossen wird; Laien dürfen das nicht, auch nicht mit Schnellkupplungen. Steckerfertige Monoblock-Geräte, die nur aufgestellt werden, sind davon ausgenommen (Umweltbundesamt). Klimageräte mit mehr als 4,2 kW Netzanschlussleistung, die seit 2024 installiert werden, gelten als steuerbare Verbrauchseinrichtung nach § 14a EnWG; dafür gibt es ein reduziertes Netzentgelt, dessen Höhe vom Netzbetreiber abhängt. Ein reines Kühlgerät ist keine Heizungsanlage im Sinne der BEG-Heizungsförderung.</p></div></section>
+                <section class="calc-content igx-method">
+                    <h2>Praxisbeispiele für Klimaanlagen</h2>
+                    <article><h3>Gut oder mäßig gedämmt</h3><p>Bei gleichem Volumen rechnet der Rechner mit 30 oder 50 W pro m³. Dieser Unterschied ist ein sichtbarer Szenariofaktor, kein Urteil über das ganze Haus. Ein gut gedämmtes Schlafzimmer kann also niedriger ausfallen, während ein mäßig gedämmter Raum gleicher Größe mehr Kühlleistung braucht.</p></article>
+                    <article><h3>Dachgeschoss mit viel Sonne</h3><p>Die Sonneneinstrahlung zählt über den Faktor 1,20. Dachfenster, Verschattung und tatsächliche Nutzung können die Praxis trotzdem verändern. Wähle bei Dachgeschoss oder Wintergarten auch die richtige Raumart, damit der eigene Faktor 1,15 nicht unbemerkt auf 1,00 bleibt.</p></article>
+                    <article><h3>Küche mit Geräten</h3><p>Trage Wärme durch Kochen oder Geräte separat ein, wenn sie während des Kühlens anfällt. So wird diese Last nicht in einem höheren Dämmfaktor versteckt. Der Küchenfaktor 1,10 beschreibt die Raumart; ein gleichzeitig laufender Backofen ist dagegen eine zusätzliche, zeitweise Wärmelast.</p></article>
+                    <article><h3>Viele Anwesende</h3><p>Ab der zweiten Person rechnet das Modell mit 100 W pro Person. Ein ruhiges Schlafzimmer und ein volles Wohnzimmer erhalten dadurch nicht denselben Richtwert. Gib die Personenzahl ein, die beim Kühlen normalerweise anwesend ist, nicht die höchste, die nur gelegentlich vorkommt.</p></article>
+                    <article><h3>SEER und Betriebsstunden</h3><p>Ein effizientes Gerät wirkt sich erst dann auf die Jahreskosten aus, wenn auch die Stunden realistisch eingetragen sind. Das Label des gewählten Geräts ist die beste Eingabe für dieses Feld. Ein hoher SEER ist kein Grund, die Leistung zu großzügig zu wählen: Die Leistung bleibt ein erster Richtwert, den ein Fachbetrieb prüft.</p></article>
+                </section>
+                <section class="igx-sources">
+                    <h2>Quellen und Aktualität</h2>
+                    <p>Geprüft am 7. November 2026. Die Kühllast ist eine allgemeine Szenario-Schätzung; der Strompreis ist eine einstellbare Annahme, die Regeln unten gelten für Deutschland.</p>
+                    <ul data-ld-overzicht="ENERGIE.afnameprijsPerKwh"></ul>
+                    <ul>
+                        <li><a href="https://eprel.ec.europa.eu/" target="_blank" rel="noopener">EPREL &mdash; Produktinformationen und Energielabel (Europäische Kommission)</a></li>
+                        <li><a href="https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/rechtliche-regelungen/haeufig-gestellte-fragen-zur-f-gas-verordnung/abschnitt-4-zertifizierung" target="_blank" rel="noopener">Umweltbundesamt &mdash; FAQ zur F-Gase-Verordnung: Zertifizierung</a></li>
+                        <li><a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html" target="_blank" rel="noopener">Bundesnetzagentur &mdash; § 14a EnWG: steuerbare Verbrauchseinrichtungen</a></li>
+                    </ul>
+                </section>
+                <section class="igx-faq-section">
+                    <h2>Häufige Fragen</h2>
+                    <div class="faq"><details><summary><h3>Was bedeutet SEER?</h3></summary><p>SEER ist die saisonale Energieeffizienz, die der Rechner für die Stromschätzung verwendet. Nutze den Wert vom Energielabel des Geräts, das du in Betracht ziehst.</p></details><details><summary><h3>Warum zählt die Dämmung mit?</h3></summary><p>Der Dämmstandard bestimmt den sichtbaren Szenariofaktor in W pro m³ und damit die Grundkühllast.</p></details><details><summary><h3>Ist das eine Installationsberatung?</h3></summary><p>Nein. Aufstellung, Leitungen, Leistung und Schall sollte ein Fachbetrieb festlegen.</p></details><details><summary><h3>Ist das eine Kühllastberechnung nach Norm?</h3></summary><p>Nein, der Rechner arbeitet mit sichtbaren Szenariofaktoren für einen ersten Richtwert.</p></details><details><summary><h3>Was kostet eine Klimaanlage pro Jahr im Betrieb?</h3></summary><p>Der Rechner nutzt Kühlbedarf, SEER, Betriebsstunden und deinen Strompreis für einen Richtwert.</p></details></div>
+                </section>
+                <section class="calc-content igx-method">
+                    <p>Bessere Dämmung kann die Kühllast senken. Sieh dir auch <a href="/daemmung-berechnen/">Dämmung oder Fenster berechnen</a> für dein Haus an.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="/assets/js/airco-calculator.js?v=20261128-rc-3"></script>
+    <script>
+        const v = id => Number(document.getElementById(id).value);
+        (() => {
+        const form = document.getElementById('airco');
+        const result = document.getElementById('result');
+        const statusBox = document.getElementById('airco-status');
+        // Gültigkeit je Feld. Die Rechenlogik (AircoCalculator) bleibt unverändert.
+        const TWO_DECIMALS = noun => 'Verwende für ' + noun + ' höchstens zwei Nachkommastellen.';
+        const WHOLE = noun => 'Gib für ' + noun + ' eine ganze Zahl ein.';
+        const FIELDS = [
+            { id: 'l', noun: 'die Länge', positive: true, step: TWO_DECIMALS },
+            { id: 'b', noun: 'die Breite', positive: true, step: TWO_DECIMALS },
+            { id: 'h', noun: 'die Höhe', positive: true, step: TWO_DECIMALS },
+            { id: 'people', noun: 'die Anzahl Personen', positive: false, step: WHOLE },
+            { id: 'extra', noun: 'die zusätzlichen Wärmequellen', positive: false, step: WHOLE },
+            { id: 'seer', noun: 'den SEER-Wert', positive: true, step: TWO_DECIMALS },
+            { id: 'hours', noun: 'die Betriebsstunden', positive: false, step: WHOLE },
+            { id: 'price', noun: 'den Strompreis', positive: false, step: noun => 'Verwende für ' + noun + ' höchstens vier Nachkommastellen, zum Beispiel 0,2834.' }
+        ];
+        const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
+        function fieldError(field) {
+            const input = document.getElementById(field.id);
+            if (input.validity.badInput) return 'Gib für ' + field.noun + ' eine Zahl ein.';
+            if (input.value.trim() === '') return 'Gib ' + field.noun + ' ein.';
+            const value = Number(input.value);
+            if (!Number.isFinite(value)) return 'Gib für ' + field.noun + ' eine Zahl ein.';
+            if (field.positive && value <= 0) return cap(field.noun) + ' muss größer als 0 sein.';
+            if (!field.positive && value < 0) return cap(field.noun) + ' darf nicht negativ sein.';
+            if (input.validity.stepMismatch) return field.step(field.noun);
+            return '';
+        }
+        function showError(field, message) {
+            const input = document.getElementById(field.id);
+            const error = document.getElementById(field.id + '-error');
+            error.textContent = message;
+            error.hidden = !message;
+            if (message) input.setAttribute('aria-invalid', 'true');
+            else input.removeAttribute('aria-invalid');
+        }
+        function showInvalid(message) {
+            // Kein altes Ergebnis als aktuellen Richtwert stehen lassen.
+            result.innerHTML = '<dt>Kein aktuelles Ergebnis</dt><dd>Korrigiere die markierten Felder und klicke erneut auf „Richtwert berechnen“.</dd>';
+            statusBox.hidden = false;
+            statusBox.textContent = message;
+        }
+        // Nur Darstellung: gleiche Rundung wie bisher, mit deutscher Zahlenschreibweise.
+        const nlDecimal = text => text.replace('.', ',');
+        const nlWhole = number => Number(number).toLocaleString('de-DE');
+        FIELDS.forEach(field => document.getElementById(field.id).addEventListener('input', () => showError(field, '')));
+        form.onsubmit = e => {
+            e.preventDefault();
+            const errors = FIELDS.map(field => ({ field, message: fieldError(field) }));
+            errors.forEach(item => showError(item.field, item.message));
+            const invalid = errors.filter(item => item.message);
+            if (invalid.length) {
+                showInvalid(invalid.length === 1
+                    ? 'Noch kein Ergebnis. ' + invalid[0].message
+                    : 'Noch kein Ergebnis. Prüfe ' + invalid.length + ' Felder: ' + invalid.map(item => item.message).join(' '));
+                document.getElementById(invalid[0].field.id).focus();
+                return;
+            }
+            let r;
+            try {
+                r = AircoCalculator.calculate({
+                    lengthMeters: v('l'),
+                    widthMeters: v('b'),
+                    heightMeters: v('h'),
+                    baseLoadWattsPerCubicMeter: v('load'),
+                    roomTypeFactor: v('roomType'),
+                    solarGainFactor: v('sun'),
+                    occupants: v('people'),
+                    extraHeatWatts: v('extra'),
+                    seasonalEfficiency: v('seer'),
+                    usageHoursPerYear: v('hours'),
+                    electricityPricePerKwh: v('price')
+                });
+            } catch (error) {
+                showInvalid('Noch kein Ergebnis. Prüfe deine Eingaben und berechne erneut.');
+                return;
+            }
+            statusBox.hidden = true;
+            statusBox.textContent = '';
+            result.innerHTML = '<dt>Kühlleistung</dt><dd>' + nlDecimal(r.requiredCoolingKw.toFixed(1)) + ' kW</dd><dt>BTU/h</dt><dd>' + nlWhole(Math.round(r.btuPerHour)) + '</dd><dt>Stromverbrauch pro Jahr</dt><dd>' + nlWhole(Math.round(r.electricityUseKwh)) + ' kWh</dd><dt>Stromkosten pro Jahr</dt><dd>' + nlWhole(r.yearlyElectricityCost.toFixed(0)) + '&nbsp;&euro;</dd><dt>Geräteklasse</dt><dd>' + r.capacityRecommendation + '</dd>';
+        };
+        })();
+    </script>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+
+</html>

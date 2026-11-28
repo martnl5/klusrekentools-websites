@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stromspeicher berechnen: Lohnt sich ein Batteriespeicher? | HeimwerkRechner</title>
+    <meta name="description" content="Berechne mit deiner Erzeugung, deinem Verbrauch, Arbeitspreis und EEG-Einspeisevergütung, ob sich ein Stromspeicher lohnt. Richtwert für Mehrertrag und Amortisationszeit.">
+    <link rel="canonical" href="https://heimwerkrechner.de/stromspeicher-berechnen/">
+    <meta property="og:title" content="Stromspeicher berechnen | HeimwerkRechner">
+    <meta property="og:description" content="Berechne, ob sich ein Batteriespeicher lohnt: Eigenverbrauch, Einspeisevergütung und Amortisationszeit.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": "Wie rechnet sich ein Stromspeicher?", "acceptedAnswer": {"@type": "Answer", "text": "Indem Solarstrom, den du sonst einspeisen würdest, später selbst verbraucht wird. Jede verschobene kWh bringt den Unterschied zwischen deinem Arbeitspreis für Netzstrom und deiner EEG-Einspeisevergütung, abzüglich der Speicherverluste. Bei rund 35 Cent Arbeitspreis und 7,7 Cent Vergütung (Neuanlage bis 10 kWp, Inbetriebnahme bis 31.12.2026) sind das grob 27 Cent je kWh."}}, {"@type": "Question", "name": "Gibt es eine Förderung für einen Stromspeicher?", "acceptedAnswer": {"@type": "Answer", "text": "Einen bundesweiten Zuschuss für private Batteriespeicher gibt es zum Prüfdatum nicht. Lieferung und Installation eines Speichers zu einer Photovoltaikanlage bis 30 kWp sind nach § 12 Abs. 3 UStG in der Regel mit 0 % Umsatzsteuer belegt, und der KfW-Kredit 270 kann einen Speicher finanzieren. Einzelne Länder, Kommunen oder Stadtwerke haben eigene Programme. Der Rechner rechnet ohne Zuschuss."}}, {"@type": "Question", "name": "Welche Einspeisevergütung trage ich ein?", "acceptedAnswer": {"@type": "Answer", "text": "Die Vergütung deiner eigenen Anlage. Sie richtet sich nach dem Inbetriebnahmedatum und gilt in der Regel 20 Jahre. Für eine neue Anlage bis 10 kWp mit Überschusseinspeisung und Inbetriebnahme vom 1. August bis 31. Dezember 2026 sind es 7,70 Cent je kWh. Ältere Anlagen haben oft einen höheren Satz; dann bringt ein Speicher weniger."}}, {"@type": "Question", "name": "Muss ich einen Stromspeicher anmelden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Ortsfeste Batteriespeicher am Netz sind im Marktstammdatenregister der Bundesnetzagentur zu registrieren, auch wenn die Photovoltaikanlage schon eingetragen ist. Den Anschluss und die Anmeldung beim Netzbetreiber übernimmt in der Regel der Elektrofachbetrieb; kläre vorher, wer was erledigt."}}, {"@type": "Question", "name": "Welche Daten brauche ich für die Berechnung?", "acceptedAnswer": {"@type": "Answer", "text": "Deine Jahreserzeugung, deinen Jahresstromverbrauch, den direkt selbst genutzten Anteil, deinen Arbeitspreis und deine Einspeisevergütung. Für den Speicher gibst du Kapazität, Preis inklusive Installation, Zyklen und Wirkungsgrad ein."}}, {"@type": "Question", "name": "Warum ist das Ergebnis eine Obergrenze?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner arbeitet mit einem durchschnittlichen Tag pro Monat. In Wirklichkeit wechseln sonnige und trübe Tage, sodass der Speicher an manchen Tagen nicht voll wird. Die tatsächliche Ersparnis liegt deshalb meist niedriger."}}]}</script>
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+    <style>
+        /* Nur diese Seite: kurze Antwort, Beispieltabelle und Regeln. */
+        .tb-kort { margin: 0 0 28px; padding: 18px 20px; border: 1px solid #d4d8de; border-left: 5px solid var(--yellow-deep, #d99a00); border-radius: 12px; background: #fffdfa; color: #101927; }
+        .tb-kort h2 { margin: 0 0 8px; font-size: 22px; }
+        .tb-kort p { margin: 8px 0 0; line-height: 1.6; }
+        .tb-kort .tb-invoer { color: #4b5563; font-size: 14px; }
+        .tb-tabel { width: 100%; overflow-x: auto; margin-top: 16px; border: 1px solid #d4d8de; border-radius: 12px; }
+        .tb-tabel table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
+        .tb-tabel th, .tb-tabel td { padding: 10px 12px; border-bottom: 1px solid #d4d8de; text-align: left; vertical-align: top; }
+        .tb-tabel th { background: #0b1524; color: #f8fafc; }
+        .tb-tabel td { color: #101927; }
+        .tb-tabel tr:last-child td { border-bottom: 0; }
+        .tb-tabel .tb-getal { text-align: right; white-space: nowrap; }
+        .tb-regels li { margin-bottom: 8px; }
+    </style>
+    <meta name="theme-color" content="#081321">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3"><script src="/assets/js/consent.js?v=20261128-rc-3" defer></script><script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script><script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/aroundhome.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"thuisbatterij",market:'de',form:".calc-card",resultPanel:"#resultPanel",advanced:{fields:["eigenVerbruik","stroomprijs","terugleverVergoeding","vasteKosten","cycli","rendement"],toggleLabel:"Berechnung verfeinern",hideLabel:"Erweiterte Einstellungen ausblenden",note:"Technische Annahmen und Tarife. Es wird mit üblichen Standardwerten gerechnet; passe sie hier an deine Situation an."},summary:[{"label":"Amortisation","output":"terugverdientijd"},{"label":"Mehrertrag Speicher","output":"extraOpbrengst"}]};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a><nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hauptbereiche"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav></div></div></header>
+
+<main id="main">
+<header class="calc-hero">
+    <div class="wrap">
+        <a href="/nachhaltig-wohnen/" class="back-link">&larr; Zurück zu Nachhaltig Wohnen</a>
+        <span class="eyebrow">Nachhaltig Wohnen</span>
+        <h1>Stromspeicher berechnen: Lohnt sich ein Batteriespeicher?</h1>
+        <p>Eingespeister Solarstrom bringt bei neuen Anlagen nur wenige Cent Einspeisevergütung je kWh, Netzstrom kostet dagegen den vollen Arbeitspreis. Berechne, ob ein Batteriespeicher diesen Unterschied in deiner Situation wert ist &ndash; mit deiner eigenen Erzeugung, deinem Verbrauch und deinem Vertrag.</p>
+
+    </div>
+</header>
+
+<section class="calc-section">
+    <div class="wrap">
+        <section class="tb-kort" aria-labelledby="kort-title">
+            <h2 id="kort-title">Kurze Antwort</h2>
+            <p>Im Standardbeispiel dieses Rechners bringt ein Stromspeicher <strong>höchstens 321 € pro Jahr</strong> mehr und hat sich nach <strong>etwa 11 Jahren</strong> amortisiert. Das ist eine Obergrenze: trübe Tage, Alterung und dein tatsächliches Verbrauchsprofil senken die Ersparnis. Mit deiner Erzeugung, deinem Verbrauch und deinem Vertrag kann das Ergebnis ganz anders ausfallen: <a href="#calculator">berechne deine eigene Situation</a>.</p>
+            <p class="tb-invoer">Beispiel, keine Beratung. Verwendete Eingaben: 3.500 kWh Erzeugung und 2.900 kWh Verbrauch pro Jahr, 30 % direkter Eigenverbrauch, Arbeitspreis 0,35 € je kWh (Rechenannahme), Einspeisevergütung 0,077 € je kWh (EEG, Neuanlage bis 10 kWp, Inbetriebnahme 1.8.&ndash;31.12.2026), keine Einspeisekosten, Speicher mit 5 kWh für 3.500 € inklusive Installation (angenommener Betrag, kein Marktpreis), 90 % Wirkungsgrad, höchstens 270 Zyklen pro Jahr (in diesem Beispiel rund 270 genutzt).</p>
+        </section>
+        <div class="calc-grid igx-calc-grid" id="calculator">
+            <div class="calc-card igx-form">
+                <h2>Deine Rechenbasis</h2>
+                <div class="field">
+                    <label for="opwek">Jahreserzeugung der Photovoltaikanlage</label>
+                    <div class="input-row"><input type="number" id="opwek" step="10" placeholder="3500" value="3500"><span class="unit">kWh/Jahr</span></div>
+                    <span class="hint">Steht in deiner Wechselrichter-App; die eingespeisten kWh findest du auch in der Jahresabrechnung des Netzbetreibers.</span>
+                </div>
+                <div class="field">
+                    <label for="verbruik">Jahresstromverbrauch</label>
+                    <div class="input-row"><input type="number" id="verbruik" step="10" placeholder="2900" value="2900"><span class="unit">kWh/Jahr</span></div>
+                </div>
+                <div class="field">
+                    <label for="eigenVerbruik">Direkter Eigenverbrauch</label>
+                    <div class="input-row"><input type="number" id="eigenVerbruik" step="1" min="0" max="100" placeholder="30" value="30"><span class="unit">% der Erzeugung</span></div>
+                    <span class="hint">Anteil deines Solarstroms, den du ohne Speicher direkt selbst nutzt. Viele Wechselrichter-Apps zeigen diesen Wert an.</span>
+                </div>
+                <div class="field">
+                    <label for="stroomprijs">Arbeitspreis Strom</label>
+                    <div class="input-row"><input type="number" id="stroomprijs" step="0.01" min="0" placeholder="0,35" value="0.35"><span class="unit">&euro;/kWh</span></div>
+                    <span class="hint">Arbeitspreis je kWh inkl. MwSt. laut Stromvertrag, ohne Grundpreis. Beispielwert <span data-ld-waarde="ENERGIE.afnameprijsPerKwh">0,35 €/kWh</span> (Rechenannahme).</span>
+                </div>
+                <div class="field">
+                    <label for="terugleverVergoeding">Einspeisevergütung</label>
+                    <div class="input-row"><input type="number" id="terugleverVergoeding" step="0.001" min="0" placeholder="0,077" value="0.077"><span class="unit">&euro;/kWh</span></div>
+                    <span class="hint">Trage den Satz deiner eigenen Anlage ein; er hängt vom Inbetriebnahmedatum ab. Standard: <span data-ld-waarde="ENERGIE.injectievergoedingPerKwh">0,077 €/kWh</span> für Neuanlagen bis 10 kWp mit Überschusseinspeisung, Inbetriebnahme 1.8.&ndash;31.12.2026.</span>
+                </div>
+                <div class="field">
+                    <label for="vasteKosten">Sonstige Einspeisekosten</label>
+                    <div class="input-row"><input type="number" id="vasteKosten" step="1" min="0" placeholder="0" value="0"><span class="unit">&euro;/Jahr</span></div>
+                    <span class="hint">Bei der EEG-Einspeisevergütung meist 0. Nur ausfüllen, wenn du zum Beispiel einem Direktvermarkter feste Kosten zahlst.</span>
+                </div>
+
+                <h2 style="margin-top:28px;">Stromspeicher</h2>
+                <div class="field">
+                    <label for="capaciteit">Nutzbare Speicherkapazität</label>
+                    <div class="input-row"><input type="number" id="capaciteit" step="0.5" min="0" placeholder="5" value="5"><span class="unit">kWh</span></div>
+                </div>
+                <div class="field">
+                    <label for="batterijPrijs">Preis inkl. Installation</label>
+                    <div class="input-row"><input type="number" id="batterijPrijs" step="50" min="0" placeholder="3500" value="3500"><span class="unit">&euro;</span></div>
+                    <span class="hint">Betrag aus deinem Angebot. Der Standardwert ist eine Annahme, kein Marktpreis.</span>
+                </div>
+                <div class="field">
+                    <label for="cycli">Maximale Zyklen pro Jahr</label>
+                    <div class="input-row"><input type="number" id="cycli" step="10" min="0" placeholder="270" value="270"><span class="unit">Zyklen</span></div>
+                    <span class="hint">Obergrenze: Mit Solarüberschuss lädt ein Speicher vor allem von März bis Oktober (rund 270 Tage). Die Berechnung begrenzt die tatsächliche Zahl außerdem je Monat durch Überschuss, Tagesverbrauch und Kapazität.</span>
+                </div>
+                <div class="field">
+                    <label for="rendement">Wirkungsgrad des Speichers</label>
+                    <div class="input-row"><input type="number" id="rendement" step="1" min="1" max="100" placeholder="90" value="90"><span class="unit">% Round-Trip</span></div>
+                </div>
+
+                <button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Amortisation berechnen</button>
+                <button class="calc-btn secondary" onclick="downloadExcel()">Excel herunterladen</button>
+            </div>
+
+            <div id="resultPanel" class="result-card igx-result" style="display:none;">
+                <span class="eyebrow-label">Mehrertrag mit Stromspeicher (Obergrenze)</span>
+                <div class="result-main" id="extraOpbrengst">0 &euro;</div>
+<a class="aroundhome-shortcut" data-offer-placement="result" href="#fachfirmen">Angebote für PV mit Speicher ansehen <span aria-hidden="true">↓</span></a>
+
+                <div class="result-list">
+                    <div class="result-row"><span>Wert des Solarstroms ohne Speicher</span><strong id="opbrengstZonder">0 &euro;</strong></div>
+                    <div class="result-row"><span>Später selbst genutzt über den Speicher</span><strong id="viaBatterij">0 kWh</strong></div>
+                    <div class="result-row"><span>Mehrwert des verschobenen Stroms</span><strong id="extraEnergie">0 &euro;</strong></div>
+                    <div class="result-row"><span>Amortisationszeit Speicher</span><strong id="terugverdientijd">&mdash;</strong></div>
+                    <div class="result-row"><span>Genutzte Zyklen pro Jahr (Richtwert)</span><strong id="effectieveCycli">&mdash;</strong></div>
+                </div>
+                <div class="result-note">* Richtwert als Obergrenze auf Basis deiner Eingaben, ohne Zuschuss. Keine Finanzberatung. Preise und Vergütung hängen von deinem Vertrag und dem Inbetriebnahmedatum deiner Anlage ab.</div>
+            </div>
+        </div>
+<section id="fachfirmen" class="aroundhome-offer" aria-labelledby="aroundhome-title" tabindex="-1">
+  <p class="aroundhome-label">Werbung · Aroundhome</p>
+  <h2 id="aroundhome-title">Fachfirmen für eine neue Solaranlage mit Speicher finden</h2>
+  <p>Planst du eine neue PV-Anlage mit Speicher? Im Fragebogen von Aroundhome kannst du einen Stromspeicher auswählen. Die Anfrage ist kostenlos und unverbindlich. Aroundhome kann dich telefonisch oder per E-Mail kontaktieren.</p>
+  <div class="aroundhome-actions">
+    <a class="btn btn-primary" href="https://www.awin1.com/awclick.php?gid=481332&amp;mid=68536&amp;awinaffid=3148166&amp;linkid=3550467&amp;clickref=heimwerk-de-pv-mit-speicher&amp;cons=1" rel="sponsored" aria-describedby="aroundhome-hinweis">Solaranlage mit Speicher anfragen</a>
+  </div>
+  <p class="aroundhome-note" id="aroundhome-hinweis">Partnerlink: Mit dem Klick auf die Schaltfläche setzt das Affiliate-Netzwerk Awin ein Cookie, damit wir bei einer vermittelten Anfrage eine Provision erhalten. <a href="/datenschutz/#partnerlinks">Datenschutz</a></p>
+  <p class="aroundhome-direct"><a href="https://coop.aroundhome.de/solaranlage/" rel="noreferrer">Ohne Provisionsmessung direkt zu Aroundhome</a></p>
+</section>
+<section class="calc-content igx-method" aria-labelledby="methode-title">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="methode-title">Wie berechnest du, ob sich ein Stromspeicher lohnt?</h2>
+                    <p>Ein Stromspeicher wird hier nicht nach einem allgemeinen Versprechen bewertet, sondern nach dem Strom, der sich in deiner Situation verschieben lässt. Die Berechnung beginnt deshalb mit deiner Jahreserzeugung, deinem Stromverbrauch und deinem direkten Eigenverbrauch. Strom, den du sofort nutzt, muss weder eingespeist noch gespeichert werden. Vom Rest, der in sonnigen Stunden übrig bleibt, kann ein Speicher höchstens einen Teil für später aufbewahren.</p>
+                    <p>Kapazität, genutzte Zyklen und Wirkungsgrad begrenzen gemeinsam, wie viel Energie sich tatsächlich verschiebt. Ein größerer Speicher kann nicht mehr Solarstrom aufnehmen, als du einspeist, und Sommerüberschuss deckt keinen Winterverbrauch. Der Rechner berücksichtigt diese Grenzen, bevor er Mehrertrag und Amortisationszeit zeigt.</p>
+                </div>
+                <div>
+                    <h2>Warum der Abstand zur Einspeisevergütung zählt</h2>
+                    <p>Ein Zweirichtungszähler erfasst Bezug und Einspeisung getrennt; eine Verrechnung gibt es nicht. Eine eingespeiste kWh bringt die Einspeisevergütung deiner Anlage, eine später aus dem Netz bezogene kWh kostet den vollen Arbeitspreis. Dieser Unterschied bestimmt, was ein Speicher wert ist.</p>
+                    <div class="formula-block">pro Tag gespeichert = min(Kapazität, Solarüberschuss des Tages, restlicher Tagesverbrauch &divide; Wirkungsgrad), mit einem Durchschnittstag je Monat<br>gespeicherte kWh pro Jahr = Summe der Monate, höchstens Kapazität &times; maximale Zyklen<br>später selbst genutzt = gespeicherte kWh &times; Wirkungsgrad<br>Mehrertrag = später selbst genutzt &times; Arbeitspreis &minus; gespeicherte kWh &times; Einspeisevergütung</div>
+                    <p>Der Grundpreis deines Stromvertrags ändert sich durch einen Speicher nicht und zählt deshalb nicht mit.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="kosten-title">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="kosten-title">Wie viel spart ein Stromspeicher?</h2>
+                    <p>Der Rechner ermittelt zuerst, was dein Solarstrom ohne Speicher wert ist: Eigenverbrauch zum Arbeitspreis und Einspeisung zur Einspeisevergütung. Danach berechnet er, wie viel des eingespeisten Solarstroms theoretisch über den Speicher in den Eigenverbrauch wandern kann und was das zusätzlich bringt.</p>
+                    <p>Die Amortisationszeit teilt den eingegebenen Preis inklusive Installation durch diesen Mehrertrag. Sie ist kein Angebot und keine Garantie, dass der Speicher jedes Jahr gleich arbeitet. Alterung, Wartung, Lebensdauer, Finanzierung und künftige Vertragsbedingungen sind nicht enthalten. Ändere Preise und Zyklen, um zu sehen, welche Annahmen am meisten zählen.</p>
+                </div>
+                <div>
+                    <div class="igx-caution"><strong>Deinen Vertrag und deine Anlage mitlesen</strong><p>Für geplante Anlagen ab 2027 findest du den <a href="/photovoltaik-berechnen/#eeg-2027">aktuellen Stand zur Einspeisevergütung</a> beim PV-Rechner (geprüft am 17. November 2026). Ein endgültiger 2027-Tarif steht noch nicht fest. Rechne hier mit deinem Vertragssatz oder einer eigenen, ausdrücklich angenommenen Vergütung. Beim Speichern entgeht dir die Vergütung für den sonst eingespeisten Strom; zusätzlich gehen beim Laden und Entladen Energieanteile verloren.</p><p>Bei einem dynamischen Stromtarif ändern sich die Preise stündlich; dieser Rechner arbeitet mit festen Preisen je kWh. Bei neueren Anlagen entfällt die Vergütung in Zeiten negativer Börsenpreise, sobald ein intelligentes Messsystem eingebaut ist (§ 51 EEG), und ohne Steuerungstechnik ist die Einspeiseleistung begrenzt (§ 9 EEG). Ein Speicher kann davon einen Teil auffangen; dieser Effekt ist hier nicht eingerechnet.</p></div>
+                    <p>Eine kurze Amortisationszeit ist nur aussagekräftig, wenn Erzeugung, Eigenverbrauch und Speicherpreis zu deiner Situation passen. Vergleiche lieber mehrere eigene Szenarien als ein einziges Standardbeispiel. Eine größere Kapazität macht das Ergebnis nicht automatisch günstiger.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="voorbeelden-title">
+            <h2 id="voorbeelden-title">Beispiele: Wann lohnt sich ein Stromspeicher?</h2>
+            <p>Sechs Beispielprofile, mit diesem Rechner berechnet. Alle verwenden dieselben Werte wie das Standardbeispiel: Arbeitspreis 0,35 € je kWh, Einspeisevergütung 0,077 € je kWh, keine Einspeisekosten, 90 % Wirkungsgrad und höchstens 270 Zyklen pro Jahr. Die Investition ist je Beispiel angenommen und kein Marktpreis. Alle Beträge sind Obergrenzen.</p>
+            <div class="tb-tabel" role="region" aria-label="Beispielprofile Stromspeicher" tabindex="0">
+                <table>
+                    <thead><tr><th scope="col">Beispielprofil</th><th scope="col">Erzeugung (kWh/Jahr)</th><th scope="col">Verbrauch (kWh/Jahr)</th><th scope="col">Direkter Eigenverbrauch</th><th scope="col">Speicher</th><th scope="col">Angenommene Investition</th><th scope="col">Mehrertrag pro Jahr</th><th scope="col">Amortisationszeit</th></tr></thead>
+                    <tbody>
+                    <tr><td>Standardbeispiel</td><td class="tb-getal">3.500</td><td class="tb-getal">2.900</td><td class="tb-getal">30 %</td><td class="tb-getal">5 kWh</td><td class="tb-getal">3.500 €</td><td class="tb-getal">321 €</td><td class="tb-getal">10,9 Jahre</td></tr><tr><td>Mehr Erzeugung, günstigerer Speicher</td><td class="tb-getal">4.500</td><td class="tb-getal">3.500</td><td class="tb-getal">30 %</td><td class="tb-getal">5 kWh</td><td class="tb-getal">2.500 €</td><td class="tb-getal">321 €</td><td class="tb-getal">7,8 Jahre</td></tr><tr><td>Große Anlage, hoher Verbrauch</td><td class="tb-getal">7.000</td><td class="tb-getal">6.000</td><td class="tb-getal">35 %</td><td class="tb-getal">10 kWh</td><td class="tb-getal">6.000 €</td><td class="tb-getal">622 €</td><td class="tb-getal">9,6 Jahre</td></tr><tr><td>Wenig Solarüberschuss</td><td class="tb-getal">2.000</td><td class="tb-getal">4.500</td><td class="tb-getal">60 %</td><td class="tb-getal">5 kWh</td><td class="tb-getal">3.500 €</td><td class="tb-getal">190 €</td><td class="tb-getal">18,4 Jahre</td></tr><tr><td>Großer Speicher, wenig Verbrauch</td><td class="tb-getal">5.000</td><td class="tb-getal">1.800</td><td class="tb-getal">25 %</td><td class="tb-getal">15 kWh</td><td class="tb-getal">8.000 €</td><td class="tb-getal">139 €</td><td class="tb-getal">57,5 Jahre</td></tr><tr><td>Aller Solarstrom direkt genutzt</td><td class="tb-getal">1.500</td><td class="tb-getal">4.000</td><td class="tb-getal">100 %</td><td class="tb-getal">5 kWh</td><td class="tb-getal">3.500 €</td><td class="tb-getal">0 €</td><td class="tb-getal">Keine (kein Mehrertrag)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Ein größerer Speicher bringt nur dann mehr, wenn genug Solarüberschuss <em>und</em> genug späterer Verbrauch vorhanden sind. Wer fast den gesamten Solarstrom direkt nutzt, hat nichts zu speichern. Vergleiche die Amortisationszeit auch mit den Garantiebedingungen und der erwarteten Lebensdauer des gewählten Speichers.</p>
+            <h3>Was diese Berechnung nicht enthält</h3>
+            <p>Der Rechner arbeitet mit festen Preisen je kWh und einem Durchschnittstag pro Monat. Er rechnet nicht mit Stundenpreisen, dynamischen Tarifen, Notstromfunktion oder Erlösen aus dem Stromhandel. Solche Erlöse sind nicht garantiert und gehören nicht zu diesem Richtwert.</p>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="regels-title">
+            <h2 id="regels-title">Förderung, Steuer und Anmeldung in Deutschland</h2>
+            <ul class="tb-regels">
+                <li>Einen bundesweiten Zuschuss für private Batteriespeicher gibt es zum Prüfdatum nicht. Der KfW-Förderkredit 270 (Erneuerbare Energien &ndash; Standard) kann einen Speicher finanzieren; das ist ein Kredit, kein Zuschuss. Programme einzelner Länder, Kommunen oder Stadtwerke prüfst du vor Ort.</li>
+                <li>Lieferung und Installation eines Stromspeichers zu einer Photovoltaikanlage auf oder nahe einem Wohngebäude sind in der Regel mit 0 % Umsatzsteuer belegt (§ 12 Abs. 3 UStG). Für Anlagen bis 30 kW Bruttoleistung laut Marktstammdatenregister gelten die Voraussetzungen als erfüllt.</li>
+                <li>Ortsfeste Batteriespeicher am Netz sind im Marktstammdatenregister der Bundesnetzagentur zu registrieren, auch wenn die Photovoltaikanlage dort schon steht.</li>
+                <li>Einbau und Anschluss gehören in die Hände eines eingetragenen Elektrofachbetriebs, der die Anlage auch beim Netzbetreiber anmeldet. Bezieht ein Speicher mehr als 4,2 kW aus dem Netz, kann er als steuerbare Verbrauchseinrichtung nach § 14a EnWG gelten.</li>
+            </ul>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="praktijk-title">
+            <h2 id="praktijk-title">Praxisbeispiele für deinen Stromspeicher</h2>
+            <p>Diese Situationen sind keine Vorgabe für Kapazität oder Kauf. Sie helfen dir zu erkennen, welche Eingaben du zuerst aus deiner Wechselrichter-App, deiner Stromrechnung und deinem Einspeisevertrag holst.</p>
+            <div class="calc-content-grid">
+                <div>
+                    <article><h3>Viel Erzeugung, wenig direkter Verbrauch</h3><p>Wer tagsüber wenig zu Hause verbraucht, speist oft einen großen Teil des Solarstroms ein. Trage dann nicht nur die gesamte Erzeugung ein, sondern auch einen realistischen direkten Eigenverbrauch; dieser Anteil bestimmt, wie viel Strom schon ohne Speicher Wert hat.</p></article>
+                    <article><h3>Verbrauch vor allem abends</h3><p>Ein Haushalt, der nach Sonnenuntergang kocht, wäscht oder lädt, kann einen Teil davon mit gespeichertem Solarstrom decken. Der Rechner begrenzt das mit Kapazität, Zyklen und Wirkungsgrad, damit der Abendbedarf nicht als unbegrenzte Ersparnis erscheint.</p></article>
+                    <article><h3>Ältere Anlage mit hoher Vergütung</h3><p>Bekommt deine Anlage noch eine deutlich höhere Einspeisevergütung als Neuanlagen, ist der Abstand zum Arbeitspreis kleiner und der Speicher bringt weniger. Trag deshalb immer den Satz aus deiner eigenen Abrechnung ein.</p></article>
+                </div>
+                <div>
+                    <article><h3>Anlage nach Ende der EEG-Vergütung</h3><p>Nach 20 Jahren endet die feste Vergütung. Was du danach für eingespeisten Strom bekommst, hängt von deiner Vermarktung ab. Trage den Betrag ein, den du tatsächlich erhältst, oder rechne mit 0, um die Spanne zu sehen.</p></article>
+                    <article><h3>Kapazität und Preis vergleichen</h3><p>Vergleiche zwei Angebote, indem du je Option Kapazität, Preis, Zyklen und Wirkungsgrad änderst. Ein teurerer oder größerer Speicher ergibt nur dann einen besseren Richtwert, wenn genug Einspeisung und nutzbare Verschiebung dahinterstehen.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="igx-sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Quellen und Aktualität</h2>
+            <p>Geprüft am 7. November 2026. Prüfe vor einer Entscheidung immer deinen aktuellen Stromvertrag, dein Angebot und die technischen Bedingungen deines Netzbetreibers. Diese Standardwerte verwendet der Rechner:</p>
+            <ul data-ld-overzicht="ENERGIE.afnameprijsPerKwh,ENERGIE.injectievergoedingPerKwh"></ul>
+            <ul>
+                <li><a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" target="_blank" rel="noopener">Bundesnetzagentur &mdash; EEG-Förderung und Fördersätze</a></li>
+                <li><a href="https://www.gesetze-im-internet.de/eeg_2014/__51.html" target="_blank" rel="noopener">§ 51 EEG &mdash; Verringerung des Zahlungsanspruchs bei negativen Preisen</a> und <a href="https://www.gesetze-im-internet.de/eeg_2014/__9.html" target="_blank" rel="noopener">§ 9 EEG &mdash; technische Vorgaben</a></li>
+                <li><a href="https://www.gesetze-im-internet.de/ustg_1980/__12.html" target="_blank" rel="noopener">§ 12 Abs. 3 UStG &mdash; Nullsteuersatz für Photovoltaikanlagen und Stromspeicher</a></li>
+                <li><a href="https://www.marktstammdatenregister.de/MaStRHilfe/subpages/registrierungVerpflichtendAnlagen.html" target="_blank" rel="noopener">Marktstammdatenregister &mdash; Welche Anlagen registriert werden müssen</a></li>
+                <li><a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html" target="_blank" rel="noopener">Bundesnetzagentur &mdash; § 14a EnWG: steuerbare Verbrauchseinrichtungen</a></li>
+                <li><a href="https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000000178_M_270_EEStandard.pdf" target="_blank" rel="noopener">KfW &mdash; Merkblatt Erneuerbare Energien &ndash; Standard (270), Stand 05/2025</a></li>
+            </ul>
+        </section>
+
+        <section class="igx-faq-section" aria-labelledby="faq-title">
+            <h2 id="faq-title">Häufige Fragen</h2>
+            <div class="faq">
+                <details><summary><h3>Wie rechnet sich ein Stromspeicher?</h3></summary><p>Indem Solarstrom, den du sonst einspeisen würdest, später selbst verbraucht wird. Jede verschobene kWh bringt den Unterschied zwischen deinem Arbeitspreis für Netzstrom und deiner EEG-Einspeisevergütung, abzüglich der Speicherverluste. Bei rund 35 Cent Arbeitspreis und 7,7 Cent Vergütung (Neuanlage bis 10 kWp, Inbetriebnahme bis 31.12.2026) sind das grob 27 Cent je kWh.</p></details><details><summary><h3>Gibt es eine Förderung für einen Stromspeicher?</h3></summary><p>Einen bundesweiten Zuschuss für private Batteriespeicher gibt es zum Prüfdatum nicht. Lieferung und Installation eines Speichers zu einer Photovoltaikanlage bis 30 kWp sind nach § 12 Abs. 3 UStG in der Regel mit 0 % Umsatzsteuer belegt, und der KfW-Kredit 270 kann einen Speicher finanzieren. Einzelne Länder, Kommunen oder Stadtwerke haben eigene Programme. Der Rechner rechnet ohne Zuschuss.</p></details><details><summary><h3>Welche Einspeisevergütung trage ich ein?</h3></summary><p>Die Vergütung deiner eigenen Anlage. Sie richtet sich nach dem Inbetriebnahmedatum und gilt in der Regel 20 Jahre. Für eine neue Anlage bis 10 kWp mit Überschusseinspeisung und Inbetriebnahme vom 1. August bis 31. Dezember 2026 sind es 7,70 Cent je kWh. Ältere Anlagen haben oft einen höheren Satz; dann bringt ein Speicher weniger.</p></details><details><summary><h3>Muss ich einen Stromspeicher anmelden?</h3></summary><p>Ja. Ortsfeste Batteriespeicher am Netz sind im Marktstammdatenregister der Bundesnetzagentur zu registrieren, auch wenn die Photovoltaikanlage schon eingetragen ist. Den Anschluss und die Anmeldung beim Netzbetreiber übernimmt in der Regel der Elektrofachbetrieb; kläre vorher, wer was erledigt.</p></details><details><summary><h3>Welche Daten brauche ich für die Berechnung?</h3></summary><p>Deine Jahreserzeugung, deinen Jahresstromverbrauch, den direkt selbst genutzten Anteil, deinen Arbeitspreis und deine Einspeisevergütung. Für den Speicher gibst du Kapazität, Preis inklusive Installation, Zyklen und Wirkungsgrad ein.</p></details><details><summary><h3>Warum ist das Ergebnis eine Obergrenze?</h3></summary><p>Der Rechner arbeitet mit einem durchschnittlichen Tag pro Monat. In Wirklichkeit wechseln sonnige und trübe Tage, sodass der Speicher an manchen Tagen nicht voll wird. Die tatsächliche Ersparnis liegt deshalb meist niedriger.</p></details>
+            </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-label="Weitere Rechner für nachhaltiges Wohnen">
+            <p>Möchtest du mehr Solarstrom direkt nutzen? Sieh dir auch <a href="/photovoltaik-berechnen/">Photovoltaik berechnen</a> für Erzeugung, Ertrag und Eigenverbrauch an.</p>
+        </section>
+    </div>
+</section>
+
+<script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-de.js?v=20261128-rc-3"></script>
+<script src="/assets/js/energy-rules.js?v=20261128-rc-3"></script>
+<script>
+    // Deutsche Werte (Arbeitspreis, EEG-Vergütung) und die Speicherlogik stehen zentral in
+    // /assets/js/landdaten-de.js und /assets/js/energy-rules.js (gemeinsam mit dem Photovoltaik-Rechner).
+    const ENERGIEREGELS = globalThis.KlusEnergyRules;
+
+    // Zentrale Standardwerte setzen, vom Browser wiederhergestellte oder eingegebene Werte bleiben stehen.
+    function zetStandaardwaarden() {
+        const tarieven = ENERGIEREGELS.STANDAARD_TARIEVEN;
+        const batterij = ENERGIEREGELS.BATTERIJ_AANNAMES;
+        const zet = (id, waarde) => {
+            const veld = document.getElementById(id);
+            if (veld.value !== veld.defaultValue) return;
+            veld.defaultValue = String(waarde);
+            veld.value = String(waarde);
+        };
+        zet('stroomprijs', tarieven.afnameprijsPerKwh);
+        zet('terugleverVergoeding', tarieven.injectievergoedingPerKwh);
+        zet('vasteKosten', tarieven.injectiekostenPerJaar);
+        zet('cycli', batterij.cycliPerJaar);
+        zet('rendement', Math.round(batterij.rendement * 100));
+    }
+    zetStandaardwaarden();
+
+
+    const euroFormat = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const euro = (waarde) => euroFormat.format(Math.round(waarde));
+    const zahl = (waarde) => Math.round(waarde).toLocaleString('de-DE');
+
+    function calculate() {
+        const opwek = parseFloat(document.getElementById('opwek').value);
+        const verbruik = parseFloat(document.getElementById('verbruik').value);
+        const eigenVerbruikPct = parseFloat(document.getElementById('eigenVerbruik').value) / 100;
+        const afnameprijs = parseFloat(document.getElementById('stroomprijs').value);
+        const injectievergoeding = parseFloat(document.getElementById('terugleverVergoeding').value);
+        const vasteKosten = parseFloat(document.getElementById('vasteKosten').value) || 0;
+        const capaciteit = parseFloat(document.getElementById('capaciteit').value);
+        const batterijPrijs = parseFloat(document.getElementById('batterijPrijs').value);
+        const cycli = parseFloat(document.getElementById('cycli').value);
+        const rendement = parseFloat(document.getElementById('rendement').value) / 100;
+
+        if (!opwek || !verbruik || !(eigenVerbruikPct >= 0) || eigenVerbruikPct > 1) {
+            document.getElementById('resultPanel').style.display = 'none';
+            alert('Bitte fülle alle Pflichtfelder korrekt aus (Eigenverbrauch zwischen 0 und 100 %).');
+            return false;
+        }
+
+        let opbrengstZonder;
+        let extraEnergie;
+        let extraOpbrengst;
+        let effectieveCycli;
+        let viaBatterij;
+        let geinjecteerd;
+        try {
+            if (!Number.isFinite(batterijPrijs) || batterijPrijs < 0) {
+                throw new RangeError('Bitte gib den Preis des Speichers inklusive Installation ein.');
+            }
+            if (!Number.isFinite(capaciteit) || capaciteit <= 0 || !Number.isFinite(cycli) || cycli < 0 || !(rendement > 0) || rendement > 1) {
+                throw new RangeError('Bitte gib eine Kapazität größer als 0, Zyklen ab 0 und einen Wirkungsgrad zwischen 1 und 100 % ein.');
+            }
+            if (!Number.isFinite(afnameprijs) || afnameprijs < 0 || !Number.isFinite(injectievergoeding) || injectievergoeding < 0 || vasteKosten < 0) {
+                throw new RangeError('Arbeitspreis, Einspeisevergütung und Kosten dürfen nicht negativ sein.');
+            }
+            const tarieven = { afnameprijs, injectievergoeding, injectiekostenVast: vasteKosten, injectiekostenPerKwh: 0 };
+            // Direkter Eigenverbrauch als Anteil der Erzeugung, nie mehr als der Jahresverbrauch.
+            const energie = ENERGIEREGELS.splitsOpAandeelOpwek({ opbrengst: opwek, verbruik, aandeelVanOpwek: eigenVerbruikPct });
+            geinjecteerd = energie.geinjecteerd;
+            opbrengstZonder = ENERGIEREGELS.waardeerDigitaleMeter({
+                eigenGebruik: energie.directZelfGebruikt, geinjecteerd: energie.geinjecteerd, ...tarieven
+            }).nettoJaarbesparing;
+
+            const verschuiving = ENERGIEREGELS.berekenBatterijverschuiving({
+                directZelfGebruikt: energie.directZelfGebruikt,
+                geinjecteerd: energie.geinjecteerd,
+                verbruik,
+                capaciteitKwh: capaciteit,
+                cycliPerJaar: cycli,
+                rendement
+            });
+            const metBatterij = ENERGIEREGELS.waardeerDigitaleMeter({
+                eigenGebruik: verschuiving.eigenGebruik, geinjecteerd: verschuiving.geinjecteerd, ...tarieven
+            }).nettoJaarbesparing;
+            extraEnergie = metBatterij - opbrengstZonder;
+            extraOpbrengst = extraEnergie;
+            effectieveCycli = verschuiving.effectieveCycli;
+            viaBatterij = verschuiving.ontladen;
+        } catch (fout) {
+            document.getElementById('resultPanel').style.display = 'none';
+            alert(fout.message);
+            return false;
+        }
+
+        document.getElementById('extraOpbrengst').textContent = euro(extraOpbrengst) + ' / Jahr';
+        document.getElementById('opbrengstZonder').textContent = euro(opbrengstZonder);
+        document.getElementById('viaBatterij').textContent = zahl(viaBatterij) + ' kWh';
+        document.getElementById('extraEnergie').textContent = euro(extraEnergie);
+        document.getElementById('effectieveCycli').textContent = 'ca. ' + zahl(effectieveCycli);
+
+        const terugverdientijdEl = document.getElementById('terugverdientijd');
+        let jaren = null;
+        if (extraOpbrengst <= 0) {
+            terugverdientijdEl.textContent = 'Keine Amortisation';
+            terugverdientijdEl.className = 'bad';
+        } else {
+            jaren = ENERGIEREGELS.berekenTerugverdientijd(batterijPrijs, extraOpbrengst);
+            terugverdientijdEl.textContent = jaren.toFixed(1).replace('.', ',') + ' Jahre';
+            terugverdientijdEl.className = jaren <= 8 ? 'good' : (jaren <= 12 ? 'mid' : 'bad');
+        }
+
+
+        const panel = document.getElementById('resultPanel');
+        panel.style.display = 'block';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return true;
+    }
+
+    function downloadExcel() {
+        if (!calculate()) return;
+        const inputData = {
+            "Jahreserzeugung Photovoltaik (kWh)": document.getElementById('opwek').value,
+            "Jahresstromverbrauch (kWh)": document.getElementById('verbruik').value,
+            "Direkter Eigenverbrauch (% der Erzeugung)": document.getElementById('eigenVerbruik').value,
+            "Arbeitspreis Strom (EUR/kWh)": document.getElementById('stroomprijs').value,
+            "Einspeisevergütung (EUR/kWh)": document.getElementById('terugleverVergoeding').value,
+            "Sonstige Einspeisekosten (EUR/Jahr)": document.getElementById('vasteKosten').value,
+            "Speicherkapazität (kWh)": document.getElementById('capaciteit').value,
+            "Speicherpreis inkl. Installation (EUR)": document.getElementById('batterijPrijs').value,
+            "Maximale Zyklen pro Jahr": document.getElementById('cycli').value,
+            "Wirkungsgrad Speicher (%)": document.getElementById('rendement').value
+        };
+
+        const resultData = {
+            "Mehrertrag mit Speicher (Obergrenze)": document.getElementById('extraOpbrengst').textContent,
+            "Wert des Solarstroms ohne Speicher": document.getElementById('opbrengstZonder').textContent,
+            "Später selbst genutzt über den Speicher": document.getElementById('viaBatterij').textContent,
+            "Mehrwert des verschobenen Stroms": document.getElementById('extraEnergie').textContent,
+            "Amortisationszeit Speicher": document.getElementById('terugverdientijd').textContent,
+            "Genutzte Zyklen pro Jahr (Richtwert)": document.getElementById('effectieveCycli').textContent
+        };
+
+        const wsData = [
+            ["STROMSPEICHER-BERECHNUNG (DEUTSCHLAND) – ERGEBNISSE"],
+            [],
+            ["EINGABEWERTE"],
+            ...Object.entries(inputData).map(([key, value]) => [key, value]),
+            [],
+            ["ERGEBNISSE"],
+            ...Object.entries(resultData).map(([key, value]) => [key, value])
+        ];
+
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Stromspeicher");
+        XLSX.writeFile(wb, "stromspeicher-berechnung.xlsx");
+    }
+</script>
+</main>
+<section class="app-download-strip"><div><h2>Auch beim Heimwerken messen?</h2><p>Nutze dein Android-Smartphone als digitale Wasserwaage, Neigungsmesser und Lot. HeimwerkRechner enthält außerdem die Materialrechner.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">App bei Google Play ansehen</a><small>Kostenlos für Android &middot; Kein Konto nötig</small></div><img loading="lazy" src="/assets/images/heimwerkrechner/wasserwaage-appkarte.webp" width="648" height="720" alt="Digitale Wasserwaage mit Winkel X und Y in der Android-App HeimwerkRechner"></section>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+</html>

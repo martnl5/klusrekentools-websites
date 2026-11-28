@@ -1,0 +1,77 @@
+/*
+ * Klikbare onderdelen in de app-schermafbeeldingen op de homepage.
+ *
+ * .mockup-map omsluit precies één schermafbeelding en heeft daardoor exact dezelfde maat als de
+ * afbeelding. Alle posities hieronder zijn percentages van die afbeelding (links/rechts van de breedte,
+ * boven/onder van de hoogte), dus ze schalen op elke schermbreedte mee. Geen vaste pixels.
+ * Alle schermafbeeldingen hebben dezelfde app-indeling (verhouding 1:2, zelfde tabbalk).
+ *
+ * .screenshot-frame.crop-tall snijdt de afbeelding onderaan af (site.css: max-height 660px, rand 2px).
+ * --mockup-visible is daarom 656px: klikvlakken worden daar afgekapt, zodat focusrand en klikvlak
+ * altijd binnen het zichtbare deel blijven. Kaarten die alleen bij smalle afbeeldingen helemaal
+ * zichtbaar zijn, verschijnen pas via een containerquery (anders bestaan ze niet als klikvlak).
+ */
+.mockup-map { --mockup-visible: 100%; position: relative; display: block; container-type: inline-size; }
+.screenshot-frame.crop-tall .mockup-map { --mockup-visible: 656px; }
+
+.mockup-link {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border-radius: 12px;
+  border-radius: 2.5cqi;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+@media (hover: hover) {
+  .mockup-link:hover { background: rgba(255, 196, 0, .07); box-shadow: inset 0 0 0 2px rgba(255, 196, 0, .9); }
+}
+.mockup-link:active { background: rgba(255, 196, 0, .12); }
+/* Binnen het vlak (niet erbuiten, want het kader snijdt af); gele en donkere ring, zichtbaar op elke achtergrond. */
+.mockup-link:focus-visible { outline: 3px solid var(--yellow, #ffc400); outline-offset: -3px; box-shadow: inset 0 0 0 6px #101927; }
+@media (prefers-reduced-motion: reduce) { .mockup-link { transition: none; } }
+
+/* Tabbalk en mapknop (alle schermafbeeldingen) */
+.mockup-tab-klus,
+.mockup-tab-waterpas,
+.mockup-tab-duurzaam { top: 1.5%; bottom: 86.2%; }
+.mockup-tab-klus { left: 4.5%; right: 62.3%; }
+.mockup-tab-waterpas { left: 37.7%; right: 42.5%; }
+.mockup-tab-duurzaam { left: 57.5%; right: 22.7%; }
+.mockup-folder { top: .9%; bottom: 85.5%; left: 81.4%; right: 3.2%; border-radius: 16px; border-radius: 4cqi; }
+/* Het mapknopje is smal; een onzichtbare marge in de vrije ruimte ernaast maakt het beter tikbaar. */
+.mockup-folder::before { content: ""; position: absolute; top: 0; bottom: 0; left: -18%; right: -18%; }
+
+/* Waterpas: het meetinstrument */
+.mockup-level { top: 32.8%; left: 4.3%; right: 4.1%; bottom: 15.8%; bottom: max(15.8%, calc(100% - var(--mockup-visible))); border-radius: 3cqi; }
+
+/* Klusgereedschappen: calculatorkaarten (twee kolommen) */
+.mockup-card-left,
+.mockup-card-right { border-radius: 10px; border-radius: 2.2cqi; }
+.mockup-card-left { left: 4.8%; right: 51.4%; }
+.mockup-card-right { left: 51.4%; right: 4.8%; }
+.mockup-row-1 { top: 27.6%; bottom: 39.8%; bottom: max(39.8%, calc(100% - var(--mockup-visible))); }
+.mockup-row-2 { top: 61.7%; bottom: 5.7%; display: none; }
+
+/* Duurzaam Wonen: brede kaarten */
+.mockup-card-wide { left: 4.8%; right: 4.8%; border-radius: 14px; border-radius: 3.2cqi; }
+.mockup-wide-1 { top: 43.9%; bottom: 28.7%; bottom: max(28.7%, calc(100% - var(--mockup-visible))); }
+.mockup-wide-2 { top: 77.7%; bottom: 0; display: none; }
+
+/* Alleen als de hele kaart in beeld is: rij 2 eindigt op 94,3% van 2 × breedte → breedte ≤ 347px;
+   de tweede brede kaart loopt tot de onderrand → hele afbeelding zichtbaar → breedte ≤ 328px. */
+@container (max-width: 347px) {
+  .screenshot-frame.crop-tall .mockup-row-2 { display: block; }
+}
+@container (max-width: 328px) {
+  .screenshot-frame.crop-tall .mockup-wide-2 { display: block; }
+}
+
+/* Beeld 7 (Duurzaam Wonen: Isolatie & Glas en Zonnepanelen) en beeld 5 (Klusgereedschap: Beton, Metselwerk,
+   Plinten, Behang). Posities gemeten in de afbeeldingen zelf (1440 × 2880); tabbalk, mapknop en kolommen zijn
+   gelijk aan de andere schermafbeeldingen, de kaartrijen niet. Deze beelden staan alleen volledig zichtbaar
+   (hero-shot of hub-shot), dus elk klikvlak hieronder valt binnen het zichtbare deel. Plinten en Behang hebben
+   geen webtool en krijgen bewust geen klikvlak. */
+.mockup-wide7-1 { top: 27.8%; bottom: 39.6%; bottom: max(39.6%, calc(100% - var(--mockup-visible))); }
+.mockup-wide7-2 { top: 61.9%; bottom: 5.5%; }
+.mockup-row5-1 { top: 24.5%; bottom: 42.8%; bottom: max(42.8%, calc(100% - var(--mockup-visible))); }

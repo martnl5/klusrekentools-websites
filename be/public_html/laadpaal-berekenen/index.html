@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laadpaal berekenen: laadkosten thuis en capaciteitstarief | Klusrekentools</title>
+    <meta name="description" content="Wat kost thuis laden in Vlaanderen? Bereken laadtijd en kostprijs per laadbeurt, maand en jaar, en wat een laadpaal van 7,4 of 11 kW doet met je capaciteitstarief.">
+    <link rel="canonical" href="https://klusrekentools.be/laadpaal-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/laadpaal-berekenen/">
+    <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/laadpaal-berekenen/">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <meta property="og:title" content="Laadpaal berekenen: laadkosten thuis en capaciteitstarief | Klusrekentools">
+    <meta property="og:description" content="Wat kost thuis laden in Vlaanderen? Bereken laadtijd en kostprijs per laadbeurt, maand en jaar, en wat een laadpaal van 7,4 of 11 kW doet met je capaciteitstarief.">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Welk laadvermogen past bij mijn aansluiting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dat hangt af van je aansluiting en zekering. Op een eenfasige aansluiting is 3,7 kW (16 A) of 7,4 kW (32 A) gangbaar. Veel Belgische woningen hebben een driefasig 3x230V-net zonder nulleider, waarop een laadpaal van 3 x 16 A ongeveer 6,4 kW haalt. Op 3x400V met nulleider is 11 kW mogelijk. De auto, de laadpaal en je aansluiting moeten het gekozen vermogen alle drie aankunnen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wat doet thuisladen met mijn capaciteitstarief?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Het capaciteitstarief rekent op je gemiddelde maandpiek, met een minimum van 2,5 kW. Laad je ongeregeld op 7,4 of 11 kW terwijl je ook kookt of wast, dan stijgt die piek. De calculator rekent de extra kosten uit op basis van de piekverhoging die je invult. Slim laden met een begrensd vermogen houdt die kost laag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wat betekent een dynamisch tarief voor laden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bij een dynamisch contract kan de prijs per uur veranderen. Vul voor een scenario het tarief in dat je wilt vergelijken; de calculator voorspelt geen toekomstige tarieven."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is deze uitkomst een installatieadvies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nee. Laat aansluiting, beveiliging, laadpunt en installatie altijd dimensioneren door een elektricien. Een nieuwe laadpaal moet gekeurd worden volgens het AREI en gemeld bij Fluvius."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hoe vergelijk ik thuisladen met een andere laadsituatie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vul optioneel een vergelijkingsvermogen en vergelijkingstarief in. De tool toont dan de laadtijd en sessiekosten voor dat tweede scenario naast je hoofdscenario."
+      }
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <meta name="theme-color" content="#081321">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/vlaanderen-data.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/energy-rules.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/vlaanderen-ui.js?v=20261128-rc-3" defer></script>
+
+<link rel="stylesheet" href="/assets/css/bobex-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/bobex-categorieen.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/bobex-offertes.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"laadpaal",market:'be',form:"#evForm",readySelector:"#result",advanced:{fields:["efficiency","tariffType","price","comparisonPower","comparisonPrice","peakBefore","peakIncrease","capacityTariff"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+
+<body><a class="skip-link" href="#main">Ga naar de inhoud</a>
+    <header class="platform-header">
+        <div class="wrap">
+            <div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Android-app</a></nav></div>
+            <div class="platform-nav-row">
+                <nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" aria-current="page" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav>
+            </div>
+        </div>
+    </header>
+    <main id="main">
+        <header class="calc-hero">
+            <div class="wrap igx-hero-layout"><div><a href="/duurzaam-wonen/" class="back-link">&larr; Terug naar Duurzaam Rekenen</a><span class="eyebrow">Duurzaam Rekenen</span>
+                <h1>Laadpaal berekenen</h1><p>Bereken netenergie, laadtijd en kosten per sessie, maand en jaar met je eigen auto, aansluiting en tarief. Inclusief een inschatting van wat laden doet met je capaciteitstarief.</p></div>
+                <aside class="igx-hero-note" aria-label="Rekenbasis"><strong>Rekenbasis 2026</strong><span>Nettarieven gecontroleerd 7 november 2026</span><span>Indicatie, geen installatie-ontwerp</span></aside>
+            </div>
+        </header>
+        <section class="calc-section">
+            <div class="wrap">
+                <div class="calc-grid igx-calc-grid">
+                    <form class="calc-card igx-form" id="evForm" data-analytics-action="calculate">
+                        <h2>Jouw rekenbasis</h2>
+                        <div class="field"><label for="capacity">Accucapaciteit voertuig</label>
+                            <div class="input-row"><input id="capacity" type="number" value="60" min="1"><span class="unit">kWh</span></div>
+                        </div>
+                        <div class="field"><label for="start">Beginpercentage</label>
+                            <div class="input-row"><input id="start" type="number" value="20" min="0" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="end">Gewenst eindpercentage</label>
+                            <div class="input-row"><input id="end" type="number" value="80" min="0" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="power">Aansluiting en laadvermogen</label><select id="power">
+                                <option value="3.7">1-fase 230V, 16 A &mdash; 3,7 kW</option>
+                                <option value="7.4" selected>1-fase 230V, 32 A &mdash; 7,4 kW</option>
+                                <option value="6.4">3-fase 3x230V zonder nulleider, 16 A &mdash; 6,4 kW</option>
+                                <option value="11">3-fase 3x400V met nulleider, 16 A &mdash; 11 kW</option>
+                                <option value="22">3-fase 3x400V met nulleider, 32 A &mdash; 22 kW</option>
+                            </select></div>
+                        <div class="field"><label for="efficiency">Laadeffici&euml;ntie</label>
+                            <div class="input-row"><input id="efficiency" type="number" value="90" min="1" max="100"><span class="unit">%</span></div>
+                        </div>
+                        <div class="field"><label for="tariffType">Tariefsoort</label><select id="tariffType">
+                                <option>Enkelvoudig</option>
+                                <option>Nachttarief (tweevoudig)</option>
+                                <option>Dynamisch</option>
+                            </select></div>
+                        <div class="field"><label for="price">Variabele afnameprijs</label>
+                            <div class="input-row"><input id="price" type="number" value="0.35" step="0.0001" min="0"><span class="unit">&euro;/kWh</span></div>
+                            <span class="hint">Energie + nettarief per kWh + heffingen, incl. btw. Standaard <span data-vl-waarde="ENERGIE.afnameprijsPerKwh">0,35 €/kWh</span>; vul je eigen dag-, nacht- of dynamisch tarief in.</span>
+                        </div>
+                        <div class="field"><label for="sessions">Laadsessies per maand</label><input id="sessions" type="number" value="8" min="0"></div>
+                        <h2>Capaciteitstarief</h2>
+                        <div class="field"><label for="peakBefore">Gemiddelde aangerekende maandpiek vóór laden</label>
+                            <div class="input-row"><input id="peakBefore" type="number" value="4" step="0.1" min="0" required><span class="unit">kW</span></div>
+                            <span class="hint">Gebruik je facturatiepiek op de factuur of in Mijn Fluvius. Het minimum van 2,5 kW geldt per maand. Deze vergelijking is een vereenvoudigd piekscenario; niet voor sociaal tarief.</span>
+                        </div>
+                        <div class="field"><label for="peakIncrease">Hogere maandpiek door laden</label>
+                            <div class="input-row"><input id="peakIncrease" type="number" value="7.4" step="0.1" min="0" max="25"><span class="unit">kW</span></div>
+                            <span class="hint">Ongeregeld laden: ongeveer het laadvermogen. Met slim laden of een begrensd laadvermogen vul je de begrenzing in; laad je enkel 's nachts zonder ander groot verbruik, dan vaak minder.</span>
+                        </div>
+                        <div class="field"><label for="capacityTariff">Capaciteitstarief</label>
+                            <div class="input-row"><input id="capacityTariff" type="number" value="56.59" step="0.01" min="0"><span class="unit">&euro;/kW/jaar</span></div>
+                            <span class="hint">Gemiddelde Fluvius 2026 incl. btw: <span data-vl-waarde="ENERGIE.capaciteitstariefPerKwJaar">56,59 €/kW/jaar</span>; het exacte tarief hangt af van je netgebied.</span>
+                        </div>
+                        <h2>Vergelijking</h2>
+                        <div class="field"><label for="comparisonPower">Vergelijkingsvermogen</label>
+                            <div class="input-row"><input id="comparisonPower" type="number" step="0.1"><span class="unit">kW</span></div>
+                        </div>
+                        <div class="field"><label for="comparisonPrice">Vergelijkingstarief</label>
+                            <div class="input-row"><input id="comparisonPrice" type="number" step="0.01" min="0"><span class="unit">&euro;/kWh</span></div>
+                        </div><button class="calc-btn">Bereken indicatie</button>
+                    </form>
+                    <aside class="calc-result igx-result" aria-live="polite"><span class="result-eyebrow">Jouw indicatie</span>
+                        <h2>Laadsessie in beeld</h2>
+                        <dl id="result">
+                            <dt>Vul je rekenbasis in</dt>
+                            <dd>De uitkomst verschijnt hier.</dd>
+                        </dl>
+                        <div class="igx-caution"><strong>Wat deze berekening niet doet</strong>
+                            <p>Indicatieve laadtijd en kosten. Auto, laadpunt, temperatuur en load balancing kunnen vermogen en laadverlies beperken. Laat de installatie door een elektricien dimensioneren en volgens het AREI keuren.</p>
+                        </div>
+                    </aside>
+                </div>
+<section class="calc-content igx-method">
+                    <div class="calc-content-grid">
+                        <div>
+                            <h2>Hoe bereken je de laadtijd en kosten van een laadpaal?</h2>
+                            <p>De berekening begint niet bij het laadpunt, maar bij wat de accu nodig heeft. De accucapaciteit wordt vermenigvuldigd met het verschil tussen begin- en eindpercentage. Een auto met 60 kWh die van 20 naar 80 procent gaat, vraagt in de accu 36 kWh. Omdat laden niet verliesvrij is, deelt de tool die energie door de ingevulde laadeffici&euml;ntie. Bij 90 procent wordt voor die 36 kWh dus 40 kWh uit het net gerekend.</p>
+                            <p>Daarna deelt het model de netenergie door het gekozen laadvermogen. Een 1-fase scenario van 3,7 kW geeft daardoor een langere indicatieve tijd dan 7,4 of 11 kW. Dat is geen belofte voor de auto aan de kabel: de boordlader, de aansluiting en het laadpunt moeten het gekozen vermogen ook kunnen leveren. Op een 3x230V-net zonder nulleider, in België nog vaak aanwezig, laden veel auto&rsquo;s alleen eenfasig of met een lager vermogen.</p>
+                        </div>
+                        <div>
+                            <p>Temperatuur, laadcurve en gelijktijdig verbruik in huis kunnen de praktijk veranderen. Load balancing kan het vermogen terugregelen als de woning op dat moment al veel stroom vraagt. De tool houdt geen verborgen gemiddelde voor zulke omstandigheden aan; hij laat zien wat jouw ingevoerde vermogen en rendement betekenen.</p>
+                            <p>Het vergelijkingsveld is bewust optioneel. Vul bijvoorbeeld een ander vermogen in om thuisladen naast een tweede situatie te zetten. Een afwijkend tarief laat daarnaast zien dat laadtijd en sessiekosten twee afzonderlijke vragen zijn.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="calc-content igx-method">
+                    <div class="calc-content-grid">
+                        <div>
+                            <h2>Wat is de kostprijs van laden met een eigen laadpaal?</h2>
+                            <p>De sessiekosten volgen uit de benodigde netenergie maal je variabele afnameprijs. Het maand- en jaartotaal vermenigvuldigen dat bedrag met het aantal laadsessies. Kies enkelvoudig, nachttarief of dynamisch als herkenbare tariefsoort, maar vul altijd het tarief in dat je voor het scenario wilt onderzoeken. De tool haalt geen actuele prijzen op en voorspelt geen dynamische markt.</p><p>In Vlaanderen komt daar het capaciteitstarief bij: je betaalt netkosten op je gemiddelde maandpiek, met een minimum van 2,5 kW. De tool vergelijkt de ingevoerde maandpiek vóór en na de piekverhoging en past op beide het minimum van 2,5 kW toe. Dat is een bovengrens als je niet elke maand op hetzelfde moment laadt en ander groot verbruik hebt.</p>
+                            <p>Een lager tarief verandert de kosten per kWh, niet de energie die de accu nodig heeft. Een hoger laadvermogen kan de tijd verkorten, maar maakt dezelfde netenergie niet vanzelf goedkoper. Daardoor is het nuttig om vermogen en tarief apart te vergelijken.</p>
+                        </div>
+                        <div>
+                            <div class="igx-caution"><strong>Geen vaste kostenclaim</strong>
+                                <p>De uitkomst bevat energie voor de ingevulde sessies en het apart getoonde capaciteitstariefscenario. Installatiekosten, abonnementen, parkeerkosten en eventuele tarieven onderweg horen niet stilzwijgend in dit model.</p>
+                            </div>
+                            <p>Gebruik een tweede vermogen en tarief voor een concreet alternatief. Zo blijft zichtbaar welk deel van het verschil uit de laadtijd komt en welk deel uit de prijs per kWh.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="calc-content igx-method">
+                    <h2>Praktijkvoorbeelden voor je laadpaal</h2>
+                    <div class="calc-content-grid">
+                        <div>
+                            <article>
+                                <h3>Van 20 naar 80 procent</h3>
+                                <p>Bij een 60 kWh-accu is dat 36 kWh in de accu. Met 90 procent efficiëntie rekent de tool 40 kWh uit het net, ongeacht of je 1-fase of 3-fase kiest.</p>
+                            </article>
+                            <article>
+                                <h3>1-fase tegenover 3-fase</h3>
+                                <p>Dezelfde netenergie duurt bij 3,7 kW langer dan bij 11 kW. Of die snellere optie thuis past, is een installatievraag en geen uitkomst van deze calculator.</p>
+                            </article>
+                        </div>
+                        <div>
+                            <article>
+                                <h3>Dynamisch laden</h3>
+                                <p>Een dynamisch tarief kan per moment verschillen. Vul het tarief van een gekozen laadmoment in en vergelijk het met je thuisscenario, in plaats van een jaargemiddelde als zekerheid te behandelen.</p>
+                            </article>
+                            <article>
+                                <h3>Kleine dagelijkse top-ups</h3>
+                                <p>Wie vaak een beperkt accubereik bijlaadt, kan het aantal sessies per maand aanpassen. Daardoor schuiven de maand- en jaarkosten mee zonder dat de tool doet alsof iedere sessie hetzelfde moment heeft.</p>
+                            </article>
+                            <article>
+                                <h3>Load balancing actief</h3>
+                                <p>Het gekozen laadvermogen is een rekenvermogen. Wordt het laadpunt thuis teruggeregeld, kies dan een lager scenario om te zien wat dat met de geschatte tijd doet, en vul de begrenzing in als piekverhoging. Zo zie je ook het effect op je capaciteitstarief.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+                <section class="igx-sources">
+                    <h2>Bronnen en actualiteit</h2>
+                    <p>Gecontroleerd op 7 november 2026. Controleer voor aanschaf of installatie altijd auto, aansluiting, laadpunt en contractvoorwaarden. Deze standaardwaarden gebruikt de calculator:</p>
+                    <ul data-vl-overzicht="ENERGIE.afnameprijsPerKwh,ENERGIE.capaciteitstariefPerKwJaar,ENERGIE.capaciteitMinimumKw"></ul>
+                    <ul>
+                        <li><a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/hoeveel-bedragen-de-distributienettarieven" target="_blank" rel="noopener">Vlaamse Nutsregulator &mdash; distributienettarieven 2026</a></li>
+                        <li><a href="https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief" target="_blank" rel="noopener">Vlaamse Nutsregulator &mdash; capaciteitstarief</a></li>
+                        <li><a href="https://www.fluvius.be/" target="_blank" rel="noopener">Fluvius &mdash; netbeheerder (melding van een laadpaal, verbruik en pieken in Mijn Fluvius)</a></li>
+                    </ul>
+                </section>
+                <section class="igx-faq-section">
+                    <h2>Veelgestelde vragen</h2>
+                    <div class="faq">
+                        <details><summary><h3>Welk laadvermogen past bij mijn aansluiting?</h3></summary><p>Dat hangt af van je aansluiting en zekering. Op een eenfasige aansluiting is 3,7 kW (16 A) of 7,4 kW (32 A) gangbaar. Veel Belgische woningen hebben een driefasig 3x230V-net zonder nulleider, waarop een laadpaal van 3 x 16 A ongeveer 6,4 kW haalt. Op 3x400V met nulleider is 11 kW mogelijk. De auto, de laadpaal en je aansluiting moeten het gekozen vermogen alle drie aankunnen.</p></details>
+                        <details><summary><h3>Wat doet thuisladen met mijn capaciteitstarief?</h3></summary><p>Het capaciteitstarief rekent op je gemiddelde maandpiek, met een minimum van 2,5 kW. Laad je ongeregeld op 7,4 of 11 kW terwijl je ook kookt of wast, dan stijgt die piek. De calculator rekent de extra kosten uit op basis van de piekverhoging die je invult. Slim laden met een begrensd vermogen houdt die kost laag.</p></details>
+                        <details><summary><h3>Wat betekent een dynamisch tarief voor laden?</h3></summary><p>Bij een dynamisch contract kan de prijs per uur veranderen. Vul voor een scenario het tarief in dat je wilt vergelijken; de calculator voorspelt geen toekomstige tarieven.</p></details>
+                        <details><summary><h3>Is deze uitkomst een installatieadvies?</h3></summary><p>Nee. Laat aansluiting, beveiliging, laadpunt en installatie altijd dimensioneren door een elektricien. Een nieuwe laadpaal moet gekeurd worden volgens het AREI en gemeld bij Fluvius.</p></details>
+                        <details><summary><h3>Hoe vergelijk ik thuisladen met een andere laadsituatie?</h3></summary><p>Vul optioneel een vergelijkingsvermogen en vergelijkingstarief in. De tool toont dan de laadtijd en sessiekosten voor dat tweede scenario naast je hoofdscenario.</p></details>
+                    </div>
+                </section>
+                <section class="calc-content igx-method" aria-label="Gerelateerde duurzame calculators">
+                    <p>Wek je eigen stroom op? Bekijk ook <a href="/zonnepanelen-berekenen/">zonnepanelen berekenen</a> voor je opwek en eigen verbruik.</p>
+                </section>
+            </div>
+        </section>
+<div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor een laadpaal aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
+<section class="bobex-offertes" data-bobex-offertes aria-label="Offertes aanvragen via Bobex" hidden></section>
+
+    </main>
+    <script src="/assets/js/ev-charger-calculator.js?v=20261128-rc-3"></script>
+    <script>
+        const n = id => Number(document.getElementById(id).value),
+            money = v => new Intl.NumberFormat('nl-BE', {
+                style: 'currency',
+                currency: 'EUR'
+            }).format(v);
+        // Standaardwaarden uit de centrale Vlaamse gegevens (vlaanderen-data.js), tenzij de gebruiker al iets invulde.
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = globalThis.KlusVlaanderen;
+            if (!data) return;
+            const zet = (id, waarde) => { const veld = document.getElementById(id); if (veld.value === veld.defaultValue) { veld.defaultValue = String(waarde); veld.value = String(waarde); } };
+            zet('price', data.ENERGIE.afnameprijsPerKwh.waarde);
+            zet('capacityTariff', data.ENERGIE.capaciteitstariefPerKwJaar.waarde);
+        });
+        document.getElementById('power').addEventListener('change', () => {
+            const piek = document.getElementById('peakIncrease');
+            if (piek.dataset.edited !== '1') piek.value = document.getElementById('power').value;
+        });
+        document.getElementById('peakIncrease').addEventListener('input', e => { e.target.dataset.edited = '1'; });
+        document.getElementById('evForm').addEventListener('submit', e => {
+            e.preventDefault();
+            try {
+                const x = EvChargerCalculator.calculate({
+                    batteryCapacityKwh: n('capacity'),
+                    startPercentage: n('start'),
+                    endPercentage: n('end'),
+                    chargingPowerKw: n('power'),
+                    efficiencyPercentage: n('efficiency'),
+                    electricityPricePerKwh: n('price'),
+                    sessionsPerMonth: n('sessions'),
+                    comparisonPowerKw: document.getElementById('comparisonPower').value ? n('comparisonPower') : null,
+                    comparisonPricePerKwh: document.getElementById('comparisonPrice').value ? n('comparisonPrice') : null
+                });
+                const piekVoor = n('peakBefore'), piek = n('peakIncrease'), tarief = n('capacityTariff');
+                if (![piekVoor, piek, tarief].every(value => Number.isFinite(value) && value >= 0)) throw new RangeError('Maandpiek, piekverhoging en capaciteitstarief moeten geldige, niet-negatieve getallen zijn.');
+                const capaciteitskost = KlusEnergyRules.berekenCapaciteitsverschil(piekVoor + piek, piekVoor, tarief);
+                const dec = v => v.toFixed(1).replace('.', ',');
+                document.getElementById('result').innerHTML = '<dt>Netenergie</dt><dd>' + dec(x.netEnergyKwh) + ' kWh</dd><dt>Laadtijd</dt><dd>' + dec(x.chargeTimeHours) + ' uur</dd><dt>Kosten per sessie</dt><dd>' + money(x.costPerSession) + '</dd><dt>Kosten per maand</dt><dd>' + money(x.monthlyCost) + '</dd><dt>Kosten per jaar (energie)</dt><dd>' + money(x.yearlyCost) + '</dd><dt>Extra capaciteitstarief per jaar</dt><dd>' + (piek > 0 ? 'tot ' + money(capaciteitskost) : 'Niet meegerekend') + '</dd><dt>Totaal per jaar</dt><dd>' + money(x.yearlyCost + capaciteitskost) + '</dd>' + '<dt>Gebruikte piek en tarieven</dt><dd>Digitale meter: ' + dec(piekVoor) + ' kW gemiddelde maandpiek vooraf, ' + dec(piek) + ' kW extra. Stroom: ' + money(n('price')) + '/kWh. Capaciteit: ' + money(tarief) + '/kW/jaar.</dd>' + (x.comparisonChargeTimeHours == null ? '' : '<dt>Vergelijking</dt><dd>' + dec(x.comparisonChargeTimeHours) + ' uur / ' + money(x.comparisonCostPerSession) + '</dd>');
+            } catch (err) {
+                const melding = /must|cannot|positive/.test(err.message) ? 'Controleer de ingevulde getallen: positieve waarden, en een eindpercentage hoger dan het beginpercentage.' : err.message;
+                document.getElementById('result').innerHTML = '<dt>Controleer je invoer</dt><dd>' + melding + '</dd>';
+            }
+        });
+    </script>
+</body>
+
+</html>

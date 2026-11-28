@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>Warmtepomp berekenen: hybride of volledig elektrisch | Klusrekentools</title>
+  <meta name="description" content="Bereken indicatief vermogen, verbruik, gasbesparing en variabele kosten voor een hybride of volledig elektrische warmtepomp.">
+  <link rel="canonical" href="https://klusrekentools.nl/warmtepomp-berekenen/">
+  <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/warmtepomp-berekenen/">
+  <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/warmtepomp-berekenen/">
+  <meta property="og:title" content="Warmtepomp Calculator | Klusrekentools">
+  <meta property="og:description" content="Vergelijk hybride en volledig elektrisch op basis van gasverbruik, woning, afgiftesysteem en zichtbare aannames.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klusrekentools.nl/warmtepomp-berekenen/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Warmtepomp Calculator",
+    "url": "https://klusrekentools.nl/warmtepomp-berekenen/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "description": "Indicatieve calculator voor warmtepompvermogen, verbruik, gasbesparing en variabele kosten.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Rekent de tool met mijn gasverbruik of met mijn vloeroppervlak?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Een ingevuld gasverbruik krijgt voorrang. Laat je dit veld leeg of vul je 0 in, dan schat de tool de warmtevraag uit verwarmd vloeroppervlak en de gekozen bouwperiode."}
+      },
+      {
+        "@type": "Question",
+        "name": "Wat is het verschil tussen hybride en volledig elektrisch?",
+        "acceptedAnswer": {"@type": "Answer", "text": "In dit model elektrificeert een hybride warmtepomp alleen het ingestelde deel van de ruimteverwarming; warm tapwater blijft op gas. Bij volledig elektrisch gaan ruimteverwarming en warm tapwater naar de warmtepomp."}
+      },
+      {
+        "@type": "Question",
+        "name": "Waarom verandert het verbruik met het afgiftesysteem?",
+        "acceptedAnswer": {"@type": "Answer", "text": "De calculator gebruikt een zichtbare SCOP-aanname per afgiftesysteem. Vloerverwarming of lage temperatuur krijgt 4,0, lage-temperatuurradiatoren 3,5 en hoge-temperatuurradiatoren 3,0."}
+      },
+      {
+        "@type": "Question",
+        "name": "Is het getoonde vermogen een installateursadvies?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Nee. Het vermogen volgt uit de geschatte jaarlijkse ruimteverwarming en de gekozen vollasturen. Een warmteverliesberekening op woningniveau blijft nodig voor een definitieve keuze."}
+      },
+      {
+        "@type": "Question",
+        "name": "Geeft deze calculator een ISDE-subsidiebedrag?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Nee. Het subsidiebedrag hangt af van het gekozen apparaat en de actuele voorwaarden. Controleer vóór aanschaf de meldcode en voorwaarden bij RVO."}
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/energy-rules.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/heat-pump-calculator.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/heat-pump-expert.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/lead-module.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/slimster-warmtepomp.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
+<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"warmtepomp",market:'nl',form:"#heatPumpForm",readySelector:"#heatPumpResult",advanced:{fields:["hotWaterShare","boilerEfficiency","hybridShare","hotWaterCop","fullLoadHours","electricityPrice","gasPrice"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body class="light-page igx-page">
+  <a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <header class="platform-header">
+    <div class="wrap">
+      <div class="platform-topbar">
+        <a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
+        <nav class="utility-nav" aria-label="Aanvullende navigatie">
+          <a href="/informatie/">Informatie</a>
+          <a href="/webapp/">Webapp</a>
+          <a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a>
+        </nav>
+      </div>
+      <div class="platform-nav-row">
+        <nav class="product-tabs" aria-label="Hoofdonderdelen">
+          <a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a>
+          <a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a>
+          <a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="calc-hero igx-hero">
+      <div class="wrap igx-hero-layout">
+        <div>
+          <a href="/duurzaam-wonen/" class="back-link">← Terug naar duurzaam rekenen</a>
+          <span class="eyebrow">Verwarming doorrekenen</span>
+          <h1>Warmtepomp berekenen: vermogen, verbruik en kosten</h1>
+          <p>Vergelijk een hybride en volledig elektrische warmtepomp op vermogen, verbruik, gasbesparing en variabele kosten. Elke aanname blijft zichtbaar en aanpasbaar.</p>
+
+        </div>
+        <aside class="igx-hero-note" aria-label="Rekenbasis">
+          <strong>Rekenbasis 2026</strong>
+          
+          <span>Bronnen gecontroleerd 8 september 2026</span>
+          <span>Standaardtarieven 3 november 2026</span>
+          <span>Indicatief vermogen, geen installateursontwerp</span>
+        </aside>
+      </div>
+    </header>
+
+    <section class="calc-section igx-calculator-section" aria-labelledby="calculator-title">
+      <div class="wrap">
+        <div class="igx-section-intro">
+          <h2 id="calculator-title">Vul je woning en systeem in</h2>
+          <p>Gebruik je jaarlijkse gasverbruik als je dat hebt. Anders laat je de tool met vloeroppervlak en bouwperiode een eerste warmtevraag schatten.</p>
+        </div>
+        <div class="calc-grid igx-calc-grid">
+          <form id="heatPumpForm" class="calc-card igx-form" novalidate>
+            <fieldset class="igx-step">
+              <legend><span>1</span>Woning en warmtevraag</legend>
+              <div class="field igx-field">
+                <label for="buildingPeriod">Bouwjaar of isolatieniveau</label>
+                <select id="buildingPeriod">
+                  <option data-fallback="140">Voor 1975 (140 kWh/m²·jr)</option>
+                  <option data-fallback="100" selected>1975–1991 (100 kWh/m²·jr)</option>
+                  <option data-fallback="75">1992–2011 (75 kWh/m²·jr)</option>
+                  <option data-fallback="50">Vanaf 2012 (50 kWh/m²·jr)</option>
+                </select>
+                <span class="hint">Alleen gebruikt wanneer gasverbruik leeg of 0 is.</span>
+              </div>
+              <div class="field igx-field">
+                <label for="floorArea">Verwarmd vloeroppervlak</label>
+                <div class="input-row"><input id="floorArea" type="text" inputmode="decimal" value="120"><span class="unit">m²</span></div>
+              </div>
+              <div class="field igx-field">
+                <label for="gasUse">Jaarlijks gasverbruik</label>
+                <div class="input-row"><input id="gasUse" type="text" inputmode="decimal" value="1200"><span class="unit">m³</span></div>
+                <span class="hint">Leeg of 0 = schatting uit vloeroppervlak en bouwperiode.</span>
+              </div>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="hotWaterShare">Warm tapwater</label>
+                  <div class="input-row"><input id="hotWaterShare" type="text" inputmode="decimal" value="25"><span class="unit">%</span></div>
+                </div>
+                <div class="field igx-field">
+                  <label for="boilerEfficiency">Rendement huidige ketel</label>
+                  <div class="input-row"><input id="boilerEfficiency" type="text" inputmode="decimal" value="90"><span class="unit">%</span></div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>2</span>Systeemkeuze</legend>
+              <div class="field igx-field">
+                <label for="emissionSystem">Bestaand afgiftesysteem</label>
+                <select id="emissionSystem">
+                  <option data-scop="4">Vloerverwarming/LT (SCOP 4,0)</option>
+                  <option data-scop="3.5" selected>Lage-temperatuurradiatoren (SCOP 3,5)</option>
+                  <option data-scop="3">Hoge-temperatuurradiatoren (SCOP 3,0)</option>
+                </select>
+                <span class="hint">De getoonde SCOP is de transparante modelaanname.</span>
+              </div>
+              <div class="igx-inline-choice" role="radiogroup" aria-label="Gewenste categorie">
+                <label><input type="radio" name="heatPumpType" value="hybrid" checked><span>Hybride</span></label>
+                <label><input type="radio" name="heatPumpType" value="allElectric"><span>Volledig elektrisch</span></label>
+              </div>
+              <div id="hybridShareField" class="field igx-field">
+                <label for="hybridShare">Ruimteverwarming door hybride warmtepomp</label>
+                <div class="input-row"><input id="hybridShare" type="text" inputmode="decimal" value="65"><span class="unit">%</span></div>
+                <span class="hint">Bij hybride blijft tapwater in dit model op gas.</span>
+              </div>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="hotWaterCop">COP voor warm tapwater</label>
+                  <input id="hotWaterCop" type="text" inputmode="decimal" value="2,5">
+                </div>
+                <div class="field igx-field">
+                  <label for="fullLoadHours">Equivalente vollasturen</label>
+                  <div class="input-row"><input id="fullLoadHours" type="text" inputmode="decimal" value="1600"><span class="unit">uur</span></div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>3</span>Tarieven</legend>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="electricityPrice">Stroomprijs</label>
+                  <div class="input-row"><input id="electricityPrice" type="text" inputmode="decimal" value="0,34"><span class="unit">€/kWh</span></div>
+                  <span class="hint">Indicatief gemiddelde (3 november 2026). Gebruik bij voorkeur het tarief uit je eigen contract.</span>
+                </div>
+                <div class="field igx-field">
+                  <label for="gasPrice">Gasprijs</label>
+                  <div class="input-row"><input id="gasPrice" type="text" inputmode="decimal" value="1,87"><span class="unit">€/m³</span></div>
+                  <span class="hint">Indicatief gemiddelde (3 november 2026). Gebruik bij voorkeur het tarief uit je eigen contract.</span>
+                </div>
+              </div>
+            </fieldset>
+            <button class="btn btn-primary" type="submit">Bereken indicatie</button>
+            <p id="heatPumpError" class="igx-error" aria-live="polite"></p>
+          </form>
+
+          <aside class="calc-result igx-result hp-result" aria-labelledby="result-title">
+            <span class="result-eyebrow">Jouw indicatie</span>
+            <h2 id="result-title">Warmtepomp in beeld</h2>
+            <dl id="heatPumpResult" aria-live="polite"></dl>
+            <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor een warmtepomp aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+            <div class="igx-caution" style="color: var(--ink)"><strong>Wat deze berekening niet doet</strong><p>Indicatieve keuzehulp. Laat voor een definitieve keuze altijd een warmteverliesberekening en controle van afgiftesysteem, geluid en netaansluiting door een installateur uitvoeren.</p></div>
+          </aside>
+        </div>
+
+        <div class="lead-slot" data-slimster-warmtepomp id="offerte-aanvraag" tabindex="-1"></div>
+
+        <section class="calc-content igx-method" aria-labelledby="methode-title">
+          <div class="calc-content-grid">
+            <div>
+              <h2 id="methode-title">Hoe bereken je het benodigde vermogen van een warmtepomp?</h2>
+              <p>De calculator begint bij de jaarlijkse nuttige warmtevraag. Vul je een gasverbruik in, dan rekent het model dit terug naar nuttige warmte met de gekozen ketelrendementsaanname. Daarmee sluit de eerste indicatie aan bij wat je woning eerder verbruikte. Laat je gasverbruik leeg of vul je 0 in, dan gebruikt de tool het verwarmde vloeroppervlak met de gekozen bouwperiode. Dat is een startpunt, geen meting van jouw woning.</p>
+              <p>Daarna splitst het model de warmtevraag in ruimteverwarming en warm tapwater. Voor hybride telt alleen het gekozen aandeel van de ruimteverwarming mee voor de warmtepomp; tapwater blijft op gas. Bij volledig elektrisch gaan beide delen naar de warmtepomp. Het benodigde thermische vermogen volgt uit de jaarlijkse ruimteverwarming gedeeld door de ingevoerde equivalente vollasturen. De getoonde band van min en plus 20 procent maakt de onzekerheid van zo’n eerste selectie zichtbaar.</p>
+            </div>
+            <div>
+              <h2>Waarom telt het afgiftesysteem mee?</h2>
+              <p>Een warmtepomp levert dezelfde warmte niet altijd met hetzelfde stroomverbruik. De calculator gebruikt daarom een zichtbare SCOP-aanname: 4,0 voor vloerverwarming of laagtemperatuurafgifte, 3,5 voor lage-temperatuurradiatoren en 3,0 voor hoge-temperatuurradiatoren. Dat zijn modelkeuzes om scenario’s naast elkaar te zetten, geen productprestatie voor een specifiek apparaat.</p>
+              <p>De echte uitkomst hangt onder meer af van aanvoertemperatuur, isolatieniveau, regeling, opstelling en het gedrag in huis. Een installateur kan met een warmteverliesberekening, controle van radiatoren of vloerverwarming en een beoordeling van geluid en netaansluiting bepalen wat technisch past.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="gasverbruik-kw-title">
+          <div>
+            <h2 id="gasverbruik-kw-title">Hoeveel kW heb je nodig bij jouw gasverbruik?</h2>
+            <p>De tabel hieronder gebruikt dezelfde aannames als de calculator in de beginstand: een ketelrendement van 90 procent, 25 procent van de warmte voor warm tapwater en 1.600 equivalente vollasturen. Het gasverbruik is omgerekend met 9,77 kWh per m³. Het vermogen is het thermische vermogen voor ruimteverwarming, niet het elektrische opgenomen vermogen.</p>
+            <table class="hp-table">
+              <caption>Indicatief thermisch vermogen per jaarlijks gasverbruik</caption>
+              <thead><tr><th scope="col">Gas per jaar</th><th scope="col">Warmte voor ruimte</th><th scope="col">In kW</th><th scope="col">Band ±20%</th></tr></thead>
+              <tbody>
+                <tr><td>800 m³</td><td>5.276 kWh</td><td>3,3 kW</td><td>2,6–4,0 kW</td></tr>
+                <tr><td>1.000 m³</td><td>6.595 kWh</td><td>4,1 kW</td><td>3,3–4,9 kW</td></tr>
+                <tr><td>1.200 m³</td><td>7.914 kWh</td><td>4,9 kW</td><td>4,0–5,9 kW</td></tr>
+                <tr><td>1.500 m³</td><td>9.892 kWh</td><td>6,2 kW</td><td>4,9–7,4 kW</td></tr>
+                <tr><td>2.000 m³</td><td>13.190 kWh</td><td>8,2 kW</td><td>6,6–9,9 kW</td></tr>
+              </tbody>
+            </table>
+            <p>Dit is een indicatie, geen installateursadvies. Een woning met een lager of hoger gasverbruik dan in de tabel kun je zelf invullen in de calculator. Twee woningen met hetzelfde gasverbruik kunnen toch een ander vermogen nodig hebben, bijvoorbeeld door verschillen in isolatie, ventilatie en het aantal bewoners. Een installateur bepaalt het vermogen met een warmteverliesberekening.</p>
+            <h3>Rekenvoorbeeld: 1.200 m³ gas per jaar</h3>
+            <p>Met 1.200 m³ gas per jaar en een ketelrendement van 90 procent is de nuttige warmte 1.200 × 9,77 × 0,90 = 10.552 kWh per jaar. Daarvan gaat 25 procent naar warm tapwater (2.638 kWh) en blijft 7.914 kWh over voor ruimteverwarming. Gedeeld door 1.600 vollasturen geeft dat 4,9 kW. Met de band van min en plus 20 procent is dat 4,0 tot 5,9 kW.</p>
+            <p>Bij een hybride warmtepomp die 65 procent van de ruimteverwarming overneemt met een SCOP van 3,5, gebruikt de warmtepomp 7.914 × 0,65 ÷ 3,5 ≈ 1.470 kWh stroom per jaar. Er blijft dan ongeveer 615 m³ gas over: een besparing van 585 m³. Bij een volledig elektrische warmtepomp gaat ook het warme tapwater naar stroom, met een COP van 2,5 voor tapwater. Het stroomverbruik is dan 7.914 ÷ 3,5 + 2.638 ÷ 2,5 ≈ 3.316 kWh per jaar en er blijft geen gasverbruik over.</p>
+            <h3>Hybride of volledig elektrisch?</h3>
+            <p>Bij een hybride systeem blijft de cv-ketel aanwezig voor warm tapwater en voor de koudste dagen. Dat vraagt een lager aansluitvermogen en is meestal minder ingrijpend in de woning. Een volledig elektrisch systeem haalt het gasverbruik weg, maar vraagt meer van de isolatie, het afgiftesysteem en de elektriciteitsaansluiting. Welke keuze past, hangt af van je woning en je prijsaannames; vergelijk daarom beide varianten in de calculator met je eigen invoer.</p>
+          </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="kosten-title">
+          <div class="calc-content-grid">
+            <div>
+              <h2 id="kosten-title">Hoeveel bespaar je met een warmtepomp?</h2>
+              <p>De tool vergelijkt alleen variabele energiekosten: de gasprijs maal het basisgasverbruik tegenover resterend gas plus het berekende stroomverbruik. Vul daarom je eigen tarieven in als je een bruikbaar scenario wilt. Het verschil per jaar is geen offerte en bevat geen vaste leveringskosten, onderhoud, reparaties, financiering of investering.</p>
+              <p>Een hybride warmtepomp vraagt doorgaans om een kleinere stap in de installatie, maar laat een deel van de warmtevraag en al het tapwater in dit model bij gas. Daardoor kan de gasbesparing lager uitvallen dan bij volledig elektrisch. Volledig elektrisch kan meer gas vervangen, maar vraagt ook een passende afgifte, warm tapwateroplossing en controle van de woninginstallatie. Vergelijk dus niet alleen de euro-uitkomst, maar ook de aannames eronder.</p>
+            </div>
+            <div>
+              <div class="igx-caution"><strong>Geen subsidiebedrag</strong><p>De ISDE hangt af van het apparaat en de actuele voorwaarden. RVO vermeldt dat je vóór aanschaf de meldcode moet controleren; een apparaat buiten de lijst vraagt aanvullende documentatie en kan alsnog worden afgewezen.</p></div>
+              <p>De berekening is bruikbaar als oriëntatie voordat je offertes opvraagt. Neem de invoer en uitkomst mee in het gesprek, maar laat de uitvoerder de definitieve capaciteit, productkeuze en randvoorwaarden onderbouwen.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="praktijk-title">
+          <h2 id="praktijk-title">Praktijkvoorbeelden voor je warmtepompkeuze</h2>
+          <p>Gebruik deze voorbeelden om je invoer te toetsen, niet om een apparaat te kiezen. Een kleine wijziging in gasverbruik, warmtapwateraandeel, SCOP of tarief kan de jaarlijkse kostenvergelijking merkbaar veranderen. Houd daarom je jaarafrekening, de huidige aanvoertemperatuur en de offerte naast elkaar wanneer je scenario’s vergelijkt.</p>
+          <p>De tool rekent steeds met één herkenbare situatie tegelijk. Daarmee zie je bijvoorbeeld wat het verschil is tussen een hybride tussenstap en volledig elektrisch, zonder investeringen, subsidie of productprestaties die nog niet vaststaan als schijnzekerheid mee te rekenen.</p>
+          <div class="calc-content-grid">
+            <div>
+              <article><h3>Gasverbruik ingevuld</h3><p>Bij een woning met bruikbare jaarafrekening geeft gasverbruik vaak een herkenbaar vertrekpunt. Controleer wel of het getal vooral verwarming en tapwater bevat; koken op gas of een afwijkend stookjaar maakt de vergelijking minder zuiver.</p></article>
+              <article><h3>Geen gasverbruik beschikbaar</h3><p>Koop je een woning of ontbreekt een heel jaar aan gegevens, kies dan de bouwperiode die het dichtst bij het isolatieniveau past. De uitkomst is dan bewust grover, maar maakt wel zichtbaar welke aanname achter de warmtevraag zit.</p></article>
+              <article><h3>Vloerverwarming of lage temperatuur</h3><p>Bij afgifte op lagere temperatuur gebruikt het model een hogere SCOP dan bij hoge-temperatuurradiatoren. Zie dit niet als belofte: kijk met de installateur of je bestaande systeem de benodigde temperatuur ook echt kan leveren.</p></article>
+            </div>
+            <div>
+              <article><h3>Hybride als tussenstap</h3><p>Een hybride scenario houdt in deze tool warm tapwater op gas en vervangt alleen het ingevulde deel van de ruimteverwarming. Verlaag of verhoog dat aandeel om te zien hoeveel invloed de gekozen dekking heeft op gas en stroom.</p></article>
+              <article><h3>Volledig elektrisch</h3><p>Bij volledig elektrisch gaat ook de warmtapwatervraag naar de warmtepomp met een eigen COP-aanname. Daardoor is het stroomverbruik niet alleen afhankelijk van de radiatoren of vloerverwarming, maar ook van je tapwatergebruik.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="igx-sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Bronnen en actualiteit</h2>
+          <p>Gecontroleerd op 8 september 2026. Controleer vóór aanschaf en uitvoering altijd de offerte, productdocumentatie, meldcode en actuele regeling.</p>
+          <ul>
+            <li><a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" target="_blank" rel="noopener">RVO — ISDE-warmtepomp voor woningeigenaren</a></li>
+            <li><a href="https://www.rvo.nl/subsidies-financiering/isde/meldcodelijsten" target="_blank" rel="noopener">RVO — meldcodelijsten voor warmtepompen</a></li>
+            <li><a href="https://www.rvo.nl/energiemaatregelen/gc2" target="_blank" rel="noopener">RVO — hybride warmtepomp naast een verwarmingsketel</a></li>
+            <li><a href="https://www.cbs.nl/nl-nl/cijfers/detail/85666NED" target="_blank" rel="noopener">CBS — energetische waarde van aardgas</a></li>
+          </ul>
+        </section>
+
+        <section class="igx-faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">Veelgestelde vragen</h2>
+          <div class="faq">
+            <details><summary><h3>Rekent de tool met mijn gasverbruik of met mijn vloeroppervlak?</h3></summary><p>Een ingevuld gasverbruik krijgt voorrang. Laat je dit veld leeg of vul je 0 in, dan schat de tool de warmtevraag uit verwarmd vloeroppervlak en de gekozen bouwperiode.</p></details>
+            <details><summary><h3>Wat is het verschil tussen hybride en volledig elektrisch?</h3></summary><p>In dit model elektrificeert een hybride warmtepomp alleen het ingestelde deel van de ruimteverwarming; warm tapwater blijft op gas. Bij volledig elektrisch gaan ruimteverwarming en warm tapwater naar de warmtepomp.</p></details>
+            <details><summary><h3>Waarom verandert het verbruik met het afgiftesysteem?</h3></summary><p>De calculator gebruikt een zichtbare SCOP-aanname per afgiftesysteem. Vloerverwarming of lage temperatuur krijgt 4,0, lage-temperatuurradiatoren 3,5 en hoge-temperatuurradiatoren 3,0.</p></details>
+            <details><summary><h3>Is het getoonde vermogen een installateursadvies?</h3></summary><p>Nee. Het vermogen volgt uit de geschatte jaarlijkse ruimteverwarming en de gekozen vollasturen. Een warmteverliesberekening op woningniveau blijft nodig voor een definitieve keuze.</p></details>
+            <details><summary><h3>Geeft deze calculator een ISDE-subsidiebedrag?</h3></summary><p>Nee. Het subsidiebedrag hangt af van het gekozen apparaat en de actuele voorwaarden. Controleer vóór aanschaf de meldcode en voorwaarden bij RVO.</p></details>
+          </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-label="Gerelateerde duurzame calculators">
+          <p>Maak je energieplan completer met <a href="/isolatie-berekenen/">isolatie of glas berekenen</a> en <a href="/zonnepanelen-berekenen/">zonnepanelen berekenen</a>.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><h2>Klusrekentools</h2><p>Digitale meetinstrumenten en transparante rekentools voor klussen en duurzaam wonen.</p></div>
+        <div><h3>Platform</h3><div class="footer-links"><a href="/app/">Webapp</a><a href="/digitale-waterpas/">Android-app</a></div></div>
+        <div><h3>Overig</h3><div class="footer-links"><a href="/informatie/">Informatie</a><a href="/privacybeleid/">Privacy</a><a href="/contact/">Contact</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Klusrekentools.nl</span><span>Meten is weten.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

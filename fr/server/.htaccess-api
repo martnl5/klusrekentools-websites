@@ -1,0 +1,5 @@
+# Alleen lead.php is bereikbaar in deze map.
+Options -Indexes
+<FilesMatch "^(?!lead\.php$).+$">
+    Require all denied
+</FilesMatch>

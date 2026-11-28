@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de-DE">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#081321">
+    <title>Beton berechnen: Volumen und Material | HeimwerkRechner</title>
+    <meta name="description" content="Berechne Betonvolumen, Zement, Sand und Kies für Bodenplatte, Fundament oder Gartenprojekt.">
+    <link rel="canonical" href="https://heimwerkrechner.de/beton-berechnen/">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+    <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+    <script src="/assets/js/result-placeholder.js?v=20261128-rc-3" defer></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man das Betonvolumen?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliziere Länge, Breite und Tiefe in Metern. Der Rechner schlägt danach eine Reserve auf."}}, {"@type": "Question", "name": "Warum rechnet der Rechner mit Reserve?", "acceptedAnswer": {"@type": "Answer", "text": "Die Reserve fängt kleine Abweichungen bei Maßen, Schalung und Verarbeitung auf."}}, {"@type": "Question", "name": "Welches Mischungsverhältnis wähle ich?", "acceptedAnswer": {"@type": "Answer", "text": "Die Auswahl sind Materialverhältnisse für einen Richtwert und keine statische Vorgabe."}}, {"@type": "Question", "name": "Ist das eine Festigkeitsberechnung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Festigkeit, Bewehrung und Betondeckung legt eine Tragwerksplanerin oder ein Tragwerksplaner fest."}}, {"@type": "Question", "name": "Kann ich die Berechnung in den Baumarkt mitnehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, der Excel-Download enthält Eingaben und Materialergebnis. Prüfe Verpackung und Produktinformationen."}}]}</script>
+<script src="/assets/js/landdaten-de.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/app-material-list.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"beton",market:'de',form:".calc-card",resultPanel:"#resultPanel",summary:[{"label":"Benötigter Beton","output":"totalVolume"}],materials:{title:"Benötigte Materialien",intro:"Richtwerte auf Basis deiner Berechnung. Prüfe die Mengen vor der Bestellung.",buyLabel:"Kaufoption ansehen",commercialNote:"Kauflinks sind kommerziell (Affiliate).",derive:function(doc){var txt=function(id){var el=doc.getElementById(id);return el?el.textContent.trim():'';};var num=function(id){var el=doc.getElementById(id);if(!el)return 0;var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)?v:0;};var numFrom=function(s){var m=String(s).match(/[\d.,]+/);return m?parseFloat(m[0].replace(/\./g,'').replace(',','.')):0;};var items=[];var vol=txt('totalVolume');if(/\d/.test(vol))items.push({category:'beton',label:"Beton (Mischung)",quantity:vol,note:"Selbst mischen: Zement/Sand/Kies unten. Fertigbeton: ca. dieses Volumen Transportbeton kaufen."});var cement=txt('cement');if(/\d/.test(cement))items.push({category:'cement',label:"Zement",quantity:cement,note:"Gemäß dem Mischungsverhältnis der Berechnung."});var zand=txt('zand');if(/\d/.test(zand))items.push({category:'zand',label:"Sand",quantity:zand,note:"Gemäß dem Mischungsverhältnis der Berechnung."});var grind=txt('grind');if(/\d/.test(grind))items.push({category:'grind',label:"Kies",quantity:grind,note:"Gemäß dem Mischungsverhältnis der Berechnung."});return items;}}};</script>
+  <script src="/assets/js/calc-inline.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+
+<body class="light-page"><a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <header class="platform-header">
+        <div class="wrap">
+            <div class="platform-topbar"><a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a>
+                <nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav>
+            </div>
+            <div class="platform-nav-row">
+                <nav class="product-tabs" aria-label="Hauptbereiche"><a href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a aria-current="page" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav>
+            </div>
+        </div>
+    </header>
+    <main id="main">
+        <header class="calc-hero igx-hero">
+            <div class="wrap igx-hero-grid">
+                <div><span class="eyebrow">Materialrechner</span>
+                    <h1>Betonrechner</h1>
+                    <p>Berechne Volumen, Zement, Sand und Kies für eine Bodenplatte, ein Fundament oder ein Gartenprojekt.</p>
+                </div>
+                <aside class="igx-hero-note" aria-label="Rechenbasis"><strong>Rechenbasis 2026</strong><span>Quellen geprüft am 7. November 2026</span><span>Richtwert für Volumen und Material; keine Festigkeitsberechnung und keine Bewehrungsempfehlung</span></aside>
+            </div>
+        </header>
+        <section class="calc-section">
+            <div class="wrap">
+                <div class="calc-grid igx-calc-grid">
+                    <div class="calc-card igx-form">
+                        <h2>Dein Projekt</h2>
+                        <div class="field"><label for="lengte">Länge</label><input type="number" id="lengte" step="0.01" min="0.01" required><span class="unit">m</span></div>
+                        <div class="field"><label for="breedte">Breite</label><input type="number" id="breedte" step="0.01" min="0.01" required><span class="unit">m</span></div>
+                        <div class="field"><label for="diepte">Dicke (Tiefe oder Höhe)</label><input type="number" id="diepte" step="0.01" min="0.01" required><span class="unit">m</span><span class="calc-hint" id="diepteHint">Gib die Dicke in Metern ein: 10 cm = 0,10.</span></div>
+                        <div class="field"><label for="kwaliteit">Betonmischung (Mischungsverhältnis)</label><select id="kwaliteit">
+                                <option value="standard">Standard (1:2:3) — allgemeine Verwendung</option>
+                                <option value="strong">Fest (1:1,5:3) — Fundament/stark belastet</option>
+                                <option value="lean">Mager (1:3:5) — Unterbeton/Sauberkeitsschicht</option>
+                            </select></div>
+                        <div class="field"><label for="complexiteit">Aufwand des Projekts</label><select id="complexiteit">
+                                <option value="eenvoudig">Einfach (gerade Formen, gleichmäßige Dicke)</option>
+                                <option value="complex">Aufwendig (viele Ecken, wechselnde Dicke, Hindernisse)</option>
+                            </select></div><button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Material berechnen</button><button class="calc-btn secondary" onclick="downloadExcel()">Excel herunterladen</button>
+                    </div>
+                    <aside class="calc-placeholder" data-result-placeholder="resultPanel"><span class="result-eyebrow">Dein Richtwert</span><p class="calc-placeholder-title">Gib deine Daten ein</p><p>Das Ergebnis erscheint hier.</p><p class="calc-placeholder-note">Du siehst dann das Betonvolumen und wie viel Zement, Sand und Kies du brauchst.</p></aside>
+<section class="app-material-list" aria-labelledby="app-material-list-title">
+  <h2 id="app-material-list-title">Deine Materialliste immer dabei</h2>
+  <p>Berechne dein Projekt in der kostenlosen App und nimm die Materialliste mit in den Baumarkt – auch offline.</p>
+  <a class="app-material-list__link app-material-list__link--text" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Kostenlos bei Google Play</a>
+</section>
+            <aside id="resultPanel" class="calc-result igx-result" style="display:none"><span class="result-eyebrow">Dein Richtwert</span>
+                        <h2>Benötigter Beton</h2>
+                        <div class="result-main" id="totalVolume">0,00 m³</div>
+                        <div class="result-list">
+                            <div class="result-row"><span>Zement (Säcke à 25 kg)</span><strong id="cement">0 Säcke</strong></div>
+                            <div class="result-row"><span>Sand</span><strong id="zand">0 kg</strong></div>
+                            <div class="result-row"><span>Kies</span><strong id="grind">0 kg</strong></div>
+                        </div>
+                    <p class="result-note" id="reserveNote"></p>
+                    </aside>
+                </div>
+<section class="calc-content igx-method">
+                    <h2>Wie berechnet man, wie viel Beton man braucht?</h2>
+                    <p>Die Grundlage ist Länge mal Breite mal Tiefe. Weil du alle Maße in Metern eingibst, ergibt die Multiplikation Kubikmeter. Der Rechner schlägt bei einem einfachen Projekt 10 Prozent Reserve auf, bei einem aufwendigen Projekt 15 Prozent. Eine gerade Schalung mit fester Dicke lässt sich besser messen als ein Streifen entlang von Kurven, Hindernissen oder einem Untergrund mit Höhenunterschieden. Die Reserve ist deshalb ein praktischer Puffer, keine Lösung für einen falsch gemessenen Graben.</p>
+                    <p>Danach rechnet der Rechner das Volumen in ein geschätztes Gesamtgewicht um. Das gewählte Mischungsverhältnis verteilt dieses Gewicht auf Zement, Sand und Kies. Standardbeton nutzt 1:2:3; fester und magerer Beton verschieben das Verhältnis. Das Ergebnis ist eine Bestellhilfe für Material, kein Rezept für ein tragendes Bauteil. Festigkeit, Wasserzementwert, Expositionsklasse, Verdichtung und Bewehrung gehören zu Planung und Ausführung (in Deutschland nach DIN EN 206 und DIN 1045-2), nicht zu diesem Volumen-Check.</p>
+                    <p>Miss die Innenmaße von Schalung oder Graben, nicht nur Maße auf einer Skizze. Prüfe die Tiefe an mehreren Stellen: Eine lokale Mulde zählt mit, eine höhere Stelle im Untergrund verringert die tatsächliche Dicke. Bei Fundamenten, belasteten Bodenplatten oder Arbeiten mit Bewehrung legt eine Tragwerksplanerin oder ein Tragwerksplaner den nötigen Aufbau und die Betondeckung fest.</p>
+                </section>
+                <section class="calc-content igx-method">
+                    <h2>Was kostet der benötigte Beton?</h2>
+                    <p>Das Ergebnis zeigt Zementsäcke, Sand und Kies als Ausgangspunkt für eine Einkaufsliste oder ein Angebot. Preise unterscheiden sich je nach Verpackung, Produkt, Lieferung und Ort; deshalb nennt der Rechner keinen festen Projektpreis. Vergleiche nicht nur den Sackpreis, sondern auch Inhalt, Verarbeitungszeit und den Transport zur Einbaustelle.</p>
+                    <p>Für ein kleines Gartenprojekt kann Sackware praktisch sein. Bei einer größeren Betonage passt Transportbeton aus dem Betonwerk oft besser, weil viele Säcke viel Zeit zum Mischen und Verarbeiten kosten. Der Rechner entscheidet nicht zwischen diesen Optionen. Er macht nur Volumen und Materialverteilung sichtbar, damit du besser vergleichen kannst.</p>
+                    <p>Plane auch Schalung, Folie, Abstandhalter und Lieferung im Budget ein. Sie ändern die Betonmenge nicht, wohl aber die Vorbereitung. Prüfe vor der Bestellung immer das Produktdatenblatt: Verpackung und Rezeptur des Herstellers bleiben maßgeblich.</p>
+                </section>
+                <section class="calc-content igx-method">
+            <h2>Bevor du bestellst</h2>
+            <p>Plane Mischen und Betonieren, bevor du das Material abholst. Trockenbeton, Sand und Kies brauchen Platz, während angemischter Beton innerhalb der Verarbeitungszeit eingebaut werden muss. Stell Schalung, Werkzeug und einen Weg für Schubkarren vorher bereit. Das ändert die Volumenberechnung nicht, verhindert aber, dass die Ausführung unter Zeitdruck vom Plan abweicht.</p>
+            <p>Bei einer größeren Betonage ist es sinnvoll, Lieferart, Zufahrt und nötige Hilfe mit einem Lieferanten zu besprechen. Transportbeton muss zur Art des Einbaus und der Verdichtung passen. Der Rechner kann diese Arbeitsvorbereitung nicht beurteilen; er liefert nur einen transparenten Ausgangspunkt für die Materialmenge.</p>
+        </section>
+        <section class="calc-content igx-method">
+            <h2>Praxisbeispiele für Beton</h2>
+                    <article><h3>Streifenfundament</h3><p>Bei einem langen Streifen machen wenige Zentimeter mehr Tiefe schnell einen Unterschied. Lass Tragfähigkeit, Bewehrung und Maße prüfen, bevor du eine Betonage planst.</p></article>
+                    <article><h3>Bodenplatte für einen Schuppen</h3><p>Eine rechteckige Platte passt meist zur einfachen Reserve. Der Rechner sagt nichts über Untergrund oder Belastung; das bleibt eine statische Frage.</p></article>
+                    <article><h3>Gartenweg mit Einfassung</h3><p>Bei Kurven und wechselnder Breite passt die Auswahl „aufwendig“ besser. Teile den Weg zum Messen in kurze, übersichtliche Rechtecke.</p></article>
+                    <article><h3>Unterbeton als Sauberkeitsschicht</h3><p>Die Option Magerbeton verschiebt die Materialverteilung, nicht aber die Volumenberechnung. Stimme die tatsächliche Rezeptur auf den Einsatzzweck ab.</p></article>
+                    <article><h3>Praktische Reserve</h3><p>Eine Reserve verhindert, dass dir beim Betonieren durch kleine Abweichungen Material fehlt. Bestelle aber nicht blind zu viel: Restmaterial ist keine Qualitätsmaßnahme.</p></article>
+                </section>
+                <section class="igx-sources">
+                    <h2>Quellen und Aktualität</h2>
+                    <p>Geprüft am 7. November 2026. Verarbeitung und Eigenschaften erfordern eine passende Betonrezeptur und Fachkenntnis.</p>
+                    <ul>
+                        <li><a href="https://www.baunetzwissen.de/beton/fachwissen/herstellung/mischen-von-beton-150916" target="_blank" rel="noopener">BauNetz Wissen (mit InformationsZentrum Beton) — Mischen von Beton</a></li>
+                        <li><a href="https://www.heidelbergmaterials-benelux.com/sites/default/files/2024-05/Betonmortel%20voor%20de%20particulier.pdf" target="_blank" rel="noopener">Heidelberg Materials Benelux — Transportbeton für Privatkunden (PDF, Niederländisch)</a></li>
+                    </ul>
+                </section>
+                <section class="igx-faq-section">
+                    <h2>Häufige Fragen</h2>
+                    <div class="faq"><details><summary><h3>Wie berechnet man das Betonvolumen?</h3></summary><p>Multipliziere Länge, Breite und Tiefe in Metern. Der Rechner schlägt danach eine Reserve auf.</p></details><details><summary><h3>Warum rechnet der Rechner mit Reserve?</h3></summary><p>Die Reserve fängt kleine Abweichungen bei Maßen, Schalung und Verarbeitung auf.</p></details><details><summary><h3>Welches Mischungsverhältnis wähle ich?</h3></summary><p>Die Auswahl sind Materialverhältnisse für einen Richtwert und keine statische Vorgabe.</p></details><details><summary><h3>Ist das eine Festigkeitsberechnung?</h3></summary><p>Nein. Festigkeit, Bewehrung und Betondeckung legt eine Tragwerksplanerin oder ein Tragwerksplaner fest.</p></details><details><summary><h3>Kann ich die Berechnung in den Baumarkt mitnehmen?</h3></summary><p>Ja, der Excel-Download enthält Eingaben und Materialergebnis. Prüfe Verpackung und Produktinformationen.</p></details></div>
+                </section>
+                <section class="calc-content igx-method">
+                    <p>Geht es nach dem Unterbeton mit einer Terrasse oder einem Gartenweg weiter? <a href="/pflastersteine-berechnen/">Berechne, wie viele Pflastersteine du brauchst</a>. Dieser Schritt ist sinnvoll, wenn Unterbau und Pflaster aufeinander folgen.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="wrap"><div class="footer-bottom" style="margin-top:0;padding-top:0;border:0"><span>&copy; 2026 HeimwerkRechner</span><span><a href="/webapp/">Installationshilfe</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="/kontakt/">Kontakt</a></span></div></div></footer>
+    <script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+    <script>
+        function calculate() {
+            if (window.KrtCalcInline) KrtCalcInline.clear();
+            const l = parseFloat(lengte.value),
+                b = parseFloat(breedte.value),
+                d = parseFloat(diepte.value),
+                kwal = kwaliteit.value,
+                c = complexiteit.value;
+            if (![l, b, d].every(value => Number.isFinite(value) && value > 0)) {
+                resultPanel.style.display = 'none';
+                KrtCalcInline.error('Gib für Länge, Breite und Tiefe jeweils eine Zahl größer als 0 ein.', KrtCalcInline.firstEmpty(['lengte', 'breedte', 'diepte']));
+                return false;
+            }
+            const nfDepth = (value) => String(Math.round(value * 10000) / 10000).replace('.', ',');
+            if (d > 3) {
+                const dTxt = nfDepth(d), cmTxt = nfDepth(d / 100);
+                KrtCalcInline.error('Eine Dicke von ' + dTxt + ' m ist sehr viel. Meinst du ' + dTxt + ' cm? Dann gib ' + cmTxt + ' ein.', 'diepte');
+                return false;
+            }
+            const v = l * b * d * (c === 'complex' ? 1.15 : 1.10);
+            let a, z, g;
+            if (kwal === 'standard') {
+                a = 1;
+                z = 2;
+                g = 3
+            } else if (kwal === 'strong') {
+                a = 1;
+                z = 1.5;
+                g = 3
+            } else {
+                a = 1;
+                z = 3;
+                g = 5
+            }
+            const w = v * 2400,
+                p = a + z + g;
+            totalVolume.innerHTML = v.toFixed(2).replace('.', ',') + ' m&sup3;';
+            cement.textContent = Math.ceil(w * a / p / 25) + ' Säcke';
+            zand.textContent = Math.round(w * z / p).toLocaleString('de-DE') + ' kg';
+            grind.textContent = Math.round(w * g / p).toLocaleString('de-DE') + ' kg';
+            const pct = c === 'complex' ? 15 : 10, netTxt = (l * b * d).toFixed(2).replace('.', ',');
+            document.getElementById('reserveNote').textContent = 'Einschließlich ' + pct + ' % Reserve. Nettovolumen: ' + netTxt + ' m³ (Länge × Breite × Dicke).';
+            resultPanel.style.display = 'block';
+            resultPanel.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+            return true;
+        }
+
+        function downloadExcel() {
+            if (!calculate()) return;
+            const ws = XLSX.utils.aoa_to_sheet([
+                    ['BETONBERECHNUNG – ERGEBNISSE'],
+                    ['Länge (m)', lengte.value],
+                    ['Breite (m)', breedte.value],
+                    ['Tiefe / Höhe (m)', diepte.value],
+                    ['Betonvolumen gesamt', totalVolume.textContent],
+                    ['Zement (Säcke à 25 kg)', cement.textContent],
+                    ['Sand (kg)', zand.textContent],
+                    ['Kies (kg)', grind.textContent]
+                ]),
+                wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Betonberechnung');
+            XLSX.writeFile(wb, 'betonberechnung.xlsx')
+        }
+    </script>
+</body>
+
+</html>

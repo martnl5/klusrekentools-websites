@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapetenrechner: Tapete berechnen mit Rapport und Versatz</title>
+    <meta name="description" content="Wie viele Rollen Tapete brauchst du? Tapetenrechner mit Rapport, geradem oder versetztem Ansatz, für Eurorolle, Vliestapete und Raufaser. Kostenlos, ohne Anmeldung.">
+    <link rel="canonical" href="https://heimwerkrechner.de/tapete-berechnen/">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tapetenrechner",
+  "inLanguage": "de-DE",
+  "operatingSystem": "Web",
+  "applicationCategory": "UtilityApplication",
+  "description": "Rechner für den Tapetenbedarf nach Bahnen, mit Rapport, geradem oder versetztem Ansatz und frei einstellbaren Rollenmaßen.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie viele Rollen Tapete brauche ich?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Teile die Breite aller Wände durch die Rollenbreite und runde auf: Das ist die Zahl der Bahnen. Teile dann die Rollenlänge durch die Länge einer Bahn (Raumhöhe plus Zugabe) und runde ab: So viele Bahnen liefert eine Rolle. Bahnen geteilt durch Bahnen je Rolle, aufgerundet, ergibt die Rollenzahl. Beispiel: 14 m Wand, 2,50 m Höhe, Eurorolle 0,53 × 10,05 m ohne Muster: 27 Bahnen, 3 Bahnen je Rolle, also 9 Rollen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeutet Rapport bei Tapeten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Rapport ist der Abstand in Zentimetern, nach dem sich das Muster wiederholt. Er steht auf dem Etikett der Rolle. Damit das Muster von Bahn zu Bahn passt, muss jede Bahn länger zugeschnitten werden als die reine Raumhöhe. Je größer der Rapport, desto mehr Verschnitt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen geradem und versetztem Ansatz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beim geraden Ansatz liegt das Muster bei jeder Bahn auf gleicher Höhe. Beim versetzten Ansatz wird jede zweite Bahn um den halben Rapport verschoben. Der Rechner rundet die Bahnlänge deshalb auf ein Vielfaches des Rapports auf und rechnet beim versetzten Ansatz einen halben Rapport je Bahn dazu. Das ist bewusst vorsichtig gerechnet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie groß ist eine Eurorolle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die übliche Eurorolle ist 0,53 m breit und 10,05 m lang und reicht rechnerisch für etwa 5 m² Wand. Vliestapeten gibt es auch in anderen Maßen, zum Beispiel 1,06 m breit oder 25 m lang. Trag immer die Maße von deinem Etikett ein."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ziehe ich Fenster und Türen ab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei der Bahnenrechnung lässt du breite Öffnungen wie Türen und Fenster aus der Wandbreite heraus und zählst die Flächen darüber und darunter nur mit, wenn dort tapeziert wird. Im Zweifel rechnest du die Öffnung mit; die Reste brauchst du oft für Laibungen und kurze Stücke."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie viel Reserve sollte ich einplanen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kauf alle Rollen aus derselben Anfertigungsnummer, weil spätere Chargen im Farbton abweichen können. Eine zusätzliche Rolle als Reserve ist bei Mustertapeten und bei Räumen mit vielen Ecken sinnvoll. Im Rechner stellst du die Reserve selbst ein."
+      }
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+    <meta name="theme-color" content="#081321">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3"><script src="/assets/js/consent.js?v=20261128-rc-3" defer></script><script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script><script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script><script src="/assets/js/result-placeholder.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-de.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+<style>.tap-error{display:block;color:#b7410e;font-weight:600;font-size:.9rem;margin-top:4px}.tap-error:empty{display:none}</style>
+  <link rel="stylesheet" href="/assets/css/app-material-list.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"tapete",market:"de",form:"#tapetenForm",resultPanel:"#resultPanel",advanced:{fields:["zugabeCm","reserveRollen"],inPlace:true,toggleLabel:"Berechnung verfeinern",hideLabel:"Erweiterte Einstellungen ausblenden",note:"Voreinstellung: 10 cm Zugabe je Bahn und keine Reserverolle."},materials:{title:"Benötigte Materialien",intro:"Prüfe Rollenmaß und Rapport auf dem Etikett.",buyLabel:"Kaufoption ansehen",commercialNote:"Kauflinks sind kommerziell (Affiliate).",derive:function(doc){const rolls=doc.getElementById("resRollen")?.textContent.trim();return rolls?[{category:"papier-peint",label:"Tapete",quantity:rolls,note:"Kaufe Rollen aus derselben Anfertigungsnummer."}]:[];}}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a><nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hauptbereiche"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav></div></div></header>
+
+<main id="main">
+<header class="calc-hero">
+    <div class="wrap">
+        <a href="/heimwerker-rechner/" class="back-link">&larr; Zurück zu den Heimwerker-Rechnern</a>
+        <span class="eyebrow">Materialrechner</span>
+        <h1>Tapetenrechner: Wie viele Rollen brauchst du?</h1>
+        <p>Berechne deinen Tapetenbedarf nach Bahnen statt nur nach Fläche &ndash; mit Rapport, geradem oder versetztem Ansatz und den Rollenmaßen von deinem Etikett. Kostenlos und ohne Anmeldung.</p>
+    </div>
+</header>
+
+<section class="calc-section">
+    <div class="wrap">
+        <div class="calc-grid">
+            <form class="calc-card" id="tapetenForm" data-analytics-action="calculate" novalidate>
+                <h2>Deine Wände</h2>
+                <div class="field">
+                    <label for="wandbreiteM">Breite aller Wände zusammen</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="wandbreiteM" value="14" autocomplete="off" aria-describedby="wandbreiteM-error" ><span class="unit">m</span></div>
+                    <span class="hint">Miss jede Wand und zähle die Breiten zusammen. Breite Türen und Fenster kannst du abziehen.</span>
+                    <span class="tap-error" id="wandbreiteM-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="raumhoeheM">Raumhöhe</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="raumhoeheM" value="2,50" autocomplete="off" aria-describedby="raumhoeheM-error" ><span class="unit">m</span></div>
+                    <span class="tap-error" id="raumhoeheM-error" aria-live="polite"></span>
+                </div>
+
+                <h2 style="margin-top:28px;">Deine Tapete</h2>
+                <div class="field">
+                    <label for="rollenbreiteM">Rollenbreite</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="rollenbreiteM" value="0,53" autocomplete="off" aria-describedby="rollenbreiteM-error" ><span class="unit">m</span></div>
+                    <span class="hint">Eurorolle: 0,53 m. Breite Vliesrollen: oft 1,06 m.</span>
+                    <span class="tap-error" id="rollenbreiteM-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="rollenlaengeM">Rollenlänge</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="rollenlaengeM" value="10,05" autocomplete="off" aria-describedby="rollenlaengeM-error" ><span class="unit">m</span></div>
+                    <span class="hint">Eurorolle: 10,05 m. Steht auf dem Etikett.</span>
+                    <span class="tap-error" id="rollenlaengeM-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="ansatz">Muster und Ansatz</label>
+                    <select id="ansatz">
+                        <option value="ansatzfrei" selected>Ansatzfrei (kein Muster, z. B. Raufaser, Uni)</option>
+                        <option value="gerade">Gerader Ansatz (Muster auf gleicher Höhe)</option>
+                        <option value="versetzt">Versetzter Ansatz (jede zweite Bahn verschoben)</option>
+                    </select>
+                    <span class="hint">Das Symbol dafür steht auf dem Rollenetikett.</span>
+                    <span class="tap-error" id="ansatz-error" aria-live="polite"></span>
+                </div>
+                <div id="rapportField" hidden>
+                <div class="field">
+                    <label for="rapportCm">Rapport</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="rapportCm" value="" autocomplete="off" aria-describedby="rapportCm-error" ><span class="unit">cm</span></div>
+                    <span class="hint">Abstand, nach dem sich das Muster wiederholt, zum Beispiel 64 cm.</span>
+                    <span class="tap-error" id="rapportCm-error" aria-live="polite"></span>
+                </div>
+                </div>
+                <div class="field">
+                    <label for="zugabeCm">Zugabe je Bahn</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="zugabeCm" value="10" autocomplete="off" aria-describedby="zugabeCm-error" ><span class="unit">cm</span></div>
+                    <span class="hint">Überstand zum Abschneiden an Decke und Sockelleiste; üblich sind 5 bis 10 cm.</span>
+                    <span class="tap-error" id="zugabeCm-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="reserveRollen">Reserve</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="reserveRollen" value="0" autocomplete="off" aria-describedby="reserveRollen-error" inputmode="numeric"><span class="unit">Rollen</span></div>
+                    <span class="hint">Zusätzliche Rollen aus derselben Anfertigungsnummer.</span>
+                    <span class="tap-error" id="reserveRollen-error" aria-live="polite"></span>
+                </div>
+
+                <button class="calc-btn" type="submit">Tapetenbedarf berechnen</button>
+                <button class="calc-btn secondary" type="button" id="tapetenExcel" onclick="downloadExcel()">Excel herunterladen</button>
+            </form>
+
+            <aside class="calc-placeholder" data-result-placeholder="resultPanel"><span class="result-eyebrow">Dein Richtwert</span><p class="calc-placeholder-title">Gib deine Daten ein</p><p>Das Ergebnis erscheint hier.</p><p class="calc-placeholder-note">Du siehst dann die Zahl der Rollen, der Bahnen und die Zuschnittlänge je Bahn.</p></aside>
+<section class="app-material-list" aria-labelledby="app-material-list-title">
+  <h2 id="app-material-list-title">Deine Materialliste immer dabei</h2>
+  <p>Berechne dein Projekt in der kostenlosen App und nimm die Materialliste mit in den Baumarkt – auch offline.</p>
+  <a class="app-material-list__link app-material-list__link--text" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Kostenlos bei Google Play</a>
+</section>
+            <div id="resultPanel" class="result-card" style="display:none;" aria-live="polite">
+                <span class="eyebrow-label">Benötigte Rollen</span>
+                <div class="result-main" id="resRollen">0</div>
+                <div class="result-list">
+                    <div class="result-row"><span>Bahnen</span><strong id="resBahnen">0</strong></div>
+                    <div class="result-row"><span>Zuschnittlänge je Bahn</span><strong id="resZuschnitt">0 m</strong></div>
+                    <div class="result-row"><span>Bahnen je Rolle</span><strong id="resJeRolle">0</strong></div>
+                    <div class="result-row"><span>Davon Reserve</span><strong id="resReserve">0 Rollen</strong></div>
+                    <div class="result-row"><span>Übrige ganze Bahnen</span><strong id="resRest">0</strong></div>
+                    <div class="result-row"><span>Wandfläche</span><strong id="resFlaeche">0 m&sup2;</strong></div>
+                </div>
+                <div class="result-note">* Richtwert. Dachschrägen, Nischen, Laibungen und das Muster deiner Tapete können den Bedarf verändern. Prüfe die Angaben auf dem Etikett.</div>
+            </div>
+        </div>
+<section class="calc-content">
+            <div class="calc-content-grid">
+                <div>
+                    <h2>Tapete berechnen: die Formel</h2>
+                    <p>Tapete wird in Bahnen verklebt. Deshalb ist die Rechnung nach Bahnen genauer als die Faustformel über die Fläche: Ein Rest, der kürzer ist als die Raumhöhe, lässt sich nicht als ganze Bahn verwenden.</p>
+                    <div class="formula-block">Bahnen = Wandbreite ÷ Rollenbreite (aufrunden)<br>Zuschnittlänge = Raumhöhe + Zugabe<br>Bahnen je Rolle = Rollenlänge ÷ Zuschnittlänge (abrunden)<br>Rollen = Bahnen ÷ Bahnen je Rolle (aufrunden)</div>
+                    <p><strong>Beispiel:</strong> 14 m Wandbreite, 2,50 m Raumhöhe, Eurorolle 0,53 × 10,05 m, 10 cm Zugabe. Das sind 27 Bahnen zu je 2,60 m. Eine Rolle liefert 3 Bahnen, du brauchst also <strong>9 Rollen</strong>.</p>
+                    <div class="expert-tip"><strong>Tipp:</strong> Die Faustformel „Raumumfang × Raumhöhe ÷ 5“ passt für Eurorollen ohne Muster und Räume bis etwa 2,50 m Höhe. Bei höheren Räumen oder Mustertapeten rechnet sie zu knapp.</div>
+                </div>
+                <div>
+                    <h2>Tapetenrechner mit Rapport und Versatz</h2>
+                    <p>Bei Mustertapeten muss das Muster von Bahn zu Bahn passen. Der <strong>Rapport</strong> gibt an, nach wie vielen Zentimetern sich das Muster wiederholt. Der Rechner rundet die Zuschnittlänge auf das nächste Vielfache des Rapports auf.</p>
+                    <ul>
+                        <li><strong>Ansatzfrei:</strong> kein Muster, das zusammenpassen muss. Kein zusätzlicher Verschnitt.</li>
+                        <li><strong>Gerader Ansatz:</strong> das Muster sitzt bei jeder Bahn auf gleicher Höhe.</li>
+                        <li><strong>Versetzter Ansatz:</strong> jede zweite Bahn ist um den halben Rapport verschoben. Der Rechner rechnet dafür je Bahn einen halben Rapport dazu.</li>
+                    </ul>
+                    <p><strong>Beispiel mit 64 cm Rapport:</strong> Aus 2,60 m werden 3,20 m je Bahn (gerader Ansatz), es bleiben 3 Bahnen je Rolle und 9 Rollen. Beim versetzten Ansatz sind es 3,52 m je Bahn, nur noch 2 Bahnen je Rolle und damit <strong>14 Rollen</strong>. Das ist vorsichtig gerechnet; wer geschickt zuschneidet, kommt manchmal mit weniger aus.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content">
+            <div class="calc-content-grid">
+                <div>
+                    <h2>Vliestapete, Raufaser und andere Rollenmaße</h2>
+                    <p>Die Eurorolle mit 0,53 × 10,05 m ist das gängigste Maß. Vliestapeten gibt es außerdem als breite Rollen mit 1,06 m, Raufaser häufig als Großrolle mit 25 oder 33,5 m Länge. Trag einfach Breite und Länge von deinem Etikett ein, der Rechner arbeitet mit jedem Maß.</p>
+                    <p>Bei <strong>Schrägen und Dachschrägen</strong> misst du die längste Bahn als Raumhöhe. So ist jede Bahn lang genug; der Verschnitt fällt dann etwas höher aus.</p>
+                </div>
+                <div>
+                    <h2>Was du sonst noch brauchst</h2>
+                    <p>Den Kleisterbedarf nennt der Hersteller auf der Packung, meist als Zahl der Rollen je Paket. Für die Wandfarbe an Decke oder übrigen Wänden hilft dir der <a href="/wandfarbe-berechnen/">Farbrechner</a>, für den Boden der <a href="/laminat-berechnen/">Laminat-Rechner</a>.</p>
+                    <p>Quellen für die Rollenmaße und die Bahnenrechnung: <a href="https://www.sanier.de/malerarbeiten/tapete/die-anzahl-der-benoetigten-tapetenrollen-berechnen" target="_blank" rel="noopener">sanier.de &mdash; Anzahl der Tapetenrollen berechnen</a>. Rapport und Ansatz stehen auf dem Etikett deiner Tapete; im Zweifel gilt die Herstellerangabe.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content">
+            <h2>Häufige Fragen zum Tapetenbedarf</h2>
+            <div class="faq">
+                <details><summary>Wie viele Rollen Tapete brauche ich?</summary><p>Teile die Breite aller Wände durch die Rollenbreite und runde auf: Das ist die Zahl der Bahnen. Teile dann die Rollenlänge durch die Länge einer Bahn (Raumhöhe plus Zugabe) und runde ab: So viele Bahnen liefert eine Rolle. Bahnen geteilt durch Bahnen je Rolle, aufgerundet, ergibt die Rollenzahl. Beispiel: 14 m Wand, 2,50 m Höhe, Eurorolle 0,53 × 10,05 m ohne Muster: 27 Bahnen, 3 Bahnen je Rolle, also 9 Rollen.</p></details>
+                <details><summary>Was bedeutet Rapport bei Tapeten?</summary><p>Der Rapport ist der Abstand in Zentimetern, nach dem sich das Muster wiederholt. Er steht auf dem Etikett der Rolle. Damit das Muster von Bahn zu Bahn passt, muss jede Bahn länger zugeschnitten werden als die reine Raumhöhe. Je größer der Rapport, desto mehr Verschnitt.</p></details>
+                <details><summary>Was ist der Unterschied zwischen geradem und versetztem Ansatz?</summary><p>Beim geraden Ansatz liegt das Muster bei jeder Bahn auf gleicher Höhe. Beim versetzten Ansatz wird jede zweite Bahn um den halben Rapport verschoben. Der Rechner rundet die Bahnlänge deshalb auf ein Vielfaches des Rapports auf und rechnet beim versetzten Ansatz einen halben Rapport je Bahn dazu. Das ist bewusst vorsichtig gerechnet.</p></details>
+                <details><summary>Wie groß ist eine Eurorolle?</summary><p>Die übliche Eurorolle ist 0,53 m breit und 10,05 m lang und reicht rechnerisch für etwa 5 m² Wand. Vliestapeten gibt es auch in anderen Maßen, zum Beispiel 1,06 m breit oder 25 m lang. Trag immer die Maße von deinem Etikett ein.</p></details>
+                <details><summary>Ziehe ich Fenster und Türen ab?</summary><p>Bei der Bahnenrechnung lässt du breite Öffnungen wie Türen und Fenster aus der Wandbreite heraus und zählst die Flächen darüber und darunter nur mit, wenn dort tapeziert wird. Im Zweifel rechnest du die Öffnung mit; die Reste brauchst du oft für Laibungen und kurze Stücke.</p></details>
+                <details><summary>Wie viel Reserve sollte ich einplanen?</summary><p>Kauf alle Rollen aus derselben Anfertigungsnummer, weil spätere Chargen im Farbton abweichen können. Eine zusätzliche Rolle als Reserve ist bei Mustertapeten und bei Räumen mit vielen Ecken sinnvoll. Im Rechner stellst du die Reserve selbst ein.</p></details>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script src="/assets/js/excel-export.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/tapeten-calculator.js?v=20261128-rc-3"></script>
+<script>
+    (function () {
+        const api = window.TapetenCalculator;
+        const ids = ['wandbreiteM', 'raumhoeheM', 'rollenbreiteM', 'rollenlaengeM', 'ansatz', 'rapportCm', 'zugabeCm', 'reserveRollen'];
+        const el = (id) => document.getElementById(id);
+        const nf0 = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+        const nf2 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        let last = null;
+
+        function read() { return ids.reduce((v, id) => { v[id] = el(id).value; return v; }, {}); }
+        function syncRapport() { el('rapportField').hidden = el('ansatz').value === 'ansatzfrei'; }
+
+        function render(scroll) {
+            const result = api.calculate(read());
+            ids.forEach((id) => {
+                const message = result.errors[id] || '';
+                el(id + '-error').textContent = message;
+                el(id).setAttribute('aria-invalid', message ? 'true' : 'false');
+            });
+            const panel = el('resultPanel');
+            if (!result.valid) {
+                // Kein altes Ergebnis neben einer Fehlermeldung stehen lassen.
+                panel.style.display = 'none';
+                last = null;
+                const first = ids.find((id) => result.errors[id]);
+                if (first && scroll) el(first).focus();
+                return false;
+            }
+            last = result;
+            el('resRollen').textContent = nf0.format(result.rollen) + (result.rollen === 1 ? ' Rolle' : ' Rollen');
+            el('resBahnen').textContent = nf0.format(result.bahnen);
+            el('resZuschnitt').textContent = nf2.format(result.zuschnittM) + ' m';
+            el('resJeRolle').textContent = nf0.format(result.bahnenJeRolle);
+            el('resReserve').textContent = nf0.format(result.reserveRollen) + (result.reserveRollen === 1 ? ' Rolle' : ' Rollen');
+            el('resRest').textContent = nf0.format(result.restbahnen);
+            el('resFlaeche').innerHTML = nf2.format(result.wandflaecheM2) + ' m&sup2;';
+            panel.style.display = 'block';
+            if (scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return true;
+        }
+
+        el('ansatz').addEventListener('change', syncRapport);
+        el('tapetenForm').addEventListener('submit', (event) => { event.preventDefault(); render(true); });
+        // excel-export.js lädt die Bibliothek beim ersten Klick nach und ruft danach diese Funktion auf.
+        window.downloadExcel = function () {
+            if (!render(false) || !last) return;
+            const ansatzText = el('ansatz').options[el('ansatz').selectedIndex].text;
+            const rows = [
+                ['TAPETENBEDARF – ERGEBNISSE'], [],
+                ['EINGABEWERTE'],
+                ['Breite aller Wände (m)', last.wandbreiteM], ['Raumhöhe (m)', last.raumhoeheM],
+                ['Rollenbreite (m)', last.rollenbreiteM], ['Rollenlänge (m)', last.rollenlaengeM],
+                ['Muster und Ansatz', ansatzText], ['Rapport (cm)', last.rapportCm],
+                ['Zugabe je Bahn (cm)', last.zugabeCm], ['Reserve (Rollen)', last.reserveRollen], [],
+                ['ERGEBNISSE'],
+                ['Benötigte Rollen', last.rollen], ['Bahnen', last.bahnen],
+                ['Zuschnittlänge je Bahn (m)', Math.round(last.zuschnittM * 100) / 100],
+                ['Bahnen je Rolle', last.bahnenJeRolle], ['Übrige ganze Bahnen', last.restbahnen],
+                ['Wandfläche (m²)', Math.round(last.wandflaecheM2 * 100) / 100]
+            ];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Tapetenbedarf');
+            XLSX.writeFile(wb, 'tapetenbedarf.xlsx');
+        };
+        syncRapport();
+    })();
+</script>
+
+</main>
+<section class="app-download-strip"><div><h2>Auch beim Heimwerken messen?</h2><p>Nutze dein Android-Smartphone als digitale Wasserwaage, Neigungsmesser und Lot. HeimwerkRechner enthält außerdem die Materialrechner.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">App bei Google Play ansehen</a><small>Kostenlos für Android &middot; Kein Konto nötig</small></div><img loading="lazy" src="/assets/images/heimwerkrechner/wasserwaage-appkarte.webp" width="648" height="720" alt="Digitale Wasserwaage mit Winkel X und Y in der Android-App HeimwerkRechner"></section>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+</html>

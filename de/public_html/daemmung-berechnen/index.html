@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>Dämmung & Fenster berechnen: R-Wert, U-Wert, Kosten und BEG-Förderung | HeimwerkRechner</title>
+  <meta name="description" content="Berechne Dämmstärke oder R-Wert, Fenster, Material, Kosten, Energieeinsparung und eine vorsichtige Einschätzung der BEG-Förderung 2026.">
+  <link rel="canonical" href="https://heimwerkrechner.de/daemmung-berechnen/">
+  <meta property="og:title" content="Dämmung &amp; Fenster Rechner | HeimwerkRechner">
+  <meta property="og:description" content="Dach, Boden, Kerndämmung, Außenwand oder Fenster mit sichtbaren Annahmen und den BEG-Anforderungen berechnen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heimwerkrechner.de/daemmung-berechnen/">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dämmung & Fenster Rechner", "url": "https://heimwerkrechner.de/daemmung-berechnen/", "inLanguage": "de-DE", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Rechner für Dämmung und Fenster mit R-Wert, Dämmstärke, Material, Kosten, Energieeinsparung und einer indikativen Prüfung der BEG-Förderung.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": "Was ist der Unterschied zwischen R-Wert und U-Wert?", "acceptedAnswer": {"@type": "Answer", "text": "Der R-Wert (Wärmedurchlasswiderstand) beschreibt nur die neue Dämmschicht: Dicke geteilt durch Wärmeleitfähigkeit. Der U-Wert gilt für das ganze Bauteil mit allen Schichten. Die BEG-Förderung und das Gebäudemodernisierungsgesetz (GModG) stellen Anforderungen an den U-Wert; dafür braucht der Rechner den heutigen U-Wert des Bauteils."}}, {"@type": "Question", "name": "Ist Ug dasselbe wie Uw?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Ug beschreibt nur die Verglasung, Uw das ganze Fenster mit Rahmen und Randverbund. Die BEG verlangt für neue Fenster Uw ≤ 0,95 W/(m²K). Der Rechner kennt nur Ug; einen zu hohen Ug erkennt er, den Uw musst du im Angebot prüfen."}}, {"@type": "Question", "name": "Wie wird die Energieeinsparung geschätzt?", "acceptedAnswer": {"@type": "Answer", "text": "Aus Fläche, Verbesserung des U-Werts, Heizgradtagen und dem gewählten Heizsystem. Die Spanne von 80 bis 120 % ist ein Szenario und kein Konfidenzintervall."}}, {"@type": "Question", "name": "Gibt es 2026 eine Förderung für Dämmung und Fenster?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, über die BEG-Einzelmaßnahmen beim BAFA: 15 % der förderfähigen Ausgaben, höchstens 30.000 € förderfähige Ausgaben je Wohneinheit und Jahr. Mit individuellem Sanierungsfahrplan (iSFP) steigt die Grenze auf 60.000 €, und der Teil über 30.000 € erhält 5 Prozentpunkte mehr. Der Antrag muss vor Vorhabenbeginn gestellt werden, und die technischen Mindestanforderungen müssen erfüllt sein. Das Ergebnis dieses Rechners ist keine Förderzusage."}}, {"@type": "Question", "name": "Welche Anforderungen gelten für die Dachdämmung?", "acceptedAnswer": {"@type": "Answer", "text": "Für die BEG-Förderung muss das Dach nach der Sanierung einen U-Wert von höchstens 0,14 W/(m²K) erreichen; bei einem heutigen U-Wert von 1,0 sind das bei λ 0,032 rund 200 mm zusätzliche Dämmung. Gesetzlich verlangt das GModG bei der Erneuerung eines Steildachs oder der obersten Geschossdecke höchstens 0,24 W/(m²K), bei einem Flachdach 0,20 W/(m²K)."}}]}</script>
+
+  <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261128-rc-3">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/landdaten-de.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/insulation-glass-calculator.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/insulation-glass-expert.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+  <style>
+    /* Nur diese Seite: Anforderungstabelle (gleicher Stil wie die Stromspeicher-Tabelle). */
+    .tb-tabel { width: 100%; overflow-x: auto; margin-top: 16px; border: 1px solid #d4d8de; border-radius: 12px; }
+    .tb-tabel table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
+    .tb-tabel th, .tb-tabel td { padding: 10px 12px; border-bottom: 1px solid #d4d8de; text-align: left; vertical-align: top; }
+    .tb-tabel th { background: #0b1524; color: #f8fafc; }
+    .tb-tabel td { color: #101927; }
+    .tb-tabel tr:last-child td { border-bottom: 0; }
+    .tb-tabel .tb-getal { text-align: right; white-space: nowrap; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/aroundhome.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"isolatie",market:"de",form:"#insulationGlassForm",resultPanel:".igx-result",resultStatus:"#resultStatus",advanced:{fields:["reservePercent","lambdaWmk","materialPricePerM2","laborCost","otherCost","degreeDays","heatingSystem","heatingEfficiencyPercent","heatPumpScop","energyPrice","currentBuildingUValue"],inPlace:true,toggleLabel:"Berechnung verfeinern",hideLabel:"Erweiterte Einstellungen ausblenden",note:"Hier kannst du Materialwerte, Kosten und die Annahmen zur Heizung anpassen."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body class="light-page igx-page">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="platform-header">
+    <div class="wrap">
+      <div class="platform-topbar">
+        <a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a>
+        <nav class="utility-nav" aria-label="Weitere Navigation">
+          <a href="/informationen/">Informationen</a>
+          <a href="/webapp/">Web-App</a>
+          <a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a>
+        </nav>
+      </div>
+      <div class="platform-nav-row">
+        <nav class="product-tabs" aria-label="Hauptbereiche">
+          <a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a>
+          <a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a>
+          <a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="calc-hero igx-hero">
+      <div class="wrap igx-hero-layout">
+        <div>
+          <a href="/nachhaltig-wohnen/" class="back-link">← Zurück zu Nachhaltig Wohnen</a>
+          <span class="eyebrow">Gebäudehülle berechnen</span>
+          <h1>Dämmung &amp; Fenster Rechner</h1>
+          <p>Vom Produktwert zur benötigten Menge, zum Transmissionsszenario und zu einer vorsichtigen Einschätzung der BEG-Förderung. Jede Annahme bleibt sichtbar und änderbar.</p>
+
+        </div>
+        <aside class="igx-hero-note" aria-label="Rechenbasis">
+          <strong>Rechenbasis 2026</strong>
+          
+          <span>BEG-Bedingungen geprüft am 7. November 2026</span>
+          <span>Kein Uw-, GModG- oder Energieausweis-Nachweis</span>
+        </aside>
+      </div>
+    </header>
+
+    <section class="igx-envelope-section" aria-labelledby="bouwdeel-title">
+      <div class="wrap">
+        <h2 id="bouwdeel-title" class="igx-visually-hidden">Unterstützte Bauteile</h2>
+        <div class="igx-envelope-rail">
+          <div><span aria-hidden="true">⌂</span><strong>Dach</strong><small>R-Wert und Dicke</small></div>
+          <div><span aria-hidden="true">▱</span><strong>Boden</strong><small>Begrenzung zählt</small></div>
+          <div><span aria-hidden="true">▥</span><strong>Kerndämmung</strong><small>zweischalig</small></div>
+          <div><span aria-hidden="true">▤</span><strong>Außenwand</strong><small>außen oder innen</small></div>
+          <div><span aria-hidden="true">◇</span><strong>Fenster</strong><small>Ug, kein Uw</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-section igx-calculator-section" aria-labelledby="calculator-title">
+      <div class="wrap">
+        <div class="igx-section-intro">
+          <h2 id="calculator-title">Gib deine Konstruktion ein</h2>
+          <p>Beginne mit Nettomaßen. Die Reserve beeinflusst nur den Einkauf; die Energieabschätzung rechnet weiter mit der Nettofläche.</p>
+        </div>
+
+        <div class="calc-grid igx-calc-grid">
+          <form id="insulationGlassForm" class="calc-card igx-form" novalidate>
+            <fieldset class="igx-step">
+              <legend><span>1</span>Maßnahme</legend>
+              <p class="igx-step-help">Wähle das Bauteil oder die Fenster, die du verbessern möchtest.</p>
+              <div class="igx-scenario-picker">
+                <label><input type="radio" name="scenario" value="roof" checked><span>Dach</span></label>
+                <label><input type="radio" name="scenario" value="floor"><span>Boden</span></label>
+                <label><input type="radio" name="scenario" value="cavity"><span>Kerndämmung</span></label>
+                <label><input type="radio" name="scenario" value="facade"><span>Außenwand</span></label>
+                <label><input type="radio" name="scenario" value="glazing"><span>Fenster</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>2</span>Fläche</legend>
+              <p class="igx-step-help">Öffnungen und Abzüge rechnest du selbst aus deiner Nettofläche heraus.</p>
+              <div class="igx-inline-choice" role="radiogroup" aria-label="Flächenmethode">
+                <label><input type="radio" name="areaMode" value="direct" checked><span>Fläche eingeben</span></label>
+                <label><input type="radio" name="areaMode" value="dimensions"><span>Länge × Breite</span></label>
+              </div>
+              <div id="directAreaFields" data-area-panel>
+                <div class="field igx-field">
+                  <label for="netAreaM2">Nettofläche</label>
+                  <div class="input-row"><input id="netAreaM2" type="text" inputmode="decimal" value="50" aria-describedby="netAreaM2Help netAreaM2Error"><span class="unit">m²</span></div>
+                  <span id="netAreaM2Help" class="hint">Die fertige Fläche ohne Einkaufsreserve.</span>
+                  <span id="netAreaM2Error" class="igx-error" aria-live="polite"></span>
+                </div>
+              </div>
+              <div id="dimensionAreaFields" class="field-grid" data-area-panel hidden>
+                <div class="field igx-field">
+                  <label for="areaLengthM">Länge</label>
+                  <div class="input-row"><input id="areaLengthM" type="text" inputmode="decimal" aria-describedby="areaLengthMError"><span class="unit">m</span></div>
+                  <span id="areaLengthMError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div class="field igx-field">
+                  <label for="areaWidthM">Breite</label>
+                  <div class="input-row"><input id="areaWidthM" type="text" inputmode="decimal" aria-describedby="areaWidthMError"><span class="unit">m</span></div>
+                  <span id="areaWidthMError" class="igx-error" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="field igx-field">
+                <label for="reservePercent">Einkaufsreserve</label>
+                <div class="input-row"><input id="reservePercent" type="text" inputmode="decimal" value="10" aria-describedby="reservePercentHelp reservePercentError"><span class="unit">%</span></div>
+                <span id="reservePercentHelp" class="hint">Nur für Material oder Glas, das du bestellst.</span>
+                <span id="reservePercentError" class="igx-error" aria-live="polite"></span>
+              </div>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>3</span>Leistung</legend>
+              <div id="insulationFields" data-scenario-panel>
+                <p class="igx-step-help">Der R-Wert gilt für die neue Schicht. Prüfe Wärmeleitfähigkeit und Dicke im Produktdatenblatt.</p>
+                <div class="field igx-field">
+                  <label for="materialPreset">Material mit Beispielwert</label>
+                  <select id="materialPreset" aria-describedby="materialPresetHelp">
+                    <option value="naturoll-032" selected>Glaswolle Platte/Rolle — Beispiel λ 0,032</option>
+                    <option value="supafil">Einblasdämmung Glaswolle — Beispiel λ 0,034</option>
+                    <option value="rocksono-base-next">Steinwolle — Beispiel λ 0,037</option>
+                    <option value="eurowall">PIR — Beispiel λ 0,022</option>
+                    <option value="thermoflex">Holzfaser — Beispiel λ 0,036</option>
+                    <option value="isovlas-pl">Flachs — Beispiel λ 0,038</option>
+                    <option value="isocell-evolution">Zellulose — Beispiel λ 0,037</option>
+                    <option value="kooltherm-k12d">Resol — Beispiel λ 0,021</option>
+                    <option value="custom">Eigene Produktangabe</option>
+                  </select>
+                  <span id="materialPresetHelp" class="hint">Einstellbare Rechenannahmen, keine Produktempfehlung. Trage den Bemessungswert der Wärmeleitfähigkeit aus deinem Datenblatt oder der Leistungserklärung ein.</span>
+                </div>
+                <div class="field igx-field">
+                  <label for="lambdaWmk">Wärmeleitfähigkeit λ</label>
+                  <div class="input-row"><input id="lambdaWmk" type="text" inputmode="decimal" value="0,032" aria-describedby="lambdaWmkHelp lambdaWmkError"><span class="unit">W/(m·K)</span></div>
+                  <span id="lambdaWmkHelp" class="hint">Ein kleinerer λ-Wert bedeutet mehr Dämmwirkung je Millimeter.</span>
+                  <span id="lambdaWmkError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div class="igx-inline-choice" role="radiogroup" aria-label="Leistungseingabe">
+                  <label><input type="radio" name="entryMode" value="thickness" checked><span>Dicke eingeben</span></label>
+                  <label><input type="radio" name="entryMode" value="targetRd"><span>Ziel-R-Wert eingeben</span></label>
+                </div>
+                <div id="thicknessField" class="field igx-field">
+                  <label for="thicknessMm">Dicke der Dämmschicht</label>
+                  <div class="input-row"><input id="thicknessMm" type="text" inputmode="decimal" value="120" aria-describedby="thicknessMmError"><span class="unit">mm</span></div>
+                  <span id="thicknessMmError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div id="targetRdField" class="field igx-field" hidden>
+                  <label for="targetRd">Gewünschter zusätzlicher R-Wert</label>
+                  <div class="input-row"><input id="targetRd" type="text" inputmode="decimal" value="4,5" aria-describedby="targetRdError"><span class="unit">m²K/W</span></div>
+                  <span id="targetRdError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div id="wallSideField" class="field igx-field" hidden>
+                  <label for="wallSide">Auf welcher Seite wird gedämmt?</label>
+                  <select id="wallSide" aria-describedby="wallSideHelp">
+                    <option value="outside" selected>Außenseite</option>
+                    <option value="inside">Innenseite</option>
+                  </select>
+                  <span id="wallSideHelp" class="hint">Die BEG-Prüfung nutzt für beide Seiten U ≤ 0,20 W/(m²K). Für Innendämmung von Fachwerk oder Baudenkmalen gelten abweichende Werte, die der Rechner nicht abbildet.</span>
+                </div>
+                <div id="floorBoundaryField" class="field igx-field" hidden>
+                  <label for="thermalBoundary">Woran grenzt der Boden?</label>
+                  <select id="thermalBoundary" aria-describedby="thermalBoundaryHelp">
+                    <option value="unknown" selected>Unbekannt — keine Energieabschätzung</option>
+                    <option value="groundOrCrawlspace">Erdreich, unbeheizter Keller oder Kriechkeller — keine Energieabschätzung</option>
+                    <option value="outsideAir">Außenluft — Transmissionsszenario möglich</option>
+                  </select>
+                  <span id="thermalBoundaryHelp" class="hint">Eine Berechnung gegen Erdreich braucht zusätzliche Geometrie- und Bodendaten.</span>
+                </div>
+              </div>
+
+              <div id="glassFields" data-scenario-panel hidden>
+                <p class="igx-step-help">Ug gilt nur für die Verglasung. Den Wert des ganzen Fensters (Uw) leitet der Rechner nicht ab.</p>
+                <div class="field-grid">
+                  <div class="field igx-field">
+                    <label for="currentGlassType">Heutige Verglasung</label>
+                    <select id="currentGlassType">
+                      <option value="single">Einfachverglasung</option>
+                      <option value="oldDouble" selected>Alte Zweifachverglasung (Isolierglas)</option>
+                      <option value="hr">Ältere Wärmeschutzverglasung</option>
+                      <option value="hrPlus">Wärmeschutzverglasung Ug 1,5</option>
+                      <option value="hrPlusPlus">Wärmeschutzverglasung Ug 1,0</option>
+                      <option value="triple">Dreifachverglasung</option>
+                      <option value="vacuum">Vakuumglas</option>
+                      <option value="custom">Eigene Produktangabe</option>
+                    </select>
+                  </div>
+                  <div class="field igx-field">
+                    <label for="glassCurrentUValue">Heutiger Ug</label>
+                    <div class="input-row"><input id="glassCurrentUValue" type="text" inputmode="decimal" value="2,9" aria-describedby="glassCurrentUValueError"><span class="unit">W/m²K</span></div>
+                    <span id="glassCurrentUValueError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div class="field igx-field">
+                    <label for="newGlassType">Neue Verglasung</label>
+                    <select id="newGlassType">
+                      <option value="triple" selected>Dreifachverglasung</option>
+                      <option value="hrPlusPlus">Wärmeschutzverglasung Ug 1,0</option>
+                      <option value="vacuum">Vakuumglas</option>
+                      <option value="hrPlus">Wärmeschutzverglasung Ug 1,5</option>
+                      <option value="hr">Ältere Wärmeschutzverglasung</option>
+                      <option value="oldDouble">Alte Zweifachverglasung (Isolierglas)</option>
+                      <option value="single">Einfachverglasung</option>
+                      <option value="custom">Eigene Produktangabe</option>
+                    </select>
+                  </div>
+                  <div class="field igx-field">
+                    <label for="newGlassUValue">Neuer Ug</label>
+                    <div class="input-row"><input id="newGlassUValue" type="text" inputmode="decimal" value="0,6" aria-describedby="newGlassUValueHelp newGlassUValueError"><span class="unit">W/m²K</span></div>
+                    <span id="newGlassUValueHelp" class="hint">Herstellerwert nach DIN EN 673; kleiner ist besser. Die BEG-Grenze gilt für den Uw-Wert des ganzen Fensters.</span>
+                    <span id="newGlassUValueError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                </div>
+                <label class="igx-check"><input id="hasNewFrames" type="checkbox"><span><strong>Neue Fenster (einschließlich Rahmen)</strong><small>Bestimmt die BEG-Grenze: neue Fenster Uw ≤ 0,95, Ertüchtigung bestehender Fenster Uw ≤ 1,3 W/(m²K).</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>4</span>Kosten und Energie</legend>
+              <p class="igx-step-help">Nutze Beträge aus dem Angebot (brutto). Leere Kosten bleiben auch im Ergebnis als nicht ausgefüllt erkennbar.</p>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="materialPricePerM2">Material oder Glas je m² <small>(optional)</small></label>
+                  <div class="input-row"><input id="materialPricePerM2" type="text" inputmode="decimal" aria-describedby="materialPricePerM2Error"><span class="unit">€</span></div>
+                  <span id="materialPricePerM2Error" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div class="field igx-field">
+                  <label for="laborCost">Arbeitskosten gesamt <small>(optional)</small></label>
+                  <div class="input-row"><input id="laborCost" type="text" inputmode="decimal" aria-describedby="laborCostError"><span class="unit">€</span></div>
+                  <span id="laborCostError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div class="field igx-field">
+                  <label for="otherCost">Sonstige Kosten <small>(optional)</small></label>
+                  <div class="input-row"><input id="otherCost" type="text" inputmode="decimal" aria-describedby="otherCostError"><span class="unit">€</span></div>
+                  <span id="otherCostError" class="igx-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <details class="igx-disclosure" open>
+                <summary>Energieannahmen prüfen</summary>
+                <div class="field-grid igx-disclosure-body">
+                  <div class="field igx-field">
+                    <label for="degreeDays">Heizgradtage pro Jahr</label>
+                    <input id="degreeDays" type="text" inputmode="decimal" value="3000" aria-describedby="degreeDaysHelp degreeDaysError">
+                    <span id="degreeDaysHelp" class="hint">Sichtbare Rechenannahme auf Basis 18 °C. Für deutsche Städte ergibt das PVGIS-Normjahr etwa 2.650 (Köln) bis 3.200 (Kassel, München); passe den Wert an deinen Ort und deine Raumtemperatur an.</span>
+                    <span id="degreeDaysError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div class="field igx-field">
+                    <label for="heatingSystem">Heizsystem</label>
+                    <select id="heatingSystem">
+                      <option value="gasBoiler" selected>Gaskessel</option>
+                      <option value="oilBoiler">Ölkessel</option>
+                      <option value="heatPump">Wärmepumpe</option>
+                      <option value="directElectric">Direkte Stromheizung</option>
+                    </select>
+                  </div>
+                  <div id="efficiencyField" class="field igx-field">
+                    <label for="heatingEfficiencyPercent">Jahresnutzungsgrad</label>
+                    <div class="input-row"><input id="heatingEfficiencyPercent" type="text" inputmode="decimal" value="90" aria-describedby="heatingEfficiencyPercentError"><span class="unit">%</span></div>
+                    <span id="heatingEfficiencyPercentError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div id="scopField" class="field igx-field" hidden>
+                    <label for="heatPumpScop">Jahresarbeitszahl (JAZ)</label>
+                    <input id="heatPumpScop" type="text" inputmode="decimal" value="3,5" aria-describedby="heatPumpScopError">
+                    <span id="heatPumpScopError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div class="field igx-field">
+                    <label id="energyPriceLabel" for="energyPrice">Arbeitspreis Erdgas</label>
+                    <div class="input-row"><input id="energyPrice" type="text" inputmode="decimal" value="0,11" data-ld-standaard="ENERGIE.gasprijsPerKwh" aria-describedby="energyPriceHelp energyPriceError"><span id="energyPriceUnit" class="unit">€/kWh</span></div>
+                    <span id="energyPriceHelp" class="hint">Rechenannahme (siehe Quellen); ersetze sie durch den Arbeitspreis aus deinem eigenen Vertrag.</span>
+                    <span id="energyPriceError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div id="currentBuildingUField" class="field igx-field">
+                    <label for="currentBuildingUValue">Heutiger U-Wert des Bauteils <small>(optional)</small></label>
+                    <div class="input-row"><input id="currentBuildingUValue" type="text" inputmode="decimal" value="2" aria-describedby="currentBuildingUValueHelp currentBuildingUValueError"><span class="unit">W/m²K</span></div>
+                    <span id="currentBuildingUValueHelp" class="hint">Ohne diesen Wert bleiben Energieabschätzung und BEG-Prüfung offen. Werte stehen oft im Energieausweis oder im iSFP.</span>
+                    <span id="currentBuildingUValueError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                </div>
+              </details>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>5</span>BEG-Förderung</legend>
+              <p class="igx-step-help">Einschätzung für Einzelmaßnahmen an der Gebäudehülle (BAFA) in einem Gebäude mit einer Wohneinheit, Richtlinie vom 17. August 2026. Keine Förderzusage.</p>
+              <label class="igx-check"><input id="assessSubsidy" type="checkbox"><span><strong>Indikative Förderprüfung durchführen</strong><small>Auf Basis der veröffentlichten Förderrichtlinie und der Technischen Mindestanforderungen; über die Förderung entscheidet das BAFA.</small></span></label>
+              <div id="subsidyFields" class="igx-subsidy-fields" hidden>
+                <div class="field-grid igx-policy-grid">
+                  <div class="field igx-field"><label for="beforeStart">Stellst du den Antrag vor Vorhabenbeginn?</label><select id="beforeStart"><option value="unknown" selected>Unbekannt</option><option value="yes">Ja</option><option value="no">Nein</option></select><span class="hint">Ein Liefer- oder Leistungsvertrag ist vorher nur mit Förderbedingung erlaubt.</span></div>
+                  <div class="field igx-field"><label for="buildingAge5">Liegt der Bauantrag des Gebäudes mindestens fünf Jahre zurück?</label><select id="buildingAge5"><option value="unknown" selected>Unbekannt</option><option value="yes">Ja</option><option value="no">Nein</option></select></div>
+                  <div class="field igx-field"><label for="expertInvolved">Ist eine Energieeffizienz-Expertin oder ein Energieeffizienz-Experte eingebunden?</label><select id="expertInvolved"><option value="unknown" selected>Unbekannt</option><option value="yes">Ja</option><option value="no">Nein</option></select><span class="hint">Für Maßnahmen an der Gebäudehülle verlangt die BEG in der Regel eine Fachperson aus der Energieeffizienz-Expertenliste.</span></div>
+                  <div class="field igx-field"><label for="isfp">Ist die Maßnahme Teil eines individuellen Sanierungsfahrplans (iSFP)?</label><select id="isfp"><option value="unknown" selected>Unbekannt</option><option value="yes">Ja</option><option value="no">Nein</option></select><span class="hint">Mit iSFP: höhere Ausgabengrenze und Bonus auf den Teil über 30.000 €.</span></div>
+                </div>
+                <p class="hint">Als förderfähige Ausgaben nimmt der Rechner die Summe aus Schritt 4 (Material, Arbeit, Sonstiges) inklusive Umsatzsteuer.</p>
+              </div>
+            </fieldset>
+
+            <button class="calc-btn igx-submit" type="submit" data-analytics-action="calculate">Ergebnis berechnen</button>
+            <p class="igx-form-version">Quellen geprüft am 07.11.2026</p>
+          </form>
+
+          <aside id="expertResult" class="result-card igx-result" aria-live="polite" aria-atomic="false" tabindex="-1">
+            <div class="igx-result-header">
+              <span>Ergebnis</span>
+              <span id="resultStatus" class="igx-status">Noch nicht berechnet</span>
+            </div>
+            <p id="primaryResultLabel" class="igx-primary-label">Dein Hauptergebnis erscheint hier</p>
+            <div id="primaryResult" class="igx-primary-value">—</div>
+<a class="aroundhome-shortcut" data-offer-placement="result" href="#fachfirmen">Angebote für Dämmung und Fenster ansehen <span aria-hidden="true">↓</span></a>
+
+            <p id="primaryResultNote" class="igx-primary-note">Fülle die fünf Schritte aus. Felder mit Annahmen kannst du an Datenblatt, Haus und Angebot anpassen.</p>
+
+            <section class="igx-result-group" aria-labelledby="techniqueResultTitle">
+              <h2 id="techniqueResultTitle">Technik</h2>
+              <dl id="techniqueResult"></dl>
+            </section>
+            <section class="igx-result-group" aria-labelledby="materialResultTitle">
+              <h2 id="materialResultTitle">Material</h2>
+              <dl id="materialResult"></dl>
+            </section>
+            <section class="igx-result-group" aria-labelledby="financialResultTitle">
+              <h2 id="financialResultTitle">Finanzen</h2>
+              <dl id="financialResult"></dl>
+            </section>
+            <section class="igx-result-group" aria-labelledby="contextResultTitle">
+              <h2 id="contextResultTitle">Kontext</h2>
+              <dl id="contextResult"></dl>
+            </section>
+
+            <div class="igx-platform-actions">
+              <div data-platform-tip="android" hidden><p>Nutze für diese Förderprüfung den Web-Rechner. Die Android-App bietet außerdem Materialrechner und Messwerkzeuge.</p><a data-analytics-cta="download_android" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App öffnen</a></div>
+              <div data-platform-tip="ios" hidden><p>Der Web-Rechner funktioniert vollständig auf iPhone und iPad. Über „Teilen“ kannst du ihn zum Home-Bildschirm hinzufügen.</p><a class="btn btn-secondary" href="#insulationGlassForm">Im Web-Rechner weiter</a></div>
+              <div data-platform-tip="desktop" hidden><p>Rechne hier mit den BEG-Bedingungen weiter. Die Android-App bietet außerdem Materialrechner und Messwerkzeuge.</p><div class="igx-action-row"><a class="btn btn-secondary" href="#insulationGlassForm">Web-Rechner nutzen</a><a data-analytics-cta="download_android" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App ansehen</a></div></div>
+            </div>
+          </aside>
+        </div>
+<section id="fachfirmen" class="aroundhome-offer" aria-labelledby="aroundhome-title" tabindex="-1">
+  <p class="aroundhome-label">Werbung · Aroundhome</p>
+  <h2 id="aroundhome-title">Fachfirmen für Dämmung und Fenster finden</h2>
+  <p>Wähle das Angebot für dein Vorhaben. Für eine Fassadendämmung wählst du im Fragebogen „Fassade dämmen“. Die Anfrage ist kostenlos und unverbindlich. Aroundhome kann dich telefonisch oder per E-Mail kontaktieren.</p>
+  <div class="aroundhome-actions">
+    <a class="btn btn-primary" href="https://www.awin1.com/awclick.php?gid=481361&amp;mid=68536&amp;awinaffid=3148166&amp;linkid=3550547&amp;clickref=heimwerk-de-fassadendaemmung&amp;cons=1" rel="sponsored" aria-describedby="aroundhome-hinweis">Fassadendämmung anfragen</a>
+    <a class="btn btn-primary" href="https://www.awin1.com/awclick.php?gid=481345&amp;mid=68536&amp;awinaffid=3148166&amp;linkid=3550515&amp;clickref=heimwerk-de-fenster&amp;cons=1" rel="sponsored" aria-describedby="aroundhome-hinweis">Fenster anfragen</a>
+    <a class="btn btn-primary" href="https://www.awin1.com/awclick.php?gid=481356&amp;mid=68536&amp;awinaffid=3148166&amp;linkid=3550537&amp;clickref=heimwerk-de-dachdecker&amp;cons=1" rel="sponsored" aria-describedby="aroundhome-hinweis">Dacharbeiten anfragen</a>
+  </div>
+  <p class="aroundhome-note" id="aroundhome-hinweis">Partnerlink: Mit dem Klick auf die Schaltfläche setzt das Affiliate-Netzwerk Awin ein Cookie, damit wir bei einer vermittelten Anfrage eine Provision erhalten. <a href="/datenschutz/#partnerlinks">Datenschutz</a></p>
+  <p class="aroundhome-direct">Ohne Provisionsmessung direkt zu Aroundhome: <a href="https://coop.aroundhome.de/fassade/" rel="noreferrer">Fassadendämmung</a> · <a href="https://coop.aroundhome.de/fenster/" rel="noreferrer">Fenster</a> · <a href="https://coop.aroundhome.de/dachdecker/" rel="noreferrer">Dacharbeiten</a></p>
+</section>
+<section class="calc-content igx-method" aria-labelledby="methode-title">
+          <div class="calc-content-grid">
+            <div>
+              <h2 id="methode-title">Wie berechnest du Dämmung mit R-Wert, U-Wert und Ug?</h2>
+              <h3>Dämmschicht</h3>
+              <p>Der zusätzliche Wärmedurchlasswiderstand ergibt sich aus Material und Dicke. Bei einem Ziel-R-Wert dreht der Rechner dieselbe Formel um.</p>
+              <div class="formula-block">R = Dicke in Metern ÷ λ<br>benötigte Dicke = Ziel-R × λ × 1.000<br>neuer U-Wert = 1 ÷ (1 ÷ heutiger U-Wert + R)</div>
+              <p>Der <strong>R-Wert</strong> gilt nur für die neue Schicht. Der <strong>U-Wert</strong> des ganzen Bauteils berücksichtigt auch die vorhandenen Schichten. Sowohl die BEG-Förderung als auch das GModG stellen Anforderungen an den U-Wert; deshalb braucht der Rechner für diese Prüfung den heutigen U-Wert.</p>
+              <h3>Fenster</h3>
+              <p><strong>Ug</strong> ist der Produktwert der Verglasung. <strong>Uw</strong> umfasst zusätzlich Rahmen, Abstandhalter und Randverbund. Der Rechner arbeitet mit dem eingegebenen Ug und leitet keinen Uw ab.</p>
+            </div>
+            <div>
+              <h2>Wie viel spart Dämmung?</h2>
+              <p>Nur bei bekanntem heutigem und neuem U-Wert gegen Außenluft schätzt der Rechner den Transmissionsverlust.</p>
+              <div class="formula-block">Wärme = Fläche × (heutiger U − neuer U) × Heizgradtage × 24 ÷ 1.000</div>
+              <p>Die gelieferte Energie folgt danach aus Kesselnutzungsgrad oder Jahresarbeitszahl. Die sichtbare Spanne von <strong>80–120 %</strong> ist eine Szenario-Annahme, kein Konfidenzintervall.</p>
+              <div class="igx-caution"><strong>Was der Rechner nicht kann</strong><p>Böden gegen Erdreich, Keller oder Kriechkeller brauchen ein Modell mit Erdreichkopplung. Dort bleibt die Energieeinsparung leer, während R-Wert, Material, Kosten und Förderprüfung verfügbar bleiben.</p></div>
+              <p>Dies ist kein <strong>Energieausweis</strong>, keine Berechnung nach GModG und kein Ersatz für einen <strong>iSFP</strong>. Lüftung, Wärmebrücken, Luftdichtheit, solare und interne Gewinne, Teilbeheizung und Rebound-Effekte sind nicht modelliert.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="praktijk-title">
+          <h2 id="praktijk-title">Praxisbeispiele für Dach, Boden, Kerndämmung, Außenwand und Fenster</h2>
+          <div class="calc-content-grid">
+            <div>
+              <article><h3>Dach</h3><p>Beim Dach bestimmen Aufbauhöhe und Anschlüsse an Dachfenster oft, welche Dicke praktisch passt. Für die BEG muss das Dach danach U ≤ 0,14 W/(m²K) erreichen. Bei einem heutigen U-Wert von 1,0 braucht es dafür zusätzlich einen R-Wert von etwa 6,1 m²K/W – bei λ 0,032 rund 200 mm. Bei Innendämmung eines Steildachs gehört eine fachgerecht geplante Dampfbremse dazu.</p></article>
+              <article><h3>Boden oder Kellerdecke</h3><p>Eine Kellerdecke über einem unbeheizten Keller braucht eine andere Energieabschätzung als ein Boden gegen Außenluft. Deshalb lässt der Rechner die Einsparung dort leer, R-Wert, Material, Kosten und Förderprüfung bleiben verfügbar. Für die BEG gilt U ≤ 0,25 W/(m²K): Bei einem heutigen U-Wert von 1,0 sind das bei λ 0,035 rund 105 mm.</p></article>
+              <article><h3>Kerndämmung</h3><p>Bei der Kerndämmung zählt nur die Wandfläche, die tatsächlich verfüllt wird; Fenster und Türen lässt du aus der Fläche heraus. Die BEG verlangt ein Dämmmaterial mit λ ≤ 0,035 W/(mK) und einen vollständig verfüllten Hohlraum. Ob das Mauerwerk geeignet ist, klärt ein Fachbetrieb vor Ort.</p></article>
+            </div>
+            <div>
+              <article><h3>Außenwand</h3><p>Bei einer Außendämmung entscheiden die Anschlüsse an Fenster und Dachränder oft schon vor der Materialwahl mit. Für die BEG gilt U ≤ 0,20 W/(m²K): Bei ungedämmtem Mauerwerk mit U 1,4 braucht es bei λ 0,035 rund 150 mm. Nutze die berechnete Dicke als Ausgangspunkt fürs Angebot und kläre die Details mit dem ausführenden Betrieb.</p></article>
+              <article><h3>Fenster</h3><p>Ein häufiger Fehler ist, Ug und Uw zu verwechseln: Ug gilt für die Verglasung, Uw für das ganze Fenster. Die BEG verlangt für neue Fenster Uw ≤ 0,95 W/(m²K), was in der Praxis meist Dreifachverglasung bedeutet. Nach einem Fenstertausch sollte geprüft werden, ob ein Lüftungskonzept nötig ist.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="premie-title">
+          <h2 id="premie-title">Anforderungen und Förderung in Deutschland</h2>
+          <p><strong>BEG-Einzelmaßnahmen (BAFA):</strong> <span data-ld-prozent="FOERDERUNG.gebaeudehuelle.foerdersatz">15 %</span> der förderfähigen Ausgaben, höchstens <span data-ld-euro="FOERDERUNG.gebaeudehuelle.hoechstgrenzeErsteWohneinheit">30.000 €</span> förderfähige Ausgaben je Wohneinheit und Kalenderjahr. Mit iSFP gilt eine Grenze von <span data-ld-euro="FOERDERUNG.gebaeudehuelle.hoechstgrenzeMitIsfp">60.000 €</span>, und der Teil oberhalb von 30.000 € erhält zusätzlich 5 Prozentpunkte. Beispiel: 20.000 € Ausgaben ergeben 3.000 € Zuschuss; mit iSFP und 40.000 € sind es 6.500 €. Mindestens 300 € förderfähige Ausgaben, Antrag vor Vorhabenbeginn, kein Rechtsanspruch.</p>
+          <p><strong>GModG, Anlage 7:</strong> Wer Außenbauteile erneuert oder ersetzt, muss grundsätzlich die gesetzlichen Höchstwerte einhalten; Ausnahmen regelt das Gesetz. Die BEG-Anforderungen liegen deutlich darunter.</p>
+          <div class="tb-tabel" role="region" aria-label="U-Wert-Anforderungen BEG und GModG" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Bauteil</th><th scope="col">BEG-Förderung (Höchstwert)</th><th scope="col">GModG Anlage 7 (Höchstwert)</th></tr></thead>
+              <tbody>
+                <tr><td>Außenwand</td><td>U ≤ 0,20 W/(m²K)</td><td>U ≤ 0,24 W/(m²K)</td></tr>
+                <tr><td>Kerndämmung zweischaliges Mauerwerk</td><td>λ ≤ 0,035 W/(mK), Hohlraum vollständig verfüllt</td><td>siehe Gesetzestext</td></tr>
+                <tr><td>Steildach, oberste Geschossdecke, Flachdach</td><td>U ≤ 0,14 W/(m²K)</td><td>U ≤ 0,24 (Steildach, oberste Geschossdecke) bzw. 0,20 W/(m²K) (Flachdach)</td></tr>
+                <tr><td>Kellerdecke, Boden gegen Erdreich oder unbeheizte Räume</td><td>U ≤ 0,25 W/(m²K)</td><td>U ≤ 0,30 W/(m²K)</td></tr>
+                <tr><td>Neue Fenster, Balkon- und Terrassentüren</td><td>Uw ≤ 0,95 W/(m²K)</td><td>Uw ≤ 1,3 W/(m²K) (Dachflächenfenster 1,4)</td></tr>
+                <tr><td>Ertüchtigung bestehender Fenster bzw. neue Verglasung</td><td>Uw ≤ 1,3 W/(m²K)</td><td>Ug ≤ 1,1 W/(m²K)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Alternativ zur BEG kann bei selbstgenutztem Wohneigentum eine Steuerermäßigung nach § 35c EStG in Frage kommen (insgesamt 20 % der Aufwendungen über drei Jahre, höchstens 40.000 € je Objekt). Sie ist für dieselbe Maßnahme nicht mit einem BEG-Zuschuss kombinierbar und im Rechner nicht enthalten.</p>
+        </section>
+
+        <section class="igx-sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Quellen und Aktualität</h2>
+          <p>Förderhinweise geprüft am 21. November 2026. Die BEG-EM-Richtlinie vom 17. August 2026 wurde am 27. August im Bundesanzeiger bekannt gemacht und gilt mit Wirkung vom 21. Juli 2026. Für das erste Quartal 2027 sieht sie unter bestimmten Voraussetzungen einen Bonus von 5 Prozentpunkten für Maßnahmen an der Gebäudehülle besonders ineffizienter Gebäude vor (WPB-Bonus). Der Rechner berücksichtigt diesen künftigen Bonus noch nicht. Prüfe vor der Ausführung Leistungserklärung, Angebot und aktuelle Förderbedingungen.</p>
+          <ul data-ld-overzicht="ENERGIE.gasprijsPerKwh,ENERGIE.stookolieprijsPerLiter,ENERGIE.afnameprijsPerKwh"></ul>
+          <ul>
+            <li><a href="https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf" target="_blank" rel="noopener">BMWE — Förderrichtlinie BEG Einzelmaßnahmen vom 17. August 2026 (mit Technischen Mindestanforderungen)</a></li>
+            <li><a href="https://www.energiewechsel.de/KAENEF/Redaktion/DE/FAQ/FAQ-Uebersicht/BEG/faq-bundesfoerderung-fuer-effiziente-gebaeude.html" target="_blank" rel="noopener">BMWE — FAQ Bundesförderung für effiziente Gebäude</a></li>
+            <li><a href="https://www.gesetze-im-internet.de/geg/anlage_7.html" target="_blank" rel="noopener">Gebäudemodernisierungsgesetz (GModG), Anlage 7 — Höchstwerte der U-Werte</a></li>
+            <li><a href="https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html" target="_blank" rel="noopener">BAFA — Bundesförderung der Energieberatung für Wohngebäude (iSFP)</a></li>
+            <li><a href="https://www.gesetze-im-internet.de/estg/__35c.html" target="_blank" rel="noopener">§ 35c EStG — Steuerermäßigung für energetische Maßnahmen</a></li>
+          </ul>
+        </section>
+
+        <section class="igx-faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">Häufige Fragen</h2>
+          <div class="faq">
+            <details><summary><h3>Was ist der Unterschied zwischen R-Wert und U-Wert?</h3></summary><p>Der R-Wert (Wärmedurchlasswiderstand) beschreibt nur die neue Dämmschicht: Dicke geteilt durch Wärmeleitfähigkeit. Der U-Wert gilt für das ganze Bauteil mit allen Schichten. Die BEG-Förderung und das Gebäudemodernisierungsgesetz (GModG) stellen Anforderungen an den U-Wert; dafür braucht der Rechner den heutigen U-Wert des Bauteils.</p></details><details><summary><h3>Ist Ug dasselbe wie Uw?</h3></summary><p>Nein. Ug beschreibt nur die Verglasung, Uw das ganze Fenster mit Rahmen und Randverbund. Die BEG verlangt für neue Fenster Uw ≤ 0,95 W/(m²K). Der Rechner kennt nur Ug; einen zu hohen Ug erkennt er, den Uw musst du im Angebot prüfen.</p></details><details><summary><h3>Wie wird die Energieeinsparung geschätzt?</h3></summary><p>Aus Fläche, Verbesserung des U-Werts, Heizgradtagen und dem gewählten Heizsystem. Die Spanne von 80 bis 120 % ist ein Szenario und kein Konfidenzintervall.</p></details><details><summary><h3>Gibt es 2026 eine Förderung für Dämmung und Fenster?</h3></summary><p>Ja, über die BEG-Einzelmaßnahmen beim BAFA: 15 % der förderfähigen Ausgaben, höchstens 30.000 € förderfähige Ausgaben je Wohneinheit und Jahr. Mit individuellem Sanierungsfahrplan (iSFP) steigt die Grenze auf 60.000 €, und der Teil über 30.000 € erhält 5 Prozentpunkte mehr. Der Antrag muss vor Vorhabenbeginn gestellt werden, und die technischen Mindestanforderungen müssen erfüllt sein. Das Ergebnis dieses Rechners ist keine Förderzusage.</p></details><details><summary><h3>Welche Anforderungen gelten für die Dachdämmung?</h3></summary><p>Für die BEG-Förderung muss das Dach nach der Sanierung einen U-Wert von höchstens 0,14 W/(m²K) erreichen; bei einem heutigen U-Wert von 1,0 sind das bei λ 0,032 rund 200 mm zusätzliche Dämmung. Gesetzlich verlangt das GModG bei der Erneuerung eines Steildachs oder der obersten Geschossdecke höchstens 0,24 W/(m²K), bei einem Flachdach 0,20 W/(m²K).</p></details>
+          </div>
+        </section>
+        <p>Sieh dir auch <a href="/photovoltaik-berechnen/">Photovoltaik berechnen</a>, <a href="/stromspeicher-berechnen/">Stromspeicher berechnen</a> und <a href="/waermepumpe-berechnen/">Wärmepumpe berechnen</a> für deinen Energieplan an.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>Isolatie berekenen: Rd-waarde, kostprijs en premie 2026 | Klusrekentools</title>
+  <meta name="description" content="Bereken isolatiedikte en Rd-waarde voor dak, muur of vloer, of de Ug van glas. Met kostprijs, besparing en een indicatie van de isolatiepremie in Vlaanderen (2026).">
+  <link rel="canonical" href="https://klusrekentools.be/isolatie-berekenen/">
+  <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/isolatie-berekenen/">
+  <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/isolatie-berekenen/">
+  <meta property="og:title" content="Isolatie berekenen: Rd-waarde, kostprijs en premie 2026 | Klusrekentools">
+  <meta property="og:description" content="Bereken isolatiedikte en Rd-waarde voor dak, muur of vloer, of de Ug van glas. Met kostprijs, besparing en een indicatie van de isolatiepremie in Vlaanderen (2026).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klusrekentools.be/isolatie-berekenen/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Isolatie & Glas Expert",
+    "url": "https://klusrekentools.be/isolatie-berekenen/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "description": "Calculator voor isolatie en glas met technische prestaties, materiaal, kosten, energiebesparing en een indicatieve check van de Vlaamse Mijn VerbouwPremie.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wat is het verschil tussen Rd en U?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rd is de warmteweerstand van de toegevoegde isolatielaag. De U-waarde geldt voor de volledige wand, het dak of de vloer en vraagt meer gegevens dan deze calculator gebruikt. De premievoorwaarden gaan uit van de Rd van de nieuwe isolatie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Ug hetzelfde als Uw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nee. Ug beschrijft alleen het glas. Uw geldt voor het hele raam met glas, raamprofiel en randaansluitingen. Voor de Mijn VerbouwPremie moet het glas een Ug van hoogstens 1,0 W/m²K hebben."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hoe wordt de energiebesparing geschat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De tool gebruikt oppervlak, verbetering van de U-waarde, graaddagen en het gekozen verwarmingssysteem. De band van 80–120% is een scenario en geen betrouwbaarheidsinterval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Krijg ik in 2026 nog een premie voor isolatie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Voor eigenaar-bewoners in inkomenscategorie 3 en 4 wel: 35% of 50% van de factuur excl. btw, met een maximum per maatregel. Categorie 1 en 2 krijgen voor aanvragen vanaf 1 maart 2026 geen Mijn VerbouwPremie meer voor isolatie of glas. De uitkomst van deze tool is geen premiebeslissing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welke premievoorwaarden gelden voor dakisolatie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De nieuwe isolatie moet een Rd-waarde van minstens 4,5 m²K/W hebben en door een aannemer worden geplaatst. Zoldervloerisolatie komt alleen in aanmerking als de zolder onverwarmd is. Bewaar facturen en het attest van de aannemer voor je aanvraag."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261128-rc-3">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/vlaanderen-data.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/insulation-glass-calculator.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/insulation-glass-expert.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/vlaanderen-ui.js?v=20261128-rc-3" defer></script>
+  <style>
+    /* Alleen deze pagina: premietabel (zelfde stijl als de thuisbatterijtabel). */
+    .tb-tabel { width: 100%; overflow-x: auto; margin-top: 16px; border: 1px solid #d4d8de; border-radius: 12px; }
+    .tb-tabel table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
+    .tb-tabel th, .tb-tabel td { padding: 10px 12px; border-bottom: 1px solid #d4d8de; text-align: left; vertical-align: top; }
+    .tb-tabel th { background: #0b1524; color: #f8fafc; }
+    .tb-tabel td { color: #101927; }
+    .tb-tabel tr:last-child td { border-bottom: 0; }
+    .tb-tabel .tb-getal { text-align: right; white-space: nowrap; }
+  </style>
+
+<link rel="stylesheet" href="/assets/css/bobex-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/bobex-categorieen.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/bobex-offertes.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"isolatie",market:"be",form:"#insulationGlassForm",resultPanel:".igx-result",resultStatus:"#resultStatus",advanced:{fields:["reservePercent","lambdaWmk","materialPricePerM2","laborCost","otherCost","degreeDays","heatingSystem","heatingEfficiencyPercent","heatPumpScop","energyPrice","currentBuildingUValue"],inPlace:true,toggleLabel:"Berekening verfijnen",hideLabel:"Sluit extra instellingen",note:"Pas hier de materiaalwaarden, kosten en aannames voor de verwarming aan."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body class="light-page igx-page">
+  <a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <header class="platform-header">
+    <div class="wrap">
+      <div class="platform-topbar">
+        <a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
+        <nav class="utility-nav" aria-label="Aanvullende navigatie">
+          <a href="/informatie/">Informatie</a>
+          <a href="/webapp/">Webapp</a>
+          <a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Android-app</a>
+        </nav>
+      </div>
+      <div class="platform-nav-row">
+        <nav class="product-tabs" aria-label="Hoofdonderdelen">
+          <a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a>
+          <a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a>
+          <a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="calc-hero igx-hero">
+      <div class="wrap igx-hero-layout">
+        <div>
+          <a href="/duurzaam-wonen/" class="back-link">← Terug naar duurzaam rekenen</a>
+          <span class="eyebrow">Bouwschil doorrekenen</span>
+          <h1>Isolatie en glas berekenen</h1>
+          <p>Van productwaarde naar benodigde hoeveelheid, transmissiescenario en een voorzichtige indicatie van de Mijn VerbouwPremie. Elke aanname blijft zichtbaar en aanpasbaar.</p>
+        </div>
+        <aside class="igx-hero-note" aria-label="Rekenbasis">
+          <strong>Rekenbasis 2026</strong>
+          
+          <span>Premievoorwaarden gecontroleerd 7 november 2026</span>
+          <span>Geen U-, Uw-, EPB- of EPC-berekening</span>
+        </aside>
+      </div>
+    </header>
+
+    <section class="igx-envelope-section" aria-labelledby="bouwdeel-title">
+      <div class="wrap">
+        <h2 id="bouwdeel-title" class="igx-visually-hidden">Ondersteunde bouwdelen</h2>
+        <div class="igx-envelope-rail">
+          <div><span aria-hidden="true">⌂</span><strong>Dak</strong><small>Rd en dikte</small></div>
+          <div><span aria-hidden="true">▱</span><strong>Vloer</strong><small>begrenzing telt</small></div>
+          <div><span aria-hidden="true">▥</span><strong>Spouw</strong><small>dunne schil</small></div>
+          <div><span aria-hidden="true">▤</span><strong>Buitenmuur</strong><small>buiten of binnen</small></div>
+          <div><span aria-hidden="true">◇</span><strong>Glas</strong><small>Ug, geen Uw</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-section igx-calculator-section" aria-labelledby="calculator-title">
+      <div class="wrap">
+        <div class="igx-section-intro">
+          <h2 id="calculator-title">Vul jouw constructie in</h2>
+          <p>Begin met netto maten. Reserve beïnvloedt alleen de inkoop; de energieraming blijft op netto oppervlak rekenen.</p>
+        </div>
+
+        <div class="calc-grid igx-calc-grid">
+          <form id="insulationGlassForm" class="calc-card igx-form" novalidate>
+            <fieldset class="igx-step">
+              <legend><span>1</span>Maatregel</legend>
+              <p class="igx-step-help">Kies het bouwdeel of glas dat je wilt verbeteren.</p>
+              <div class="igx-scenario-picker">
+                <label><input type="radio" name="scenario" value="roof" checked><span>Dak</span></label>
+                <label><input type="radio" name="scenario" value="floor"><span>Vloer</span></label>
+                <label><input type="radio" name="scenario" value="cavity"><span>Spouw</span></label>
+                <label><input type="radio" name="scenario" value="facade"><span>Buitenmuur</span></label>
+                <label><input type="radio" name="scenario" value="glazing"><span>Glas</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>2</span>Oppervlakte</legend>
+              <p class="igx-step-help">Meet openingen en aftrekposten zelf mee in je netto oppervlak.</p>
+              <div class="igx-inline-choice" role="radiogroup" aria-label="Oppervlaktemethode">
+                <label><input type="radio" name="areaMode" value="direct" checked><span>Oppervlak invoeren</span></label>
+                <label><input type="radio" name="areaMode" value="dimensions"><span>Lengte × breedte</span></label>
+              </div>
+              <div id="directAreaFields" data-area-panel>
+                <div class="field igx-field">
+                  <label for="netAreaM2">Netto oppervlak</label>
+                  <div class="input-row"><input id="netAreaM2" type="text" inputmode="decimal" value="50" aria-describedby="netAreaM2Help netAreaM2Error"><span class="unit">m²</span></div>
+                  <span id="netAreaM2Help" class="hint">Het afgewerkte vlak zonder inkoopreserve.</span>
+                  <span id="netAreaM2Error" class="igx-error" aria-live="polite"></span>
+                </div>
+              </div>
+              <div id="dimensionAreaFields" class="field-grid" data-area-panel hidden>
+                <div class="field igx-field">
+                  <label for="areaLengthM">Lengte</label>
+                  <div class="input-row"><input id="areaLengthM" type="text" inputmode="decimal" aria-describedby="areaLengthMError"><span class="unit">m</span></div>
+                  <span id="areaLengthMError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div class="field igx-field">
+                  <label for="areaWidthM">Breedte</label>
+                  <div class="input-row"><input id="areaWidthM" type="text" inputmode="decimal" aria-describedby="areaWidthMError"><span class="unit">m</span></div>
+                  <span id="areaWidthMError" class="igx-error" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="field igx-field">
+                <label for="reservePercent">Inkoopreserve</label>
+                <div class="input-row"><input id="reservePercent" type="text" inputmode="decimal" value="10" aria-describedby="reservePercentHelp reservePercentError"><span class="unit">%</span></div>
+                <span id="reservePercentHelp" class="hint">Alleen voor materiaal of glas dat je bestelt.</span>
+                <span id="reservePercentError" class="igx-error" aria-live="polite"></span>
+              </div>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>3</span>Prestatie</legend>
+              <div id="insulationFields" data-scenario-panel>
+                <p class="igx-step-help">Rd geldt voor de toegevoegde laag. Controleer lambda en dikte in het productblad.</p>
+                <div class="field igx-field">
+                  <label for="materialPreset">Materiaal met voorbeeldwaarde</label>
+                  <select id="materialPreset" aria-describedby="materialPresetHelp">
+                    <option value="naturoll-032" selected>Glaswolplaat/rol — voorbeeld λ 0,032</option>
+                    <option value="supafil">Inblaasglaswol — voorbeeld λ 0,034</option>
+                    <option value="rocksono-base-next">Steenwol — voorbeeld λ 0,037</option>
+                    <option value="eurowall">PIR — voorbeeld λ 0,022</option>
+                    <option value="thermoflex">Houtvezel — voorbeeld λ 0,036</option>
+                    <option value="isovlas-pl">Vlas — voorbeeld λ 0,038</option>
+                    <option value="isocell-evolution">Cellulose — voorbeeld λ 0,037</option>
+                    <option value="kooltherm-k12d">Resol — voorbeeld λ 0,021</option>
+                    <option value="custom">Handmatige productspecificatie</option>
+                  </select>
+                  <span id="materialPresetHelp" class="hint">Instelbare rekenaannames, geen productadvies. Vul de λD van je eigen productblad of prestatieverklaring in.</span>
+                </div>
+                <div class="field igx-field">
+                  <label for="lambdaWmk">Lambda λD</label>
+                  <div class="input-row"><input id="lambdaWmk" type="text" inputmode="decimal" value="0,032" aria-describedby="lambdaWmkHelp lambdaWmkError"><span class="unit">W/(m·K)</span></div>
+                  <span id="lambdaWmkHelp" class="hint">Lagere lambda betekent meer weerstand per millimeter.</span>
+                  <span id="lambdaWmkError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div class="igx-inline-choice" role="radiogroup" aria-label="Prestatie-invoer">
+                  <label><input type="radio" name="entryMode" value="thickness" checked><span>Dikte invoeren</span></label>
+                  <label><input type="radio" name="entryMode" value="targetRd"><span>Doel-Rd invoeren</span></label>
+                </div>
+                <div id="thicknessField" class="field igx-field">
+                  <label for="thicknessMm">Dikte isolatielaag</label>
+                  <div class="input-row"><input id="thicknessMm" type="text" inputmode="decimal" value="120" aria-describedby="thicknessMmError"><span class="unit">mm</span></div>
+                  <span id="thicknessMmError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div id="targetRdField" class="field igx-field" hidden>
+                  <label for="targetRd">Gewenste toegevoegde Rd</label>
+                  <div class="input-row"><input id="targetRd" type="text" inputmode="decimal" value="4,5" aria-describedby="targetRdError"><span class="unit">m²K/W</span></div>
+                  <span id="targetRdError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div id="wallSideField" class="field igx-field" hidden>
+                  <label for="wallSide">Isolatie langs welke kant?</label>
+                  <select id="wallSide" aria-describedby="wallSideHelp">
+                    <option value="outside" selected>Langs de buitenkant</option>
+                    <option value="inside">Langs de binnenkant</option>
+                  </select>
+                  <span id="wallSideHelp" class="hint">Beïnvloedt alleen de premiegrens: Rd ≥ 3 buiten, Rd ≥ 2 binnen.</span>
+                </div>
+                <div id="floorBoundaryField" class="field igx-field" hidden>
+                  <label for="thermalBoundary">Waar grenst de vloer aan?</label>
+                  <select id="thermalBoundary" aria-describedby="thermalBoundaryHelp">
+                    <option value="unknown" selected>Onbekend — geen energieraming</option>
+                    <option value="groundOrCrawlspace">Grond, kelder of kruipruimte — geen energieraming</option>
+                    <option value="outsideAir">Buitenlucht — transmissiescenario mogelijk</option>
+                  </select>
+                  <span id="thermalBoundaryHelp" class="hint">Een grondgekoppelde berekening vraagt extra geometrie en bodemgegevens.</span>
+                </div>
+              </div>
+
+              <div id="glassFields" data-scenario-panel hidden>
+                <p class="igx-step-help">Ug geldt alleen voor het glas. De volledige raamwaarde Uw wordt niet afgeleid.</p>
+                <div class="field-grid">
+                  <div class="field igx-field">
+                    <label for="currentGlassType">Huidig glas</label>
+                    <select id="currentGlassType">
+                      <option value="single">Enkel glas</option>
+                      <option value="oldDouble" selected>Gewoon dubbel glas</option>
+                      <option value="hr">Ouder hoogrendementsglas</option>
+                      <option value="hrPlus">Hoogrendementsglas Ug 1,5</option>
+                      <option value="hrPlusPlus">Hoogrendementsglas Ug 1,0</option>
+                      <option value="triple">Driedubbel glas</option>
+                      <option value="vacuum">Vacuümglas</option>
+                      <option value="custom">Handmatige productspecificatie</option>
+                    </select>
+                  </div>
+                  <div class="field igx-field">
+                    <label for="glassCurrentUValue">Huidige Ug</label>
+                    <div class="input-row"><input id="glassCurrentUValue" type="text" inputmode="decimal" value="2,9" aria-describedby="glassCurrentUValueError"><span class="unit">W/m²K</span></div>
+                    <span id="glassCurrentUValueError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div class="field igx-field">
+                    <label for="newGlassType">Nieuw glas</label>
+                    <select id="newGlassType">
+                      <option value="hrPlusPlus" selected>Hoogrendementsglas Ug 1,0</option>
+                      <option value="triple">Driedubbel glas</option>
+                      <option value="vacuum">Vacuümglas</option>
+                      <option value="hrPlus">Hoogrendementsglas Ug 1,5</option>
+                      <option value="hr">Ouder hoogrendementsglas</option>
+                      <option value="oldDouble">Gewoon dubbel glas</option>
+                      <option value="single">Enkel glas</option>
+                      <option value="custom">Handmatige productspecificatie</option>
+                    </select>
+                  </div>
+                  <div class="field igx-field">
+                    <label for="newGlassUValue">Nieuwe Ug</label>
+                    <div class="input-row"><input id="newGlassUValue" type="text" inputmode="decimal" value="1,0" aria-describedby="newGlassUValueHelp newGlassUValueError"><span class="unit">W/m²K</span></div>
+                    <span id="newGlassUValueHelp" class="hint">Werkelijke productwaarde volgens NBN EN 673; lager is beter. Premiegrens: 1,0.</span>
+                    <span id="newGlassUValueError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                </div>
+                <label class="igx-check"><input id="hasNewFrames" type="checkbox"><span><strong>Nieuwe ramen (ook nieuw schrijnwerk)</strong><small>Bepaalt de premieberekening: percentage van de factuur bij nieuwe ramen, forfait per m² bij enkel glasvervanging.</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>4</span>Kosten en energie</legend>
+              <p class="igx-step-help">Gebruik offertebedragen. Lege kosten blijven ook in het resultaat herkenbaar als niet ingevuld.</p>
+              <div class="field-grid">
+                <div class="field igx-field">
+                  <label for="materialPricePerM2">Materiaal of glas per m² <small>(optioneel)</small></label>
+                  <div class="input-row"><input id="materialPricePerM2" type="text" inputmode="decimal" aria-describedby="materialPricePerM2Error"><span class="unit">€</span></div>
+                  <span id="materialPricePerM2Error" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div class="field igx-field">
+                  <label for="laborCost">Arbeid totaal <small>(optioneel)</small></label>
+                  <div class="input-row"><input id="laborCost" type="text" inputmode="decimal" aria-describedby="laborCostError"><span class="unit">€</span></div>
+                  <span id="laborCostError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div class="field igx-field">
+                  <label for="otherCost">Overige kosten <small>(optioneel)</small></label>
+                  <div class="input-row"><input id="otherCost" type="text" inputmode="decimal" aria-describedby="otherCostError"><span class="unit">€</span></div>
+                  <span id="otherCostError" class="igx-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <details class="igx-disclosure" open>
+                <summary>Energieaannames controleren</summary>
+                <div class="field-grid igx-disclosure-body">
+                  <div class="field igx-field">
+                    <label for="degreeDays">Graaddagen per jaar</label>
+                    <input id="degreeDays" type="text" inputmode="decimal" value="2800" aria-describedby="degreeDaysHelp degreeDaysError">
+                    <span id="degreeDaysHelp" class="hint">Zichtbare scenario-aanname op ± 18 °C-basis; pas aan als je met een andere binnentemperatuur rekent.</span>
+                    <span id="degreeDaysError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div class="field igx-field">
+                    <label for="heatingSystem">Verwarmingssysteem</label>
+                    <select id="heatingSystem">
+                      <option value="gasBoiler" selected>Aardgasketel</option>
+                      <option value="oilBoiler">Stookolieketel</option>
+                      <option value="heatPump">Warmtepomp</option>
+                      <option value="directElectric">Direct elektrisch</option>
+                    </select>
+                  </div>
+                  <div id="efficiencyField" class="field igx-field">
+                    <label for="heatingEfficiencyPercent">Seizoensrendement</label>
+                    <div class="input-row"><input id="heatingEfficiencyPercent" type="text" inputmode="decimal" value="90" aria-describedby="heatingEfficiencyPercentError"><span class="unit">%</span></div>
+                    <span id="heatingEfficiencyPercentError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div id="scopField" class="field igx-field" hidden>
+                    <label for="heatPumpScop">SCOP</label>
+                    <input id="heatPumpScop" type="text" inputmode="decimal" value="4" aria-describedby="heatPumpScopError">
+                    <span id="heatPumpScopError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div class="field igx-field">
+                    <label id="energyPriceLabel" for="energyPrice">Variabele aardgasprijs</label>
+                    <div class="input-row"><input id="energyPrice" type="text" inputmode="decimal" value="0,12" aria-describedby="energyPriceHelp energyPriceError"><span id="energyPriceUnit" class="unit">€/kWh</span></div>
+                    <span id="energyPriceHelp" class="hint">Indicatieve standaard (zie bronnen); vervang door het variabele tarief uit je eigen contract.</span>
+                    <span id="energyPriceError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                  <div id="currentBuildingUField" class="field igx-field">
+                    <label for="currentBuildingUValue">Effectieve bestaande bouwdeel-U <small>(optioneel)</small></label>
+                    <div class="input-row"><input id="currentBuildingUValue" type="text" inputmode="decimal" value="2" aria-describedby="currentBuildingUValueHelp currentBuildingUValueError"><span class="unit">W/m²K</span></div>
+                    <span id="currentBuildingUValueHelp" class="hint">Zonder deze waarde blijft de energieraming leeg.</span>
+                    <span id="currentBuildingUValueError" class="igx-error" aria-live="polite"></span>
+                  </div>
+                </div>
+              </details>
+            </fieldset>
+
+            <fieldset class="igx-step">
+              <legend><span>5</span>Mijn VerbouwPremie</legend>
+              <p class="igx-step-help">Indicatie voor eigenaar-bewoners bij aanvragen vanaf 1 maart 2026. Geen premiebeslissing.</p>
+              <label class="igx-check"><input id="assessSubsidy" type="checkbox"><span><strong>Indicatieve premiecheck uitvoeren</strong><small>Op basis van de officiële voorwaarden op vlaanderen.be; de premiebeslissing ligt bij de Vlaamse overheid.</small></span></label>
+              <div id="subsidyFields" class="igx-subsidy-fields" hidden>
+                <div class="field-grid igx-policy-grid">
+                  <div class="field igx-field"><label for="incomeCategory">Inkomenscategorie</label><select id="incomeCategory"><option value="unknown" selected>Weet ik niet</option><option value="1">Categorie 1 (hoogste inkomens)</option><option value="2">Categorie 2</option><option value="3">Categorie 3</option><option value="4">Categorie 4 (laagste inkomens)</option></select></div>
+                  <div class="field igx-field"><label for="ownerOccupant">Eigenaar-bewoner?</label><select id="ownerOccupant"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
+                  <div class="field igx-field"><label for="connectedBefore2006">Woning vóór 2006 aangesloten op het net of voor het eerst in gebruik?</label><select id="connectedBefore2006"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
+                  <div class="field igx-field"><label for="installedByContractor">Uitgevoerd door een aannemer?</label><select id="installedByContractor"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
+                  <div id="ventilationField" class="field igx-field" hidden><label for="ventilationOk">Voldoet de woning aan de ventilatievoorwaarde?</label><select id="ventilationOk"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
+                </div>
+                <div class="field igx-field">
+                  <label for="invoiceExclVat">Factuurbedrag excl. btw <small>(optioneel)</small></label>
+                  <div class="input-row"><input id="invoiceExclVat" type="text" inputmode="decimal" aria-describedby="invoiceExclVatHelp invoiceExclVatError"><span class="unit">€</span></div>
+                  <span id="invoiceExclVatHelp" class="hint">Vul het bedrag van de in aanmerking komende werken excl. btw in. Zonder dit bedrag wordt geen premie of netto-investering geraamd.</span>
+                  <span id="invoiceExclVatError" class="igx-error" aria-live="polite"></span>
+                </div>
+                <div id="subsidyAreaField" class="field igx-field" hidden>
+                  <label for="subsidyAreaM2">Vervangen glasoppervlak</label>
+                  <div class="input-row"><input id="subsidyAreaM2" type="text" inputmode="decimal" aria-describedby="subsidyAreaM2Help subsidyAreaM2Error"><span class="unit">m²</span></div>
+                  <span id="subsidyAreaM2Help" class="hint">Alleen bij enkel glas vervangen in bestaand schrijnwerk: forfait per m².</span>
+                  <span id="subsidyAreaM2Error" class="igx-error" aria-live="polite"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <button class="calc-btn igx-submit" type="submit" data-analytics-action="calculate">Bereken Expert-resultaat</button>
+            <p class="igx-form-version">bronnen gecontroleerd 07-11-2026</p>
+          </form>
+
+          <aside id="expertResult" class="result-card igx-result" aria-live="polite" aria-atomic="false" tabindex="-1">
+            <div class="igx-result-header">
+              <span>Resultaatinstrument</span>
+              <span id="resultStatus" class="igx-status">Nog niet berekend</span>
+            </div>
+            <p id="primaryResultLabel" class="igx-primary-label">Jouw hoofdresultaat verschijnt hier</p>
+            <div id="primaryResult" class="igx-primary-value">—</div>
+            <p id="primaryResultNote" class="igx-primary-note">Vul de vijf onderdelen in. Velden met aannames kun je aanpassen aan productblad, woning en offerte.</p>
+
+            <section class="igx-result-group" aria-labelledby="techniqueResultTitle">
+              <h2 id="techniqueResultTitle">Techniek</h2>
+              <dl id="techniqueResult"></dl>
+            </section>
+            <section class="igx-result-group" aria-labelledby="materialResultTitle">
+              <h2 id="materialResultTitle">Materiaal</h2>
+              <dl id="materialResult"></dl>
+            </section>
+            <section class="igx-result-group" aria-labelledby="financialResultTitle">
+              <h2 id="financialResultTitle">Financieel</h2>
+              <dl id="financialResult"></dl>
+            </section>
+            <section class="igx-result-group" aria-labelledby="contextResultTitle">
+              <h2 id="contextResultTitle">Context</h2>
+              <dl id="contextResult"></dl>
+            </section>
+
+            <div class="igx-platform-actions">
+              <div data-platform-tip="android" hidden><p>Gebruik voor deze Vlaamse premiecheck de webtool. De Android-app biedt ook materiaalcalculators en meetgereedschap.</p><a data-analytics-cta="download_android" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Open de Android-app</a></div>
+              <div data-platform-tip="ios" hidden><p>De webtool werkt volledig op iPhone en iPad. Je kunt hem via Deel toevoegen aan je beginscherm.</p><a class="btn btn-secondary" href="#insulationGlassForm">Verder in de webtool</a></div>
+              <div data-platform-tip="desktop" hidden><p>Reken hier verder met de Vlaamse premievoorwaarden. De Android-app biedt ook materiaalcalculators en meetgereedschap.</p><div class="igx-action-row"><a class="btn btn-secondary" href="#insulationGlassForm">Webtool gebruiken</a><a data-analytics-cta="download_android" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Bekijk Android-app</a></div></div>
+            </div>
+          </aside>
+        </div>
+<section class="calc-content igx-method" aria-labelledby="methode-title">
+          <div class="calc-content-grid">
+            <div>
+              <h2 id="methode-title">Hoe kun je isolatie berekenen met Rd en Ug?</h2>
+              <h3>Isolatielaag</h3>
+              <p>De toegevoegde warmteweerstand volgt uit materiaal en dikte. Bij een doel-Rd draait de tool dezelfde formule om.</p>
+              <div class="formula-block">Rd = dikte in meter ÷ lambda<br>benodigde dikte = doel-Rd × lambda × 1.000</div>
+              <p><strong>Rd</strong> geldt alleen voor de nieuwe laag. De <strong>U-waarde</strong> van de hele wand, het dak of de vloer houdt ook rekening met bestaande lagen en overgangsweerstanden. De Vlaamse premievoorwaarden kijken naar de Rd van de nieuwe isolatie; de EPB-eisen bij een vergunningsplichtige renovatie naar de U-waarde. Deze tool toetst geen van beide automatisch.</p>
+              <h3>Glas</h3>
+              <p><strong>Ug</strong> is de productwaarde van het glas. <strong>Uw</strong> omvat ook raamprofiel, afstandhouder en randen. De Expert rekent met de ingevoerde Ug en leidt geen Uw af.</p>
+            </div>
+            <div>
+              <h2>Hoeveel bespaar je met isolatie?</h2>
+              <p>Alleen bij een bekende huidige en nieuwe U-waarde naar buitenlucht wordt transmissieverlies geschat.</p>
+              <div class="formula-block">warmte = oppervlak × (huidige U − nieuwe U) × graaddagen × 24 ÷ 1.000</div>
+              <p>De geleverde energie volgt daarna uit ketelrendement of SCOP. De zichtbare band van <strong>80–120%</strong> is een scenario-aanname, geen betrouwbaarheidsinterval.</p>
+              <div class="igx-caution"><strong>Wat deze berekening niet doet</strong><p>Vloeren naar grond, kelder of kruipruimte vragen een grondgekoppeld model. Daar blijft de energiebesparing leeg, terwijl Rd, materiaal, kosten en de premiecheck wel beschikbaar blijven.</p></div>
+              <p>Dit is geen <strong>EPB</strong>- of <strong>EPC</strong>-berekening. Ventilatie, koudebruggen, luchtdichtheid, zon- en interne winsten, deelverwarming en rebound zijn niet gemodelleerd.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="calc-content igx-method" aria-labelledby="praktijk-title">
+          <h2 id="praktijk-title">Praktijkvoorbeelden voor dak, vloer, spouwmuur, buitenmuur en glas</h2>
+          <div class="calc-content-grid">
+            <div>
+              <article>
+                <h3>Dak</h3>
+                <p>Bij een dak bepalen de beschikbare opbouwhoogte en aansluitingen rond dakramen vaak welke dikte praktisch past. Voor de premie moet de nieuwe isolatie een Rd van minstens 4,5 m²K/W halen; met een lambda van 0,032 is dat ongeveer 144 mm. Bij isolatie langs de binnenkant van een hellend dak is een dampscherm verplicht.</p>
+              </article>
+              <article>
+                <h3>Vloer</h3>
+                <p>Een vloer of kelderplafond naar grond, kelder of kruipruimte vraagt een andere energieraming dan een vloer naar buitenlucht. Daarom laat de Expert de energiebesparing daar leeg, terwijl Rd, materiaal, kosten en de premiecheck wel beschikbaar blijven. De premiegrens is Rd ≥ 2 m²K/W.</p>
+              </article>
+              <article>
+                <h3>Spouwmuur</h3>
+                <p>Bij spouwmuurisolatie telt alleen het muurvlak dat daadwerkelijk wordt gevuld; ramen en deuren laat je buiten de oppervlakte. Voor de premie moet de spouw volledig gevuld en minstens 50 mm breed zijn, met een materiaal van λ ≤ 0,065 W/m·K, geplaatst door een aannemer met STS 71-1-erkenning.</p>
+              </article>
+            </div>
+            <div>
+              <article>
+                <h3>Buitenmuur</h3>
+                <p>Bij isolatie langs de buitenkant speelt de ruimte rond ramen en dakranden vaak al vóór de materiaalkeuze mee. De premiegrens is Rd ≥ 3 langs de buitenkant en Rd ≥ 2 langs de binnenkant. Gebruik de berekende dikte als startpunt voor de offerte en werk de aansluitingen daarna met de uitvoerder uit.</p>
+              </article>
+              <article>
+                <h3>Glas</h3>
+                <p>Een veelgemaakte fout is Ug en Uw door elkaar halen: Ug geldt voor het glas, Uw voor het hele raam. Voor de premie moet het glas Ug ≤ 1,0 halen. Bij nieuwe ramen moet je woning ook aan de ventilatievoorwaarde voldoen. Dat kan met geschikte ventilatieroosters of een passend ventilatiesysteem; controleer welke bewijsstukken nodig zijn.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="igx-sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Bronnen en actualiteit</h2>
+          <p>Gecontroleerd op 7 november 2026. De premiebedragen gelden voor aanvragen van eigenaar-bewoners vanaf 1 maart 2026. Controleer vóór uitvoering altijd de productverklaring, offerte en de actuele voorwaarden. Deze standaardwaarden gebruikt de calculator:</p>
+          <ul data-vl-overzicht="ENERGIE.gasprijsPerKwh,ENERGIE.stookolieprijsPerLiter,ENERGIE.afnameprijsPerKwh"></ul>
+          <ul>
+            <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/wijzigingen-mijn-verbouwpremie-vanaf-2026" target="_blank" rel="noopener">Vlaanderen.be — wijzigingen Mijn VerbouwPremie vanaf 2026</a></li>
+            <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-dak" target="_blank" rel="noopener">Vlaanderen.be — Mijn VerbouwPremie voor dak</a></li>
+            <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-buitenmuur" target="_blank" rel="noopener">Vlaanderen.be — Mijn VerbouwPremie voor buitenmuur</a></li>
+            <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-vloer" target="_blank" rel="noopener">Vlaanderen.be — Mijn VerbouwPremie voor vloer</a></li>
+            <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-ramen-en-deuren" target="_blank" rel="noopener">Vlaanderen.be — Mijn VerbouwPremie voor ramen en deuren</a></li>
+            <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/wie-in-aanmerking-komt-voor-mijn-verbouwpremie/mijn-verbouwpremie-voor-eigenaar-bewoner" target="_blank" rel="noopener">Vlaanderen.be — inkomenscategorieën voor eigenaar-bewoners</a></li>
+          </ul>
+        </section>
+        <section class="calc-content igx-method" aria-labelledby="premie-title">
+          <h2 id="premie-title">Premiebedragen voor isolatie en glas (eigenaar-bewoners)</h2>
+          <p>Voor aanvragen vanaf 1 maart 2026. Categorie 1 en 2 krijgen voor deze werken geen Mijn VerbouwPremie meer. De factuur moet minstens 1.000 euro excl. btw bedragen.</p>
+          <div class="tb-tabel" role="region" aria-label="Mijn VerbouwPremie isolatie en glas" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Maatregel</th><th scope="col">Technische grens</th><th scope="col">Categorie 3 (35%)</th><th scope="col">Categorie 4 (50%)</th></tr></thead>
+              <tbody>
+                <tr><td>Dak of zoldervloer</td><td>Rd ≥ 4,5 m²K/W</td><td>max. <span data-vl-euro="MIJN_VERBOUWPREMIE.isolatie.dak.maximum.3">€ 4.025</span></td><td>max. <span data-vl-euro="MIJN_VERBOUWPREMIE.isolatie.dak.maximum.4">€ 5.750</span></td></tr>
+                <tr><td>Buitenmuur (spouw, buiten- of binnenkant)</td><td>spouw λ ≤ 0,065; buiten Rd ≥ 3; binnen Rd ≥ 2</td><td>max. <span data-vl-euro="MIJN_VERBOUWPREMIE.isolatie.buitenmuurBuitenkant.maximum.3">€ 3.500</span></td><td>max. <span data-vl-euro="MIJN_VERBOUWPREMIE.isolatie.buitenmuurBuitenkant.maximum.4">€ 5.000</span></td></tr>
+                <tr><td>Vloer of kelderplafond</td><td>Rd ≥ 2 m²K/W</td><td>max. <span data-vl-euro="MIJN_VERBOUWPREMIE.isolatie.vloer.maximum.3">€ 1.050</span></td><td>max. <span data-vl-euro="MIJN_VERBOUWPREMIE.isolatie.vloer.maximum.4">€ 1.500</span></td></tr>
+                <tr><td>Ramen en deuren met hoogrendementsglas</td><td>Ug ≤ 1,0 W/m²K</td><td>max. <span data-vl-euro="MIJN_VERBOUWPREMIE.isolatie.glas.maximum.3">€ 3.675</span></td><td>max. <span data-vl-euro="MIJN_VERBOUWPREMIE.isolatie.glas.maximum.4">€ 5.250</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Enkel glas vervangen in bestaand schrijnwerk: forfait van 64 euro per m². Bij dakwerken met asbestverwijdering komt er onder voorwaarden 8 euro per m² bij; die bonus rekent de tool niet mee.</p>
+        </section>
+
+        <section class="igx-faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">Veelgestelde vragen</h2>
+          <div class="faq">
+            <details><summary><h3>Wat is het verschil tussen Rd en U?</h3></summary><p>Rd is de warmteweerstand van de toegevoegde isolatielaag. De U-waarde geldt voor de volledige wand, het dak of de vloer en vraagt meer gegevens dan deze calculator gebruikt. De premievoorwaarden gaan uit van de Rd van de nieuwe isolatie.</p></details>
+            <details><summary><h3>Is Ug hetzelfde als Uw?</h3></summary><p>Nee. Ug beschrijft alleen het glas. Uw geldt voor het hele raam met glas, raamprofiel en randaansluitingen. Voor de Mijn VerbouwPremie moet het glas een Ug van hoogstens 1,0 W/m²K hebben.</p></details>
+            <details><summary><h3>Hoe wordt de energiebesparing geschat?</h3></summary><p>De tool gebruikt oppervlak, verbetering van de U-waarde, graaddagen en het gekozen verwarmingssysteem. De band van 80–120% is een scenario en geen betrouwbaarheidsinterval.</p></details>
+            <details><summary><h3>Krijg ik in 2026 nog een premie voor isolatie?</h3></summary><p>Voor eigenaar-bewoners in inkomenscategorie 3 en 4 wel: 35% of 50% van de factuur excl. btw, met een maximum per maatregel. Categorie 1 en 2 krijgen voor aanvragen vanaf 1 maart 2026 geen Mijn VerbouwPremie meer voor isolatie of glas. De uitkomst van deze tool is geen premiebeslissing.</p></details>
+            <details><summary><h3>Welke premievoorwaarden gelden voor dakisolatie?</h3></summary><p>De nieuwe isolatie moet een Rd-waarde van minstens 4,5 m²K/W hebben en door een aannemer worden geplaatst. Zoldervloerisolatie komt alleen in aanmerking als de zolder onverwarmd is. Bewaar facturen en het attest van de aannemer voor je aanvraag.</p></details>
+          </div>
+        </section>
+        <p>Bekijk ook <a href="/zonnepanelen-berekenen/">zonnepanelen berekenen</a>, <a href="/thuisbatterij-berekenen/">een thuisbatterij berekenen</a> en <a href="/warmtepomp-berekenen/">een warmtepomp berekenen</a> voor je energieplan.</p>
+      </div>
+    </section>
+<div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor isolatie aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
+<section class="bobex-offertes" data-bobex-offertes aria-label="Offertes aanvragen via Bobex" hidden></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><h2>Klusrekentools</h2><p>Digitale meetinstrumenten en transparante rekentools voor klussen en duurzaam wonen.</p></div>
+        <div><h3>Platform</h3><div class="footer-links"><a href="/app/">Webapp</a><a href="/digitale-waterpas/">Android-app</a></div></div>
+        <div><h3>Overig</h3><div class="footer-links"><a href="/informatie/">Informatie</a><a href="/privacybeleid/">Privacy</a><a href="/contact/">Contact</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Klusrekentools.be</span><span>Meten is weten.</span></div>
+    </div>
+  </footer>
+</body>
+</html>

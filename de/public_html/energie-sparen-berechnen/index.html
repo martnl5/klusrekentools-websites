@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>Energie sparen berechnen: Wähle deinen nächsten Schritt | HeimwerkRechner</title>
+  <meta name="description" content="Mach den Energiespar-Check mit deinem Haus, Verbrauch und vorhandenen Maßnahmen. Erhalte nächste Schritte für Dämmung, Photovoltaik, Wärmepumpe und Stromspeicher.">
+  <link rel="canonical" href="https://heimwerkrechner.de/energie-sparen-berechnen/">
+  <link rel="icon" href="/assets/icons/icon-192.png">
+  <meta property="og:title" content="Energiespar-Check | HeimwerkRechner">
+  <meta property="og:description" content="Orientiere dich an passenden nächsten Schritten mit deinem Haus, Energieverbrauch und vorhandenen Maßnahmen.">
+  <meta property="og:url" content="https://heimwerkrechner.de/energie-sparen-berechnen/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+  <style>
+    /* Nur diese Seite: lange H1 auf schmalen Bildschirmen kleiner setzen und notfalls umbrechen statt abschneiden. */
+    @media (max-width: 420px) { .calc-hero h1 { font-size: min(40px, 10vw); overflow-wrap: anywhere; hyphens: auto; } }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": "Warum addiert der Check die Einsparungen nicht?", "acceptedAnswer": {"@type": "Answer", "text": "Maßnahmen beeinflussen sich gegenseitig. Dämmung senkt zum Beispiel den Wärmebedarf, auf den eine Wärmepumpe ausgelegt wird. Einzelne Einsparungen zu addieren würde denselben Energieverbrauch teilweise doppelt zählen."}}, {"@type": "Question", "name": "Was bedeutet Orientierung bei diesem Energiespar-Check?", "acceptedAnswer": {"@type": "Answer", "text": "Der Check ordnet mögliche nächste Schritte auf Basis deiner Eingaben. Das Ergebnis ist kein Angebot, kein Energieausweis und keine individuelle Energieberatung."}}, {"@type": "Question", "name": "Wie rechne ich nach dem Check weiter?", "acceptedAnswer": {"@type": "Answer", "text": "Öffne den Rechner, der zu deinem nächsten Schritt passt, und gib dort die konkreten Gebäude-, Anlagen- oder Verbrauchsdaten ein."}}, {"@type": "Question", "name": "Ersetzt dieser Check den Energieausweis oder eine Energieberatung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Einen Energieausweis stellen berechtigte Fachleute aus. Für eine geförderte, unabhängige Beratung mit individuellem Sanierungsfahrplan (iSFP) gibt es die BAFA-Förderung „Energieberatung für Wohngebäude“ mit 50 % Zuschuss, höchstens 650 € für Ein- und Zweifamilienhäuser."}}, {"@type": "Question", "name": "Was passiert mit Maßnahmen, die ich als vorhanden angebe?", "acceptedAnswer": {"@type": "Answer", "text": "Vorhandene Maßnahmen erscheinen nicht erneut als fehlender Schritt. Sie bestimmen aber, ob ein weiterer Schritt wie eine Wärmepumpe oder ein Stromspeicher in der Orientierung auftaucht."}}]}</script>
+<script src="/assets/js/landdaten-de.js?v=20261128-rc-3" defer></script>
+<script src="/assets/js/landdaten-ui.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/aroundhome.css?v=20261128-rc-3">
+    <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"energiebesparing",market:'de',form:"#energy-saving",readySelector:"#result",advanced:{fields:["roofInsulation","wallInsulation","floorInsulation","efficientGlass","solarPanels","heatPump","homeBattery"],toggleLabel:"Berechnung verfeinern",hideLabel:"Erweiterte Einstellungen ausblenden",note:"Technische Annahmen und Tarife. Es wird mit üblichen Standardwerten gerechnet; passe sie hier an deine Situation an."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body class="light-page"><a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="platform-header">
+    <div class="wrap">
+      <div class="platform-topbar"><a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a>
+        <nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav>
+      </div>
+      <div class="platform-nav-row"><nav class="product-tabs" aria-label="Hauptbereiche"><a data-analytics-cta="sustainable_living" data-section="duurzaam" aria-current="page" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav></div>
+    </div>
+  </header>
+  <main id="main">
+    <header class="calc-hero igx-hero"><div class="wrap igx-hero-grid"><div><span class="eyebrow">Energie sparen berechnen</span><h1>Energiespar-Check</h1><p>Erhalte nächste Schritte auf Basis deines Hauses, deines Energieverbrauchs und bereits vorhandener Maßnahmen.</p>
+</div><aside class="igx-hero-note" aria-label="Rechenbasis"><strong>Rechenbasis 2026</strong><span>Regeln für Deutschland geprüft am 7. November 2026</span><span>Orientierung, keine individuelle Energieberatung; Einsparungen werden nicht addiert</span></aside></div></header>
+    <section class="calc-section"><div class="wrap">
+      <div class="calc-grid igx-calc-grid">
+        <form class="calc-card igx-form" id="energy-saving" data-analytics-action="calculate"><h2>Deine Situation</h2>
+          <h3>Haus &amp; Haushalt</h3>
+          <div class="field"><label for="dwellingType">Gebäudetyp</label><select id="dwellingType"><option>Wohnung</option><option>Reihenhaus</option><option selected>Doppelhaushälfte</option><option>Freistehendes Haus</option></select></div>
+          <div class="field"><label for="buildingPeriod">Baujahr</label><select id="buildingPeriod"><option>Vor 1978</option><option selected>1978–1994</option><option>1995–2013</option><option>Ab 2014</option></select></div>
+          <div class="field"><label for="householdSize">Anzahl Personen</label><input id="householdSize" type="number" min="1" step="1" value="2"></div>
+          <div class="field"><label for="floorArea">Wohnfläche</label><input id="floorArea" type="number" min="1" value="100"><span class="unit">m²</span></div>
+          <h3>Energieverbrauch</h3>
+          <div class="field"><label for="fuelType">Heizung</label><select id="fuelType"><option value="gas" selected>Erdgas</option><option value="oil">Heizöl</option><option value="none">Weder Erdgas noch Heizöl</option></select></div>
+          <div class="field"><label for="gasUse" id="gasUseLabel">Gasverbrauch pro Jahr (laut Abrechnung)</label><input id="gasUse" type="number" min="0" value="17000"><span class="unit" id="gasUseUnit">kWh</span></div>
+          <div class="field"><label for="electricityUse">Stromverbrauch pro Jahr</label><input id="electricityUse" type="number" min="0" value="2900"><span class="unit">kWh</span></div>
+          <h3>Vorhandene Maßnahmen</h3>
+          <div class="field"><label for="roofInsulation">Dach oder oberste Geschossdecke gedämmt</label><select id="roofInsulation"><option value="Ja">Ja</option><option value="Nee" selected>Nein</option></select></div>
+          <div class="field"><label for="wallInsulation">Außenwand- oder Kerndämmung vorhanden</label><select id="wallInsulation"><option value="Ja">Ja</option><option value="Nee" selected>Nein</option></select></div>
+          <div class="field"><label for="floorInsulation">Kellerdecke oder Boden gedämmt</label><select id="floorInsulation"><option value="Ja">Ja</option><option value="Nee" selected>Nein</option></select></div>
+          <div class="field"><label for="efficientGlass">Wärmeschutzverglasung vorhanden</label><select id="efficientGlass"><option value="Ja">Ja</option><option value="Nee" selected>Nein</option></select></div>
+          <div class="field"><label for="solarPanels">Photovoltaikanlage vorhanden</label><select id="solarPanels"><option value="Ja">Ja</option><option value="Nee" selected>Nein</option></select></div>
+          <div class="field"><label for="heatPump">Wärmepumpe vorhanden</label><select id="heatPump"><option value="Ja">Ja</option><option value="Nee" selected>Nein</option></select></div>
+          <div class="field"><label for="homeBattery">Stromspeicher vorhanden</label><select id="homeBattery"><option value="Ja">Ja</option><option value="Nee" selected>Nein</option></select></div>
+          <button class="calc-btn" type="submit">Richtwert berechnen</button>
+        </form>
+        <aside class="calc-result igx-result" aria-live="polite"><span class="result-eyebrow">Dein Richtwert</span><h2>Nächste Schritte im Überblick</h2>
+<a class="aroundhome-shortcut" data-offer-placement="result" href="#fachfirmen">Energieberatung finden <span aria-hidden="true">↓</span></a>
+<dl id="result"><dt>Gib deine Situation ein</dt><dd>Die geordneten Punkte erscheinen hier.</dd></dl></aside>
+      </div>
+<section id="fachfirmen" class="aroundhome-offer" aria-labelledby="aroundhome-title" tabindex="-1">
+  <p class="aroundhome-label">Werbung · Aroundhome</p>
+  <h2 id="aroundhome-title">Energieberatung für dein Haus finden</h2>
+  <p>Besprich die nächsten Sanierungsschritte mit einer Fachperson. Die Anfrage ist kostenlos und unverbindlich. Aroundhome kann dich telefonisch oder per E-Mail kontaktieren.</p>
+  <div class="aroundhome-actions">
+    <a class="btn btn-primary" href="https://www.awin1.com/awclick.php?gid=502989&amp;mid=68536&amp;awinaffid=3148166&amp;linkid=3855996&amp;clickref=heimwerk-de-energieberatung&amp;cons=1" rel="sponsored" aria-describedby="aroundhome-hinweis">Energieberatung anfragen</a>
+  </div>
+  <p class="aroundhome-note" id="aroundhome-hinweis">Partnerlink: Mit dem Klick auf die Schaltfläche setzt das Affiliate-Netzwerk Awin ein Cookie, damit wir bei einer vermittelten Anfrage eine Provision erhalten. <a href="/datenschutz/#partnerlinks">Datenschutz</a></p>
+  <p class="aroundhome-direct"><a href="https://coop.aroundhome.de/energieberatung/" rel="noreferrer">Ohne Provisionsmessung direkt zu Aroundhome</a></p>
+</section>
+<section class="calc-content igx-method"><h2>Wie funktioniert der Energiespar-Check?</h2>
+        <p>Der Check beginnt mit Angaben, die du meist ohne Bauplan zusammenbekommst: Gebäudetyp, Baujahr, Wohnfläche, Haushaltsgröße und der Jahresverbrauch für Heizung und Strom. Der Heizenergieverbrauch pro Quadratmeter (Erdgas in kWh, Heizöl in kWh umgerechnet) und der Stromverbrauch pro Person geben der Situation Kontext. Es sind keine Normwerte, und der Rechner vergibt keine Energieeffizienzklasse. Sie helfen vor allem, ein großes Haus, eine kleine Wohnung und Haushalte unterschiedlicher Größe nicht gleich zu behandeln.</p>
+        <p>Danach gibst du an, welche Maßnahmen bereits vorhanden sind. Fehlende Dämmung an Dach, Wand, Boden oder Fenstern erscheint zuerst, weil die Gebäudehülle den Wärmebedarf beeinflusst. Photovoltaik erscheint als möglicher Schritt, wenn Stromverbrauch vorhanden ist und noch keine Anlage angegeben wurde. Eine Wärmepumpe erscheint erst, wenn mindestens drei der vier Hüllmaßnahmen vorhanden sind, noch mit Erdgas oder Heizöl geheizt wird und noch keine Wärmepumpe installiert ist. Ein Stromspeicher wird nur genannt, wenn eine PV-Anlage vorhanden ist und ein Speicher fehlt.</p>
+        <p>Der Check addiert mögliche Einsparungen bewusst nicht. Dämmung senkt zum Beispiel den Wärmebedarf; eine Wärmepumpe, die später zu diesem niedrigeren Bedarf passt, spart dann auf einer bereits veränderten Ausgangslage. Auch PV-Anlage und Stromspeicher betreffen teilweise denselben Stromverbrauch und Eigenverbrauch. Einzelbeträge zu addieren würde so tun, als rechne jede Maßnahme weiter mit dem ursprünglichen Haus. Für ein belastbares Maßnahmenpaket braucht es Zusammenhang, Reihenfolge, Ausführung und tatsächliche Nutzung. Dieser Rechner ordnet deshalb nächste Schritte und lässt eine kombinierte Euro-Einsparung leer.</p>
+      </section>
+      <section class="calc-content igx-method"><h2>Was bringt dir dieser Check?</h2>
+        <p>Das Ergebnis ist eine kurze Prioritätenliste, kein versprochener Einsparbetrag. Du siehst zuerst, welche Teile der Gebäudehülle noch Aufmerksamkeit brauchen. Danach folgen passende Vertiefungen, etwa eine PV-Anlage auf deinen Stromverbrauch abstimmen oder eine Wärmepumpe prüfen, wenn die angegebene Hülle dafür ein sinnvoller Ausgangspunkt ist. Sind die wichtigsten Maßnahmen bereits vorhanden, verschiebt sich der Hinweis darauf, den Verbrauch je Saison zu beobachten.</p>
+        <p>Damit eignet sich der Check als Startpunkt für einen Instandhaltungs- oder Sanierungsplan. Du kannst klären, welche Frage du zuerst beantworten solltest, und anschließend mit einem spezifischen Rechner weiterrechnen. Der Dämmrechner hilft bei Bauteilen und Fenstern, der Photovoltaik-Rechner bei Dach und Ertrag und der Wärmepumpen-Rechner bei Leistung und Energieverbrauch. Ein Stromspeicher braucht wiederum echte Erzeugung, Eigenverbrauch und Vertragspreise.</p>
+        <p>Gebäudetyp und Baujahr werden als Kontext angezeigt, steuern die Empfehlungen aber nicht über versteckte Durchschnittswerte. Maßgeblich sind deine Ja/Nein-Angaben und dein Verbrauch. Das vermeidet Scheingenauigkeit: Zwei Häuser aus demselben Baujahr können sich durch Sanierungen stark unterscheiden. Nutze die Liste, um Daten, Angebote und weitere Berechnungen zu sammeln; endgültige Entscheidungen sollten sich am tatsächlichen Haus und an der tatsächlichen Anlage orientieren.</p>
+      </section>
+      <section class="calc-content igx-method"><h2>Praxisbeispiele zum Energiesparen</h2>
+        <article><h3>Ein Haus ohne Maßnahmen</h3><p>Stehen alle sieben Maßnahmen auf „Nein“, beginnt die Liste mit den vier Teilen der Gebäudehülle und danach mit der PV-Anlage. Das ist kein Werturteil über das Haus, sondern eine ruhige Reihenfolge, um zuerst die fehlende Basis zu erfassen, bevor Anlagen verglichen werden.</p></article>
+        <article><h3>Nur das Dach ist schon gedämmt</h3><p>Die Dachdämmung verschwindet dann aus den Empfehlungen, während Wand, Boden und Fenster sichtbar bleiben. Der Check rät nicht, wie gut das Dach ausgeführt ist; im Zweifel gehört der vorhandene Aufbau zu den Daten, die du für eine gezielte Dämmberechnung sammelst.</p></article>
+        <article><h3>Drei Hüllmaßnahmen und noch Gas oder Öl</h3><p>Mit drei von vier Dämmmaßnahmen kann eine Wärmepumpe als nächster Schritt erscheinen, neben dem fehlenden Bauteil. Damit sagt der Rechner nicht, dass das Haus automatisch geeignet ist: Heizflächen, Auslegungsleistung (Heizlast) und Anlagenwahl brauchen eine eigene Berechnung.</p></article>
+        <article><h3>PV-Anlage ohne Stromspeicher</h3><p>In dieser Kombination wird ein Stromspeicher als Vergleich genannt, nicht als selbstverständlicher Kauf. Die Wirtschaftlichkeit hängt von Erzeugung, Eigenverbrauch und Vertrag ab; deshalb verweist das Ergebnis auf einen Rechner, in den du genau diese Daten einträgst.</p></article>
+        <article><h3>Zwei ähnliche Häuser, andere Belegung</h3><p>Bei gleicher Wohnfläche kann der Stromverbrauch pro Person durch Haushaltsgröße und Nutzungsmuster deutlich abweichen. Die Empfehlungen bleiben an den vorhandenen Maßnahmen orientiert, aber dieses Verhältnis hilft, den eigenen Verbrauch einzuordnen, ohne einen Durchschnittshaushalt als Norm zu nehmen.</p></article>
+      </section>
+      <section class="igx-sources" aria-labelledby="sources-title"><h2 id="sources-title">Quellen und Aktualität</h2><p>Geprüft am 7. November 2026. Für eine individuelle Beratung zu deinem Haus gibt es die geförderte Energieberatung mit individuellem Sanierungsfahrplan (iSFP); ein iSFP kann bei späteren BEG-Einzelmaßnahmen an der Gebäudehülle einen Bonus ermöglichen.</p><ul><li><a href="https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html" target="_blank" rel="noopener">BAFA — Bundesförderung der Energieberatung für Wohngebäude</a></li><li><a href="https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf" target="_blank" rel="noopener">BMWE — Förderrichtlinie BEG Einzelmaßnahmen vom 17. August 2026</a></li><li><a href="https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-%28458%29/" target="_blank" rel="noopener">KfW — Heizungsförderung für Privatpersonen (458)</a></li><li><a href="https://www.gesetze-im-internet.de/geg/BJNR172810020.html" target="_blank" rel="noopener">Gebäudemodernisierungsgesetz (GModG) — Gesetzestext</a></li></ul></section>
+      <section class="igx-faq-section"><h2>Häufige Fragen</h2><div class="faq"><details><summary><h3>Warum addiert der Check die Einsparungen nicht?</h3></summary><p>Maßnahmen beeinflussen sich gegenseitig. Dämmung senkt zum Beispiel den Wärmebedarf, auf den eine Wärmepumpe ausgelegt wird. Einzelne Einsparungen zu addieren würde denselben Energieverbrauch teilweise doppelt zählen.</p></details><details><summary><h3>Was bedeutet Orientierung bei diesem Energiespar-Check?</h3></summary><p>Der Check ordnet mögliche nächste Schritte auf Basis deiner Eingaben. Das Ergebnis ist kein Angebot, kein Energieausweis und keine individuelle Energieberatung.</p></details><details><summary><h3>Wie rechne ich nach dem Check weiter?</h3></summary><p>Öffne den Rechner, der zu deinem nächsten Schritt passt, und gib dort die konkreten Gebäude-, Anlagen- oder Verbrauchsdaten ein.</p></details><details><summary><h3>Ersetzt dieser Check den Energieausweis oder eine Energieberatung?</h3></summary><p>Nein. Einen Energieausweis stellen berechtigte Fachleute aus. Für eine geförderte, unabhängige Beratung mit individuellem Sanierungsfahrplan (iSFP) gibt es die BAFA-Förderung „Energieberatung für Wohngebäude“ mit 50 % Zuschuss, höchstens 650 € für Ein- und Zweifamilienhäuser.</p></details><details><summary><h3>Was passiert mit Maßnahmen, die ich als vorhanden angebe?</h3></summary><p>Vorhandene Maßnahmen erscheinen nicht erneut als fehlender Schritt. Sie bestimmen aber, ob ein weiterer Schritt wie eine Wärmepumpe oder ein Stromspeicher in der Orientierung auftaucht.</p></details></div></section>
+      <section class="calc-content igx-method" aria-labelledby="next-title"><h2 id="next-title">Wähle deinen nächsten Schritt</h2><p>Fehlt noch ein Teil der Gebäudehülle? <a href="/daemmung-berechnen/">Berechne Dämmung oder Fenster</a> mit dem richtigen Bauteil, Material und der richtigen Fläche.</p><p>Möchtest du eigenen Strom erzeugen? <a href="/photovoltaik-berechnen/">Berechne eine PV-Anlage</a> mit Dachfläche, Ausrichtung und deinem jährlichen Stromverbrauch.</p><p>Ist die Hülle ein brauchbarer Ausgangspunkt für elektrisches Heizen? <a href="/waermepumpe-berechnen/">Berechne einen Wärmepumpen-Richtwert</a> und vergleiche hybrid mit vollelektrisch.</p><p>Hast du eine PV-Anlage und willst einen Speicher beurteilen? <a href="/stromspeicher-berechnen/">Berechne einen Stromspeicher</a> mit deiner echten Erzeugung, deinem Eigenverbrauch und deinen Preisen.</p></section>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+  <script src="/assets/js/energy-saving-calculator.js?v=20261128-rc-3"></script>
+  <script>
+  (() => {
+    const form = document.getElementById('energy-saving');
+    const result = document.getElementById('result');
+    const number = id => Number(document.getElementById(id).value);
+    const yes = id => document.getElementById(id).value === 'Ja';
+    // Erdgas steht in kWh auf der Abrechnung; Heizöl in Litern (etwa 10 kWh je Liter, siehe landdaten-de.js).
+    const oilKwhPerLiter = () => (globalThis.KlusLanddaten ? globalThis.KlusLanddaten.ENERGIE.stookolieKwhPerLiter.waarde : 10);
+    const fuelKwh = () => {
+      const type = document.getElementById('fuelType').value;
+      if (type === 'none') return 0;
+      return type === 'oil' ? number('gasUse') * oilKwhPerLiter() : number('gasUse');
+    };
+    document.getElementById('fuelType').addEventListener('change', () => {
+      const type = document.getElementById('fuelType').value;
+      const field = document.getElementById('gasUse');
+      document.getElementById('gasUseLabel').textContent = type === 'oil' ? 'Heizölverbrauch pro Jahr' : 'Gasverbrauch pro Jahr (laut Abrechnung)';
+      document.getElementById('gasUseUnit').textContent = type === 'oil' ? 'Liter' : 'kWh';
+      field.disabled = type === 'none';
+      field.value = type === 'oil' ? 1700 : type === 'gas' ? 17000 : 0;
+    });
+    const format = (value, digits) => new Intl.NumberFormat('de-DE', { maximumFractionDigits: digits }).format(value);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      try {
+        const output = EnergySavingCalculator.calculate({floorAreaSquareMeters:number('floorArea'),householdSize:number('householdSize'),annualHeatingFuelKwh:fuelKwh(),annualElectricityUseKwh:number('electricityUse'),hasRoofInsulation:yes('roofInsulation'),hasWallInsulation:yes('wallInsulation'),hasFloorInsulation:yes('floorInsulation'),hasEfficientGlass:yes('efficientGlass'),hasSolarPanels:yes('solarPanels'),hasHeatPump:yes('heatPump'),hasHomeBattery:yes('homeBattery')});
+        result.replaceChildren();
+        const metrics = [['Heizenergie pro m²', `${format(output.heatingFuelPerSquareMeter, 0)} kWh/(m²·a)`], ['Strom pro Person', `${format(output.electricityUsePerPerson, 0)} kWh/Jahr`]];
+        for (const [label, value] of metrics) { const dt=document.createElement('dt'); const dd=document.createElement('dd'); dt.textContent=label; dd.textContent=value; result.append(dt,dd); }
+        for (const item of output.recommendations) { const dt=document.createElement('dt'); const dd=document.createElement('dd'); dt.textContent=`Priorität ${item.priority} · ${item.title}`; dd.textContent=item.explanation; result.append(dt,dd); }
+      } catch (_) { result.replaceChildren(); const dt=document.createElement('dt'); const dd=document.createElement('dd'); dt.textContent='Prüfe deine Eingaben'; dd.textContent='Verwende positive Gebäudedaten und null oder mehr für den Energieverbrauch.'; result.append(dt,dd); }
+    });
+  })();
+  </script>
+</body>
+</html>

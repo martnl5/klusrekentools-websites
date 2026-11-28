@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>Mijn klussen | Klusrekentools</title>
+  <meta name="description" content="Beheer je materiaallijst voor je klus. Voeg materialen toe, vink ze af en verstuur de resterende lijst per e-mail.">
+  <link rel="canonical" href="https://klusrekentools.be/mijn-klussen/">
+  <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/mijn-klussen/">
+  <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/mijn-klussen/">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/mijn-klussen.css?v=20261128-rc-3">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/mijn-klussen.js?v=20261128-rc-3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <header class="platform-header">
+    <div class="wrap">
+      <div class="platform-topbar">
+        <a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
+        <nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Android-app</a></nav>
+      </div>
+      <div class="platform-nav-row">
+        <nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="project-main">
+    <section class="project-hero">
+      <div class="wrap"><div class="section-head"><span class="eyebrow">Materiaallijst</span><h1>Mijn klussen</h1><p>Houd bij wat je nog nodig hebt. Je lijst blijft lokaal in deze browser bewaard.</p></div></div>
+    </section>
+
+    <p id="project-status" class="project-status" role="status" aria-live="polite" hidden></p>
+
+    <section class="project-workspace" aria-label="Mijn materiaallijst">
+      <div class="wrap project-grid">
+        <article class="project-card">
+          <h2>Materiaallijst</h2>
+          <p>Voeg een materiaal toe en vink af wat je al hebt.</p>
+          <form id="project-form" class="project-form">
+            <label for="project-item-input">Nieuw materiaal</label>
+            <input id="project-item-input" name="item" type="text" maxlength="120" autocomplete="off" placeholder="Bijvoorbeeld schroeven" required>
+            <button class="project-submit" type="submit">Item toevoegen</button>
+          </form>
+          <ul id="project-list" class="project-list"></ul>
+          <div class="project-meta"><span id="project-counter">Je lijst wordt geladen.</span><span>Lokaal bewaard</span></div>
+        </article>
+
+        <aside class="project-card">
+          <h2>Mail mijn resterende lijst</h2>
+          <p>Stuur alleen de materialen die nog niet zijn afgevinkt naar je e-mailadres.</p>
+          <form id="project-email-form" class="project-email-form">
+            <label for="project-email">E-mailadres</label>
+            <input id="project-email" type="email" autocomplete="email" maxlength="254" placeholder="naam@voorbeeld.nl" required>
+            <button class="project-submit" type="submit">Verstuur lijst</button>
+          </form>
+          <div class="project-privacy">Je lijst en e-mailadres worden uitsluitend gebruikt om deze e-mail te versturen en nooit meegestuurd naar Analytics.</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>Klusrekentools</h2><p>Digitale meetinstrumenten en rekentools voor klussen en duurzaam wonen.</p></div><div><h3>Platform</h3><div class="footer-links"><a href="/app/">Webapp</a><a href="/digitale-waterpas/">Android-app</a><a href="/mijn-klussen/" aria-current="page">Mijn klussen</a></div></div><div><h3>Overig</h3><div class="footer-links"><a href="/informatie/">Informatie</a><a href="/privacybeleid/">Privacy</a><a href="/contact/">Contact</a></div></div></div><div class="footer-bottom"><span>© 2026 Klusrekentools.be</span><span>Meten is weten.</span></div></div></footer>
+</body>
+</html>

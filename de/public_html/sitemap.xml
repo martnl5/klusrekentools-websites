@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://heimwerkrechner.de/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/app/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/app/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/app/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/app/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/webapp/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/webapp/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/webapp/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/webapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/webapp/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/meine-projekte/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/mijn-klussen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/mijn-klussen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/meine-projekte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/mijn-klussen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/heimwerker-rechner/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/digitale-klusgereedschappen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/digitale-klusgereedschappen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/heimwerker-rechner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/digitale-klusgereedschappen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/digitale-wasserwaage/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/digitale-waterpas/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/digitale-waterpas/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/digitale-wasserwaage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/digitale-waterpas/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/nachhaltig-wohnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/duurzaam-wonen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/duurzaam-wonen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/nachhaltig-wohnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/duurzaam-wonen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/informationen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/informatie/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/informatie/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/informationen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/informatie/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/pflastersteine-berechnen/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/klinkers-per-m2-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/klinkers-per-m2-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/pflastersteine-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/klinkers-per-m2-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/fliesen-berechnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/tegels-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/tegels-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/fliesen-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/tegels-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/laminat-berechnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/laminaat-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/laminaat-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/laminat-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/laminaat-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/wandfarbe-berechnen/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/verf-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/verf-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/wandfarbe-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/verf-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/beton-berechnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/beton-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/beton-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/beton-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/beton-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/mauerwerk-berechnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/metselwerk-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/metselwerk-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/mauerwerk-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/metselwerk-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/photovoltaik-berechnen/</loc>
+    <lastmod>2026-11-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/zonnepanelen-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/zonnepanelen-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/photovoltaik-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/zonnepanelen-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/stromspeicher-berechnen/</loc>
+    <lastmod>2026-11-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/thuisbatterij-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/thuisbatterij-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/stromspeicher-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/thuisbatterij-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/daemmung-berechnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/isolatie-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/isolatie-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/daemmung-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/isolatie-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/waermepumpe-berechnen/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/warmtepomp-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/warmtepomp-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/waermepumpe-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/warmtepomp-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/wallbox-berechnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/laadpaal-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/laadpaal-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/wallbox-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/laadpaal-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/klimaanlage-berechnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/airco-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/airco-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/klimaanlage-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/airco-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/energie-sparen-berechnen/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/energiebesparing-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/energiebesparing-berekenen/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/energie-sparen-berechnen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/energiebesparing-berekenen/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/kontakt/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/contact/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/datenschutz/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/privacybeleid/"/>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/privacybeleid/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://heimwerkrechner.de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://klusrekentools.nl/privacybeleid/"/>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/tapete-berechnen/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://heimwerkrechner.de/impressum/</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.3</priority>
+  </url>
+</urlset>

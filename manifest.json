@@ -1,0 +1,2422 @@
+{
+  "nl": {
+    "count": 137,
+    "files": [
+      {
+        "path": "public_html/.htaccess",
+        "sha256": "47d414d21a8a6edcd02cd8eafb10e93fcc20a9417533709bb54a0109c9966961",
+        "bytes": 3036
+      },
+      {
+        "path": "public_html/122d27eee35a42f7b758a0880cdd031c.txt",
+        "sha256": "55a976b3769dea4758732d970993c278cd707ec2d5fa280ba4ed2643fcb7308a",
+        "bytes": 32
+      },
+      {
+        "path": "public_html/404.html",
+        "sha256": "22f46cf402d82e5de9f530dc3f1402fd5e0f04aabc65db7e0804167f3839326e",
+        "bytes": 3598
+      },
+      {
+        "path": "public_html/app-ads.txt",
+        "sha256": "06fb389eebc879236db117ff1d65fde39112e92fa7439dc078906b5245658c61",
+        "bytes": 58
+      },
+      {
+        "path": "public_html/index.html",
+        "sha256": "f307ce83733e53a53f67a6f8e26c11c2dcebf3e507ef67f69aa52b072e0fc282",
+        "bytes": 18104
+      },
+      {
+        "path": "public_html/manifest.webmanifest",
+        "sha256": "1efb408a6aaadfe19c1665d244f9d2a02dc7dbfe8fbba9decdbd5e329d0c184b",
+        "bytes": 1065
+      },
+      {
+        "path": "public_html/robots.txt",
+        "sha256": "bff27a0197722d6bb52334bd21543fe8067d36fa2c59c638094a2cbae89feb4e",
+        "bytes": 245
+      },
+      {
+        "path": "public_html/service-worker.js",
+        "sha256": "8c85cca88458ac2b07266b7b62556b20e84a9136e08fe19321c6edfce3df64aa",
+        "bytes": 5166
+      },
+      {
+        "path": "public_html/sitemap.xml",
+        "sha256": "c77d89ef155f0428213ad425e547d0ae9fb5f7abb90feb39703957f1107d47a8",
+        "bytes": 13388
+      },
+      {
+        "path": "public_html/airco-berekenen/index.html",
+        "sha256": "472951013c6757014049ac845688822f40210b9da98305ec95d298ccd785d7c8",
+        "bytes": 23448
+      },
+      {
+        "path": "public_html/api/slimster-catalogus.php",
+        "sha256": "0f376bc8e2bb9fd3eae0177781e5f7030a67d9c43816b178be10db34548c8b8d",
+        "bytes": 46792
+      },
+      {
+        "path": "public_html/api/slimster-offertes.php",
+        "sha256": "5590d083e0932977ccc0c82ed093662a50fa2cb765a2e77040d3313554ad4a19",
+        "bytes": 16560
+      },
+      {
+        "path": "public_html/api/slimster-warmtepomp.php",
+        "sha256": "15c299d3da466d8449382df61e081353189ca03de0d3db949e9a169d852d4a8f",
+        "bytes": 16005
+      },
+      {
+        "path": "public_html/app/index.html",
+        "sha256": "f6dd60d05395dfb44f2e599706449057c9e36f95081248d66d5c2337b8a1ec80",
+        "bytes": 6837
+      },
+      {
+        "path": "public_html/assets/css/app-material-list.css",
+        "sha256": "f8299c081ca719c01642dd7316a5f935c005a7f316c90b4c1948b0af062eb039",
+        "bytes": 1044
+      },
+      {
+        "path": "public_html/assets/css/app-promo.css",
+        "sha256": "8669fcd2fa4c51788acead23495331441fdea74c2e41f1e2861e9557d01c97dd",
+        "bytes": 1471
+      },
+      {
+        "path": "public_html/assets/css/bobex-offertes.css",
+        "sha256": "a78cc8e617704f1f3cdd8c70af633e7b4c59f087a5ea4c4a8c6bbd08be11a130",
+        "bytes": 1098
+      },
+      {
+        "path": "public_html/assets/css/calculator.css",
+        "sha256": "e9286330b357253a9e1dc8a879380d7b78e07b0f65723ede73b4e337a5f53945",
+        "bytes": 10655
+      },
+      {
+        "path": "public_html/assets/css/consent.css",
+        "sha256": "5739b2fbd1557a7dde60f483181f72f7e7a457d6116dfbddf71bf60a2bc72dea",
+        "bytes": 3252
+      },
+      {
+        "path": "public_html/assets/css/home-mockups.css",
+        "sha256": "c3f004c77502139cb819e22d638c378d2c4e875c0bb0d3c5dbbe6b59fee5bcca",
+        "bytes": 4433
+      },
+      {
+        "path": "public_html/assets/css/insulation-glass-expert.css",
+        "sha256": "7adee11b692db7ad3b90e8225d8e7d1ff4c4264cd48f29bd9cd8eb55debb1a66",
+        "bytes": 12658
+      },
+      {
+        "path": "public_html/assets/css/inter.css",
+        "sha256": "9abe67be1926f903ab816776bcdf238ff65a15720a0e3b9ee1cf81335eb57a1d",
+        "bytes": 11266
+      },
+      {
+        "path": "public_html/assets/css/lead-module.css",
+        "sha256": "79dfdcd41b685ec0e311f6f80aa61b2007ec8f049990e6aaf6185f467d2411d1",
+        "bytes": 3581
+      },
+      {
+        "path": "public_html/assets/css/materiaal-overdracht.css",
+        "sha256": "3d847a333f16701f9df59fc04116d67df3d1f82801ab3a55da5c2241cdb21fd5",
+        "bytes": 988
+      },
+      {
+        "path": "public_html/assets/css/mijn-klussen.css",
+        "sha256": "0a1ea18afcf1147edbbccc9999f16d41a6d5d6af3194ce1514fac5638cd3fd5b",
+        "bytes": 6155
+      },
+      {
+        "path": "public_html/assets/css/offerte-shortcut.css",
+        "sha256": "61ab8cb2687101ad2901397198ea6fb42191ac25ff8a9caf1b2bc4132f49e897",
+        "bytes": 888
+      },
+      {
+        "path": "public_html/assets/css/site.css",
+        "sha256": "adc0b90c7bdcaed9ca7f4d720be9e61a3720a7ce1e574ec2d102e2da8ae54543",
+        "bytes": 29432
+      },
+      {
+        "path": "public_html/assets/css/slimster-offertes.css",
+        "sha256": "7de63e1c7436bc31e3e2b0d6054251657d7f4fa412fba0e8e4b7fc4e7bb18c44",
+        "bytes": 1499
+      },
+      {
+        "path": "public_html/assets/css/ux-laag.css",
+        "sha256": "727cda8901219878608935de54552c69e292e326d77df9f44dbb28bb1c5f502d",
+        "bytes": 5272
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-cyrillic-ext.woff2",
+        "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+        "bytes": 25960
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-cyrillic.woff2",
+        "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+        "bytes": 18748
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-greek-ext.woff2",
+        "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+        "bytes": 11232
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-greek.woff2",
+        "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+        "bytes": 18996
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-latin-ext.woff2",
+        "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+        "bytes": 85068
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-latin.woff2",
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+        "bytes": 48256
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-vietnamese.woff2",
+        "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+        "bytes": 10252
+      },
+      {
+        "path": "public_html/assets/fonts/inter/OFL.txt",
+        "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+        "bytes": 4477
+      },
+      {
+        "path": "public_html/assets/icons/icon-192.png",
+        "sha256": "0739ac981c4ce28c8043cb667924f5785a3ca98d0ab183c678ffccdd49425c9c",
+        "bytes": 1613
+      },
+      {
+        "path": "public_html/assets/icons/icon-512.png",
+        "sha256": "28e1817d6ce9e8714ca7df3c4c676a97f865fcb6b1c79648921a25068d9faca4",
+        "bytes": 5499
+      },
+      {
+        "path": "public_html/assets/icons/icon-maskable-512.png",
+        "sha256": "7d6efc26e4293b4ad767beb36b4d784dde60588fd81c94ea986539a1e1af2641",
+        "bytes": 5357
+      },
+      {
+        "path": "public_html/assets/images/google-play-badge-nl.png",
+        "sha256": "eee155542a2ce35619a7941837d72844beaa8ece34dbf90e958b057004c7e4de",
+        "bytes": 27942
+      },
+      {
+        "path": "public_html/assets/images/app/app-feature.webp",
+        "sha256": "352680d0fb058d05e37651322c3534dae51654dbe10a9176409269bcbaa233cf",
+        "bytes": 26800
+      },
+      {
+        "path": "public_html/assets/images/app/app-home.webp",
+        "sha256": "5a9da4d2c40a846b665c687d34b3d111e77ec3e590db38b8be645a6e8b0a4e72",
+        "bytes": 44814
+      },
+      {
+        "path": "public_html/assets/images/app/app-rekentools.webp",
+        "sha256": "969e9a880504e730c76d8d8ae3b7085bffb35777861ac6fb2b4743e50dd2307d",
+        "bytes": 42836
+      },
+      {
+        "path": "public_html/assets/images/app/hellingsmeter.webp",
+        "sha256": "dc188ca7824f29d9edca944d73a1464f9b54d5e877549347c11693fbe97a43ba",
+        "bytes": 34774
+      },
+      {
+        "path": "public_html/assets/images/app/loodlijn.webp",
+        "sha256": "c06e1f12f2fa97dec3fdf63487b483654754daa145ac8d31537acb2f888b6e8c",
+        "bytes": 27460
+      },
+      {
+        "path": "public_html/assets/images/app/waterpas.webp",
+        "sha256": "5d9c66966db667ac2c8894559bee758c1cec9065683b4216a59b6c2144108002",
+        "bytes": 31564
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-280.jpg",
+        "sha256": "093a917b25ddc233694fcb6d1dbbfb43b372ee1a0f7d7d284d1d2188ab5f27b1",
+        "bytes": 23838
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-560.jpg",
+        "sha256": "bed142f2dde757722535c552a787e662c93df9cbb3393caf1e2a20cb560c97f5",
+        "bytes": 63681
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-840.jpg",
+        "sha256": "6918c83bd7123457e1ab21b5fc2b6d9b67464a86948af49f0957f2e675013f93",
+        "bytes": 108154
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen.jpg",
+        "sha256": "e75ca25666ef0dc9c6ba319ddaebadfebc5e544e9955b9576956f7b20ef24b19",
+        "bytes": 255795
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood-280.jpg",
+        "sha256": "fba99a5900db73750a0eab0c5f1c9182460d7119a440fa24f8159170aa23c86f",
+        "bytes": 24125
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood-560.jpg",
+        "sha256": "598d3fded41a8020529095e2b285af2c2545cd482f204f283534be2d16570192",
+        "bytes": 65715
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood.jpg",
+        "sha256": "4ea36f4c0974fadc16e216bfff65a2514d68dca6506e197bc23d39de9bc9d610",
+        "bytes": 412618
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber-280.jpg",
+        "sha256": "618fa534888c770e193dee1a0bdcf4788d4676265c875ae55349018bc4145e66",
+        "bytes": 25036
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber-560.jpg",
+        "sha256": "44e3212e8d030a4fc3427431fdbf5f7f4bd812fcde8f5a14798199db70c8fced",
+        "bytes": 68461
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber.jpg",
+        "sha256": "4b758cc5b329b9028a0f2587c83f8e18785f719d76de7b1f4ef97a583a5e2115",
+        "bytes": 426859
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-280.jpg",
+        "sha256": "651309667d61a76d8cd0fc43aa3823c3a88a6b155133fd1441f415bf98180afb",
+        "bytes": 24988
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-560.jpg",
+        "sha256": "63a3b75239e4ee9f6b150fb53943245b0089be026cdb69298384033128bcc521",
+        "bytes": 67234
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-840.jpg",
+        "sha256": "334fc2d7659e553decdbf45bb425e0002d8d83c056e3071e6af802912f02f861",
+        "bytes": 118305
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers.jpg",
+        "sha256": "bf74080bdf972f189cfaa3973a3951bb850b098845c1eb352cd26c2310382c9e",
+        "bytes": 348553
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-280.jpg",
+        "sha256": "017381c06c74e7f436542c37a9fe74dca4ae3d50842d4d23bd5e066f6d3cd473",
+        "bytes": 24517
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-560.jpg",
+        "sha256": "68fa29273ee19e7db31811aa51a170b320f5f5ff7836e67485268f1e00ae63ee",
+        "bytes": 66813
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-840.jpg",
+        "sha256": "ba4531f2de0c50c01996bb442ad1687242caeaf560923ab9aa4aacfd7e15eded",
+        "bytes": 115469
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang.jpg",
+        "sha256": "482b35f3d4f8f2ec95b07b1226d06fa2b0bbf4136b96e0a9705104faa98fa17a",
+        "bytes": 345505
+      },
+      {
+        "path": "public_html/assets/images/app-reference/6-duurzaam-wonen-thuisbatterij-560.jpg",
+        "sha256": "ef4909042ffcb8397c14a2b287a05e5572dfdc4279a378c8fd62a2a5722d9cd2",
+        "bytes": 72387
+      },
+      {
+        "path": "public_html/assets/images/app-reference/6-duurzaam-wonen-thuisbatterij-840.jpg",
+        "sha256": "e2b47e8070b17f9f5f36eea4eade834a27c8f9a0fd97d90c3dda8dc7733f47f5",
+        "bytes": 126598
+      },
+      {
+        "path": "public_html/assets/images/app-reference/6-duurzaam-wonen-thuisbatterij.jpg",
+        "sha256": "77237356f325a7e432f71f4e663ed7b5f9d4e84a575fed015fde10332144858e",
+        "bytes": 393171
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-280.jpg",
+        "sha256": "18e45b221f36ae9aae8e20092d499ee287ef5d2a0caad3ffed25d8d9d432949c",
+        "bytes": 19167
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-560.jpg",
+        "sha256": "463dfaa34434050941f705a5064912fb2c267266baa188e68201ec12fe54337d",
+        "bytes": 51208
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-840.jpg",
+        "sha256": "5910c6bac5a8efb4a3e576a67786b678017ca0a4c1b0830c332ef3dd158c3341",
+        "bytes": 92261
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen.jpg",
+        "sha256": "0923cc79855f2a8772264fb4fe453c5a09f47857e4d183bca2f3e2684fc5f583",
+        "bytes": 271902
+      },
+      {
+        "path": "public_html/assets/images/app-reference/klusrekentools-feature-graphic-1024x500.png",
+        "sha256": "73f2a5ddc5a5f5d7e3e899ac22f462dd88d611246c8dcf990671b11c877b3282",
+        "bytes": 101581
+      },
+      {
+        "path": "public_html/assets/images/woningdossier/kosten.jpg",
+        "sha256": "243171a381542aba71048072b0b2ecf1571945e365e9fb2c940de5b8d2793489",
+        "bytes": 50301
+      },
+      {
+        "path": "public_html/assets/images/woningdossier/opname.jpg",
+        "sha256": "3ca4506ceb9fb9dbc89ff105de58302564065d9bc349481998bca0c6e6ebae0a",
+        "bytes": 44969
+      },
+      {
+        "path": "public_html/assets/images/woningdossier/planning.jpg",
+        "sha256": "8d75d25b13abd8a845410cb04f89b81056f4e24e81ac8aa6fbd31e57fec81d19",
+        "bytes": 61380
+      },
+      {
+        "path": "public_html/assets/js/affiliate-config.js",
+        "sha256": "012c6371e89c581851af4acdda74dfb64661b2ede35676dc9282dbaeba6683e4",
+        "bytes": 489
+      },
+      {
+        "path": "public_html/assets/js/affiliate-providers.js",
+        "sha256": "a1b8b3364481220603094c02d93e641b8c412faef4a70331a1121376a7baa622",
+        "bytes": 3524
+      },
+      {
+        "path": "public_html/assets/js/airco-calculator.js",
+        "sha256": "4fe118cf57de4c60b93d41bda55b1ac9b94385ccf4031ed6d0b8f433be73dff3",
+        "bytes": 1466
+      },
+      {
+        "path": "public_html/assets/js/analytics.js",
+        "sha256": "84a21df64a9c52f752ba55417eaa8ec688f9909381984c0a1d069d053cc35454",
+        "bytes": 21402
+      },
+      {
+        "path": "public_html/assets/js/bobex-offertes.js",
+        "sha256": "5bb1b21f37b3d5f406591215bd7ed5101a521fd4a1e25d9a45a9497ddf1ecc72",
+        "bytes": 2490
+      },
+      {
+        "path": "public_html/assets/js/consent.js",
+        "sha256": "017a9f3d775831f70fbea64529dbc35cdf23ebab3db179a3585d43a51621842c",
+        "bytes": 9072
+      },
+      {
+        "path": "public_html/assets/js/digital-level.js",
+        "sha256": "06703eb668b859a6bb62e5d3891fe7cd1d2e42ef048ee42b0921c4630fbf378e",
+        "bytes": 7443
+      },
+      {
+        "path": "public_html/assets/js/energy-rules.js",
+        "sha256": "06087afce556e24e31a87ec15769d40695162931332fe2f5379c9ef04c3342c4",
+        "bytes": 12370
+      },
+      {
+        "path": "public_html/assets/js/energy-saving-calculator.js",
+        "sha256": "198241b2530b8598de651943d3967fe3b76686c00b9f9ae85b18378bc8fcee65",
+        "bytes": 2967
+      },
+      {
+        "path": "public_html/assets/js/ev-charger-calculator.js",
+        "sha256": "6296b560d05105fdf3a862fafea585ccc8a3774917fd0388981d18fa045927e1",
+        "bytes": 2293
+      },
+      {
+        "path": "public_html/assets/js/excel-export.js",
+        "sha256": "3af1e7b5a921bf70309ac6e172978f99d0579322887e374150c6858da5916ee6",
+        "bytes": 3328
+      },
+      {
+        "path": "public_html/assets/js/heat-pump-calculator.js",
+        "sha256": "57dfd16c7063accd15d749e00028adbdecf5c7ae0aa87761fdc2463b929f577c",
+        "bytes": 4685
+      },
+      {
+        "path": "public_html/assets/js/heat-pump-expert.js",
+        "sha256": "0e14d966ef850578e4b3222f4e31cc1d6fa112ef509652d68d6ac353aea2506a",
+        "bytes": 7200
+      },
+      {
+        "path": "public_html/assets/js/insulation-glass-calculator.js",
+        "sha256": "7304f4c2017850f9e664319e44c317fb9d99df83587f44ef6734f75b3d9abb98",
+        "bytes": 20893
+      },
+      {
+        "path": "public_html/assets/js/insulation-glass-expert.js",
+        "sha256": "9ca1f7933c1664b123ee5e0bada2036cee27f735c2774fd6433f3b797f599db6",
+        "bytes": 20800
+      },
+      {
+        "path": "public_html/assets/js/lead-module.js",
+        "sha256": "9de03aff1413ee28c01b72b508426d7d8ada495e76de5024f42d2919dc2bcada",
+        "bytes": 30528
+      },
+      {
+        "path": "public_html/assets/js/materiaal-overdracht.js",
+        "sha256": "33392b243c53886caaec24fd4471f2866ea7b0368a8c9c3c4b7c3bc0882a64ba",
+        "bytes": 7051
+      },
+      {
+        "path": "public_html/assets/js/mijn-klussen.js",
+        "sha256": "7d7153aebfcd13affb9e294038b787fd032b5147e90e8c8f17367ccb8d0cb4ea",
+        "bytes": 15075
+      },
+      {
+        "path": "public_html/assets/js/offerte-shortcut.js",
+        "sha256": "e822f048a24914f3f77c8ed23f15c321760e4b913aebd24329304e258fe3ab30",
+        "bytes": 1480
+      },
+      {
+        "path": "public_html/assets/js/result-placeholder.js",
+        "sha256": "4d8d889347d0ee5357549c6c4071e92a6cd32172305c3995c90f4104cfcc33f6",
+        "bytes": 745
+      },
+      {
+        "path": "public_html/assets/js/season-links.js",
+        "sha256": "1b924492d36bbf69effa73420c4469155d1ccee50395a01b575401d3cde75b53",
+        "bytes": 4017
+      },
+      {
+        "path": "public_html/assets/js/site-shell.js",
+        "sha256": "e02bc0c7ba4568cb3089c46bc4d756439eca119934bafec5b328ff99d4b83d68",
+        "bytes": 4584
+      },
+      {
+        "path": "public_html/assets/js/slimster-offertes.js",
+        "sha256": "5865f4709abe851b3f1c07528c811565bfe721a54a2b33a3a5115f952b820928",
+        "bytes": 13979
+      },
+      {
+        "path": "public_html/assets/js/slimster-warmtepomp.js",
+        "sha256": "7711ea66bd01decbeb85246ee33170f43ce1148f0414e00353c9e27e439ec674",
+        "bytes": 15074
+      },
+      {
+        "path": "public_html/assets/js/solar-comparison.js",
+        "sha256": "3a92ee459fdbce9a8eb5d83a713fc43cdb7d37d0da5fac7a09b87e41ab7e8bb8",
+        "bytes": 22136
+      },
+      {
+        "path": "public_html/assets/js/ux-laag.js",
+        "sha256": "d4d577c7ac02d76005b0dda129130a39ac1f73d086056907f53d8330bc68d9a0",
+        "bytes": 16347
+      },
+      {
+        "path": "public_html/assets/js/webapp.js",
+        "sha256": "4c1e4b7d2fc6a93f99a35c71048bd371bfa970ed73efccfd21d85697ee10e6af",
+        "bytes": 1697
+      },
+      {
+        "path": "public_html/assets/vendor/sheetjs/0.20.1/LICENSE",
+        "sha256": "4d2a38ac35cda06a555c84074a819d413339cd3691b822cae50f8f322fe01f64",
+        "bytes": 11355
+      },
+      {
+        "path": "public_html/assets/vendor/sheetjs/0.20.1/xlsx.full.min.js",
+        "sha256": "36a42f409fe9b8b8e4d112f0edc826883e40ed88eae071987a427a0389b06c03",
+        "bytes": 944491
+      },
+      {
+        "path": "public_html/beton-berekenen/index.html",
+        "sha256": "fb929e8d82df1cd1c54a981ac1781dbdcfadc9be2b159abd0c23d9a9b329131d",
+        "bytes": 23514
+      },
+      {
+        "path": "public_html/cgi-bin/.htaccess",
+        "sha256": "b4611ee462278d37f54d9e78df306885ec2ad5b370ed58cb5992def100e5915a",
+        "bytes": 57
+      },
+      {
+        "path": "public_html/contact/index.html",
+        "sha256": "ac121f4fbc06727ba1c54b2f9f04e1b5af147281b4d0da863c641abdddb2b249",
+        "bytes": 3514
+      },
+      {
+        "path": "public_html/digitale-klusgereedschappen/index.html",
+        "sha256": "65eb04a0ed253e0372f331b7df6613946aaa9ad511626f5019adfec7236dbbd3",
+        "bytes": 7271
+      },
+      {
+        "path": "public_html/digitale-waterpas/index.html",
+        "sha256": "89236c074ed91ecd4ea1bd6ca45a0df9b2a2397fbc71c2daaf409752f63f94b4",
+        "bytes": 14367
+      },
+      {
+        "path": "public_html/duurzaam-wonen/index.html",
+        "sha256": "043e46642b76a467984ee7f6bc9e90ae782aeac8401d1dbc32b15bd4870698db",
+        "bytes": 10484
+      },
+      {
+        "path": "public_html/energiebesparing-berekenen/index.html",
+        "sha256": "802830ad5b04c65eeec546bcbae95cc0cbe2ba8722b8ee5bd2b66aefb643d1bf",
+        "bytes": 21568
+      },
+      {
+        "path": "public_html/informatie/index.html",
+        "sha256": "7cad1d7d512ef71cc9ee0cd5931dc18a340611759fc4455935238f7511b59f28",
+        "bytes": 5057
+      },
+      {
+        "path": "public_html/isolatie-berekenen/index.html",
+        "sha256": "25ac32de8710598da460df8ccbb0a8eedcf90eb1529abbe481a9cb4180930617",
+        "bytes": 41363
+      },
+      {
+        "path": "public_html/js/klinker-calculator.js",
+        "sha256": "70ebd93be3aba692d78b897181271743a07d28f8d34a9de26dae8bdf8d49a833",
+        "bytes": 3272
+      },
+      {
+        "path": "public_html/klinkers-per-m2-berekenen/index.html",
+        "sha256": "f9ec9b4d083ac333b9bf55344a999dbd1d7cc1f9721a18dcf16e7ce06f23c116",
+        "bytes": 49995
+      },
+      {
+        "path": "public_html/kluscoach/index.html",
+        "sha256": "a4e03c40a4175ac32a3b1536321f814ac2971ef0cb97050812e40f744dc5ea49",
+        "bytes": 4795
+      },
+      {
+        "path": "public_html/kluscoach/script.js",
+        "sha256": "29699a57d1770e36888f5dbf3c9fd3590fb2add93637b1f3e17dd46b5255b319",
+        "bytes": 9430
+      },
+      {
+        "path": "public_html/kluscoach/send-list.php",
+        "sha256": "db63e97f1e700d92549b6060c5d1898a68cd66c11797b6fca0c6993fe1386a2f",
+        "bytes": 4909
+      },
+      {
+        "path": "public_html/kluscoach/style.css",
+        "sha256": "d9a4c2aa48f3d798aa27fcc271a60b450e784a477e3c06bdefbba6fab08855ad",
+        "bytes": 3837
+      },
+      {
+        "path": "public_html/kluscoach/test-email.php",
+        "sha256": "2dad32c9373d578a4ad5caff73ce40dda1812db8452a52bd7ab9d287fd6dc14f",
+        "bytes": 2712
+      },
+      {
+        "path": "public_html/laadpaal-berekenen/index.html",
+        "sha256": "7963fccf54b7b810274803013dff4ef5875cf86ab58121b1d43e8e50000ff756",
+        "bytes": 22581
+      },
+      {
+        "path": "public_html/laminaat-berekenen/index.html",
+        "sha256": "cd8ddda4c2769f77c8d7a4afd4c57fa73cef7e82a3083fb22af0f6989065d103",
+        "bytes": 21498
+      },
+      {
+        "path": "public_html/metselwerk-berekenen/index.html",
+        "sha256": "3758b183b90e94e39e7629bf7b971672dae98e5778783edd6bec8f7d17f4b9f8",
+        "bytes": 23381
+      },
+      {
+        "path": "public_html/mijn-klussen/index.html",
+        "sha256": "d5f1d917911fbe6b5c6698609b3674dfb6ee07fa92507795002a41f19271318f",
+        "bytes": 6409
+      },
+      {
+        "path": "public_html/mijn-klussen/send-list.php",
+        "sha256": "5f8476fcea643e1272a5fc7eacde216212ca3c1c291f60644843225cbb0dd008",
+        "bytes": 8627
+      },
+      {
+        "path": "public_html/offline/index.html",
+        "sha256": "35f66163d3a1361d02ef2ff7323261e8b6a7c8f7c8e3fd845a903cf57fa779e4",
+        "bytes": 2346
+      },
+      {
+        "path": "public_html/privacybeleid/index.html",
+        "sha256": "aed1af8afcb309692dfd3fd25e714fce7cd6541326a8c6ca9a43b465a095acac",
+        "bytes": 13285
+      },
+      {
+        "path": "public_html/salderen-stopt/index.html",
+        "sha256": "0165e939aca3b65ba0d65e61a8df82592bd47d3d2ae8c2238f9ca83491e444d0",
+        "bytes": 19620
+      },
+      {
+        "path": "public_html/tegels-berekenen/index.html",
+        "sha256": "350da74358e4534a46de81e6425a13c50dc8a1f5599841fdff14d1e343459acd",
+        "bytes": 29046
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/index.html",
+        "sha256": "03de595afac91cd94723d4cfda2c2cb365d839a2923ad5cacec7a161dc499a7a",
+        "bytes": 40460
+      },
+      {
+        "path": "public_html/verf-berekenen/index.html",
+        "sha256": "fa4cfe79e2d29a95b32999d6de751f3eac8f72a21823776b6823f3c2180f5277",
+        "bytes": 19152
+      },
+      {
+        "path": "public_html/warmtepomp-berekenen/index.html",
+        "sha256": "9dc73b317462f77f5b84a3c09df35438c8c816eb4065d2ef249c4039260a06e3",
+        "bytes": 27870
+      },
+      {
+        "path": "public_html/webapp/index.html",
+        "sha256": "c1f88197696580701b5e8b7eeee4f60ef01011d5f02278f3200bd1e0e05f8701",
+        "bytes": 6246
+      },
+      {
+        "path": "public_html/woningdossier/index.html",
+        "sha256": "b7a885e4a37bc39b0ed39a21bdd80f1592cd4818a0ad76d65c7b8e9ef5680e10",
+        "bytes": 7328
+      },
+      {
+        "path": "public_html/zonnepanelen-berekenen/index.html",
+        "sha256": "75209f527a8675e7cb3a520fd1ba6a93c89ce5b339b6c4ee37f3706c4b7e89e7",
+        "bytes": 92915
+      },
+      {
+        "path": "public_html/assets/js/calc-inline.js",
+        "sha256": "4bac889e62fbcb081b321bd6ecec1962a214e218b727c94ac883df729e9077c6",
+        "bytes": 2448
+      }
+    ]
+  },
+  "de": {
+    "count": 123,
+    "files": [
+      {
+        "path": "public_html/404.html",
+        "sha256": "ee1bd44cf8abaf8d9d1694f38c92fc70f5ab7bbc5fb31328629592e306094c33",
+        "bytes": 3749
+      },
+      {
+        "path": "public_html/index.html",
+        "sha256": "3d1f39d6f5c9cb8c499e200d9138b6311eee36c50573c31d718537d927e50dd5",
+        "bytes": 16838
+      },
+      {
+        "path": "public_html/manifest.webmanifest",
+        "sha256": "6c6e4fd8c7297caade5a70f1702a2dda645cdad79e5b8e0a59e844704f07cf02",
+        "bytes": 1080
+      },
+      {
+        "path": "public_html/robots.txt",
+        "sha256": "37a8c0e2616b17ead2444173d469d8ca2c08665999685a84b3357eb816f8ca3c",
+        "bytes": 246
+      },
+      {
+        "path": "public_html/service-worker.js",
+        "sha256": "0a638ab2c28bdd0d102d41ad2cb9ae9829727c34cb43f18b4a9fcab2be5cd12b",
+        "bytes": 4846
+      },
+      {
+        "path": "public_html/sitemap.xml",
+        "sha256": "18dc7240c89e0570ac75ad75d476846ce907b61ada3abc3b28b51099e6c4b4c1",
+        "bytes": 13117
+      },
+      {
+        "path": "public_html/app/index.html",
+        "sha256": "67aed1aa11c7101b9afb151e67e9253872a9a069961ecb21dd3d29c714cd304f",
+        "bytes": 7051
+      },
+      {
+        "path": "public_html/assets/css/app-material-list.css",
+        "sha256": "f8299c081ca719c01642dd7316a5f935c005a7f316c90b4c1948b0af062eb039",
+        "bytes": 1044
+      },
+      {
+        "path": "public_html/assets/css/app-promo.css",
+        "sha256": "8669fcd2fa4c51788acead23495331441fdea74c2e41f1e2861e9557d01c97dd",
+        "bytes": 1471
+      },
+      {
+        "path": "public_html/assets/css/aroundhome.css",
+        "sha256": "661e5e6516d7e3ea63e060da5ccedd314068a9d8014b3fab2aa74160f8d203cf",
+        "bytes": 2112
+      },
+      {
+        "path": "public_html/assets/css/calculator.css",
+        "sha256": "e9286330b357253a9e1dc8a879380d7b78e07b0f65723ede73b4e337a5f53945",
+        "bytes": 10655
+      },
+      {
+        "path": "public_html/assets/css/consent.css",
+        "sha256": "fc4f9d0953299fa0d367927108056c00423bd366fa32515b03c716c0b33b2aa9",
+        "bytes": 2186
+      },
+      {
+        "path": "public_html/assets/css/home-mockups.css",
+        "sha256": "c6912ced150f71b54d1c8e8d2ae84e9c7051cf4b978883f0813e19e74f3d4354",
+        "bytes": 1799
+      },
+      {
+        "path": "public_html/assets/css/insulation-glass-expert.css",
+        "sha256": "89305170218df00bef0a96327a8ca7b6770e4342540241602c6fa32fe95c8b1c",
+        "bytes": 9876
+      },
+      {
+        "path": "public_html/assets/css/inter.css",
+        "sha256": "9abe67be1926f903ab816776bcdf238ff65a15720a0e3b9ee1cf81335eb57a1d",
+        "bytes": 11266
+      },
+      {
+        "path": "public_html/assets/css/mijn-klussen.css",
+        "sha256": "324525fa03702d6d56e046b5aec4b3811e8fdc1eedbc65118d5ce227edbb1947",
+        "bytes": 3970
+      },
+      {
+        "path": "public_html/assets/css/site.css",
+        "sha256": "e3c5e47814d14a48f5d9c3eaf8b88f7335466a7d2c067a89058f91bcecdf2644",
+        "bytes": 29433
+      },
+      {
+        "path": "public_html/assets/css/ux-laag.css",
+        "sha256": "727cda8901219878608935de54552c69e292e326d77df9f44dbb28bb1c5f502d",
+        "bytes": 5272
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-cyrillic-ext.woff2",
+        "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+        "bytes": 25960
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-cyrillic.woff2",
+        "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+        "bytes": 18748
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-greek-ext.woff2",
+        "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+        "bytes": 11232
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-greek.woff2",
+        "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+        "bytes": 18996
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-latin-ext.woff2",
+        "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+        "bytes": 85068
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-latin.woff2",
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+        "bytes": 48256
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-vietnamese.woff2",
+        "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+        "bytes": 10252
+      },
+      {
+        "path": "public_html/assets/fonts/inter/OFL.txt",
+        "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+        "bytes": 4477
+      },
+      {
+        "path": "public_html/assets/icons/icon-192.png",
+        "sha256": "0739ac981c4ce28c8043cb667924f5785a3ca98d0ab183c678ffccdd49425c9c",
+        "bytes": 1613
+      },
+      {
+        "path": "public_html/assets/icons/icon-512.png",
+        "sha256": "28e1817d6ce9e8714ca7df3c4c676a97f865fcb6b1c79648921a25068d9faca4",
+        "bytes": 5499
+      },
+      {
+        "path": "public_html/assets/icons/icon-maskable-512.png",
+        "sha256": "7d6efc26e4293b4ad767beb36b4d784dde60588fd81c94ea986539a1e1af2641",
+        "bytes": 5357
+      },
+      {
+        "path": "public_html/assets/images/app/app-feature.webp",
+        "sha256": "352680d0fb058d05e37651322c3534dae51654dbe10a9176409269bcbaa233cf",
+        "bytes": 26800
+      },
+      {
+        "path": "public_html/assets/images/app/app-home.webp",
+        "sha256": "5a9da4d2c40a846b665c687d34b3d111e77ec3e590db38b8be645a6e8b0a4e72",
+        "bytes": 44814
+      },
+      {
+        "path": "public_html/assets/images/app/app-rekentools.webp",
+        "sha256": "969e9a880504e730c76d8d8ae3b7085bffb35777861ac6fb2b4743e50dd2307d",
+        "bytes": 42836
+      },
+      {
+        "path": "public_html/assets/images/app/hellingsmeter.webp",
+        "sha256": "dc188ca7824f29d9edca944d73a1464f9b54d5e877549347c11693fbe97a43ba",
+        "bytes": 34774
+      },
+      {
+        "path": "public_html/assets/images/app/loodlijn.webp",
+        "sha256": "c06e1f12f2fa97dec3fdf63487b483654754daa145ac8d31537acb2f888b6e8c",
+        "bytes": 27460
+      },
+      {
+        "path": "public_html/assets/images/app/waterpas.webp",
+        "sha256": "5d9c66966db667ac2c8894559bee758c1cec9065683b4216a59b6c2144108002",
+        "bytes": 31564
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-280.jpg",
+        "sha256": "093a917b25ddc233694fcb6d1dbbfb43b372ee1a0f7d7d284d1d2188ab5f27b1",
+        "bytes": 23838
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-560.jpg",
+        "sha256": "bed142f2dde757722535c552a787e662c93df9cbb3393caf1e2a20cb560c97f5",
+        "bytes": 63681
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-840.jpg",
+        "sha256": "6918c83bd7123457e1ab21b5fc2b6d9b67464a86948af49f0957f2e675013f93",
+        "bytes": 108154
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen.jpg",
+        "sha256": "e75ca25666ef0dc9c6ba319ddaebadfebc5e544e9955b9576956f7b20ef24b19",
+        "bytes": 255795
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood-280.jpg",
+        "sha256": "fba99a5900db73750a0eab0c5f1c9182460d7119a440fa24f8159170aa23c86f",
+        "bytes": 24125
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood-560.jpg",
+        "sha256": "598d3fded41a8020529095e2b285af2c2545cd482f204f283534be2d16570192",
+        "bytes": 65715
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood.jpg",
+        "sha256": "4ea36f4c0974fadc16e216bfff65a2514d68dca6506e197bc23d39de9bc9d610",
+        "bytes": 412618
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber-280.jpg",
+        "sha256": "618fa534888c770e193dee1a0bdcf4788d4676265c875ae55349018bc4145e66",
+        "bytes": 25036
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber-560.jpg",
+        "sha256": "44e3212e8d030a4fc3427431fdbf5f7f4bd812fcde8f5a14798199db70c8fced",
+        "bytes": 68461
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber.jpg",
+        "sha256": "4b758cc5b329b9028a0f2587c83f8e18785f719d76de7b1f4ef97a583a5e2115",
+        "bytes": 426859
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-280.jpg",
+        "sha256": "651309667d61a76d8cd0fc43aa3823c3a88a6b155133fd1441f415bf98180afb",
+        "bytes": 24988
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-560.jpg",
+        "sha256": "63a3b75239e4ee9f6b150fb53943245b0089be026cdb69298384033128bcc521",
+        "bytes": 67234
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-840.jpg",
+        "sha256": "334fc2d7659e553decdbf45bb425e0002d8d83c056e3071e6af802912f02f861",
+        "bytes": 118305
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers.jpg",
+        "sha256": "bf74080bdf972f189cfaa3973a3951bb850b098845c1eb352cd26c2310382c9e",
+        "bytes": 348553
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-280.jpg",
+        "sha256": "017381c06c74e7f436542c37a9fe74dca4ae3d50842d4d23bd5e066f6d3cd473",
+        "bytes": 24517
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-560.jpg",
+        "sha256": "68fa29273ee19e7db31811aa51a170b320f5f5ff7836e67485268f1e00ae63ee",
+        "bytes": 66813
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-840.jpg",
+        "sha256": "ba4531f2de0c50c01996bb442ad1687242caeaf560923ab9aa4aacfd7e15eded",
+        "bytes": 115469
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang.jpg",
+        "sha256": "482b35f3d4f8f2ec95b07b1226d06fa2b0bbf4136b96e0a9705104faa98fa17a",
+        "bytes": 345505
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-280.jpg",
+        "sha256": "18e45b221f36ae9aae8e20092d499ee287ef5d2a0caad3ffed25d8d9d432949c",
+        "bytes": 19167
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-560.jpg",
+        "sha256": "463dfaa34434050941f705a5064912fb2c267266baa188e68201ec12fe54337d",
+        "bytes": 51208
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-840.jpg",
+        "sha256": "5910c6bac5a8efb4a3e576a67786b678017ca0a4c1b0830c332ef3dd158c3341",
+        "bytes": 92261
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen.jpg",
+        "sha256": "0923cc79855f2a8772264fb4fe453c5a09f47857e4d183bca2f3e2684fc5f583",
+        "bytes": 271902
+      },
+      {
+        "path": "public_html/assets/images/app-reference/klusrekentools-feature-graphic-1024x500.png",
+        "sha256": "73f2a5ddc5a5f5d7e3e899ac22f462dd88d611246c8dcf990671b11c877b3282",
+        "bytes": 101581
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/digitale-wasserwaage-app.png",
+        "sha256": "c229ee132c241d7c0f6db87d04759fae35508d00364cdd5e34985990d1a389d8",
+        "bytes": 83089
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/energierechner-324.webp",
+        "sha256": "a539bbebb757ba7cb9368ff41e17fe6611f184862bf96c5d15d4af25ffed4d18",
+        "bytes": 24682
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/energierechner-648.webp",
+        "sha256": "cee922ba2eb150f03ccd194126f64267ac85a8b1eb23a5f5de8e51edd555a106",
+        "bytes": 59958
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/energierechner-972.webp",
+        "sha256": "5d92d84ae1058eaf3be9b442f82e05340d424d18511875a565aefe059c7a50c8",
+        "bytes": 94480
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/materialrechner-324.webp",
+        "sha256": "0c483c5cda75297b846f4a555c5268d3393c819776008844516d3d919ee3208d",
+        "bytes": 22258
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/materialrechner-648.webp",
+        "sha256": "4c30253f0c246518357b11b4675c5bce0140fbcff4cc93b8ff3c7736e183c489",
+        "bytes": 55014
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/materialrechner-972.webp",
+        "sha256": "d18667205a0c983aad2689fa69426256295d3211338606db120d5c8ef6ced67c",
+        "bytes": 86730
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/wasserwaage-324.webp",
+        "sha256": "13d75f26f2c4bb22ac20e37c02d568c9589dad5f918e9ce1d3cb1abe8defedde",
+        "bytes": 20072
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/wasserwaage-648.webp",
+        "sha256": "31704d25930e098b67bd674ea504e34367aa34965dadd8b0f676dae19fe113ac",
+        "bytes": 45602
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/wasserwaage-972.webp",
+        "sha256": "31db0375b3c2cb625e8f23e31aaa1727c926f6f513e70265436deff47569d744",
+        "bytes": 74172
+      },
+      {
+        "path": "public_html/assets/images/heimwerkrechner/wasserwaage-appkarte.webp",
+        "sha256": "a8199f472b41f5620fe312c35cfbf1f18a0cfce29581a77da817b444640ccb01",
+        "bytes": 25606
+      },
+      {
+        "path": "public_html/assets/js/affiliate-config.js",
+        "sha256": "2238eef99ba45323e72b9e428ea682f93c3d9737f143cabf80ff4df34627b381",
+        "bytes": 489
+      },
+      {
+        "path": "public_html/assets/js/affiliate-providers.js",
+        "sha256": "a1b8b3364481220603094c02d93e641b8c412faef4a70331a1121376a7baa622",
+        "bytes": 3524
+      },
+      {
+        "path": "public_html/assets/js/airco-calculator.js",
+        "sha256": "fc861ad779b0390aac5df5c2d38eb37c483cc9047ed8baac7bdddee6b6386eae",
+        "bytes": 2015
+      },
+      {
+        "path": "public_html/assets/js/analytics.js",
+        "sha256": "3a1fe1f6431c982f1027f63fd5b82f4502edba681a9210dae9f20104bb426869",
+        "bytes": 20058
+      },
+      {
+        "path": "public_html/assets/js/aroundhome.js",
+        "sha256": "bf203c4b174df9b868bd79613f9a21718490bcdca7e9ee0e1b32d25c2c4c9fa2",
+        "bytes": 720
+      },
+      {
+        "path": "public_html/assets/js/consent.js",
+        "sha256": "3266530969277bedc6a4e16456f238989726c8a98d79f11412eed614a9954096",
+        "bytes": 10298
+      },
+      {
+        "path": "public_html/assets/js/digital-level.js",
+        "sha256": "c0e64792ac68b95401893a9bcdd7985578a3b43fcfd25d010a41d82b80c7b589",
+        "bytes": 7696
+      },
+      {
+        "path": "public_html/assets/js/energy-rules.js",
+        "sha256": "9800dee48c268b8cd02c3f6e583a262f8590ceaae18f711166077fa788df8ef9",
+        "bytes": 12102
+      },
+      {
+        "path": "public_html/assets/js/energy-saving-calculator.js",
+        "sha256": "a6db571f6be6581b78b59d7d47a42ac6d6a1e8386bb023a52d8f686e90e8ec7c",
+        "bytes": 3365
+      },
+      {
+        "path": "public_html/assets/js/ev-charger-calculator.js",
+        "sha256": "f1389377d9c2a76e9154542b7a17f3501fba3f7466de5618f27dec37abcdfb94",
+        "bytes": 2477
+      },
+      {
+        "path": "public_html/assets/js/excel-export.js",
+        "sha256": "f68d575c0f585f514988ea296c37538527ca5b4ec9e7c73116697a43e475a8fe",
+        "bytes": 3349
+      },
+      {
+        "path": "public_html/assets/js/heat-pump-calculator.js",
+        "sha256": "a5418c00dba2fe6f7cfd0853cc08625dd6f62dedc46e075644cc97c0fc115855",
+        "bytes": 8743
+      },
+      {
+        "path": "public_html/assets/js/heat-pump-expert.js",
+        "sha256": "5c9ad23ab6313cfb923bc04f4c97e4f2d3d2eae762d6c570bf25a3f309bc028c",
+        "bytes": 9550
+      },
+      {
+        "path": "public_html/assets/js/insulation-glass-calculator.js",
+        "sha256": "aab091aad5a24c3ba1fc397fda0100088c09f048079b9dce618114eaa5a335a0",
+        "bytes": 18394
+      },
+      {
+        "path": "public_html/assets/js/insulation-glass-expert.js",
+        "sha256": "0cb692b2a4b0437892e4be81e638d789a6dc9ed196132bddff0e7eb8f69c5e06",
+        "bytes": 21393
+      },
+      {
+        "path": "public_html/assets/js/landdaten-de.js",
+        "sha256": "edcf7d494d7961c07f0d6bd42d48d232cd8485aecf4025afcb14d75c834c21e0",
+        "bytes": 17431
+      },
+      {
+        "path": "public_html/assets/js/landdaten-ui.js",
+        "sha256": "1cf821f895fe30391de3504d36cdc336a6bf454c7758b0427b009c9b0fe59b2b",
+        "bytes": 4415
+      },
+      {
+        "path": "public_html/assets/js/mijn-klussen.js",
+        "sha256": "b3772ad5b81709bbfaf9d3143de077a10434acdd6d1a40f097072fd71954e58c",
+        "bytes": 10243
+      },
+      {
+        "path": "public_html/assets/js/result-placeholder.js",
+        "sha256": "eb7b5b1c2dbed405e7e2a41d13bf6b9f063e3b6cee63c826b7655d85d4df31a9",
+        "bytes": 747
+      },
+      {
+        "path": "public_html/assets/js/season-links.js",
+        "sha256": "b535f507b79039cfcfbcebc108460f521f84c2d7133b2774d6ef38762266eca2",
+        "bytes": 4079
+      },
+      {
+        "path": "public_html/assets/js/site-shell.js",
+        "sha256": "fb60ebe340e60b54ec28670e7e15acf1ce0c7a98f20940edbd084e44b9e21643",
+        "bytes": 5227
+      },
+      {
+        "path": "public_html/assets/js/solar-comparison.js",
+        "sha256": "fc74999aac7e48ae76e1f9d7f1faf8d10260f9b0411b606ea731c0a2e3f85173",
+        "bytes": 25739
+      },
+      {
+        "path": "public_html/assets/js/tapeten-calculator.js",
+        "sha256": "ec0909c4ea9b495824b24bea05da39bb7f9df5d854c3de5f0d15fd44672eb5e2",
+        "bytes": 4300
+      },
+      {
+        "path": "public_html/assets/js/ux-laag.js",
+        "sha256": "d4d577c7ac02d76005b0dda129130a39ac1f73d086056907f53d8330bc68d9a0",
+        "bytes": 16347
+      },
+      {
+        "path": "public_html/assets/js/webapp.js",
+        "sha256": "66853add101dd82337a5d246d8f7f97beb7027491a042b8dddff6cbe683749e5",
+        "bytes": 1691
+      },
+      {
+        "path": "public_html/assets/vendor/sheetjs/0.20.1/LICENSE",
+        "sha256": "4d2a38ac35cda06a555c84074a819d413339cd3691b822cae50f8f322fe01f64",
+        "bytes": 11355
+      },
+      {
+        "path": "public_html/assets/vendor/sheetjs/0.20.1/xlsx.full.min.js",
+        "sha256": "36a42f409fe9b8b8e4d112f0edc826883e40ed88eae071987a427a0389b06c03",
+        "bytes": 944491
+      },
+      {
+        "path": "public_html/beton-berechnen/index.html",
+        "sha256": "3bd291f0c6e4bd3cc7d63912cc1bf1a417211e16fed97fee24c2c6d1306374bc",
+        "bytes": 20767
+      },
+      {
+        "path": "public_html/daemmung-berechnen/index.html",
+        "sha256": "a68a8405450471fac3928c2524b2ee4d2dc19e7bb40916c9fe2c795469dbbb14",
+        "bytes": 47339
+      },
+      {
+        "path": "public_html/datenschutz/index.html",
+        "sha256": "d97a65e389087787e8f9d8fd13068dfe6e2024918956e243b37daf9d1fa8b642",
+        "bytes": 12257
+      },
+      {
+        "path": "public_html/digitale-wasserwaage/index.html",
+        "sha256": "5ed13daa64c6941b8c4e1d725b07e938dc1133eb6aa146b4cdef8e275b1709cd",
+        "bytes": 14749
+      },
+      {
+        "path": "public_html/energie-sparen-berechnen/index.html",
+        "sha256": "999c450f5413bb820a138c85cdef8bbf56a020f8b4a6f7e93e0d30d38532cc49",
+        "bytes": 24197
+      },
+      {
+        "path": "public_html/fliesen-berechnen/index.html",
+        "sha256": "0d27e0b7de10422abbb9e3dc74915bf51b35535663a2e0a3e645c0bf91eab5e7",
+        "bytes": 28889
+      },
+      {
+        "path": "public_html/heimwerker-rechner/index.html",
+        "sha256": "1c2b1bfee94ddfe691b7c0870753e69ebb121774dc267e1ea9f258d1cf6bad3f",
+        "bytes": 7646
+      },
+      {
+        "path": "public_html/impressum/index.html",
+        "sha256": "63c968b1893c72a696e56d91f26959a81e96f689e11f5e303293a1a8450baea2",
+        "bytes": 4818
+      },
+      {
+        "path": "public_html/informationen/index.html",
+        "sha256": "4dbb6ec3295c0d75fefb6668371edf001c2e25516ce808ef848059f65e444918",
+        "bytes": 5492
+      },
+      {
+        "path": "public_html/js/klinker-calculator.js",
+        "sha256": "7f350261da23ab610833a73bcf726d21b46f6046677e6cdd08f0874065456ec8",
+        "bytes": 4140
+      },
+      {
+        "path": "public_html/klimaanlage-berechnen/index.html",
+        "sha256": "afd4c9da0b3e009eea655df95f801eab0355ec8dae03ea567029ada83dd3a20a",
+        "bytes": 26299
+      },
+      {
+        "path": "public_html/kontakt/index.html",
+        "sha256": "7fdd2d2b15c711483e497923761ed722176b8172f73497f20da3300185b2a7cd",
+        "bytes": 5929
+      },
+      {
+        "path": "public_html/kontakt/kontakt.js",
+        "sha256": "e03684c6ae67a50e5154854979723ac3d1781cb65ff5534c7ddf1795c479fb26",
+        "bytes": 1826
+      },
+      {
+        "path": "public_html/laminat-berechnen/index.html",
+        "sha256": "cd4026e1d93d0af344dfcaaff7e15c6d85414166a04994998c5a20e05fdbd113",
+        "bytes": 20053
+      },
+      {
+        "path": "public_html/mauerwerk-berechnen/index.html",
+        "sha256": "e8d553d08a907a325460a512ea56f49433261ae63e1583b887314fa70d9908ca",
+        "bytes": 24153
+      },
+      {
+        "path": "public_html/meine-projekte/index.html",
+        "sha256": "2488dd8f1c9496bd18b0643ed8947c27cf5af0143e7cdb5aec12b739b945be45",
+        "bytes": 5116
+      },
+      {
+        "path": "public_html/nachhaltig-wohnen/index.html",
+        "sha256": "4a24df2f4ff5e85543a6c9d080672008f3a8d39fb7928e6e0c13995e552ea16b",
+        "bytes": 10778
+      },
+      {
+        "path": "public_html/offline/index.html",
+        "sha256": "60ef9b74e3e7554e9ab514ea8773e5de093119fe951cf3a4160277d9e8695b49",
+        "bytes": 2515
+      },
+      {
+        "path": "public_html/pflastersteine-berechnen/index.html",
+        "sha256": "2646ed95c079d48893b5a2196d86533edd489df6242e7d397442be035db2961e",
+        "bytes": 47870
+      },
+      {
+        "path": "public_html/photovoltaik-berechnen/index.html",
+        "sha256": "eb2dd4c88699d2f7a64c156ded815ccf15a193a6ed8f6ff3a126969d1cadece5",
+        "bytes": 102705
+      },
+      {
+        "path": "public_html/stromspeicher-berechnen/index.html",
+        "sha256": "fe35a99437e0b13c5647f0bc4fa9a6a19d41428c7a2bf56bf8f5c18843ab2616",
+        "bytes": 44024
+      },
+      {
+        "path": "public_html/tapete-berechnen/index.html",
+        "sha256": "84996c3e053803b343068acd93faec10bb5067f0904a90ea3c09bf25133b0171",
+        "bytes": 26895
+      },
+      {
+        "path": "public_html/waermepumpe-berechnen/index.html",
+        "sha256": "e1e7c2002d01c3145a7a5f10b7af2a137fe9837f18130eedab2b20b9b08ecb34",
+        "bytes": 34056
+      },
+      {
+        "path": "public_html/wallbox-berechnen/index.html",
+        "sha256": "7a456d9a7bba76169357dfa93908fe889f17a6d8214b857d06fddadeca29d314",
+        "bytes": 25789
+      },
+      {
+        "path": "public_html/wandfarbe-berechnen/index.html",
+        "sha256": "f9d920760fc79dba66a30367ec03ad997a3cbe42c59b856a71a7c5680f4d575a",
+        "bytes": 18541
+      },
+      {
+        "path": "public_html/webapp/index.html",
+        "sha256": "5f6108b36830f4cfb60a5c431bb9e913554b6222a60097214f31e8b27726eed4",
+        "bytes": 6654
+      },
+      {
+        "path": "public_html/assets/js/calc-inline.js",
+        "sha256": "4bac889e62fbcb081b321bd6ecec1962a214e218b727c94ac883df729e9077c6",
+        "bytes": 2448
+      }
+    ]
+  },
+  "be": {
+    "count": 118,
+    "files": [
+      {
+        "path": "public_html/.htaccess",
+        "sha256": "7b74799fdf54229c8aa7c9e81be595fb4397aeb900f38f76e723d6ad109681b6",
+        "bytes": 3036
+      },
+      {
+        "path": "public_html/122d27eee35a42f7b758a0880cdd031c.txt",
+        "sha256": "55a976b3769dea4758732d970993c278cd707ec2d5fa280ba4ed2643fcb7308a",
+        "bytes": 32
+      },
+      {
+        "path": "public_html/404.html",
+        "sha256": "7ef65a2426bf2ca484c2e29c1b7ab763f0bf0400149098dc897e247592f3f104",
+        "bytes": 3601
+      },
+      {
+        "path": "public_html/index.html",
+        "sha256": "773059d4ab8c644b82f0c1ff7efc2d6de792d71cd51cd8323e323d80ace9e13c",
+        "bytes": 17896
+      },
+      {
+        "path": "public_html/manifest.webmanifest",
+        "sha256": "bbc9f8a7f6d19d9e11fe35fcd30b07396135dd1715976107fefa1f53acddb02d",
+        "bytes": 1065
+      },
+      {
+        "path": "public_html/robots.txt",
+        "sha256": "72bda9f70d332e65d65feb6e4c89dae86817e42fd980ea1c1bb78dd5b24fa942",
+        "bytes": 245
+      },
+      {
+        "path": "public_html/service-worker.js",
+        "sha256": "763be7d581fbb98bc880f014a1dfde84d15bd90034d9cba6af0542da9385ed7f",
+        "bytes": 4821
+      },
+      {
+        "path": "public_html/sitemap.xml",
+        "sha256": "0b143c5de026e6bed8f8eb3e04df650cfeb037a4374d298a168695c1234f0448",
+        "bytes": 13251
+      },
+      {
+        "path": "public_html/airco-berekenen/index.html",
+        "sha256": "8bc248259c48dc8f64d0ecea8787e3f1738a58d4ec2fd8b131088ad8ddd4fb44",
+        "bytes": 24329
+      },
+      {
+        "path": "public_html/app/index.html",
+        "sha256": "b5d50a325b482cabf710f16792c5d54a1f64c9ba1dfa087a56b2147a5511d0a0",
+        "bytes": 6901
+      },
+      {
+        "path": "public_html/assets/css/app-material-list.css",
+        "sha256": "f8299c081ca719c01642dd7316a5f935c005a7f316c90b4c1948b0af062eb039",
+        "bytes": 1044
+      },
+      {
+        "path": "public_html/assets/css/app-promo.css",
+        "sha256": "8669fcd2fa4c51788acead23495331441fdea74c2e41f1e2861e9557d01c97dd",
+        "bytes": 1471
+      },
+      {
+        "path": "public_html/assets/css/bobex-offertes.css",
+        "sha256": "b609ee4f85bb5a6c522a37b8b6e5dbe597799520d86292e8c3135849a44b47cc",
+        "bytes": 2014
+      },
+      {
+        "path": "public_html/assets/css/calculator.css",
+        "sha256": "e9286330b357253a9e1dc8a879380d7b78e07b0f65723ede73b4e337a5f53945",
+        "bytes": 10655
+      },
+      {
+        "path": "public_html/assets/css/consent.css",
+        "sha256": "6a8a9d192b3e16a7941246fe9a2755935073abe22727508315945ea1c1ae71ac",
+        "bytes": 2369
+      },
+      {
+        "path": "public_html/assets/css/home-mockups.css",
+        "sha256": "c3f004c77502139cb819e22d638c378d2c4e875c0bb0d3c5dbbe6b59fee5bcca",
+        "bytes": 4433
+      },
+      {
+        "path": "public_html/assets/css/insulation-glass-expert.css",
+        "sha256": "040c9afd4539d68cd353ed9154c895ac10315ce29fa74dab1ddc6e7310dc5ccf",
+        "bytes": 11942
+      },
+      {
+        "path": "public_html/assets/css/inter.css",
+        "sha256": "9abe67be1926f903ab816776bcdf238ff65a15720a0e3b9ee1cf81335eb57a1d",
+        "bytes": 11266
+      },
+      {
+        "path": "public_html/assets/css/mijn-klussen.css",
+        "sha256": "324525fa03702d6d56e046b5aec4b3811e8fdc1eedbc65118d5ce227edbb1947",
+        "bytes": 3970
+      },
+      {
+        "path": "public_html/assets/css/site.css",
+        "sha256": "7d43c067f355162d33869fd4ec93b7b8964a01ac183741dbf0659d6eea9de7b9",
+        "bytes": 29427
+      },
+      {
+        "path": "public_html/assets/css/ux-laag.css",
+        "sha256": "727cda8901219878608935de54552c69e292e326d77df9f44dbb28bb1c5f502d",
+        "bytes": 5272
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-cyrillic-ext.woff2",
+        "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+        "bytes": 25960
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-cyrillic.woff2",
+        "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+        "bytes": 18748
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-greek-ext.woff2",
+        "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+        "bytes": 11232
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-greek.woff2",
+        "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+        "bytes": 18996
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-latin-ext.woff2",
+        "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+        "bytes": 85068
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-latin.woff2",
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+        "bytes": 48256
+      },
+      {
+        "path": "public_html/assets/fonts/inter/inter-vietnamese.woff2",
+        "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+        "bytes": 10252
+      },
+      {
+        "path": "public_html/assets/fonts/inter/OFL.txt",
+        "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+        "bytes": 4477
+      },
+      {
+        "path": "public_html/assets/icons/icon-192.png",
+        "sha256": "0739ac981c4ce28c8043cb667924f5785a3ca98d0ab183c678ffccdd49425c9c",
+        "bytes": 1613
+      },
+      {
+        "path": "public_html/assets/icons/icon-512.png",
+        "sha256": "28e1817d6ce9e8714ca7df3c4c676a97f865fcb6b1c79648921a25068d9faca4",
+        "bytes": 5499
+      },
+      {
+        "path": "public_html/assets/icons/icon-maskable-512.png",
+        "sha256": "7d6efc26e4293b4ad767beb36b4d784dde60588fd81c94ea986539a1e1af2641",
+        "bytes": 5357
+      },
+      {
+        "path": "public_html/assets/images/google-play-badge-nl.png",
+        "sha256": "eee155542a2ce35619a7941837d72844beaa8ece34dbf90e958b057004c7e4de",
+        "bytes": 27942
+      },
+      {
+        "path": "public_html/assets/images/app/app-feature.webp",
+        "sha256": "352680d0fb058d05e37651322c3534dae51654dbe10a9176409269bcbaa233cf",
+        "bytes": 26800
+      },
+      {
+        "path": "public_html/assets/images/app/app-home.webp",
+        "sha256": "5a9da4d2c40a846b665c687d34b3d111e77ec3e590db38b8be645a6e8b0a4e72",
+        "bytes": 44814
+      },
+      {
+        "path": "public_html/assets/images/app/app-rekentools.webp",
+        "sha256": "969e9a880504e730c76d8d8ae3b7085bffb35777861ac6fb2b4743e50dd2307d",
+        "bytes": 42836
+      },
+      {
+        "path": "public_html/assets/images/app/hellingsmeter.webp",
+        "sha256": "dc188ca7824f29d9edca944d73a1464f9b54d5e877549347c11693fbe97a43ba",
+        "bytes": 34774
+      },
+      {
+        "path": "public_html/assets/images/app/loodlijn.webp",
+        "sha256": "c06e1f12f2fa97dec3fdf63487b483654754daa145ac8d31537acb2f888b6e8c",
+        "bytes": 27460
+      },
+      {
+        "path": "public_html/assets/images/app/waterpas.webp",
+        "sha256": "5d9c66966db667ac2c8894559bee758c1cec9065683b4216a59b6c2144108002",
+        "bytes": 31564
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-280.jpg",
+        "sha256": "093a917b25ddc233694fcb6d1dbbfb43b372ee1a0f7d7d284d1d2188ab5f27b1",
+        "bytes": 23838
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-560.jpg",
+        "sha256": "bed142f2dde757722535c552a787e662c93df9cbb3393caf1e2a20cb560c97f5",
+        "bytes": 63681
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen-840.jpg",
+        "sha256": "6918c83bd7123457e1ab21b5fc2b6d9b67464a86948af49f0957f2e675013f93",
+        "bytes": 108154
+      },
+      {
+        "path": "public_html/assets/images/app-reference/1-waterpas-groen.jpg",
+        "sha256": "e75ca25666ef0dc9c6ba319ddaebadfebc5e544e9955b9576956f7b20ef24b19",
+        "bytes": 255795
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood-280.jpg",
+        "sha256": "fba99a5900db73750a0eab0c5f1c9182460d7119a440fa24f8159170aa23c86f",
+        "bytes": 24125
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood-560.jpg",
+        "sha256": "598d3fded41a8020529095e2b285af2c2545cd482f204f283534be2d16570192",
+        "bytes": 65715
+      },
+      {
+        "path": "public_html/assets/images/app-reference/2-waterpas-rood.jpg",
+        "sha256": "4ea36f4c0974fadc16e216bfff65a2514d68dca6506e197bc23d39de9bc9d610",
+        "bytes": 412618
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber-280.jpg",
+        "sha256": "618fa534888c770e193dee1a0bdcf4788d4676265c875ae55349018bc4145e66",
+        "bytes": 25036
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber-560.jpg",
+        "sha256": "44e3212e8d030a4fc3427431fdbf5f7f4bd812fcde8f5a14798199db70c8fced",
+        "bytes": 68461
+      },
+      {
+        "path": "public_html/assets/images/app-reference/3-waterpas-amber.jpg",
+        "sha256": "4b758cc5b329b9028a0f2587c83f8e18785f719d76de7b1f4ef97a583a5e2115",
+        "bytes": 426859
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-280.jpg",
+        "sha256": "651309667d61a76d8cd0fc43aa3823c3a88a6b155133fd1441f415bf98180afb",
+        "bytes": 24988
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-560.jpg",
+        "sha256": "63a3b75239e4ee9f6b150fb53943245b0089be026cdb69298384033128bcc521",
+        "bytes": 67234
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers-840.jpg",
+        "sha256": "334fc2d7659e553decdbf45bb425e0002d8d83c056e3071e6af802912f02f861",
+        "bytes": 118305
+      },
+      {
+        "path": "public_html/assets/images/app-reference/4-klusgereedschap-laminaat-verf-tegel-klinkers.jpg",
+        "sha256": "bf74080bdf972f189cfaa3973a3951bb850b098845c1eb352cd26c2310382c9e",
+        "bytes": 348553
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-280.jpg",
+        "sha256": "017381c06c74e7f436542c37a9fe74dca4ae3d50842d4d23bd5e066f6d3cd473",
+        "bytes": 24517
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-560.jpg",
+        "sha256": "68fa29273ee19e7db31811aa51a170b320f5f5ff7836e67485268f1e00ae63ee",
+        "bytes": 66813
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang-840.jpg",
+        "sha256": "ba4531f2de0c50c01996bb442ad1687242caeaf560923ab9aa4aacfd7e15eded",
+        "bytes": 115469
+      },
+      {
+        "path": "public_html/assets/images/app-reference/5-klusgereedschap-beton-metselwerk-plinten-behang.jpg",
+        "sha256": "482b35f3d4f8f2ec95b07b1226d06fa2b0bbf4136b96e0a9705104faa98fa17a",
+        "bytes": 345505
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-280.jpg",
+        "sha256": "18e45b221f36ae9aae8e20092d499ee287ef5d2a0caad3ffed25d8d9d432949c",
+        "bytes": 19167
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-560.jpg",
+        "sha256": "463dfaa34434050941f705a5064912fb2c267266baa188e68201ec12fe54337d",
+        "bytes": 51208
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen-840.jpg",
+        "sha256": "5910c6bac5a8efb4a3e576a67786b678017ca0a4c1b0830c332ef3dd158c3341",
+        "bytes": 92261
+      },
+      {
+        "path": "public_html/assets/images/app-reference/7-duurzaam-wonen-isolatie-zonnepanelen.jpg",
+        "sha256": "0923cc79855f2a8772264fb4fe453c5a09f47857e4d183bca2f3e2684fc5f583",
+        "bytes": 271902
+      },
+      {
+        "path": "public_html/assets/images/app-reference/klusrekentools-feature-graphic-1024x500.png",
+        "sha256": "73f2a5ddc5a5f5d7e3e899ac22f462dd88d611246c8dcf990671b11c877b3282",
+        "bytes": 101581
+      },
+      {
+        "path": "public_html/assets/images/woningdossier/kosten.jpg",
+        "sha256": "243171a381542aba71048072b0b2ecf1571945e365e9fb2c940de5b8d2793489",
+        "bytes": 50301
+      },
+      {
+        "path": "public_html/assets/images/woningdossier/opname.jpg",
+        "sha256": "3ca4506ceb9fb9dbc89ff105de58302564065d9bc349481998bca0c6e6ebae0a",
+        "bytes": 44969
+      },
+      {
+        "path": "public_html/assets/images/woningdossier/planning.jpg",
+        "sha256": "8d75d25b13abd8a845410cb04f89b81056f4e24e81ac8aa6fbd31e57fec81d19",
+        "bytes": 61380
+      },
+      {
+        "path": "public_html/assets/js/affiliate-config.js",
+        "sha256": "dd0c7b9ea634b83b3ac62519d7be12f7e4ddec06fb0a5d8e5a75e6a0f010b7c5",
+        "bytes": 489
+      },
+      {
+        "path": "public_html/assets/js/affiliate-providers.js",
+        "sha256": "a1b8b3364481220603094c02d93e641b8c412faef4a70331a1121376a7baa622",
+        "bytes": 3524
+      },
+      {
+        "path": "public_html/assets/js/airco-calculator.js",
+        "sha256": "817e78524f74910cc1ade020330f11bf808711d058c80631477ad40f37980e5e",
+        "bytes": 2003
+      },
+      {
+        "path": "public_html/assets/js/analytics.js",
+        "sha256": "0959c93fab2d249fcb545a0f8f8f29976b570faa4667628594efbc301aac18fe",
+        "bytes": 20627
+      },
+      {
+        "path": "public_html/assets/js/bobex-categorieen.js",
+        "sha256": "709104c4f0be1e79f792a6611520f44dadb5c293498f649aa4a1a805230c0b1f",
+        "bytes": 3830
+      },
+      {
+        "path": "public_html/assets/js/bobex-offertes.js",
+        "sha256": "94d5e52707c5cb71906ab47d351c8d8e6776eeadfd57a1a6423ee1775fa760ed",
+        "bytes": 9454
+      },
+      {
+        "path": "public_html/assets/js/consent.js",
+        "sha256": "a25c513bf791d93d8e158485644e151dae5bd2f67132380b0f692038e6cfff1e",
+        "bytes": 8843
+      },
+      {
+        "path": "public_html/assets/js/digital-level.js",
+        "sha256": "62abe6d366b9a851701132b593316300438bf5fcc20a71b412a2c92bc7871b1e",
+        "bytes": 7582
+      },
+      {
+        "path": "public_html/assets/js/energy-rules.js",
+        "sha256": "5da06e3bfec3531b188590354ffe1528431a1f2cfee7489c1c2831c18319953d",
+        "bytes": 10625
+      },
+      {
+        "path": "public_html/assets/js/energy-saving-calculator.js",
+        "sha256": "21b0ccb4f8aa177227c2cff0a4327e7876d57456e3e62f16c4dc5e29388a037c",
+        "bytes": 3168
+      },
+      {
+        "path": "public_html/assets/js/ev-charger-calculator.js",
+        "sha256": "f1389377d9c2a76e9154542b7a17f3501fba3f7466de5618f27dec37abcdfb94",
+        "bytes": 2477
+      },
+      {
+        "path": "public_html/assets/js/excel-export.js",
+        "sha256": "3af1e7b5a921bf70309ac6e172978f99d0579322887e374150c6858da5916ee6",
+        "bytes": 3328
+      },
+      {
+        "path": "public_html/assets/js/heat-pump-calculator.js",
+        "sha256": "a83bf5db1ea5f7aaa7d3eb1c1c1edffe5f5511942aef0e4f639abf3e8adc2f97",
+        "bytes": 7238
+      },
+      {
+        "path": "public_html/assets/js/heat-pump-expert.js",
+        "sha256": "d711263755924a8359ef9e8ec64190fb72a71474e5fe63a4df27030b5fbdfe02",
+        "bytes": 8487
+      },
+      {
+        "path": "public_html/assets/js/insulation-glass-calculator.js",
+        "sha256": "bae7a92b9b4cec3f4723e1a16e9273f44ef909a0cb0dbb4b3b2f188f2c7ddebb",
+        "bytes": 18331
+      },
+      {
+        "path": "public_html/assets/js/insulation-glass-expert.js",
+        "sha256": "875f78fbf1486bced2fe189987db858884a0f004ea2d726e96b668ba71db5eb4",
+        "bytes": 21054
+      },
+      {
+        "path": "public_html/assets/js/mijn-klussen.js",
+        "sha256": "0e8892f43a0b682527fad0a1b2522c8404127c4b929d180573761946f513f05e",
+        "bytes": 10161
+      },
+      {
+        "path": "public_html/assets/js/result-placeholder.js",
+        "sha256": "4d8d889347d0ee5357549c6c4071e92a6cd32172305c3995c90f4104cfcc33f6",
+        "bytes": 745
+      },
+      {
+        "path": "public_html/assets/js/season-links.js",
+        "sha256": "4644c0dd121742ee5d2a269a3e08337e3268f1679b9f540c9fc62beba18a5b40",
+        "bytes": 4019
+      },
+      {
+        "path": "public_html/assets/js/site-shell.js",
+        "sha256": "4fc97ec6eddc98471466449d9ff81c51b35d3b0aa362f913047509e2342e629b",
+        "bytes": 4479
+      },
+      {
+        "path": "public_html/assets/js/solar-comparison.js",
+        "sha256": "db508c6df0e00337c69c33050a985aaa5b6c9dc7c01403c8eb47e6d478a6e8f0",
+        "bytes": 21007
+      },
+      {
+        "path": "public_html/assets/js/ux-laag.js",
+        "sha256": "d4d577c7ac02d76005b0dda129130a39ac1f73d086056907f53d8330bc68d9a0",
+        "bytes": 16347
+      },
+      {
+        "path": "public_html/assets/js/vlaanderen-data.js",
+        "sha256": "4ecba8eac3dd186776081524d871f2fd07b07f83dbac080a21a134e55f439034",
+        "bytes": 15780
+      },
+      {
+        "path": "public_html/assets/js/vlaanderen-ui.js",
+        "sha256": "6e3b2ded8721b3abaadc4bf3ca4ce795d1eb72047423f2dd1bc7bd8772fa6883",
+        "bytes": 4002
+      },
+      {
+        "path": "public_html/assets/js/webapp.js",
+        "sha256": "4c1e4b7d2fc6a93f99a35c71048bd371bfa970ed73efccfd21d85697ee10e6af",
+        "bytes": 1697
+      },
+      {
+        "path": "public_html/assets/vendor/sheetjs/0.20.1/LICENSE",
+        "sha256": "4d2a38ac35cda06a555c84074a819d413339cd3691b822cae50f8f322fe01f64",
+        "bytes": 11355
+      },
+      {
+        "path": "public_html/assets/vendor/sheetjs/0.20.1/xlsx.full.min.js",
+        "sha256": "36a42f409fe9b8b8e4d112f0edc826883e40ed88eae071987a427a0389b06c03",
+        "bytes": 944491
+      },
+      {
+        "path": "public_html/beton-berekenen/index.html",
+        "sha256": "b9470e0349da85cdaf81b0fbe91c925df93a585b539d4d0c93bc4d2b484bf1e0",
+        "bytes": 22150
+      },
+      {
+        "path": "public_html/cgi-bin/.htaccess",
+        "sha256": "b4611ee462278d37f54d9e78df306885ec2ad5b370ed58cb5992def100e5915a",
+        "bytes": 57
+      },
+      {
+        "path": "public_html/contact/index.html",
+        "sha256": "aa0cdd58b74834e32a88b61d14c12e993f3c4a5a07f56ba8cc33a15aaa544f35",
+        "bytes": 3517
+      },
+      {
+        "path": "public_html/digitale-klusgereedschappen/index.html",
+        "sha256": "94626012e8ba98680a75de2b2aff77b264560c7ab22ebba6b6a59c705a6e9a32",
+        "bytes": 7274
+      },
+      {
+        "path": "public_html/digitale-waterpas/index.html",
+        "sha256": "1b955bdbd64f4fe9ad53220fd81be1d8f1c754fcc569e8b9bfdbf296757cb79b",
+        "bytes": 14369
+      },
+      {
+        "path": "public_html/duurzaam-wonen/index.html",
+        "sha256": "bd5a49bb9865490e476513821deb6e5bc07c18281938e1e22317f4f0e3bbcbe4",
+        "bytes": 10758
+      },
+      {
+        "path": "public_html/energiebesparing-berekenen/index.html",
+        "sha256": "6ae44dfa8d48d7d99f78228e888e9f55eb22f94be3df803d6a8de82c881ddd1f",
+        "bytes": 22745
+      },
+      {
+        "path": "public_html/informatie/index.html",
+        "sha256": "1c9a34273471522faa11ade5f9b491d84740d9af2cf5a9ff6dbffffb0f406fd2",
+        "bytes": 5079
+      },
+      {
+        "path": "public_html/isolatie-berekenen/index.html",
+        "sha256": "4a2700b6c4666e4c0311c4af1ab9214ab81fdb8eed8a4674bc10a44e963dc422",
+        "bytes": 45300
+      },
+      {
+        "path": "public_html/js/klinker-calculator.js",
+        "sha256": "70ebd93be3aba692d78b897181271743a07d28f8d34a9de26dae8bdf8d49a833",
+        "bytes": 3272
+      },
+      {
+        "path": "public_html/klinkers-per-m2-berekenen/index.html",
+        "sha256": "c3f65b67f5579f628b1ba0782e550ce16246139b657165890d843e7571fc3783",
+        "bytes": 47756
+      },
+      {
+        "path": "public_html/laadpaal-berekenen/index.html",
+        "sha256": "e232dc6e8b4c9e3f125cc0b77d7c88058d1f73eac4ac508a156f9b6f8f065f06",
+        "bytes": 27163
+      },
+      {
+        "path": "public_html/laminaat-berekenen/index.html",
+        "sha256": "980190c91c0561ac7391466e8729dc1e1a425a217567d4c246870d3f98782b38",
+        "bytes": 19681
+      },
+      {
+        "path": "public_html/metselwerk-berekenen/index.html",
+        "sha256": "e608c870a45af40910ab306cb3bb53fa13556f8188d823eb29989ab8fae2c4ad",
+        "bytes": 23533
+      },
+      {
+        "path": "public_html/mijn-klussen/index.html",
+        "sha256": "d535c35f123320bc2118047f77ce2bf2ff00f831ddd3ecc23fc06538374b51f0",
+        "bytes": 5149
+      },
+      {
+        "path": "public_html/mijn-klussen/send-list.php",
+        "sha256": "5ae79a80005b1bf5f14f0c243124425c86e9d556e03ece1ba38f6de9fa5e7053",
+        "bytes": 8622
+      },
+      {
+        "path": "public_html/offline/index.html",
+        "sha256": "3db7c22065f3664c27d3c89abf8ee2c9691c400bba021986197e6f09fb61f1e4",
+        "bytes": 2349
+      },
+      {
+        "path": "public_html/privacybeleid/index.html",
+        "sha256": "a303ae15de7c094af20445ddb84daa0b9171eed602df7118ac7bebd402359f6a",
+        "bytes": 10336
+      },
+      {
+        "path": "public_html/tegels-berekenen/index.html",
+        "sha256": "2e076f28822f4b70202c51fb14d858193c087382e8b2b1df276a578710e24e86",
+        "bytes": 27729
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/index.html",
+        "sha256": "3b6203b9ec0467bf375d89e2f0f3b1318ddc2e12dd92926559a9cb6ef39dabde",
+        "bytes": 41952
+      },
+      {
+        "path": "public_html/verf-berekenen/index.html",
+        "sha256": "d0464c9421234cef91915f09270eb14a058275e247e85e2c14c2a8e153d8e7bf",
+        "bytes": 18314
+      },
+      {
+        "path": "public_html/warmtepomp-berekenen/index.html",
+        "sha256": "41ec9e0e6b1109fae88777b0694277c872f9117195a1abdd7287f9660ce4cff2",
+        "bytes": 31238
+      },
+      {
+        "path": "public_html/webapp/index.html",
+        "sha256": "eb54ef25992f644cb7849053637bb8539009159d7c823238f5cf515c89fd7b16",
+        "bytes": 6297
+      },
+      {
+        "path": "public_html/woningdossier/index.html",
+        "sha256": "ba39848f095e952e742c982beb208295f6b88d1639f0125903b568be17021d16",
+        "bytes": 7378
+      },
+      {
+        "path": "public_html/zonnepanelen-berekenen/index.html",
+        "sha256": "4b400185738a0414200a86f89c850c1922af86ef02f4c91d1a1ab6c46b9b8f35",
+        "bytes": 86704
+      },
+      {
+        "path": "public_html/assets/js/calc-inline.js",
+        "sha256": "4bac889e62fbcb081b321bd6ecec1962a214e218b727c94ac883df729e9077c6",
+        "bytes": 2448
+      }
+    ]
+  },
+  "fr": {
+    "count": 102,
+    "files": [
+      {
+        "path": "build.mjs",
+        "sha256": "6626b2a3790f1b7c799d071b6a3d5644568dda86759bf702002edf54271adda5",
+        "bytes": 10465
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "4b248cba4d8251fc38c83f7695480285815ea2e24b7e26424642350b2f3863cd",
+        "bytes": 97383
+      },
+      {
+        "path": "package.json",
+        "sha256": "8141d3d8ac7a4bcf1ca82d3eba3e3134fad3e6dd26ad965ba74b1b83214b18ae",
+        "bytes": 1356
+      },
+      {
+        "path": "site.production.json",
+        "sha256": "2fb707e54b6a5428c7bd848bdc46d31b7b89859fb4fd27409ffe5a94a654389f",
+        "bytes": 723
+      },
+      {
+        "path": "scripts/check-live.mjs",
+        "sha256": "b4606cba4b99fdf87258f9493e214e43e729cad9c7d631ccbe546cf50b02f4e8",
+        "bytes": 4943
+      },
+      {
+        "path": "scripts/check-package.mjs",
+        "sha256": "e88464817e9f010f37f9c86264ea7cb56a25528838e56c6e4c35edd14225355a",
+        "bytes": 787
+      },
+      {
+        "path": "scripts/lighthouse.mjs",
+        "sha256": "9c2135688dcf847fd4c1b18643b790f30aee05b8eca73e9fe80d9f7225c7e53b",
+        "bytes": 2291
+      },
+      {
+        "path": "scripts/og-image.mjs",
+        "sha256": "e8efb8eabd8248b882112a78eb818e881fc69b9b7b17b509910698521a4c590e",
+        "bytes": 2859
+      },
+      {
+        "path": "scripts/release.mjs",
+        "sha256": "b77220185746e63895fbc875c1f1638378094efb6e7d96b8e9c61f1541674677",
+        "bytes": 5041
+      },
+      {
+        "path": "scripts/screenshots.mjs",
+        "sha256": "0f9934d3ef48eb85588e7f9b51a87ac70d1b5b2ca01cc9029eb26fd40765fa05",
+        "bytes": 1678
+      },
+      {
+        "path": "scripts/serve.mjs",
+        "sha256": "c0331313fe1e939f1699326610ac8e411a5250ad6f6dbfa3b4176e9ae2deb6d1",
+        "bytes": 2204
+      },
+      {
+        "path": "scripts/site-audit.mjs",
+        "sha256": "1a6c1725cea88e6cb4bdcee40f442cde0f29dc9f3f99ed3fec6f6ebda29adae4",
+        "bytes": 9236
+      },
+      {
+        "path": "scripts/lib/production-config.mjs",
+        "sha256": "60e2e72c87529504cf61d62a546e349986471fbae2126dc40672a28dc58654a6",
+        "bytes": 7188
+      },
+      {
+        "path": "scripts/lib/verify-package.mjs",
+        "sha256": "fde4c7116772f67d5ca4e6ea15d5d8c438480c9d43abf4036bc66a0f9253e391",
+        "bytes": 3338
+      },
+      {
+        "path": "scripts/lib/zip.mjs",
+        "sha256": "19b14775eefb3c8375c9783ca0faa23f749de81ba7b246d44452e841a5cc53e2",
+        "bytes": 3396
+      },
+      {
+        "path": "server/.htaccess-api",
+        "sha256": "4a1338d570de3679f4955fc235c0f4d95ec19ff6749c3ead10b7858262edb771",
+        "bytes": 133
+      },
+      {
+        "path": "server/calcubati-lead.config.example.php",
+        "sha256": "74ef098ce90847be586827298d25d8e345e92eaed95bf46f482cd9f143853d5b",
+        "bytes": 1402
+      },
+      {
+        "path": "server/lead.php",
+        "sha256": "47bac0877acc565e66dda9d3045cfda7c5332da98562e438fdcf744763019591",
+        "bytes": 12703
+      },
+      {
+        "path": "src/site.config.mjs",
+        "sha256": "7d56ba6a32a8e8eea14d31bae10f00449d915c4fb0c05f9f7f4cd11f02bbe094",
+        "bytes": 2475
+      },
+      {
+        "path": "src/assets/css/site.css",
+        "sha256": "c249a049d32f59c0a15ade2b9339e30c45319ec82e4b9d85697dff8de25c7964",
+        "bytes": 39821
+      },
+      {
+        "path": "src/assets/fonts/bricolage-grotesque-latin-700-normal.woff2",
+        "sha256": "4c373ce3c1cca41c864eb3e27c059a59fc6310547ab9c9b6cd780d387ba24206",
+        "bytes": 22384
+      },
+      {
+        "path": "src/assets/fonts/inter-latin-400-normal.woff2",
+        "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+        "bytes": 23664
+      },
+      {
+        "path": "src/assets/fonts/inter-latin-600-normal.woff2",
+        "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a",
+        "bytes": 24452
+      },
+      {
+        "path": "src/assets/fonts/OFL-Bricolage-Grotesque.txt",
+        "sha256": "923f4ddf0fd39f9b7794ab0df7332f3d95dc43e8ad7ec2289d6d9e8491177f51",
+        "bytes": 4401
+      },
+      {
+        "path": "src/assets/fonts/OFL-Inter.txt",
+        "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+        "bytes": 4477
+      },
+      {
+        "path": "src/assets/fonts/OFL-Space-Mono.txt",
+        "sha256": "761663b7fb7667764f42243f9b1b2bcfccf41b158a7ab508bed4961dcf377eab",
+        "bytes": 4726
+      },
+      {
+        "path": "src/assets/fonts/space-mono-latin-700-normal.woff2",
+        "sha256": "2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c",
+        "bytes": 16724
+      },
+      {
+        "path": "src/assets/img/icon.svg",
+        "sha256": "a8e4cd70c9a10cccf8eb61c8d6c672e96cccc077427c5604e70185f0cc28a091",
+        "bytes": 618
+      },
+      {
+        "path": "src/assets/img/og-calcubati.png",
+        "sha256": "3b27dfa8f4aecbe05425f704fe17b242f3eb39bb7f9faf7391e2b53d8b3b3b36",
+        "bytes": 56887
+      },
+      {
+        "path": "src/assets/js/calc/aides.js",
+        "sha256": "0b9bddea7cf85d0a89d06ae017c47390224b6d8c295b85876502180ddd111dcb",
+        "bytes": 4337
+      },
+      {
+        "path": "src/assets/js/calc/energy.js",
+        "sha256": "0d6d93f938037ea65de59f84a36abc297464651fcf9ae445f77548d2641bd3f3",
+        "bytes": 9726
+      },
+      {
+        "path": "src/assets/js/calc/level.js",
+        "sha256": "d4c54e67d7934c2732cf10b6789de8c716a6961f1dfc06ff9b157f1c7cf2ed52",
+        "bytes": 2698
+      },
+      {
+        "path": "src/assets/js/calc/materials.js",
+        "sha256": "8e9fa90e48d0dbbe2eb0ebdfe6663ab0733aecefe1926dab89dc93e67b65750e",
+        "bytes": 18381
+      },
+      {
+        "path": "src/assets/js/i18n/fr.js",
+        "sha256": "2ed4fefea7a8d9a4402be28d904f84d5d13aa77181bc8bf2f4b22c68ec8e7d71",
+        "bytes": 5034
+      },
+      {
+        "path": "src/assets/js/lib/number.js",
+        "sha256": "8904ba7fdcc0c06ba0d1b5d888f389b86fb990ea07263bc459d082ada9fcc9ab",
+        "bytes": 2308
+      },
+      {
+        "path": "src/assets/js/lib/validate.js",
+        "sha256": "9c9479f89563d4b4ca5cce5efb54756900a9b82b9899839ad02062af01772cd1",
+        "bytes": 1486
+      },
+      {
+        "path": "src/assets/js/pages/beton.js",
+        "sha256": "232af52f39d02a7d21b76c5c07c3269bfc1b711e4df7d02270251ef34008f6b0",
+        "bytes": 1011
+      },
+      {
+        "path": "src/assets/js/pages/carrelage.js",
+        "sha256": "b21d6931c2f7bfd7ab3e4fafe9c4a04f5a47a6fc189467b47434575ad93fac60",
+        "bytes": 1451
+      },
+      {
+        "path": "src/assets/js/pages/isolation.js",
+        "sha256": "02d419aeb2dbd870595a881da18dde831942e6a77d3483693f790173d6efa265",
+        "bytes": 4236
+      },
+      {
+        "path": "src/assets/js/pages/maconnerie.js",
+        "sha256": "29d5633b5a81070a68528b5e321fec451cf353888ebfde83e0f93c407d6aa9d2",
+        "bytes": 1340
+      },
+      {
+        "path": "src/assets/js/pages/niveau.js",
+        "sha256": "68365cbae1727089a23a82de39bd0259b51abd74ad356c4c585a3356c4633306",
+        "bytes": 6305
+      },
+      {
+        "path": "src/assets/js/pages/pac.js",
+        "sha256": "cf76a3d72803a2350d71d5d9f8fa3c00a9d5578cfdd662f5820081c7265bf7ab",
+        "bytes": 4525
+      },
+      {
+        "path": "src/assets/js/pages/papier-peint.js",
+        "sha256": "5a7f9d987c378c13a32967e43897d9e86194457591631b7688c39d925608e096",
+        "bytes": 2156
+      },
+      {
+        "path": "src/assets/js/pages/parquet.js",
+        "sha256": "df8e2e071693ce5f7ffed59500e37ae313dc4bd5ee69b9b0f0f3bc32dd9ff950",
+        "bytes": 985
+      },
+      {
+        "path": "src/assets/js/pages/paves.js",
+        "sha256": "a29a43db9b44128c8e7d28942b2f33696eb0180d3d4ed1e34c7bdfdc63c295a0",
+        "bytes": 861
+      },
+      {
+        "path": "src/assets/js/pages/peinture.js",
+        "sha256": "848fe20e2699d8bbc4aeb8ea59243e838cfa744f66d3c27f459b54f6df58e0be",
+        "bytes": 1030
+      },
+      {
+        "path": "src/assets/js/pages/plinthes.js",
+        "sha256": "d79f2134c334a49d3830143accd61579562b5d0c604c2ead82e06b3cf2d16818",
+        "bytes": 1106
+      },
+      {
+        "path": "src/assets/js/pages/solaire.js",
+        "sha256": "0728ca25134229526a6fef8f35b0a33764d7cebd10f93ec9061dd4c35cc6fc19",
+        "bytes": 1653
+      },
+      {
+        "path": "src/assets/js/regions/fr-BE.js",
+        "sha256": "077ef56c1781c84593d06e0392b5c3924b5e7b28d538dd9e7809bc5f4d863b7e",
+        "bytes": 427
+      },
+      {
+        "path": "src/assets/js/regions/fr-FR.js",
+        "sha256": "1822f1730116cff60dba566a557627a97ea7d943c0b6a09f5b3f0b01e9af3d6b",
+        "bytes": 10186
+      },
+      {
+        "path": "src/assets/js/regions/index.js",
+        "sha256": "ac56724b0bfe3119b283a3512007c2b2f336b67f4c31d3c5fa8c94949e65a3ce",
+        "bytes": 662
+      },
+      {
+        "path": "src/assets/js/ui/consent.js",
+        "sha256": "b8ddda29d29c6d0535a54d947319f15f074700af9a7dedcdc9e1a11dcae1b375",
+        "bytes": 6422
+      },
+      {
+        "path": "src/assets/js/ui/form.js",
+        "sha256": "33790fe0dc0a9ff01daec4a2b02a4fd8cc72fc6e496278f9f33b281a9bab0543",
+        "bytes": 4473
+      },
+      {
+        "path": "src/assets/js/ui/lead.js",
+        "sha256": "a68735ee89b60eb4067fa0bab10a47ecf5d68a19f1f80733b04af4a28bc4ece4",
+        "bytes": 6594
+      },
+      {
+        "path": "src/assets/js/ui/measure.js",
+        "sha256": "59c37e2c62f356e3b0bf75b3393f1ddf60954a1b55322d0e57f691cc8848e5e3",
+        "bytes": 761
+      },
+      {
+        "path": "src/assets/js/ui/nav.js",
+        "sha256": "a012b676de18ab0200c2bbe794f745f7f7f9367155c52e1d3c5eb53ac0da8dbe",
+        "bytes": 2647
+      },
+      {
+        "path": "src/assets/js/ui/rows.js",
+        "sha256": "43fb1f177f229a1b485bb6973590bbec15fbffcb127e1da96a9912403655f080",
+        "bytes": 2022
+      },
+      {
+        "path": "src/assets/js/ui/ux-config.js",
+        "sha256": "d17d4031b42b6ade464252c6c3578e5cbef93c7f6397683c4796783b2411b24d",
+        "bytes": 8861
+      },
+      {
+        "path": "src/assets/js/ui/ux-laag.js",
+        "sha256": "b4cff8ff7f7bd8f268b7c0a820580daaeda8df3a7731f4f0027c3dd2dfdd1a8b",
+        "bytes": 8997
+      },
+      {
+        "path": "src/pages/404.mjs",
+        "sha256": "6c01288a37d9f449fb5089ba803e329d5d3255727916eea3811c1b87e2bd2d3f",
+        "bytes": 562
+      },
+      {
+        "path": "src/pages/a-propos.mjs",
+        "sha256": "beb94d28c08625c615465b9f0ca076e45560b0f07668d8e1006f2be549250ea3",
+        "bytes": 5283
+      },
+      {
+        "path": "src/pages/aides-renovation.mjs",
+        "sha256": "eab135e3155cd159428b432bbca29737bda9828c3fe5e0203ba0a349c736eeff",
+        "bytes": 10489
+      },
+      {
+        "path": "src/pages/calcul-beton.mjs",
+        "sha256": "d51d805c3beb77388fdde8b57774a722bb52bc76bc24b68dd96c98789a78da19",
+        "bytes": 6354
+      },
+      {
+        "path": "src/pages/calcul-carrelage.mjs",
+        "sha256": "b8d4c76f3f20b766be62edc85c701ffa7a51855634b71059c9e62b4b61c6d658",
+        "bytes": 8702
+      },
+      {
+        "path": "src/pages/calcul-isolation.mjs",
+        "sha256": "4050719aeee21de80b78dcecc0b5ebaeaeaff15c07cd8bbb0e82f45584e87dcc",
+        "bytes": 12841
+      },
+      {
+        "path": "src/pages/calcul-papier-peint.mjs",
+        "sha256": "24c8ba81cc64174d4dbb536b66bc4bfef6c47fd176634801254d862c92ecc8d1",
+        "bytes": 10823
+      },
+      {
+        "path": "src/pages/calcul-parpaings-briques.mjs",
+        "sha256": "e8bf7f5b1eb51936de6b2423ead7d77d20d763bd73fb2682bf9169dcb1efdaee",
+        "bytes": 6106
+      },
+      {
+        "path": "src/pages/calcul-parquet-stratifie.mjs",
+        "sha256": "7737f4937067ec9160bae56ccd566b6e47248f89501a36d5451cfff9f76a6997",
+        "bytes": 5956
+      },
+      {
+        "path": "src/pages/calcul-paves.mjs",
+        "sha256": "4deb8efebe6d7441218f445822b58ece7c0d05384f838167c8b114db01e79803",
+        "bytes": 5871
+      },
+      {
+        "path": "src/pages/calcul-peinture.mjs",
+        "sha256": "09463442ea53eb0b4a812eb7361199abb06b6f34edf0d51f0972350c8701bf78",
+        "bytes": 7061
+      },
+      {
+        "path": "src/pages/calcul-plinthes.mjs",
+        "sha256": "81e2e9a9e401986cdc4b769b4c3a5e7a55223f8a45c3b5b4e76804cd8885d91d",
+        "bytes": 6335
+      },
+      {
+        "path": "src/pages/calculer-surface-m2.mjs",
+        "sha256": "2d242e4a91d6614c6dafb6fd6702c1c74c9bc48dded3e2daee7e09008f4c62e0",
+        "bytes": 7254
+      },
+      {
+        "path": "src/pages/confidentialite.mjs",
+        "sha256": "fcd553df990de160891978d82ae889e8acc4628effc2367db1c630bf76b1191f",
+        "bytes": 5956
+      },
+      {
+        "path": "src/pages/index.mjs",
+        "sha256": "db92b55a4fa934ed4a40ddc0e23092863274006aa2d7054b561af71a090c34b2",
+        "bytes": 6394
+      },
+      {
+        "path": "src/pages/maconnerie-exterieur.mjs",
+        "sha256": "921867030a26cee3a27c1bd044ae15175a1f8614e490e6c4ac7cce526ac001b4",
+        "bytes": 2535
+      },
+      {
+        "path": "src/pages/mentions-legales.mjs",
+        "sha256": "1a7e6d4b8b91dbf4cb6948079e46092e8155a51b3664f9d75021a806c6ab475c",
+        "bytes": 2493
+      },
+      {
+        "path": "src/pages/niveau-a-bulle.mjs",
+        "sha256": "974cf6213b02c2b6297cc91bf46f9b2fda0e0c480dbfb7455b0b42d22798cab7",
+        "bytes": 8443
+      },
+      {
+        "path": "src/pages/renovation-energetique.mjs",
+        "sha256": "8283348d4be7df5e149a3c042baaf622514b129e5801e25f4ea634e0a00e0c4d",
+        "bytes": 2950
+      },
+      {
+        "path": "src/pages/simulateur-panneaux-solaires.mjs",
+        "sha256": "8524672ece5e1750746ae568a2f9ad30a873151f8a58656b5e13e2043d7b3975",
+        "bytes": 11035
+      },
+      {
+        "path": "src/pages/simulateur-pompe-a-chaleur.mjs",
+        "sha256": "c7a397d4fd6f8f4bbf42b0eb27c83f638c3352582f24a8ed32d09f3f1b8e134a",
+        "bytes": 18015
+      },
+      {
+        "path": "src/pages/sols-et-murs.mjs",
+        "sha256": "7a186ac6b55dee5ab805bff45c6681784950bca84a56cd4a641571017e74a7ff",
+        "bytes": 3992
+      },
+      {
+        "path": "src/templates/components.mjs",
+        "sha256": "11366d49f7674d6a1816a5ce1c1bbcee22ac1553f56b6d833295ec740eceda79",
+        "bytes": 6720
+      },
+      {
+        "path": "src/templates/fmt.mjs",
+        "sha256": "a0df0d5835803f79b7a634f4b4aeab8d251cf527758fd5b80e1a7042b7767c5b",
+        "bytes": 400
+      },
+      {
+        "path": "src/templates/hub.mjs",
+        "sha256": "f2146cf5bdaa797c28ac5aedc306a560406789cf79df8a851d62c4ffb804f3cb",
+        "bytes": 1798
+      },
+      {
+        "path": "src/templates/layout.mjs",
+        "sha256": "a285ce0fe8b10398071c5e0057a7d82c2cbc6a17df58f64bf0b80fb30857a9f9",
+        "bytes": 14147
+      },
+      {
+        "path": "src/templates/page.mjs",
+        "sha256": "31f62d5b72940652529137db0dc3fa3c52c43d88d76e3cfdbfaf81a9e64e58be",
+        "bytes": 4627
+      },
+      {
+        "path": "tests/backend/lead.test.mjs",
+        "sha256": "d21f5f286a1a248cb658f474083c8ea8bb43e909d28dc4176a660b8e6ea07a5b",
+        "bytes": 9005
+      },
+      {
+        "path": "tests/backend/fixtures/FakeTestPartner.php",
+        "sha256": "00aceface16faa1687fa9c658e8c420180f789edfc4c875fc8df218dd358d346",
+        "bytes": 430
+      },
+      {
+        "path": "tests/browser/a11y.test.mjs",
+        "sha256": "f1ff809eb5f993d07aacbf1b96a291a3006b4c0037700cf0f621efb3bde65ec0",
+        "bytes": 3721
+      },
+      {
+        "path": "tests/browser/analytics.test.mjs",
+        "sha256": "beea131a627bf105b6c41b3cb35723279e80074991b6395a1d42ed560c96b990",
+        "bytes": 11385
+      },
+      {
+        "path": "tests/browser/browser.test.mjs",
+        "sha256": "da57d008a57f670964ea97963ed643aca76e81eb51c14139382a6a0be5a15d57",
+        "bytes": 25673
+      },
+      {
+        "path": "tests/browser/helpers.mjs",
+        "sha256": "8bc42d0f5c906dc08f82e347d7033ba9637f8811b4fe09789621c9ed9f8ed0ba",
+        "bytes": 4440
+      },
+      {
+        "path": "tests/fixtures/production-ga4.test.json",
+        "sha256": "19247abefb30bc1e8637deb785c96b92b6bd390ed18ae603fe466e76541a9502",
+        "bytes": 306
+      },
+      {
+        "path": "tests/fixtures/production-leads.test.json",
+        "sha256": "79e308d05926a962e62e53fc905fed7df3ed7939b52b3c3e5702f37aeb716a53",
+        "bytes": 272
+      },
+      {
+        "path": "tests/fixtures/production.test.json",
+        "sha256": "672ad2506c73b74bb7d40596be2e6d3054dab8a46b15a1a5b687fa539a0d3ce4",
+        "bytes": 328
+      },
+      {
+        "path": "tests/unit/calc.test.mjs",
+        "sha256": "3e121157ebd03615af9866474fe391df7b7c314114c67904cc64b7a02493beaa",
+        "bytes": 15741
+      },
+      {
+        "path": "tests/unit/data.test.mjs",
+        "sha256": "006abd9d5ad083b82cede2ff47536253cc5d70906621eeb87a915bf03ebd3a10",
+        "bytes": 1431
+      },
+      {
+        "path": "tests/unit/examples.test.mjs",
+        "sha256": "c99177fddda1f8e564e814a2509f9ca6d76a86ad0f879beac1c441266c5b7b02",
+        "bytes": 8135
+      },
+      {
+        "path": "tests/unit/production-config.test.mjs",
+        "sha256": "8f6d90aeb894a53e94388432e1caa2d06e81afddb3a552233e2505bf3d006093",
+        "bytes": 7969
+      },
+      {
+        "path": "tests/unit/quote.test.mjs",
+        "sha256": "9bec8465a0a0d44c16d9615fe7e0292cb57abec2144fa777df9f19995f0d21e1",
+        "bytes": 2630
+      },
+      {
+        "path": "tests/unit/wallpaper-plinths.test.mjs",
+        "sha256": "26406b30256838167e528f3bd643b5d0eae5f05085667a1532b90553834d7229",
+        "bytes": 8855
+      },
+      {
+        "path": "tests/unit/zip.test.mjs",
+        "sha256": "9460016a346d9de3cc8c431636a1b5182f0792979d911b641179119bf5880ff4",
+        "bytes": 3831
+      }
+    ]
+  }
+}

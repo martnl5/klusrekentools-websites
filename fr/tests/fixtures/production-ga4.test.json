@@ -1,0 +1,7 @@
+{
+  "_uitleg": "Geisoleerde GA4-browsertest. Fictief ID, alleen .test-origin, Google-verzoeken worden onderschept.",
+  "origin": "https://calcubati.test",
+  "hosting": { "name": "Testhost B.V.", "address": "Teststraat 1, Teststad" },
+  "ga4MeasurementId": "G-TESTCB1234",
+  "leads": { "enabled": false }
+}

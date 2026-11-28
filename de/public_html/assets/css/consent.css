@@ -1,0 +1,113 @@
+.krt-consent-banner {
+  position: fixed;
+  z-index: 10000;
+  right: max(.625rem, env(safe-area-inset-right));
+  bottom: max(.625rem, env(safe-area-inset-bottom));
+  left: max(.625rem, env(safe-area-inset-left));
+  max-width: 25rem;
+  max-height: calc(100dvh - 2rem);
+  margin-left: auto;
+  overflow-y: auto;
+  color: #101927;
+  border: 1px solid #ccd2da;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(8, 19, 33, .14);
+  font-family: inherit;
+}
+
+.krt-consent-banner[hidden] { display: none; }
+
+.krt-consent-inner {
+  display: grid;
+  gap: .5rem;
+  padding: .625rem .75rem;
+}
+
+.krt-consent-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: .5rem;
+  margin-bottom: .125rem;
+}
+
+.krt-consent-copy h2 {
+  margin: 0;
+  color: inherit;
+  font-size: .9375rem;
+  line-height: 1.25;
+}
+
+.krt-consent-copy p {
+  margin: 0;
+  color: #344253;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.krt-consent-copy .krt-consent-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .625rem;
+}
+
+.krt-consent-copy a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.krt-consent-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.krt-consent-choice {
+  min-height: 44px;
+  padding: .375rem .25rem;
+  color: #101927;
+  border: 1px solid #8793a1;
+  border-radius: 6px;
+  background: #f6f7f8;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.krt-consent-choice:hover { background: #eaedf0; }
+
+.krt-consent-choice:focus-visible,
+.krt-consent-settings:focus-visible,
+.krt-consent-copy a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.krt-consent-settings {
+  padding: 0;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.krt-consent-footer {
+  display: flex;
+  justify-content: center;
+  padding: 18px 24px;
+  background: #081321;
+  color: #f7f4ed;
+}
+

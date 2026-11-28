@@ -1,0 +1,7 @@
+{
+  "_uitleg": "Alleen voor tests (met --allow-test-origin). Nooit voor publicatie.",
+  "origin": "https://calcubati.test",
+  "hosting": { "name": "Testhost B.V.", "address": "Teststraat 1, 0000 AA Teststad, Pays-Bas", "phone": "+31 00 000 0000" },
+  "company": { "phone": "+31 00 000 0001" },
+  "leads": { "enabled": false }
+}

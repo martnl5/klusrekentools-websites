@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>Energiebesparing berekenen: kies je vervolgstap | Klusrekentools</title>
+  <meta name="description" content="Doe de energiebesparing-check met je woning, verbruik en aanwezige maatregelen. Krijg rustige vervolgstappen voor isolatie, zonnepanelen, warmtepomp en thuisbatterij.">
+  <link rel="canonical" href="https://klusrekentools.nl/energiebesparing-berekenen/">
+  <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/energiebesparing-berekenen/">
+  <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/energiebesparing-berekenen/">
+  <link rel="icon" href="/assets/icons/icon-192.png">
+  <meta property="og:title" content="Energiebesparing Calculator | Klusrekentools">
+  <meta property="og:description" content="Oriënteer je op passende vervolgstappen met je woning, energieverbruik en aanwezige maatregelen.">
+  <meta property="og:url" content="https://klusrekentools.nl/energiebesparing-berekenen/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+  <style>
+    /* Alleen deze pagina: lange H1 op smalle schermen kleiner zetten en desnoods afbreken in plaats van afsnijden. */
+    @media (max-width: 420px) { .calc-hero h1 { font-size: min(40px, 10vw); overflow-wrap: anywhere; hyphens: auto; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type": "Question","name":"Waarom telt de check besparingen niet bij elkaar op?","acceptedAnswer":{"@type":"Answer","text":"Maatregelen beïnvloeden elkaar. Isolatie verlaagt bijvoorbeeld de warmtevraag waarop een warmtepomp wordt afgestemd. Losse besparingen optellen zou hetzelfde energiegebruik daardoor deels dubbel tellen."}},
+    {"@type": "Question","name":"Wat betekent oriëntatie in deze energiebesparing-check?","acceptedAnswer":{"@type":"Answer","text":"De check ordent mogelijke vervolgstappen op basis van je invoer. Het resultaat is geen offerte, energielabel of energieadvies op maat."}},
+    {"@type": "Question","name":"Hoe reken je na deze check verder?","acceptedAnswer":{"@type":"Answer","text":"Open de calculator die bij je vervolgstap hoort en vul daar de specifieke woning-, installatie- of verbruiksgegevens in."}},
+    {"@type": "Question","name":"Vervangt deze check het energielabel van mijn woning?","acceptedAnswer":{"@type":"Answer","text":"Nee. Een officieel energielabel wordt door een vakbekwaam energieadviseur vastgesteld volgens de geldende bepalingsmethode."}},
+    {"@type": "Question","name":"Wat gebeurt er met de maatregelen die ik als aanwezig invul?","acceptedAnswer":{"@type":"Answer","text":"Aanwezige maatregelen worden niet opnieuw als ontbrekende vervolgstap getoond. Ze bepalen wel of een volgende stap, zoals een warmtepomp of thuisbatterij, in de oriëntatie naar voren komt."}}
+  ]}
+  </script>
+<link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
+<link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261128-rc-3">
+<script src="/assets/js/slimster-offertes.js?v=20261128-rc-3" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
+<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
+  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"energiebesparing",market:'nl',form:"#energy-saving",readySelector:"#result",advanced:{fields:["roofInsulation","wallInsulation","floorInsulation","efficientGlass","solarPanels","heatPump","homeBattery"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."}};</script>
+  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+</head>
+<body class="light-page"><a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <header class="platform-header">
+    <div class="wrap">
+      <div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
+        <nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav>
+      </div>
+      <div class="platform-nav-row"><nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" aria-current="page" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav></div>
+    </div>
+  </header>
+  <main id="main">
+    <header class="calc-hero igx-hero"><div class="wrap igx-hero-grid"><div><span class="eyebrow">Energiebesparing berekenen</span><h1>Energiebesparing Calculator</h1><p>Krijg rustige vervolgstappen op basis van je woning, energieverbruik en maatregelen die al aanwezig zijn.</p>
+</div><aside class="igx-hero-note" aria-label="Rekenbasis"><strong>Rekenbasis 2026</strong><span>Bronnen gecontroleerd 8 september 2026</span><span>Oriëntatie, geen energieadvies op maat; besparingen worden niet opgeteld</span></aside></div></header>
+    <section class="calc-section"><div class="wrap">
+      <div class="calc-grid igx-calc-grid">
+        <form class="calc-card igx-form" id="energy-saving" data-analytics-action="calculate"><h2>Jouw situatie</h2>
+          <h3>Woning &amp; huishouden</h3>
+          <div class="field"><label for="dwellingType">Woningtype</label><select id="dwellingType"><option>Appartement</option><option>Tussenwoning</option><option selected>Hoekwoning</option><option>Vrijstaand</option></select></div>
+          <div class="field"><label for="buildingPeriod">Bouwjaar</label><select id="buildingPeriod"><option>Voor 1975</option><option selected>1975–1991</option><option>1992–2011</option><option>Vanaf 2012</option></select></div>
+          <div class="field"><label for="householdSize">Aantal personen</label><input id="householdSize" type="number" min="1" step="1" value="2"></div>
+          <div class="field"><label for="floorArea">Woonoppervlak</label><input id="floorArea" type="number" min="1" value="100"><span class="unit">m²</span></div>
+          <h3>Energieverbruik</h3>
+          <div class="field"><label for="gasUse">Jaarlijks gasverbruik</label><input id="gasUse" type="number" min="0" value="1000"><span class="unit">m³</span></div>
+          <div class="field"><label for="electricityUse">Jaarlijks stroomverbruik</label><input id="electricityUse" type="number" min="0" value="2900"><span class="unit">kWh</span></div>
+          <h3>Aanwezige maatregelen</h3>
+          <div class="field"><label for="roofInsulation">Dakisolatie aanwezig</label><select id="roofInsulation"><option>Ja</option><option selected>Nee</option></select></div>
+          <div class="field"><label for="wallInsulation">Muur- of spouwisolatie aanwezig</label><select id="wallInsulation"><option>Ja</option><option selected>Nee</option></select></div>
+          <div class="field"><label for="floorInsulation">Vloerisolatie aanwezig</label><select id="floorInsulation"><option>Ja</option><option selected>Nee</option></select></div>
+          <div class="field"><label for="efficientGlass">HR++ of beter glas aanwezig</label><select id="efficientGlass"><option>Ja</option><option selected>Nee</option></select></div>
+          <div class="field"><label for="solarPanels">Zonnepanelen aanwezig</label><select id="solarPanels"><option>Ja</option><option selected>Nee</option></select></div>
+          <div class="field"><label for="heatPump">Warmtepomp aanwezig</label><select id="heatPump"><option>Ja</option><option selected>Nee</option></select></div>
+          <div class="field"><label for="homeBattery">Thuisbatterij aanwezig</label><select id="homeBattery"><option>Ja</option><option selected>Nee</option></select></div>
+          <button class="calc-btn" type="submit">Bereken indicatie</button>
+        </form>
+        <aside class="calc-result igx-result" aria-live="polite"><span class="result-eyebrow">Jouw indicatie</span><h2>Vervolgstappen in beeld</h2><dl id="result"><dt>Vul je situatie in</dt><dd>De geordende aandachtspunten verschijnen hier.</dd></dl></aside>
+      </div>
+
+      <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor verduurzaming aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+<div class="lead-slot" data-slimster-offerte="energiebesparing" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-energiebesparing-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-energiebesparing-heading">Wil je hulp bij het verduurzamen van je woning?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor verduurzaming. Je kiest zelf de maatregelen en het soort hulp. Je vult eerst je wensen en contactgegevens in.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-energiebesparing-panel">Offerte voor verduurzaming aanvragen</button><div class="lead-cta-panel" id="offerte-energiebesparing-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="calc-content igx-method"><h2>Hoe werkt de energiebesparing-check?</h2>
+        <p>De check begint met gegevens die je meestal zonder bouwtekening kunt verzamelen: woningtype, bouwperiode, woonoppervlak, huishoudgrootte en het jaarlijkse gas- en stroomverbruik. Gasverbruik per vierkante meter en stroomverbruik per persoon geven context aan de ingevulde situatie. Het zijn geen landelijke normcijfers en de tool plakt er geen energielabel aan. Ze helpen vooral om een groot huis, een klein appartement en huishoudens van verschillende grootte niet als dezelfde situatie te behandelen.</p>
+        <p>Daarna geef je aan welke maatregelen al aanwezig zijn. Ontbrekende dak-, muur- of spouw-, vloer- en glasisolatie komen eerst in beeld, omdat de gebouwschil invloed heeft op de warmtevraag. Zonnepanelen verschijnen als mogelijke vervolgstap wanneer er stroomverbruik is en nog geen panelen zijn ingevuld. Een warmtepomp komt pas naar voren wanneer ten minste drie van de vier schilmaatregelen aanwezig zijn, er nog gas wordt gebruikt en nog geen warmtepomp is geplaatst. Een thuisbatterij wordt alleen genoemd wanneer zonnepanelen aanwezig zijn en de batterij ontbreekt.</p>
+        <p>De check telt mogelijke maatregelbesparingen bewust niet op. Isolatie verlaagt bijvoorbeeld de warmtevraag; een warmtepomp die later bij die lagere vraag past, bespaart vervolgens op een al veranderde uitgangssituatie. Ook zonnepanelen en een thuisbatterij raken deels hetzelfde stroomverbruik en directe eigen gebruik. Losse bedragen optellen zou daardoor doen alsof iedere maatregel op de oorspronkelijke woning blijft rekenen. Voor een betrouwbaar pakket zijn samenhang, volgorde, uitvoering en werkelijk gebruik nodig. Deze calculator ordent daarom vervolgstappen en laat gecombineerde eurobesparing leeg.</p>
+      </section>
+
+      <section class="calc-content igx-method"><h2>Wat levert deze check je op?</h2>
+        <p>De uitkomst is een korte prioriteitenlijst, geen beloofd besparingsbedrag. Je ziet eerst welke delen van de gebouwschil nog aandacht vragen. Daarna volgen passende verdiepingen, zoals zonnepanelen afstemmen op je stroomverbruik of een warmtepomp verkennen wanneer de ingevulde schil daar een logisch vertrekpunt voor geeft. Als de belangrijkste maatregelen al aanwezig zijn, verschuift het advies naar het volgen van energiegebruik per seizoen.</p>
+        <p>Dat maakt de check geschikt als startpunt voor een onderhouds- of verbouwplan. Je kunt bepalen welke vraag je eerst moet beantwoorden en vervolgens met een specifieke calculator verder rekenen. De isolatietool helpt bij bouwdelen en glas, de zonnepanelentool bij dak en opwek, en de warmtepomptool bij vermogen en energiegebruik. Een thuisbatterij vraagt weer om echte opwek, direct eigen gebruik en contracttarieven.</p>
+        <p>Woningtype en bouwjaar worden getoond als context, maar sturen de aanbevelingen niet via verborgen gemiddelden. De feitelijke ja/nee-invoer en je verbruik zijn leidend. Dat voorkomt schijnprecisie: twee woningen uit hetzelfde bouwjaar kunnen door renovaties toch sterk verschillen. Gebruik de lijst om gegevens, offertes en vervolgberekeningen te verzamelen; laat definitieve keuzes beoordelen op de werkelijke woning en installatie.</p>
+      </section>
+
+      <section class="calc-content igx-method"><h2>Praktijkvoorbeelden bij energiebesparing</h2>
+        <article><h3>Een woning zonder maatregelen</h3><p>Wanneer alle zeven maatregelen op ‘Nee’ staan, begint de lijst bij de vier delen van de gebouwschil en daarna bij zonnepanelen. Dat is geen waardeoordeel over de woning, maar een rustige volgorde om eerst de ontbrekende basis in kaart te brengen voordat installaties worden vergeleken.</p></article>
+        <article><h3>Alleen het dak is al geïsoleerd</h3><p>Dakisolatie verdwijnt dan uit de aanbevelingen, terwijl muur, vloer en glas zichtbaar blijven. De check gaat niet raden hoe goed het dak is uitgevoerd; bij twijfel hoort de bestaande opbouw bij de gegevens die je voor een gerichte isolatieberekening verzamelt.</p></article>
+        <article><h3>Drie schilmaatregelen en nog gasverbruik</h3><p>Met drie van de vier isolatiemaatregelen aanwezig kan een warmtepomp als vervolgstap verschijnen, naast het ontbrekende bouwdeel. Daarmee zegt de tool niet dat de woning automatisch geschikt is: afgiftesysteem, ontwerpvermogen en installatiekeuze vragen een afzonderlijke berekening.</p></article>
+        <article><h3>Zonnepanelen zonder thuisbatterij</h3><p>In die combinatie wordt een thuisbatterij genoemd als vergelijking, niet als vanzelfsprekende aankoop. De businesscase hangt af van opwek, direct eigen gebruik en het contract; daarom verwijst de uitkomst door naar een calculator waarin je juist die gegevens invult.</p></article>
+        <article><h3>Twee vergelijkbare woningen, andere bezetting</h3><p>Bij hetzelfde woonoppervlak kan stroomverbruik per persoon duidelijk verschillen door huishoudgrootte en gebruikspatroon. De aanbevelingen blijven gebaseerd op aanwezige maatregelen, maar deze verhouding helpt om het eigen verbruik te bekijken zonder één algemeen huishouden als norm te nemen.</p></article>
+      </section>
+
+      <section class="igx-sources" aria-labelledby="sources-title"><h2 id="sources-title">Bronnen en actualiteit</h2><p>Gecontroleerd op 8 september 2026. De inhoud ondersteunt de gekozen volgorde en het onderscheid tussen een oriëntatie en officieel advies.</p><ul><li><a href="https://www.milieucentraal.nl/energie-besparen/aardgasvrij-wonen/stappenplan-voor-een-energiezuinig-huis/" target="_blank" rel="noopener">Milieu Centraal — stappenplan voor een energiezuinig huis</a></li><li><a href="https://www.rvo.nl/onderwerpen/toekomstbestendige-gebouwen-voor-woningeigenaren" target="_blank" rel="noopener">RVO — toekomstbestendige gebouwen voor woningeigenaren</a></li><li><a href="https://www.rvo.nl/onderwerpen/wetten-en-regels-gebouwen/energielabel-woningen" target="_blank" rel="noopener">RVO — energielabel woningen</a></li></ul></section>
+
+      <section class="igx-faq-section"><h2>Veelgestelde vragen</h2><div class="faq">
+        <details><summary><h3>Waarom telt de check besparingen niet bij elkaar op?</h3></summary><p>Maatregelen beïnvloeden elkaar. Isolatie verlaagt bijvoorbeeld de warmtevraag waarop een warmtepomp wordt afgestemd. Losse besparingen optellen zou hetzelfde energiegebruik daardoor deels dubbel tellen.</p></details>
+        <details><summary><h3>Wat betekent oriëntatie in deze energiebesparing-check?</h3></summary><p>De check ordent mogelijke vervolgstappen op basis van je invoer. Het resultaat is geen offerte, energielabel of energieadvies op maat.</p></details>
+        <details><summary><h3>Hoe reken je na deze check verder?</h3></summary><p>Open de calculator die bij je vervolgstap hoort en vul daar de specifieke woning-, installatie- of verbruiksgegevens in.</p></details>
+        <details><summary><h3>Vervangt deze check het energielabel van mijn woning?</h3></summary><p>Nee. Een officieel energielabel wordt door een vakbekwaam energieadviseur vastgesteld volgens de geldende bepalingsmethode.</p></details>
+        <details><summary><h3>Wat gebeurt er met de maatregelen die ik als aanwezig invul?</h3></summary><p>Aanwezige maatregelen worden niet opnieuw als ontbrekende vervolgstap getoond. Ze bepalen wel of een volgende stap, zoals een warmtepomp of thuisbatterij, in de oriëntatie naar voren komt.</p></details>
+      </div></section>
+
+      <section class="calc-content igx-method" aria-labelledby="next-title"><h2 id="next-title">Kies je vervolgstap</h2><p>Ontbreekt er nog een deel van de gebouwschil? <a href="/isolatie-berekenen/">Bereken isolatie of glas</a> met het juiste bouwdeel, materiaal en oppervlak.</p><p>Wil je je eigen stroomproductie onderzoeken? <a href="/zonnepanelen-berekenen/">Bereken zonnepanelen</a> met dakruimte, ligging en je jaarlijkse stroomverbruik.</p><p>Lijkt de schil een bruikbaar vertrekpunt voor elektrisch verwarmen? <a href="/warmtepomp-berekenen/">Bereken een warmtepompindicatie</a> en vergelijk hybride met volledig elektrisch.</p><p>Heb je zonnepanelen en wil je opslag beoordelen? <a href="/thuisbatterij-berekenen/">Bereken een thuisbatterij</a> met je echte opwek, direct eigen gebruik en tarieven.</p></section>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>Klusrekentools</h2><p>Digitale meetinstrumenten en rekentools voor klussen en duurzaam wonen.</p></div><div><h3>Platform</h3><div class="footer-links"><a href="/app/">Webapp</a><a href="/digitale-waterpas/">Android-app</a></div></div><div><h3>Overig</h3><div class="footer-links"><a href="/informatie/">Informatie</a><a href="/privacybeleid/">Privacy</a><a href="/contact/">Contact</a></div></div></div><div class="footer-bottom"><span>© 2026 Klusrekentools.nl</span><span>Meten is weten.</span></div></div></footer>
+  <script src="/assets/js/energy-saving-calculator.js?v=20261128-rc-3"></script>
+  <script>
+  (() => {
+    const form = document.getElementById('energy-saving');
+    const result = document.getElementById('result');
+    const number = id => Number(document.getElementById(id).value);
+    const yes = id => document.getElementById(id).value === 'Ja';
+    const format = (value, digits) => new Intl.NumberFormat('nl-NL', { maximumFractionDigits: digits }).format(value);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      try {
+        const output = EnergySavingCalculator.calculate({floorAreaSquareMeters:number('floorArea'),householdSize:number('householdSize'),annualGasUseCubicMeters:number('gasUse'),annualElectricityUseKwh:number('electricityUse'),hasRoofInsulation:yes('roofInsulation'),hasWallInsulation:yes('wallInsulation'),hasFloorInsulation:yes('floorInsulation'),hasEfficientGlass:yes('efficientGlass'),hasSolarPanels:yes('solarPanels'),hasHeatPump:yes('heatPump'),hasHomeBattery:yes('homeBattery')});
+        result.replaceChildren();
+        const metrics = [['Gas per m²', `${format(output.gasUsePerSquareMeter, 1)} m³/m²·jaar`], ['Stroom per persoon', `${format(output.electricityUsePerPerson, 0)} kWh/jaar`]];
+        for (const [label, value] of metrics) { const dt=document.createElement('dt'); const dd=document.createElement('dd'); dt.textContent=label; dd.textContent=value; result.append(dt,dd); }
+        for (const item of output.recommendations) { const dt=document.createElement('dt'); const dd=document.createElement('dd'); dt.textContent=`Prioriteit ${item.priority} · ${item.title}`; dd.textContent=item.explanation; result.append(dt,dd); }
+      } catch (_) { result.replaceChildren(); const dt=document.createElement('dt'); const dd=document.createElement('dd'); dt.textContent='Controleer je invoer'; dd.textContent='Gebruik positieve woninggegevens en nul of meer voor het energieverbruik.'; result.append(dt,dd); }
+    });
+  })();
+  </script>
+</body>
+</html>

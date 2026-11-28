@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>Meine Projekte | HeimwerkRechner</title>
+  <meta name="description" content="Verwalte die Materialliste für dein Projekt: Material hinzufügen, abhaken und die offene Liste per E-Mail senden.">
+  <link rel="canonical" href="https://heimwerkrechner.de/meine-projekte/">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/mijn-klussen.css?v=20261128-rc-3">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
+  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/mijn-klussen.js?v=20261128-rc-3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="platform-header">
+    <div class="wrap">
+      <div class="platform-topbar">
+        <a class="brand" href="/" aria-label="HeimwerkRechner Startseite"><i class="brand-mark" aria-hidden="true"></i>HEIMWERK<span>RECHNER</span></a>
+        <nav class="utility-nav" aria-label="Weitere Navigation"><a href="/informationen/">Informationen</a><a href="/webapp/">Web-App</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dheimwerkrechner.de" target="_blank" rel="noopener">Android-App</a></nav>
+      </div>
+      <div class="platform-nav-row">
+        <nav class="product-tabs" aria-label="Hauptbereiche"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/nachhaltig-wohnen/">Nachhaltig Wohnen</a><a data-section="klus" href="/heimwerker-rechner/">Heimwerker-Rechner</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-wasserwaage/">Digitale Wasserwaage</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="project-main">
+    <section class="project-hero">
+      <div class="wrap"><div class="section-head"><span class="eyebrow">Materialliste</span><h1>Meine Projekte</h1><p>Behalte im Blick, was du noch brauchst. Deine Liste bleibt lokal in diesem Browser gespeichert.</p></div></div>
+    </section>
+
+    <p id="project-status" class="project-status" role="status" aria-live="polite" hidden></p>
+
+    <section class="project-workspace" aria-label="Meine Materialliste">
+      <div class="wrap project-grid">
+        <article class="project-card">
+          <h2>Materialliste</h2>
+          <p>Füge ein Material hinzu und hake ab, was du schon hast.</p>
+          <form id="project-form" class="project-form">
+            <label for="project-item-input">Neues Material</label>
+            <input id="project-item-input" name="item" type="text" maxlength="120" autocomplete="off" placeholder="Zum Beispiel Schrauben" required>
+            <button class="project-submit" type="submit">Eintrag hinzufügen</button>
+          </form>
+          <ul id="project-list" class="project-list"></ul>
+          <div class="project-meta"><span id="project-counter">Deine Liste wird geladen.</span><span>Lokal gespeichert</span></div>
+        </article>
+
+        <aside class="project-card">
+          <h2>Offene Liste per E-Mail</h2>
+          <p>Sende nur die Materialien, die noch nicht abgehakt sind, an deine E-Mail-Adresse.</p>
+          <form id="project-email-form" class="project-email-form">
+            <label for="project-email">E-Mail-Adresse</label>
+            <input id="project-email" type="email" autocomplete="email" maxlength="254" placeholder="name@beispiel.de" required>
+            <button class="project-submit" type="submit">Liste senden</button>
+          </form>
+          <div class="project-privacy">Deine Liste und deine E-Mail-Adresse werden nur für den Versand dieser E-Mail verwendet und nicht gespeichert. <a href="/datenschutz/">Datenschutz</a></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h2>HeimwerkRechner</h2><p>Digitale Messwerkzeuge und Rechner für Heimwerken und nachhaltiges Wohnen.</p></div><div><h3>Plattform</h3><div class="footer-links"><a href="/app/">Web-App</a><a href="/meine-projekte/">Meine Projekte</a><a href="/digitale-wasserwaage/">Android-App</a></div></div><div><h3>Info &amp; Rechtliches</h3><div class="footer-links"><a href="/informationen/">Informationen</a><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>&copy; 2026 HeimwerkRechner</span><span>Messen statt schätzen.</span></div></div></footer>
+</body>
+</html>
