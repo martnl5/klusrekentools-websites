@@ -714,8 +714,8 @@
       },
       {
         "path": "public_html/service-worker.js",
-        "sha256": "0a638ab2c28bdd0d102d41ad2cb9ae9829727c34cb43f18b4a9fcab2be5cd12b",
-        "bytes": 4846
+        "sha256": "6c975ce6497493474c1e1c2c2c5db06428efba2a7b552a1450515cc4f46e96d3",
+        "bytes": 4850
       },
       {
         "path": "public_html/sitemap.xml",
@@ -1149,8 +1149,8 @@
       },
       {
         "path": "public_html/assets/js/tapeten-calculator.js",
-        "sha256": "ec0909c4ea9b495824b24bea05da39bb7f9df5d854c3de5f0d15fd44672eb5e2",
-        "bytes": 4300
+        "sha256": "3c6cf66ae7dca3074485c603ff3d1a01fc22872d2190cecf4377bfc6e45d9d4a",
+        "bytes": 4444
       },
       {
         "path": "public_html/assets/js/ux-laag.js",
@@ -1279,8 +1279,8 @@
       },
       {
         "path": "public_html/tapete-berechnen/index.html",
-        "sha256": "84996c3e053803b343068acd93faec10bb5067f0904a90ea3c09bf25133b0171",
-        "bytes": 26895
+        "sha256": "c2f0855b1c40cf093390e86cbdc774caf9f904ba3c91af620368413e0a05b3be",
+        "bytes": 27639
       },
       {
         "path": "public_html/waermepumpe-berechnen/index.html",
