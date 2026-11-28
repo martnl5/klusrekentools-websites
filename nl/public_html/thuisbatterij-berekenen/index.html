@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
   <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
   <script>window.KRT_UX_CONFIG={calculatorId:"thuisbatterij",market:'nl',form:".calc-card",resultPanel:"#resultPanel",advanced:{fields:["eigenVerbruik","stroomprijs","terugleverVergoeding","vasteKosten","cycli","rendement"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."},summary:[{"label":"Terugverdientijd","output":"terugverdientijd"},{"label":"Extra opbrengst batterij","output":"extraOpbrengst"}]};</script>
-  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/calc-inline.js?v=20261128-rc-3" defer></script><script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Ga naar de inhoud</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav></div></div></header>
@@ -284,6 +284,15 @@
         }));
     }
 
+    // Foutmelding bij het formulier in plaats van een browser-alert (zie /assets/js/calc-inline.js).
+    // Focus volgt na een tik, zodat een veld onder 'Berekening verfijnen' eerst wordt opengeklapt.
+    function toonFout(melding, veldId) {
+        document.getElementById('resultPanel').style.display = 'none';
+        if (!window.KrtCalcInline) return;
+        KrtCalcInline.error(melding, veldId || null);
+        if (veldId) setTimeout(function () { var veld = document.getElementById(veldId); if (veld) veld.focus(); }, 0);
+    }
+
     function calculate() {
         const opwek = parseFloat(document.getElementById('opwek').value);
         const verbruik = parseFloat(document.getElementById('verbruik').value);
@@ -296,9 +305,22 @@
         const cycli = parseFloat(document.getElementById('cycli').value);
         const rendement = parseFloat(document.getElementById('rendement').value) / 100;
 
-        if (!opwek || !verbruik || eigenVerbruikPct < 0 || eigenVerbruikPct > 1) {
+        if (window.KrtCalcInline) KrtCalcInline.clear();
+        const invoerFout = [
+            [!(opwek > 0), 'opwek', 'Vul de jaarlijkse opwek van je zonnepanelen in (meer dan 0 kWh).'],
+            [!(verbruik > 0), 'verbruik', 'Vul je jaarlijkse stroomverbruik in (meer dan 0 kWh).'],
+            [!(eigenVerbruikPct >= 0 && eigenVerbruikPct <= 1), 'eigenVerbruik', 'Vul een direct eigen verbruik tussen 0 en 100% in.'],
+            [!(stroomprijs >= 0), 'stroomprijs', 'Vul een stroomprijs van 0 of meer in.'],
+            [!Number.isFinite(terugleverVergoeding), 'terugleverVergoeding', 'Vul een terugleververgoeding in.'],
+            [vasteKosten < 0, 'vasteKosten', 'Vaste terugleverkosten kunnen niet negatief zijn.'],
+            [!(capaciteit > 0), 'capaciteit', 'Vul een batterijcapaciteit groter dan 0 kWh in.'],
+            [!(batterijPrijs >= 0), 'batterijPrijs', 'Vul de prijs van de thuisbatterij inclusief installatie in.'],
+            [!(cycli >= 0), 'cycli', 'Vul een aantal cycli per jaar van 0 of meer in.'],
+            [!(rendement > 0 && rendement <= 1), 'rendement', 'Vul een rendement groter dan 0% en maximaal 100% in.'],
+        ].find((c) => c[0]);
+        if (invoerFout) {
             meldLeadUitkomst(null);
-            alert('Vul alle verplichte velden correct in (eigen verbruik tussen 0 en 100%).');
+            toonFout(invoerFout[2], invoerFout[1]);
             return;
         }
 
@@ -339,7 +361,7 @@
             effectieveCycli = verschuiving.effectieveCycli;
         } catch (fout) {
             meldLeadUitkomst(null);
-            alert(fout.message);
+            toonFout(fout.message, null);
             return;
         }
 

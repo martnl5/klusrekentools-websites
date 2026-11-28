@@ -280,7 +280,9 @@
       form.addEventListener('submit', () => act(true));
       form.addEventListener('click', (event) => {
         const button = event.target.closest(CALC_BUTTON);
-        if (button && button.type !== 'submit') act(true);
+        // Een knop zonder type staat standaard op 'submit'. Alleen een knop in een echt
+        // <form> levert een submit-event op; alle andere rekenknoppen tellen via de klik.
+        if (button && !(button.type === 'submit' && button.form)) act(true);
       }, true);
     }
 
