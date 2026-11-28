@@ -10,7 +10,9 @@ const http = require('node:http');
 const fs = require('node:fs');
 const K = path.join(__dirname, '..');
 const ROOT = process.env.KRT_OLD_ROOT ? path.resolve(process.env.KRT_OLD_ROOT) : path.resolve(K, '..');
-const { chromium } = require(path.join(K, 'fr', 'node_modules/playwright-core'));
+// Playwright uit fr/node_modules (repo, CI), anders uit de lokale map Website/France.
+const PW = [path.join(K, 'fr', 'node_modules/playwright-core'), path.join(K, '..', 'France', 'node_modules/playwright-core')].find((p) => fs.existsSync(p)) || 'playwright-core';
+const { chromium } = require(PW);
 function chromePath() { const c = [process.env.CHROME_PATH, process.env.KRT_CHROME, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean); return c.find((p) => fs.existsSync(p)) || undefined; }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 const SITES = {

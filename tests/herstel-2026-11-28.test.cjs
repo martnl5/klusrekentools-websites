@@ -9,7 +9,9 @@ const { spawn } = require('node:child_process');
 const { existsSync } = require('node:fs');
 const K = path.join(__dirname, '..');
 const FR = path.join(K, 'fr');
-const { chromium } = require(path.join(FR, 'node_modules/playwright-core'));
+// Playwright uit fr/node_modules (repo, CI), anders uit de lokale map Website/France.
+const PW = [path.join(K, 'fr', 'node_modules/playwright-core'), path.join(K, '..', 'France', 'node_modules/playwright-core')].find((p) => existsSync(p)) || 'playwright-core';
+const { chromium } = require(PW);
 const DIR = { nl: path.join(K, 'nl/public_html'), be: path.join(K, 'be/public_html'), de: path.join(K, 'de/public_html') };
 const KEY = { nl: 'klusrekentools_consent_v1', be: 'klusrekentools_consent_v1', de: 'heimwerkrechner_consent_v1' };
 
