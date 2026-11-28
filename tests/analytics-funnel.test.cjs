@@ -3,13 +3,15 @@ const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
-const ROOT = path.resolve(__dirname, '../..');
+const { existsSync } = require('node:fs');
 const K = path.join(__dirname, '..');
-const FR = path.join(ROOT, 'France');
-const { chromium } = require(path.join(FR, 'node_modules/playwright-core'));
+const FR = path.join(K, 'fr');
+// Playwright uit fr/node_modules (repo, CI), anders uit de lokale map Website/France.
+const PW = [path.join(K, 'fr', 'node_modules/playwright-core'), path.join(K, '..', 'France', 'node_modules/playwright-core')].find((p) => existsSync(p)) || 'playwright-core';
+const { chromium } = require(PW);
 const NL = path.join(K, 'nl/public_html');
 
-function chromePath() { return process.env.KRT_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'; }
+function chromePath() { const c = [process.env.CHROME_PATH, process.env.KRT_CHROME, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean); return c.find((p) => existsSync(p)) || undefined; }
 async function waitFor(url) { for (let i = 0; i < 80; i++) { try { await fetch(url); return; } catch { await new Promise((r) => setTimeout(r, 100)); } } throw new Error('server start failed'); }
 async function withServer(fn) { const port = 20700 + Math.floor(Math.random() * 200); const proc = spawn(process.execPath, [path.join(FR, 'scripts/serve.mjs'), '--dir', NL, '--port', String(port)], { stdio: 'ignore' }); const base = `http://127.0.0.1:${port}`; try { await waitFor(base + '/'); await fn(base); } finally { proc.kill(); } }
 

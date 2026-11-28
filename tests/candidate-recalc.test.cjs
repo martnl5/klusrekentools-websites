@@ -3,13 +3,14 @@ const test = require('node:test');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { existsSync } = require('node:fs');
-const ROOT = path.resolve(__dirname, '../..');
-const K = path.join(ROOT, 'release-kandidaat-2026-11-27');
-const FR = path.join(ROOT, 'France');
-const { chromium } = require(path.join(FR, 'node_modules/playwright-core'));
+const K = path.join(__dirname, '..');
+const FR = path.join(K, 'fr');
+// Playwright uit fr/node_modules (repo, CI), anders uit de lokale map Website/France.
+const PW = [path.join(K, 'fr', 'node_modules/playwright-core'), path.join(K, '..', 'France', 'node_modules/playwright-core')].find((p) => existsSync(p)) || 'playwright-core';
+const { chromium } = require(PW);
 const assert = require('node:assert');
 
-function chromePath() { const c = [process.env.CHROME_PATH, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean); return c.find((p) => existsSync(p)) || null; }
+function chromePath() { const c = [process.env.CHROME_PATH, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].filter(Boolean); return c.find((p) => existsSync(p)) || undefined; }
 async function waitFor(url) { for (let i = 0; i < 80; i++) { try { await fetch(url); return; } catch { await new Promise((r) => setTimeout(r, 100)); } } throw new Error('server start failed'); }
 async function withServer(dir, fn) { const port = 20100 + Math.floor(Math.random() * 300); const proc = spawn(process.execPath, [path.join(FR, 'scripts/serve.mjs'), '--dir', dir, '--port', String(port)], { stdio: 'ignore' }); const base = `http://127.0.0.1:${port}`; try { await waitFor(base + '/'); await fn(base); } finally { proc.kill(); } }
 async function openPage(browser, base, slug) {

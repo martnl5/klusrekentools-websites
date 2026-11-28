@@ -20,9 +20,15 @@ Source of four calculator websites for DIY and home improvement:
 ## Tests
 
 ```bash
-node --test tests/
-cd fr && npm install && npm run build && npm test
+cd fr && npm ci && npm run build && npm test && cd ..
+node --test --test-concurrency=1 "tests/*.test.cjs"
 ```
+
+The root tests use Playwright from `fr/node_modules`, so install the FR dependencies first. They look for Chrome via `CHROME_PATH` or `KRT_CHROME`, then the default Windows install paths, and otherwise use the Chromium from `npx playwright-core install chromium`.
+
+`tests/cache-overgang.test.cjs` compares against the old 25-11-2026 builds, which are not in this repository. It is skipped unless `KRT_OLD_ROOT` points to a folder containing `Nederland/`, `Belgie/` and `Duitsland/` with `update-25-11-2026-applinks/public_html`.
+
+GitHub Actions (`.github/workflows/tests.yml`) runs the FR build, the FR unit tests and the root tests on every push to `main` and every pull request.
 
 ## Configuration
 
