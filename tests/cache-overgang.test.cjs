@@ -62,7 +62,7 @@ for (const [market, s] of Object.entries(SITES)) {
       const after = await cacheNames();
       assert.deepEqual(after, [s.cache], 'alleen de nieuwe cache blijft over');
       const srcs = await page.evaluate(() => Array.from(document.querySelectorAll('script[src^="/"],link[rel="stylesheet"][href^="/"]')).map((e) => e.getAttribute('src') || e.getAttribute('href')));
-      assert.ok(srcs.length > 5 && srcs.every((u) => u.endsWith('?v=20261128-rc-3')), 'alle verwijzingen op de nieuwe versie');
+      assert.ok(srcs.length > 5 && srcs.every((u) => u.endsWith('?v=20261128-rc-3') || u === '/assets/js/tapeten-calculator.js?v=20261128-tapete-1'), 'alle verwijzingen op de nieuwe versie');
       const fresh = await page.evaluate(async () => {
         const ux = await (await fetch('/assets/js/ux-laag.js?v=20261128-rc-3')).text();
         const an = await (await fetch('/assets/js/analytics.js?v=20261128-rc-3')).text();

@@ -9,12 +9,13 @@
   /*
    * Tapetenbedarf nach Bahnen (genauer als die reine Flächenrechnung):
    *   Bahnen          = Wandbreite ÷ Rollenbreite, aufgerundet
-   *   Zuschnittlänge  = Raumhöhe + Zugabe; bei Mustertapete auf ein Vielfaches des Rapports aufgerundet,
-   *                     bei versetztem Ansatz zusätzlich ein halber Rapport je Bahn
+   *   Zuschnittlänge  = Raumhöhe + Zugabe; bei Mustertapete auf ein Vielfaches des Rapports aufgerundet.
+   *                     Versetzter Ansatz nach gängiger Praxis: (Raumhöhe + Zugabe + halber Rapport) ÷ Rapport,
+   *                     aufgerundet, mal Rapport (sanier.de, tapetenmax.de, rechnerportal.net).
    *   Bahnen je Rolle = Rollenlänge ÷ Zuschnittlänge, abgerundet
    *   Rollen          = Bahnen ÷ Bahnen je Rolle, aufgerundet (+ optionale Reserve)
    */
-  const MODEL_VERSION = 'TAPETE-DE-2026-11-11';
+  const MODEL_VERSION = 'TAPETE-DE-2026-11-28';
   const ANSATZ = Object.freeze(['ansatzfrei', 'gerade', 'versetzt']);
 
   function parseNumber(value) {
@@ -53,8 +54,8 @@
     let zuschnittM = grundlaengeM;
     if (rapportCm > 0) {
       const rapportM = rapportCm / 100;
-      zuschnittM = Math.ceil(grundlaengeM / rapportM - 1e-9) * rapportM;
-      if (ansatz === 'versetzt') zuschnittM += rapportM / 2;
+      const versatzM = ansatz === 'versetzt' ? rapportM / 2 : 0;
+      zuschnittM = Math.ceil((grundlaengeM + versatzM) / rapportM - 1e-9) * rapportM;
     }
     const bahnenJeRolle = Math.floor(rollenlaengeM / zuschnittM + 1e-9);
     if (bahnenJeRolle < 1) {
