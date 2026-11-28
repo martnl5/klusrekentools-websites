@@ -186,7 +186,8 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, één assetversie', 
     for (const file of walk(DIR[market])) {
       const html = fs.readFileSync(file, 'utf8');
       for (const m of html.matchAll(/(?:src|href)="(\/(?:assets\/(?:js|css)|js)\/[^"]+\.(?:js|css)[^"]*)"/g)) {
-        assert.match(m[1], /\?v=20261128-rc-3$/, market + ' ' + file + ' ' + m[1]);
+        // Uitzondering: de Duitse behangfix (28-11) geeft tapeten-calculator.js een eigen versie.
+        if (m[1] !== '/assets/js/tapeten-calculator.js?v=20261128-tapete-1') assert.match(m[1], /\?v=20261128-rc-3$/, market + ' ' + file + ' ' + m[1]);
         assert.ok(sw.includes("'" + m[1] + "'"), 'in precache: ' + m[1]);
       }
     }
