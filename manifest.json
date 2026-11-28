@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 137,
+    "count": 132,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -509,8 +509,8 @@
       },
       {
         "path": "public_html/assets/js/ux-laag.js",
-        "sha256": "d4d577c7ac02d76005b0dda129130a39ac1f73d086056907f53d8330bc68d9a0",
-        "bytes": 16347
+        "sha256": "e7b4db4ec47d1ea9288546fe02ac0720d6732230c26ed31cd67b8fc97f47a57c",
+        "bytes": 16545
       },
       {
         "path": "public_html/assets/js/webapp.js",
@@ -583,31 +583,6 @@
         "bytes": 49995
       },
       {
-        "path": "public_html/kluscoach/index.html",
-        "sha256": "a4e03c40a4175ac32a3b1536321f814ac2971ef0cb97050812e40f744dc5ea49",
-        "bytes": 4795
-      },
-      {
-        "path": "public_html/kluscoach/script.js",
-        "sha256": "29699a57d1770e36888f5dbf3c9fd3590fb2add93637b1f3e17dd46b5255b319",
-        "bytes": 9430
-      },
-      {
-        "path": "public_html/kluscoach/send-list.php",
-        "sha256": "db63e97f1e700d92549b6060c5d1898a68cd66c11797b6fca0c6993fe1386a2f",
-        "bytes": 4909
-      },
-      {
-        "path": "public_html/kluscoach/style.css",
-        "sha256": "d9a4c2aa48f3d798aa27fcc271a60b450e784a477e3c06bdefbba6fab08855ad",
-        "bytes": 3837
-      },
-      {
-        "path": "public_html/kluscoach/test-email.php",
-        "sha256": "2dad32c9373d578a4ad5caff73ce40dda1812db8452a52bd7ab9d287fd6dc14f",
-        "bytes": 2712
-      },
-      {
         "path": "public_html/laadpaal-berekenen/index.html",
         "sha256": "7963fccf54b7b810274803013dff4ef5875cf86ab58121b1d43e8e50000ff756",
         "bytes": 22581
@@ -619,8 +594,8 @@
       },
       {
         "path": "public_html/metselwerk-berekenen/index.html",
-        "sha256": "3758b183b90e94e39e7629bf7b971672dae98e5778783edd6bec8f7d17f4b9f8",
-        "bytes": 23381
+        "sha256": "ca387ea9145b9095460e66bebd979610ee02bce54261405602e120686aa2726a",
+        "bytes": 24459
       },
       {
         "path": "public_html/mijn-klussen/index.html",
@@ -654,8 +629,8 @@
       },
       {
         "path": "public_html/thuisbatterij-berekenen/index.html",
-        "sha256": "03de595afac91cd94723d4cfda2c2cb365d839a2923ad5cacec7a161dc499a7a",
-        "bytes": 40460
+        "sha256": "dc3aaf2c574108829d0ce7d5b0ce950fcef638f85995c1196e50e5cb17921bf3",
+        "bytes": 42161
       },
       {
         "path": "public_html/verf-berekenen/index.html",
@@ -1154,8 +1129,8 @@
       },
       {
         "path": "public_html/assets/js/ux-laag.js",
-        "sha256": "d4d577c7ac02d76005b0dda129130a39ac1f73d086056907f53d8330bc68d9a0",
-        "bytes": 16347
+        "sha256": "e7b4db4ec47d1ea9288546fe02ac0720d6732230c26ed31cd67b8fc97f47a57c",
+        "bytes": 16545
       },
       {
         "path": "public_html/assets/js/webapp.js",
@@ -1244,8 +1219,8 @@
       },
       {
         "path": "public_html/mauerwerk-berechnen/index.html",
-        "sha256": "e8d553d08a907a325460a512ea56f49433261ae63e1583b887314fa70d9908ca",
-        "bytes": 24153
+        "sha256": "a37ce1338c838c679ec033bf0099338c67646d429f2773656cd849a44f399fe4",
+        "bytes": 24999
       },
       {
         "path": "public_html/meine-projekte/index.html",
@@ -1274,8 +1249,8 @@
       },
       {
         "path": "public_html/stromspeicher-berechnen/index.html",
-        "sha256": "fe35a99437e0b13c5647f0bc4fa9a6a19d41428c7a2bf56bf8f5c18843ab2616",
-        "bytes": 44024
+        "sha256": "096b59dc688fd025d7736b17c3b14b1415beac14f67795dda632c9fa690c75fd",
+        "bytes": 45566
       },
       {
         "path": "public_html/tapete-berechnen/index.html",
@@ -1744,8 +1719,8 @@
       },
       {
         "path": "public_html/assets/js/ux-laag.js",
-        "sha256": "d4d577c7ac02d76005b0dda129130a39ac1f73d086056907f53d8330bc68d9a0",
-        "bytes": 16347
+        "sha256": "e7b4db4ec47d1ea9288546fe02ac0720d6732230c26ed31cd67b8fc97f47a57c",
+        "bytes": 16545
       },
       {
         "path": "public_html/assets/js/vlaanderen-data.js",
@@ -1824,8 +1799,8 @@
       },
       {
         "path": "public_html/klinkers-per-m2-berekenen/index.html",
-        "sha256": "c3f65b67f5579f628b1ba0782e550ce16246139b657165890d843e7571fc3783",
-        "bytes": 47756
+        "sha256": "ffcdf1dbbfee3f4704fc8fe7a69a1b168161d8a7bd3dffee737029d8aa53ff03",
+        "bytes": 47732
       },
       {
         "path": "public_html/laadpaal-berekenen/index.html",
@@ -1834,13 +1809,13 @@
       },
       {
         "path": "public_html/laminaat-berekenen/index.html",
-        "sha256": "980190c91c0561ac7391466e8729dc1e1a425a217567d4c246870d3f98782b38",
+        "sha256": "8efc447ee83494cf2953100aa5143b6670509dfd1cdd7bcc4b26b1138a38d8d4",
         "bytes": 19681
       },
       {
         "path": "public_html/metselwerk-berekenen/index.html",
-        "sha256": "e608c870a45af40910ab306cb3bb53fa13556f8188d823eb29989ab8fae2c4ad",
-        "bytes": 23533
+        "sha256": "c7303456d8d5ca347137af3454c75b2d1fca4147179d1217ac361c6c10cdc882",
+        "bytes": 24383
       },
       {
         "path": "public_html/mijn-klussen/index.html",
@@ -1869,8 +1844,8 @@
       },
       {
         "path": "public_html/thuisbatterij-berekenen/index.html",
-        "sha256": "3b6203b9ec0467bf375d89e2f0f3b1318ddc2e12dd92926559a9cb6ef39dabde",
-        "bytes": 41952
+        "sha256": "c8c46eb695387cf43ad306a2721cc2b1dff406dad3082715c809764934136a16",
+        "bytes": 43876
       },
       {
         "path": "public_html/verf-berekenen/index.html",
@@ -1944,8 +1919,8 @@
       },
       {
         "path": "scripts/og-image.mjs",
-        "sha256": "e8efb8eabd8248b882112a78eb818e881fc69b9b7b17b509910698521a4c590e",
-        "bytes": 2859
+        "sha256": "952755796791c3b006318104f74a95a1e570b400a809ca4cb044b3c4017e04d8",
+        "bytes": 3096
       },
       {
         "path": "scripts/release.mjs",
@@ -2049,8 +2024,8 @@
       },
       {
         "path": "src/assets/img/og-calcubati.png",
-        "sha256": "3b27dfa8f4aecbe05425f704fe17b242f3eb39bb7f9faf7391e2b53d8b3b3b36",
-        "bytes": 56887
+        "sha256": "4abc06a6c3d2c405446d4724290ba3bb7ec2b42724440850864483e2325244ad",
+        "bytes": 86418
       },
       {
         "path": "src/assets/js/calc/aides.js",
