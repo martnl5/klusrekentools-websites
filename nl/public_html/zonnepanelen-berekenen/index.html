@@ -21,7 +21,7 @@
     }
     </script>
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoe bepaalt de calculator hoeveel zonnepanelen bij mijn dak passen?","acceptedAnswer":{"@type":"Answer","text":"De calculator gebruikt je dakoppervlak, paneeloppervlak, gekozen paneelvermogen en de ingestelde oriëntatie en hellingshoek. De uitkomst blijft een indicatie: plaatsing, obstakels en schaduw kunnen de werkelijke dakindeling beperken."}},{"@type":"Question","name":"Waarom veranderen oriëntatie en hellingshoek de opbrengst?","acceptedAnswer":{"@type":"Answer","text":"De tool gebruikt één zichtbare 2D-correctiefactor voor oriëntatie en hellingshoek. Die factor past de ingestelde Nederlandse referentieopbrengst aan en is geen adresvoorspelling."}},{"@type":"Question","name":"Houdt de berekening rekening met het einde van salderen?","acceptedAnswer":{"@type":"Answer","text":"Ja. De calculator toont een scenario voor 2026 met salderen en een scenario voor 2027 en later zonder salderen. Voor 2027 en later waardeert het model direct eigen gebruik met de stroomprijs en teruglevering met de ingevulde terugleververgoeding."}},{"@type":"Question","name":"Hoe gebruikt de tool terugleverkosten en terugleververgoeding?","acceptedAnswer":{"@type":"Answer","text":"Je vult de terugleververgoeding en eventuele vaste of variabele terugleverkosten zelf in. De tool trekt toepasselijke terugleverkosten af van de waarde van teruglevering in de getoonde scenario's."}},{"@type":"Question","name":"Kan ik een offerte met een eigen berekening vergelijken?","acceptedAnswer":{"@type":"Answer","text":"Ja. In de offertemodus vul je het aantal panelen en het totale offertebedrag in. Zonder offerte vergelijkt het model paneelaantallen binnen de gekozen beoordelingsperiode met de zichtbare kosten- en opbrengstaannames."}},{"@type":"Question","name":"Is extra zonnepanelen of een thuisbatterij gunstiger na 2027?","acceptedAnswer":{"@type":"Answer","text":"Dat hangt af van je verbruik, dakrichting, energiecontract en de prijs van de uitbreiding. Extra panelen leveren vooral meer teruglevering op, en die is vanaf 2027 minder waard dan eigen gebruik. Een thuisbatterij wekt niets op, maar verschuift teruggeleverde stroom naar later eigen gebruik. De vergelijking op deze pagina zet beide naast je huidige installatie en zegt het ook als geen van beide zich binnen de aannames terugverdient."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoe bepaalt de calculator hoeveel zonnepanelen bij mijn dak passen?","acceptedAnswer":{"@type":"Answer","text":"De calculator gebruikt je dakoppervlak, paneeloppervlak, gekozen paneelvermogen en de ingestelde oriëntatie en hellingshoek. De uitkomst blijft een indicatie: plaatsing, obstakels en schaduw kunnen de werkelijke dakindeling beperken."}},{"@type":"Question","name":"Waarom veranderen oriëntatie en hellingshoek de opbrengst?","acceptedAnswer":{"@type":"Answer","text":"De tool gebruikt één zichtbare 2D-correctiefactor voor oriëntatie en hellingshoek. Die factor past de ingestelde Nederlandse referentieopbrengst aan en is geen adresvoorspelling."}},{"@type":"Question","name":"Houdt de berekening rekening met het einde van salderen?","acceptedAnswer":{"@type":"Answer","text":"Ja. De calculator toont een scenario voor 2026 met salderen en een scenario voor 2027 en later zonder salderen. Voor 2027 en later waardeert het model direct eigen gebruik met de stroomprijs en teruglevering met de ingevulde terugleververgoeding."}},{"@type":"Question","name":"Hoe gebruikt de tool terugleverkosten en terugleververgoeding?","acceptedAnswer":{"@type":"Answer","text":"Je vult de terugleververgoeding en de terugleverkosten uit je contract zelf in (meestal per kWh, soms ook een vast bedrag per jaar). De tool trekt toepasselijke terugleverkosten af van de waarde van teruglevering in de getoonde scenario's."}},{"@type":"Question","name":"Kan ik een offerte met een eigen berekening vergelijken?","acceptedAnswer":{"@type":"Answer","text":"Ja. In de offertemodus vul je het aantal panelen en het totale offertebedrag in. Zonder offerte vergelijkt het model paneelaantallen binnen de gekozen beoordelingsperiode met de zichtbare kosten- en opbrengstaannames."}},{"@type":"Question","name":"Is extra zonnepanelen of een thuisbatterij gunstiger na 2027?","acceptedAnswer":{"@type":"Answer","text":"Dat hangt af van je verbruik, dakrichting, energiecontract en de prijs van de uitbreiding. Extra panelen leveren vooral meer teruglevering op, en die is vanaf 2027 minder waard dan eigen gebruik. Een thuisbatterij wekt niets op, maar verschuift teruggeleverde stroom naar later eigen gebruik. De vergelijking op deze pagina zet beide naast je huidige installatie en zegt het ook als geen van beide zich binnen de aannames terugverdient."}}]}</script>
 
     <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
@@ -225,12 +225,13 @@
                             <p class="field-help">Vul de vergoeding uit je contract in; dit is niet automatisch 50% van het all-in tarief.</p>
                         </div>
                         <div class="field">
-                            <label for="terugleverkostenVast">Vaste terugleverkosten</label>
+                            <label for="terugleverkostenVast">Vaste terugleverkosten (optioneel)</label>
                             <div class="input-row"><input type="number" id="terugleverkostenVast" min="0" step="1" value="0"><span class="unit">&euro;/jaar</span></div>
                         </div>
                         <div class="field">
-                            <label for="terugleverkostenPerKwh">Variabele terugleverkosten</label>
-                            <div class="input-row"><input type="number" id="terugleverkostenPerKwh" min="0" step="0.001" value="0"><span class="unit">&euro;/kWh</span></div>
+                            <label for="terugleverkostenPerKwh">Terugleverkosten per kWh</label>
+                            <div class="input-row"><input type="number" id="terugleverkostenPerKwh" min="0" step="0.001" value="0.05"><span class="unit">&euro;/kWh</span></div>
+                            <p class="field-help">De meeste leveranciers rekenen vanaf 2027 per teruggeleverde kWh, vaak &euro; 0,04&ndash;0,09. Kijk in je contract.</p>
                         </div>
                         <div class="field">
                             <label for="zelfconsumptiePct">Profielgrens direct eigen gebruik</label>
@@ -520,7 +521,7 @@
                 <details><summary><h3>Hoe bepaalt de calculator hoeveel zonnepanelen bij mijn dak passen?</h3></summary><p>De calculator gebruikt je dakoppervlak, paneeloppervlak, gekozen paneelvermogen en de ingestelde ori&euml;ntatie en hellingshoek. De uitkomst blijft een indicatie: plaatsing, obstakels en schaduw kunnen de werkelijke dakindeling beperken.</p></details>
                 <details><summary><h3>Waarom veranderen ori&euml;ntatie en hellingshoek de opbrengst?</h3></summary><p>De tool gebruikt &eacute;&eacute;n zichtbare 2D-correctiefactor voor ori&euml;ntatie en hellingshoek. Die factor past de ingestelde Nederlandse referentieopbrengst aan en is geen adresvoorspelling.</p></details>
                 <details><summary><h3>Houdt de berekening rekening met het einde van salderen?</h3></summary><p>Ja. De calculator toont een scenario voor 2026 met salderen en een scenario voor 2027 en later zonder salderen. Voor 2027 en later waardeert het model direct eigen gebruik met de stroomprijs en teruglevering met de ingevulde terugleververgoeding.</p></details>
-                <details><summary><h3>Hoe gebruikt de tool terugleverkosten en terugleververgoeding?</h3></summary><p>Je vult de terugleververgoeding en eventuele vaste of variabele terugleverkosten zelf in. De tool trekt toepasselijke terugleverkosten af van de waarde van teruglevering in de getoonde scenario's.</p></details>
+                <details><summary><h3>Hoe gebruikt de tool terugleverkosten en terugleververgoeding?</h3></summary><p>Je vult de terugleververgoeding en de terugleverkosten uit je contract zelf in (meestal per kWh, soms ook een vast bedrag per jaar). De tool trekt toepasselijke terugleverkosten af van de waarde van teruglevering in de getoonde scenario's.</p></details>
                 <details><summary><h3>Kan ik een offerte met een eigen berekening vergelijken?</h3></summary><p>Ja. In de offertemodus vul je het aantal panelen en het totale offertebedrag in. Zonder offerte vergelijkt het model paneelaantallen binnen de gekozen beoordelingsperiode met de zichtbare kosten- en opbrengstaannames.</p></details>
                 <details><summary><h3>Is extra zonnepanelen of een thuisbatterij gunstiger na 2027?</h3></summary><p>Dat hangt af van je verbruik, dakrichting, energiecontract en de prijs van de uitbreiding. Extra panelen leveren vooral meer teruglevering op, en die is vanaf 2027 minder waard dan eigen gebruik. Een thuisbatterij wekt niets op, maar verschuift teruggeleverde stroom naar later eigen gebruik. De vergelijking op deze pagina zet beide naast je huidige installatie en zegt het ook als geen van beide zich binnen de aannames terugverdient.</p></details>
             </div>
@@ -543,7 +544,7 @@
     const EIGENVERBRUIKSFRACTIE = 0.30; // Profielgrens: maximaal deel van het jaarverbruik dat direct kan worden gedekt.
     const DIRECT_MAX_FRACTIE = 0.90; // Bij lage opwek is standaard maximaal 90% van de productie direct bruikbaar.
     const TERUGLEVERKOSTEN_JAAR = ENERGIEREGELS.STANDAARD_TARIEVEN.terugleverkostenPerJaar;
-    const TERUGLEVERKOSTEN_PER_KWH = ENERGIEREGELS.STANDAARD_TARIEVEN.terugleverkostenPerKwh;
+    const TERUGLEVERKOSTEN_PER_KWH = 0.05; // €/kWh. Vanaf 2027 rekenen de meeste leveranciers per teruggeleverde kWh (vaak € 0,04–0,09, energievergelijk.nl, nov 2026).
     const AFSCHRIJFTERMIJN_JAREN = 15; // Aanname: deze termijn bepaalt volledig over hoeveel jaren paneelaantallen economisch worden vergeleken.
     const SPECIFIEKE_OPBRENGST = 880; // Indicatieve Nederlandse referentiewaarde in kWh/kWp/jaar voor zuid rond 30°.
     const PANEEL_OPPERVLAK = 1.9;
@@ -892,7 +893,7 @@
         uitgebreid.hidden = snel;
         uitgebreid.open = !snel;
         document.getElementById('modusUitleg').textContent = snel
-            ? 'Snel gebruikt: standaardpaneel 370 Wp (€220), 1,9 m² per paneel, 880 kWh/kWp, stroom €0,35/kWh, teruglevering €0,10/kWh, geen terugleverkosten, 90% directe-opwekgrens, €1.000 vaste installatiekosten, €100 installatie per paneel, €0 meterkastkosten en 15 jaar beoordeling. Het gekozen verbruiksprofiel bepaalt de profielgrens.'
+            ? 'Snel gebruikt: standaardpaneel 370 Wp (€220), 1,9 m² per paneel, 880 kWh/kWp, stroom €0,35/kWh, teruglevering €0,10/kWh, terugleverkosten €0,05/kWh, 90% directe-opwekgrens, €1.000 vaste installatiekosten, €100 installatie per paneel, €0 meterkastkosten en 15 jaar beoordeling. Het gekozen verbruiksprofiel bepaalt de profielgrens.'
             : 'Offerte controleren toont alle invoer. Pas tarieven, profielgrenzen, opbrengst- en kostenaannames aan je contract en offerte aan.';
     }
 
@@ -1141,7 +1142,7 @@
             ['Stroomprijs', invoer.stroomprijs, '€/kWh'],
             ['Terugleververgoeding', invoer.terugleververgoeding, '€/kWh'],
             ['Vaste terugleverkosten', invoer.terugleverkostenVast, '€/jaar'],
-            ['Variabele terugleverkosten', invoer.terugleverkostenPerKwh, '€/kWh'],
+            ['Terugleverkosten per kWh', invoer.terugleverkostenPerKwh, '€/kWh'],
             ['Specifieke opbrengst', invoer.specifiekeOpbrengst, 'kWh/kWp/jaar'],
             ['Opbrengstfactor 2D-matrix', configuratie.opbrengstfactor, 'fractie'],
             ['Oppervlak per paneel', invoer.paneelOppervlak, 'm²'],
