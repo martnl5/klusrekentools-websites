@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zonnepanelen berekenen in Vlaanderen: rendabel of niet? | Klusrekentools</title>
-    <meta name="description" content="Simulatie voor Vlaanderen: hoeveel zonnepanelen passen op je dak, wat brengen ze op met de digitale meter en zijn ze rendabel? Met kostprijs en terugverdientijd.">
+    <title>Zonnepanelen prijs en terugverdientijd in Vlaanderen</title>
+    <meta name="description" content="Wat kosten zonnepanelen in Vlaanderen en wanneer verdienen ze zich terug? Reken met je eigen verbruik, kostprijs en injectievergoeding.">
     <link rel="canonical" href="https://klusrekentools.be/zonnepanelen-berekenen/">
     <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/zonnepanelen-berekenen/">
     <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/zonnepanelen-berekenen/">
@@ -123,8 +123,9 @@
     <div class="wrap">
         <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
         <span class="eyebrow">Duurzaam Rekenen</span>
-        <h1>Zijn zonnepanelen rendabel? Bereken het</h1>
-        <p>Bereken hoeveel zonnepanelen op je dak passen, wat ze met de digitale meter opleveren en wanneer ze zich hebben terugverdiend. Zo zie je of zonnepanelen voor jouw woning rendabel zijn. De berekening volgt de Vlaamse situatie: zelfverbruik bespaart je afnameprijs, injectie levert alleen de injectievergoeding op.</p>
+        <h1>Zonnepanelen prijs en terugverdientijd berekenen</h1>
+        <p>Hoeveel zonnepanelen passen op je dak, wat brengen ze op en wanneer verdien je ze terug? Reken met je dakoppervlak, jaarverbruik en eigen tarieven. Het model geldt voor Vlaanderen met een digitale meter: zelfverbruik en injectie worden apart gewaardeerd.</p>
+            <div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor zonnepanelen aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
     </div>
 </header>
 
@@ -150,6 +151,7 @@
                 <div class="field">
                     <label for="oppervlak">Dakoppervlak</label>
                     <div class="input-row"><input type="number" id="oppervlak" step="0.01" placeholder="0,00"><span class="unit">m&sup2;</span></div>
+                    <p class="field-help">Voorbeeld: 40 m² bruikbaar dak en 1,9 m² per paneel geven een oppervlaktegrens van 21 panelen: 40 ÷ 1,9, naar beneden afgerond. Het economische modeladvies kan lager liggen. Randen, schaduw en obstakels vragen nog een echte legplanning.</p>
                 </div>
                 <div class="field-grid">
                     <div class="field">
@@ -328,6 +330,7 @@
                 
                 <button class="calc-btn secondary" onclick="downloadExcel()" style="margin-top: 20px; width: 100%;">Download Excel</button>
                 <div class="result-note" style="margin-top: 15px;">* Alle uitkomsten zijn indicatief. Het model vergelijkt ieder paneelaantal tot en met de theoretische daklimiet; werkelijke plaatsing, productie, kosten en contracttarieven kunnen afwijken.</div>
+                <p class="field-help">Wil je zonnestroom later zelf gebruiken? <a href="/thuisbatterij-berekenen/">Bereken of een thuisbatterij bij je opwek en verbruik past</a>.</p>
             </div>
         </div>
 
@@ -495,7 +498,7 @@
         </section>
     </div>
 </section>
-<div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor zonnepanelen aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
+
 <section class="bobex-offertes" data-bobex-offertes aria-label="Offertes aanvragen via Bobex" hidden></section>
 
 
