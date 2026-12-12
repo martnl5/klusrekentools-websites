@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081321">
   <title>Wärmepumpe berechnen: Verbrauch, Kosten und Förderung | HeimwerkRechner</title>
-  <meta name="description" content="Berechne Leistung, Stromverbrauch und Betriebskosten einer Wärmepumpe gegenüber Gas oder Heizöl, mit einer Einschätzung der KfW-Heizungsförderung 2026.">
+  <meta name="description" content="Wie viel Strom braucht deine Wärmepumpe? Rechne mit deinem Gas- oder Heizölverbrauch. Mit Beispiel für 1.600 Liter Heizöl, Heizleistung in kW und Erklärung der JAZ.">
   <link rel="canonical" href="https://heimwerkrechner.de/waermepumpe-berechnen/">
   <meta property="og:title" content="Wärmepumpen-Rechner | HeimwerkRechner">
   <meta property="og:description" content="Vergleiche hybrid und vollelektrisch mit deinem Gas- oder Heizölverbrauch, deinen Heizflächen und deinen Preisen.">
@@ -112,7 +112,7 @@
               <div class="field igx-field">
                 <label id="fuelUseLabel" for="fuelUse">Gasverbrauch pro Jahr (laut Abrechnung)</label>
                 <div class="input-row"><input id="fuelUse" type="text" inputmode="decimal" value="17000"><span id="fuelUseUnit" class="unit">kWh</span></div>
-                <span class="hint">Steht auf deiner Jahresabrechnung (Gas in kWh: m³ × Brennwert × Zustandszahl) oder ergibt sich aus deinen Heizöllieferungen. Leer lassen für eine Schätzung aus Wohnfläche und Baujahr. Eine eingetragene 0 bleibt Nullverbrauch.</span>
+                <span class="hint">Steht auf deiner Jahresabrechnung (Gas in kWh: m³ × Brennwert × Zustandszahl) oder ergibt sich aus deinen Heizöllieferungen. Leer lassen für eine Schätzung aus Wohnfläche und Baujahr. Eine eingetragene 0 bleibt Nullverbrauch. <a href="#heizoel-stromverbrauch">Rechenbeispiel für 1.600 Liter Heizöl</a></span>
               </div>
               <div class="field-grid">
                 <div class="field igx-field">
@@ -134,7 +134,7 @@
                   <option data-scop="3.5" selected>Niedertemperatur-Heizkörper (JAZ 3,5)</option>
                   <option data-scop="3">Hochtemperatur-Heizkörper (JAZ 3,0)</option>
                 </select>
-                <span class="hint">Die Jahresarbeitszahl ist eine Annahme des Rechners; sie richtet sich nach deinen Heizflächen. Für die BEG-Förderung muss die Anlage auf eine JAZ von mindestens 3,0 ausgelegt sein.</span>
+                <span class="hint">Die Jahresarbeitszahl ist eine Annahme des Rechners; sie richtet sich nach deinen Heizflächen. <a href="#jahresarbeitszahl">So berechnest du die JAZ aus Messwerten.</a> Für die BEG-Förderung muss die Anlage auf eine JAZ von mindestens 3,0 ausgelegt sein.</span>
               </div>
               <div class="igx-inline-choice" role="radiogroup" aria-label="Gewünschte Variante">
                 <label><input type="radio" name="heatPumpType" value="hybrid" checked><span>Hybrid</span></label>
@@ -224,7 +224,7 @@
               <p>Danach teilt das Modell den Wärmebedarf in Raumheizung und Warmwasser auf. Bei Hybrid zählt nur der gewählte Anteil der Raumheizung für die Wärmepumpe; das Warmwasser bleibt beim Kessel. Bei vollelektrisch gehen beide Teile an die Wärmepumpe. Die nötige Heizleistung ergibt sich aus der jährlichen Raumwärme geteilt durch die eingegebenen Volllaststunden. Die angezeigte Bandbreite von minus und plus 20 Prozent macht die Unsicherheit einer solchen ersten Auswahl sichtbar.</p>
             </div>
             <div>
-              <h2>Warum zählen die Heizflächen mit?</h2>
+              <h2 id="jahresarbeitszahl">Wie berechne ich die Effizienz meiner Wärmepumpe?</h2><p>Die Jahresarbeitszahl (JAZ) zeigt, wie viel Wärme deine Anlage pro Kilowattstunde Strom liefert. Lies für denselben Zwölfmonatszeitraum die abgegebene Wärmemenge am Wärmemengenzähler und den Stromverbrauch der Anlage ab. Teile die Wärme durch den Strom. Beziehe Heizung und Warmwasser auf beiden Seiten ein, wenn die Anlage beides versorgt. Auch der Strom für Heizstab und Hilfsantriebe gehört zur Bilanz. <a href="https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/technik-und-ausstattung-was-gehoert-alles-zu-einer-waermepumpenanlage-113953">Die Verbraucherzentrale erklärt die Messung.</a></p>
               <p>Eine Wärmepumpe liefert dieselbe Wärme nicht immer mit demselben Stromverbrauch. Der Rechner nutzt deshalb eine sichtbare Annahme für die Jahresarbeitszahl: 4,0 für Fußbodenheizung oder Niedertemperatur, 3,5 für Niedertemperatur-Heizkörper und 3,0 für Hochtemperatur-Heizkörper. Das sind Modellannahmen, um Szenarien zu vergleichen, keine Produktwerte eines bestimmten Geräts.</p>
               <p>Das tatsächliche Ergebnis hängt unter anderem von Vorlauftemperatur, Dämmstandard, Regelung, Aufstellung und Nutzung ab. Ein Fachbetrieb kann mit einer Heizlastberechnung, der Prüfung von Heizkörpern oder Fußbodenheizung und einer Beurteilung von Schall und Elektroanschluss bestimmen, was technisch passt. Für die BEG-Förderung muss die Anlage auf eine Jahresarbeitszahl von mindestens 3,0 ausgelegt sein (Nachweis nach VDI 4650).</p>
             </div>
@@ -250,7 +250,7 @@
           <p>Der Rechner arbeitet immer mit einer erkennbaren Situation. So siehst du zum Beispiel den Unterschied zwischen einem Hybrid-Zwischenschritt und vollelektrisch, ohne Investitionen oder Produktwerte, die noch nicht feststehen, als Scheingenauigkeit einzurechnen.</p>
           <div class="calc-content-grid">
             <div>
-              <article><h3>Gas oder Heizöl eingetragen</h3><p>Bei einem Haus mit brauchbarer Jahresabrechnung oder Lieferscheinen ist dein Verbrauch oft ein guter Ausgangspunkt. Prüfe aber, ob die Zahl vor allem Heizung und Warmwasser enthält; Kochen mit Gas oder ein ungewöhnlicher Winter machen den Vergleich ungenauer. Bei Heizöl addierst du am besten die Lieferungen mehrerer Jahre und teilst durch die Anzahl der Jahre.</p></article>
+              <article><h3 id="heizoel-stromverbrauch">1.600 Liter Heizöl im Jahr: Wie viel Strom braucht eine Wärmepumpe?</h3><p>In diesem Beispiel braucht die vollelektrische Wärmepumpe rund <strong>4.526 kWh Strom im Jahr</strong>. So rechnest du es nach:</p><ol><li>Wähle „Ölkessel“ und gib 1600 Liter ein. Mit 10 kWh je Liter und 90 % Kesselnutzungsgrad ergeben sich 14.400 kWh nutzbare Wärme. Den <a href="https://www.gesetze-im-internet.de/heizkostenv/__9.html">Heizwert für Heizöl EL</a> findest du auch in § 9 der Heizkostenverordnung.</li><li>Wähle „Vollelektrisch“ und „Niedertemperatur-Heizkörper“. Bei 25 % Warmwasseranteil entfallen 10.800 kWh Wärme auf die Heizung und 3.600 kWh auf das Warmwasser.</li><li>Heizung: 10.800 ÷ 3,5 ≈ 3.086 kWh Strom. Warmwasser: 3.600 ÷ 2,5 = 1.440 kWh Strom. Zusammen sind das rund 4.526 kWh. Die rechnerische JAZ für beides liegt bei 14.400 ÷ 4.526 ≈ 3,18.</li></ol><p>Und wie viel Heizleistung entspricht dem? Bei 1.600 Volllaststunden ergibt die Raumwärme einen Richtwert von 10.800 kWh ÷ 1.600 h = 6,75 kW. Für die Auswahl einer Luftwärmepumpe ist die Heizlast deines Hauses bei kalter Außentemperatur entscheidend.</p></article>
               <article><h3>Kein Verbrauch verfügbar</h3><p>Kaufst du ein Haus oder fehlen Daten für ein ganzes Jahr, wähle das Baujahr, das dem Dämmstandard am nächsten kommt. Das Ergebnis ist dann bewusst gröber, zeigt aber, welche Annahme hinter dem Wärmebedarf steckt.</p></article>
               <article><h3>Fußbodenheizung oder Niedertemperatur</h3><p>Bei niedrigerer Vorlauftemperatur nutzt das Modell eine höhere Jahresarbeitszahl als bei Hochtemperatur-Heizkörpern. Sieh das nicht als Versprechen: Kläre mit dem Fachbetrieb, ob deine vorhandenen Heizflächen die nötige Temperatur auch wirklich schaffen.</p></article>
             </div>

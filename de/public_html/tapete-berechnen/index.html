@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tapetenrechner: Tapete berechnen mit Rapport und Versatz</title>
-    <meta name="description" content="Wie viele Rollen Tapete brauchst du? Tapetenrechner mit Rapport, geradem oder versetztem Ansatz, für Eurorolle, Vliestapete und Raufaser. Kostenlos, ohne Anmeldung.">
+    <meta name="description" content="Wie viele Tapetenrollen brauchst du? Gib Wandbreite, Raumhöhe und Rollenmaß ein. Der Tapetenrechner zeigt dir die Bahnen pro Rolle und den Bedarf mit oder ohne Rapport.">
     <link rel="canonical" href="https://heimwerkrechner.de/tapete-berechnen/">
 
     <script type="application/ld+json">
@@ -41,7 +41,7 @@
       "name": "Was bedeutet Rapport bei Tapeten?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der Rapport ist der Abstand in Zentimetern, nach dem sich das Muster wiederholt. Er steht auf dem Etikett der Rolle. Damit das Muster von Bahn zu Bahn passt, muss jede Bahn länger zugeschnitten werden als die reine Raumhöhe. Je größer der Rapport, desto mehr Verschnitt."
+        "text": "Der Rapport gibt an, nach wie vielen Zentimetern sich das Muster wiederholt. Du findest ihn auf dem Rollenetikett. Bei geradem Ansatz rundet der Rechner die Raumhöhe samt Zugabe auf den nächsten ganzen Rapport auf. Geht das Maß genau auf, kommt kein weiterer Rapport dazu."
       }
     },
     {
@@ -49,7 +49,7 @@
       "name": "Was ist der Unterschied zwischen geradem und versetztem Ansatz?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Beim geraden Ansatz liegt das Muster bei jeder Bahn auf gleicher Höhe. Beim versetzten Ansatz wird jede zweite Bahn um den halben Rapport verschoben. Der Rechner rundet die Bahnlänge auf ein Vielfaches des Rapports auf. Beim versetzten Ansatz zählt er vorher den halben Rapport zur Raumhöhe dazu, wie es Hersteller und Fachhandel empfehlen. Schneide die Bahnen dann abwechselnd aus zwei Rollen: eine für die geraden, eine für die ungeraden Bahnen."
+        "text": "Beim geraden Ansatz trifft das Muster an der Naht auf gleicher Höhe zusammen. Beim versetzten Ansatz verschiebt sich das Muster von Bahn zu Bahn um das auf der Rolle angegebene Maß. Der Rechner berücksichtigt einen halben Rapport als Versatz. Bei 64/32 cm gibst du 64 cm Rapport ein."
       }
     },
     {
@@ -139,7 +139,7 @@
                 <div class="field">
                     <label for="rollenlaengeM">Rollenlänge</label>
                     <div class="input-row"><input type="text" inputmode="decimal" id="rollenlaengeM" value="10,05" autocomplete="off" aria-describedby="rollenlaengeM-error" ><span class="unit">m</span></div>
-                    <span class="hint">Eurorolle: 10,05 m. Steht auf dem Etikett.</span>
+                    <span class="hint">Übernimm die Länge vom Rollenetikett. <a href="#bahnen-pro-rolle">Wie viele Bahnen bekomme ich aus einer Rolle?</a></span>
                     <span class="tap-error" id="rollenlaengeM-error" aria-live="polite"></span>
                 </div>
                 <div class="field">
@@ -149,7 +149,7 @@
                         <option value="gerade">Gerader Ansatz (Muster auf gleicher Höhe)</option>
                         <option value="versetzt">Versetzter Ansatz (jede zweite Bahn verschoben)</option>
                     </select>
-                    <span class="hint">Das Symbol dafür steht auf dem Rollenetikett.</span>
+                    <span class="hint">Schau auf das Symbol auf dem Rollenetikett. <a href="#rapport-und-versatz">Was bedeutet 64/32 bei einer Tapete?</a></span>
                     <span class="tap-error" id="ansatz-error" aria-live="polite"></span>
                 </div>
                 <div id="rapportField" hidden>
@@ -200,21 +200,21 @@
 <section class="calc-content">
             <div class="calc-content-grid">
                 <div>
-                    <h2>Tapete berechnen: die Formel</h2>
+                    <h2 id="bahnen-pro-rolle" style="scroll-margin-top: 6rem">Wie viele Bahnen bekomme ich aus einer Tapetenrolle?</h2>
                     <p>Tapete wird in Bahnen verklebt. Deshalb ist die Rechnung nach Bahnen genauer als die Faustformel über die Fläche: Ein Rest, der kürzer ist als die Raumhöhe, lässt sich nicht als ganze Bahn verwenden.</p>
                     <div class="formula-block">Bahnen = Wandbreite ÷ Rollenbreite (aufrunden)<br>Zuschnittlänge = Raumhöhe + Zugabe<br>Bahnen je Rolle = Rollenlänge ÷ Zuschnittlänge (abrunden)<br>Rollen = Bahnen ÷ Bahnen je Rolle (aufrunden)</div>
                     <p><strong>Beispiel:</strong> 14 m Wandbreite, 2,50 m Raumhöhe, Eurorolle 0,53 × 10,05 m, 10 cm Zugabe. Das sind 27 Bahnen zu je 2,60 m. Eine Rolle liefert 3 Bahnen, du brauchst also <strong>9 Rollen</strong>.</p>
                     <div class="expert-tip"><strong>Tipp:</strong> Die Faustformel „Raumumfang × Raumhöhe ÷ 5“ passt für Eurorollen ohne Muster und Räume bis etwa 2,50 m Höhe. Bei höheren Räumen oder Mustertapeten rechnet sie zu knapp.</div>
                 </div>
                 <div>
-                    <h2>Tapetenrechner mit Rapport und Versatz</h2>
-                    <p>Bei Mustertapeten muss das Muster von Bahn zu Bahn passen. Der <strong>Rapport</strong> gibt an, nach wie vielen Zentimetern sich das Muster wiederholt. Der Rechner rundet die Zuschnittlänge auf das nächste Vielfache des Rapports auf.</p>
+                    <h2 id="rapport-und-versatz" style="scroll-margin-top: 6rem">Rapport und Versatz auf dem Rollenetikett lesen</h2>
+                    <p>Steht auf deiner Tapete <strong>64/32 cm</strong>, wiederholt sich das Muster nach 64 cm. Die nächste Bahn setzt du um 32 cm versetzt an. Wähle im Rechner „Versetzter Ansatz“ und gib <strong>64</strong> ins Feld „Rapport“ ein. Der Rechner geht von einem halben Rapport als Versatz aus. Weicht dein Etikett davon ab, prüfe den Zuschnitt anhand der Herstellerangaben.</p><p>Bei Mustertapeten muss das Muster von Bahn zu Bahn passen. Der <strong>Rapport</strong> gibt an, nach wie vielen Zentimetern sich das Muster wiederholt. Der Rechner rundet die Zuschnittlänge auf das nächste Vielfache des Rapports auf.</p>
                     <ul>
                         <li><strong>Ansatzfrei:</strong> kein Muster, das zusammenpassen muss. Kein zusätzlicher Verschnitt.</li>
                         <li><strong>Gerader Ansatz:</strong> das Muster sitzt bei jeder Bahn auf gleicher Höhe.</li>
-                        <li><strong>Versetzter Ansatz:</strong> jede zweite Bahn ist um den halben Rapport verschoben. Der Rechner zählt den halben Rapport zur Raumhöhe dazu und rundet dann auf ein Vielfaches des Rapports auf. Am einfachsten passt das Muster, wenn du die Bahnen abwechselnd aus zwei Rollen schneidest.</li>
+                        <li><strong>Versetzter Ansatz:</strong> Die Nachbarbahn wird um das auf dem Etikett angegebene Maß versetzt. Der Rechner kalkuliert mit einem halben Rapport zusätzlich zur Bahnlänge einschließlich Zugabe und rundet dann auf einen ganzen Rapport auf. Am einfachsten passt das Muster, wenn du die Bahnen abwechselnd aus zwei Rollen schneidest.</li>
                     </ul>
-                    <p><strong>Beispiel mit 64 cm Rapport:</strong> Aus 2,60 m werden 3,20 m je Bahn (gerader Ansatz), es bleiben 3 Bahnen je Rolle und 9 Rollen. Beim versetzten Ansatz rechnet der Rechner 2,60 m + 0,32 m = 2,92 m und rundet auf 3,20 m auf: ebenfalls 3 Bahnen je Rolle und <strong>9 Rollen</strong>. Liegt die Raumhöhe knapp unter einem Vielfachen des Rapports, kostet der Versatz eine Rapportlänge mehr je Bahn.</p>
+                    <p><strong>Wann kostet das Muster eine Rolle mehr?</strong> Für eine 4 m breite und 2,40 m hohe Wand brauchst du bei 53 cm Rollenbreite acht Bahnen. Ohne Muster ist jede Bahn mit 10 cm Zugabe 2,50 m lang. Aus einer 10,05-m-Rolle bekommst du vier Bahnen. Zwei Rollen reichen.</p><p>Bei <strong>64 cm Rapport mit geradem Ansatz</strong> rechnest du für dieselbe Wand mit vier Musterwiederholungen je Bahn, also 2,56 m. Jetzt passen nur drei ganze Bahnen auf eine Rolle. Für die acht Bahnen brauchst du <strong>drei Rollen</strong>, jeweils ohne Reserverolle gerechnet.</p>
                 </div>
             </div>
         </section>
@@ -229,7 +229,7 @@
                 <div>
                     <h2>Was du sonst noch brauchst</h2>
                     <p>Den Kleisterbedarf nennt der Hersteller auf der Packung, meist als Zahl der Rollen je Paket. Für die Wandfarbe an Decke oder übrigen Wänden hilft dir der <a href="/wandfarbe-berechnen/">Farbrechner</a>, für den Boden der <a href="/laminat-berechnen/">Laminat-Rechner</a>.</p>
-                    <p>Quellen für die Rollenmaße und die Bahnenrechnung: <a href="https://www.sanier.de/malerarbeiten/tapete/die-anzahl-der-benoetigten-tapetenrollen-berechnen" target="_blank" rel="noopener">sanier.de &mdash; Anzahl der Tapetenrollen berechnen</a>, <a href="https://www.sanier.de/malerarbeiten/tapete/tapetenmuster" target="_blank" rel="noopener">sanier.de &mdash; Tapezieren mit Rapport</a> und <a href="https://www.tapetenmax.de/magazin/tapezieren-rapport-bedeutung" target="_blank" rel="noopener">tapetenmax.de &mdash; Rapport und Versatz</a>. Rapport und Ansatz stehen auf dem Etikett deiner Tapete; im Zweifel gilt die Herstellerangabe.</p>
+                    <p>Der Hersteller <a href="https://www.as-creation.com/rat-hilfe/tapetenberatung/tapeziertipps">A.S. Création erklärt den Zuschnitt bei Mustertapeten</a>. Weitere Quellen für die Rollenmaße und die Bahnenrechnung: <a href="https://www.sanier.de/malerarbeiten/tapete/die-anzahl-der-benoetigten-tapetenrollen-berechnen" target="_blank" rel="noopener">sanier.de &mdash; Anzahl der Tapetenrollen berechnen</a>, <a href="https://www.sanier.de/malerarbeiten/tapete/tapetenmuster" target="_blank" rel="noopener">sanier.de &mdash; Tapezieren mit Rapport</a> und <a href="https://www.tapetenmax.de/magazin/tapezieren-rapport-bedeutung" target="_blank" rel="noopener">tapetenmax.de &mdash; Rapport und Versatz</a>. Rapport und Ansatz stehen auf dem Etikett deiner Tapete; im Zweifel gilt die Herstellerangabe.</p>
                 </div>
             </div>
         </section>
@@ -238,8 +238,8 @@
             <h2>Häufige Fragen zum Tapetenbedarf</h2>
             <div class="faq">
                 <details><summary>Wie viele Rollen Tapete brauche ich?</summary><p>Teile die Breite aller Wände durch die Rollenbreite und runde auf: Das ist die Zahl der Bahnen. Teile dann die Rollenlänge durch die Länge einer Bahn (Raumhöhe plus Zugabe) und runde ab: So viele Bahnen liefert eine Rolle. Bahnen geteilt durch Bahnen je Rolle, aufgerundet, ergibt die Rollenzahl. Beispiel: 14 m Wand, 2,50 m Höhe, Eurorolle 0,53 × 10,05 m ohne Muster: 27 Bahnen, 3 Bahnen je Rolle, also 9 Rollen.</p></details>
-                <details><summary>Was bedeutet Rapport bei Tapeten?</summary><p>Der Rapport ist der Abstand in Zentimetern, nach dem sich das Muster wiederholt. Er steht auf dem Etikett der Rolle. Damit das Muster von Bahn zu Bahn passt, muss jede Bahn länger zugeschnitten werden als die reine Raumhöhe. Je größer der Rapport, desto mehr Verschnitt.</p></details>
-                <details><summary>Was ist der Unterschied zwischen geradem und versetztem Ansatz?</summary><p>Beim geraden Ansatz liegt das Muster bei jeder Bahn auf gleicher Höhe. Beim versetzten Ansatz wird jede zweite Bahn um den halben Rapport verschoben. Der Rechner rundet die Bahnlänge auf ein Vielfaches des Rapports auf. Beim versetzten Ansatz zählt er vorher den halben Rapport zur Raumhöhe dazu, wie es Hersteller und Fachhandel empfehlen. Schneide die Bahnen dann abwechselnd aus zwei Rollen: eine für die geraden, eine für die ungeraden Bahnen.</p></details>
+                <details><summary>Was bedeutet Rapport bei Tapeten?</summary><p>Der Rapport gibt an, nach wie vielen Zentimetern sich das Muster wiederholt. Du findest ihn auf dem Rollenetikett. Bei geradem Ansatz rundet der Rechner die Raumhöhe samt Zugabe auf den nächsten ganzen Rapport auf. Geht das Maß genau auf, kommt kein weiterer Rapport dazu.</p></details>
+                <details><summary>Was ist der Unterschied zwischen geradem und versetztem Ansatz?</summary><p>Beim geraden Ansatz trifft das Muster an der Naht auf gleicher Höhe zusammen. Beim versetzten Ansatz verschiebt sich das Muster von Bahn zu Bahn um das auf der Rolle angegebene Maß. Der Rechner berücksichtigt einen halben Rapport als Versatz. Bei 64/32 cm gibst du 64 cm Rapport ein.</p></details>
                 <details><summary>Wie groß ist eine Eurorolle?</summary><p>Die übliche Eurorolle ist 0,53 m breit und 10,05 m lang und reicht rechnerisch für etwa 5 m² Wand. Vliestapeten gibt es auch in anderen Maßen, zum Beispiel 1,06 m breit oder 25 m lang. Trag immer die Maße von deinem Etikett ein.</p></details>
                 <details><summary>Ziehe ich Fenster und Türen ab?</summary><p>Bei der Bahnenrechnung lässt du breite Öffnungen wie Türen und Fenster aus der Wandbreite heraus und zählst die Flächen darüber und darunter nur mit, wenn dort tapeziert wird. Im Zweifel rechnest du die Öffnung mit; die Reste brauchst du oft für Laibungen und kurze Stücke.</p></details>
                 <details><summary>Wie viel Reserve sollte ich einplanen?</summary><p>Kauf alle Rollen aus derselben Anfertigungsnummer, weil spätere Chargen im Farbton abweichen können. Eine zusätzliche Rolle als Reserve ist bei Mustertapeten und bei Räumen mit vielen Ecken sinnvoll. Im Rechner stellst du die Reserve selbst ein.</p></details>

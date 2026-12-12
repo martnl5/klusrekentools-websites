@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stromspeicher berechnen: Lohnt sich ein Batteriespeicher? | HeimwerkRechner</title>
-    <meta name="description" content="Berechne mit deiner Erzeugung, deinem Verbrauch, Arbeitspreis und EEG-Einspeisevergütung, ob sich ein Stromspeicher lohnt. Richtwert für Mehrertrag und Amortisationszeit.">
+    <meta name="description" content="Wann lohnt sich ein Speicher für deine PV-Anlage? Berechne Ersparnis pro Jahr und Amortisationszeit mit deinem Strompreis. Mit Rechenbeispiel für 5 kWh.">
     <link rel="canonical" href="https://heimwerkrechner.de/stromspeicher-berechnen/">
     <meta property="og:title" content="Stromspeicher berechnen | HeimwerkRechner">
     <meta property="og:description" content="Berechne, ob sich ein Batteriespeicher lohnt: Eigenverbrauch, Einspeisevergütung und Amortisationszeit.">
@@ -60,8 +60,8 @@
 <section class="calc-section">
     <div class="wrap">
         <section class="tb-kort" aria-labelledby="kort-title">
-            <h2 id="kort-title">Kurze Antwort</h2>
-            <p>Im Standardbeispiel dieses Rechners bringt ein Stromspeicher <strong>höchstens 321 € pro Jahr</strong> mehr und hat sich nach <strong>etwa 11 Jahren</strong> amortisiert. Das ist eine Obergrenze: trübe Tage, Alterung und dein tatsächliches Verbrauchsprofil senken die Ersparnis. Mit deiner Erzeugung, deinem Verbrauch und deinem Vertrag kann das Ergebnis ganz anders ausfallen: <a href="#calculator">berechne deine eigene Situation</a>.</p>
+            <h2 id="kort-title">Wann rechnet sich ein 5-kWh-Speicher?</h2>
+            <p>Ein Speicher für 3.500 € spart im Beispiel <strong>bis zu 321 € im Jahr</strong>. Bei gleichbleibender Ersparnis dauert es <strong>rund 11 Jahre</strong>, bis die Anschaffung bezahlt ist. Nutzt du weniger Strom aus dem Speicher, dauert es länger. <a href="#calculator">Rechne mit deinem eigenen Speicherangebot.</a></p>
             <p class="tb-invoer">Beispiel, keine Beratung. Verwendete Eingaben: 3.500 kWh Erzeugung und 2.900 kWh Verbrauch pro Jahr, 30 % direkter Eigenverbrauch, Arbeitspreis 0,35 € je kWh (Rechenannahme), Einspeisevergütung 0,077 € je kWh (EEG, Neuanlage bis 10 kWp, Inbetriebnahme 1.8.&ndash;31.12.2026), keine Einspeisekosten, Speicher mit 5 kWh für 3.500 € inklusive Installation (angenommener Betrag, kein Marktpreis), 90 % Wirkungsgrad, höchstens 270 Zyklen pro Jahr (in diesem Beispiel rund 270 genutzt).</p>
         </section>
         <div class="calc-grid igx-calc-grid" id="calculator">
@@ -79,7 +79,7 @@
                 <div class="field">
                     <label for="eigenVerbruik">Direkter Eigenverbrauch</label>
                     <div class="input-row"><input type="number" id="eigenVerbruik" step="1" min="0" max="100" placeholder="30" value="30"><span class="unit">% der Erzeugung</span></div>
-                    <span class="hint">Anteil deines Solarstroms, den du ohne Speicher direkt selbst nutzt. Viele Wechselrichter-Apps zeigen diesen Wert an.</span>
+                    <span class="hint">Nimm den direkt im Haus verbrauchten Solarstrom in kWh und teile ihn durch die PV-Erzeugung desselben Jahres. Multipliziere das Ergebnis mit 100. <a href="#direkter-eigenverbrauch">Beispiel mit Zählerwerten</a></span>
                 </div>
                 <div class="field">
                     <label for="stroomprijs">Arbeitspreis Strom</label>
@@ -150,7 +150,9 @@
             <div class="calc-content-grid">
                 <div>
                     <h2 id="methode-title">Wie berechnest du, ob sich ein Stromspeicher lohnt?</h2>
-                    <p>Ein Stromspeicher wird hier nicht nach einem allgemeinen Versprechen bewertet, sondern nach dem Strom, der sich in deiner Situation verschieben lässt. Die Berechnung beginnt deshalb mit deiner Jahreserzeugung, deinem Stromverbrauch und deinem direkten Eigenverbrauch. Strom, den du sofort nutzt, muss weder eingespeist noch gespeichert werden. Vom Rest, der in sonnigen Stunden übrig bleibt, kann ein Speicher höchstens einen Teil für später aufbewahren.</p>
+                    <h3 id="direkter-eigenverbrauch" style="scroll-margin-top: 6rem">Eigenverbrauch oder Autarkiegrad: Welcher Wert gehört ins Feld?</h3>
+                    <p>Angenommen, deine PV-Anlage hat in einem Jahr 3.500 kWh erzeugt und ohne Speicher 2.450 kWh ins Netz eingespeist. Die Differenz von 1.050 kWh hast du direkt im Haus genutzt. Für das Feld „Direkter Eigenverbrauch“ rechnest du 1.050 ÷ 3.500 × 100 und trägst <strong>30 %</strong> ein.</p>
+                    <p>Der Autarkiegrad beantwortet eine andere Frage: Wie viel deines Haushaltsverbrauchs deckt die Anlage? Bei 2.900 kWh Verbrauch sind das im selben Beispiel rund 36 %. Zeigt deine App bereits Daten mit Speicher an, verwende für den Rechner nur den direkt verbrauchten Solarstrom. Sonst erscheint der Verbrauch ohne Speicher zu hoch. <a href="https://solar.htw-berlin.de/faq-unabhaengigkeitsrechner/">So erklärt die HTW Berlin Eigenverbrauch und Autarkiegrad.</a></p>
                     <p>Kapazität, genutzte Zyklen und Wirkungsgrad begrenzen gemeinsam, wie viel Energie sich tatsächlich verschiebt. Ein größerer Speicher kann nicht mehr Solarstrom aufnehmen, als du einspeist, und Sommerüberschuss deckt keinen Winterverbrauch. Der Rechner berücksichtigt diese Grenzen, bevor er Mehrertrag und Amortisationszeit zeigt.</p>
                 </div>
                 <div>
