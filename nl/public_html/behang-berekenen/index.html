@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behang berekenen: hoeveel rollen heb je nodig? | Klusrekentools</title>
+    <meta name="description" content="Bereken hoeveel rollen behang je nodig hebt. Vul wandbreedte, kamerhoogte en rolmaat in; de calculator rekent per baan, met of zonder rapport.">
+    <link rel="canonical" href="https://klusrekentools.nl/behang-berekenen/">
+    <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/behang-berekenen/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Behangcalculator", "inLanguage": "nl-NL", "operatingSystem": "Web", "applicationCategory": "UtilityApplication", "description": "Calculator voor de hoeveelheid behang per baan, met rapport, rechte of verspringende aansluiting en vrij in te stellen rolmaten.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hoeveel rollen behang heb ik nodig?", "acceptedAnswer": {"@type": "Answer", "text": "Deel de breedte van alle wanden door de rolbreedte en rond naar boven af: dat is het aantal banen. Deel daarna de rollengte door de baanlengte (kamerhoogte plus toeslag) en rond naar beneden af: zoveel banen haal je uit één rol. Banen gedeeld door banen per rol, naar boven afgerond, is het aantal rollen. Voorbeeld: 14 m wand, 2,50 m hoog, standaardrol 0,53 × 10,05 m zonder patroon: 27 banen, 3 banen per rol, dus 9 rollen."}}, {"@type": "Question", "name": "Wat is het rapport van behang?", "acceptedAnswer": {"@type": "Answer", "text": "Het rapport is de afstand in centimeters waarna het patroon zich herhaalt. Je vindt het op het etiket van de rol. Bij rechte aansluiting rondt de calculator de kamerhoogte plus toeslag naar boven af op een heel aantal rapporten."}}, {"@type": "Question", "name": "Wat is het verschil tussen rechte en verspringende aansluiting?", "acceptedAnswer": {"@type": "Answer", "text": "Bij rechte aansluiting komt het patroon bij de naad op gelijke hoogte uit. Bij verspringende aansluiting schuift het patroon per baan op met de maat die op de rol staat. De calculator rekent met een half rapport als verschuiving. Staat er 64/32 cm op het etiket, vul dan 64 cm rapport in."}}, {"@type": "Question", "name": "Hoe groot is een standaard behangrol?", "acceptedAnswer": {"@type": "Answer", "text": "Een gangbare behangrol is 0,53 m breed en 10,05 m lang, goed voor ongeveer 5 m² wand. Vliesbehang is er ook in andere maten, bijvoorbeeld breder. Vul altijd de maten van het etiket in."}}, {"@type": "Question", "name": "Trek ik ramen en deuren af?", "acceptedAnswer": {"@type": "Answer", "text": "Bij het rekenen per baan laat je brede openingen zoals deuren en ramen buiten de wandbreedte. Boven en onder een raam tel je de stukken alleen mee als daar behang komt. Twijfel je, reken de opening dan mee: de restanten heb je vaak nodig voor stukken boven deuren en onder ramen."}}, {"@type": "Question", "name": "Hoeveel reserve moet ik nemen?", "acceptedAnswer": {"@type": "Answer", "text": "Koop alle rollen uit hetzelfde partijnummer, want een latere partij kan iets in kleur afwijken. Een extra rol als reserve is verstandig bij patroonbehang en in kamers met veel hoeken. In de calculator stel je de reserve zelf in."}}]}</script>
+
+
+    <link rel="stylesheet" href="/assets/css/inter.css?v=20261130-rc-6">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6">
+    <link rel="stylesheet" href="/assets/css/calculator.css?v=20261130-rc-6">
+    <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261130-rc-6">
+    <meta name="theme-color" content="#081321">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261130-rc-6"><script src="/assets/js/consent.js?v=20261130-rc-6" defer></script><script src="/assets/js/analytics.js?v=20261130-rc-6" defer></script><script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script><script src="/assets/js/result-placeholder.js?v=20261130-rc-6" defer></script>
+<link rel="stylesheet" href="/assets/css/lead-module.css?v=20261130-rc-6">
+<link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261130-rc-6">
+<script src="/assets/js/slimster-offertes.js?v=20261130-rc-6" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261130-rc-6">
+<script src="/assets/js/offerte-shortcut.js?v=20261130-rc-6" defer></script>
+<link rel="stylesheet" href="/assets/css/materiaal-overdracht.css?v=20261130-rc-6">
+<script src="/assets/js/mijn-klussen.js?v=20261130-rc-6" defer></script>
+<script src="/assets/js/materiaal-overdracht.js?v=20261130-rc-6" defer></script>
+  <link rel="stylesheet" href="/assets/css/app-material-list.css?v=20261130-rc-6">
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261130-rc-6">
+  <script src="/assets/js/affiliate-config.js?v=20261130-rc-6" defer></script><script src="/assets/js/affiliate-providers.js?v=20261130-rc-6" defer></script>
+  <script>window.KRT_UX_CONFIG={calculatorId:"behang",market:'nl',form:"#behangForm",resultPanel:"#resultPanel",advanced:{fields:["toeslagCm","reserveRollen"],inPlace:true,toggleLabel:"Berekening verfijnen",hideLabel:"Geavanceerde instellingen verbergen",note:"Standaard: 10 cm toeslag per baan en geen reserverol."},materials:{title:"Benodigde materialen",intro:"Controleer rolmaat en rapport op het etiket.",buyLabel:"Bekijk koopoptie",commercialNote:"Kooplinks zijn commercieel (affiliate).",derive:function(doc){var rolls=doc.getElementById("resRollen");rolls=rolls?rolls.textContent.trim():"";return rolls?[{category:"behang",label:"Behang",quantity:rolls,note:"Koop rollen uit hetzelfde partijnummer."}]:[];}}};</script>
+  <style>.tap-error{display:block;color:#b7410e;font-weight:600;font-size:.9rem;margin-top:4px}.tap-error:empty{display:none}</style>
+  <script src="/assets/js/ux-laag.js?v=20261130-rc-6" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ga naar de inhoud</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav></div></div></header>
+
+<main id="main">
+<header class="calc-hero">
+    <div class="wrap">
+        <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
+        <span class="eyebrow">Materiaalcalculator</span>
+        <h1>Behang berekenen: hoeveel rollen heb je nodig?</h1>
+        <p>Bereken je behang per baan in plaats van alleen per m², met rapport, rechte of verspringende aansluiting en de rolmaten van je etiket. Gratis en zonder account.</p>
+
+    </div>
+</header>
+
+<section class="calc-section">
+    <div class="wrap">
+        <div class="calc-grid">
+            <form class="calc-card" id="behangForm" data-analytics-action="calculate" novalidate>
+                <h2>Jouw wanden</h2>
+                <div class="field">
+                    <label for="wandbreedteM">Breedte van alle wanden samen</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="wandbreedteM" value="14" autocomplete="off" aria-describedby="wandbreedteM-error"><span class="unit">m</span></div>
+                    <span class="hint">Meet elke wand en tel de breedtes op. Brede deuren en ramen mag je aftrekken.</span>
+                    <span class="tap-error" id="wandbreedteM-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="kamerhoogteM">Kamerhoogte</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="kamerhoogteM" value="2,50" autocomplete="off" aria-describedby="kamerhoogteM-error"><span class="unit">m</span></div>
+                    <span class="tap-error" id="kamerhoogteM-error" aria-live="polite"></span>
+                </div>
+
+                <h2 style="margin-top:28px;">Jouw behang</h2>
+                <div class="field">
+                    <label for="rolbreedteM">Rolbreedte</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="rolbreedteM" value="0,53" autocomplete="off" aria-describedby="rolbreedteM-error"><span class="unit">m</span></div>
+                    <span class="hint">Standaardrol: 0,53 m. Controleer de breedte op het etiket.</span>
+                    <span class="tap-error" id="rolbreedteM-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="rollengteM">Rollengte</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="rollengteM" value="10,05" autocomplete="off" aria-describedby="rollengteM-error"><span class="unit">m</span></div>
+                    <span class="hint">Neem de lengte van het etiket over. <a href="#banen-per-rol">Hoeveel banen haal ik uit een rol?</a></span>
+                    <span class="tap-error" id="rollengteM-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="aansluiting">Patroon en aansluiting</label>
+                    <select id="aansluiting">
+                        <option value="zonder" selected>Zonder patroon (effen, structuur, vlies)</option>
+                        <option value="recht">Rechte aansluiting (patroon op gelijke hoogte)</option>
+                        <option value="verspringend">Verspringende aansluiting (elke baan verschoven)</option>
+                    </select>
+                    <span class="hint">Kijk naar het symbool op het etiket. <a href="#rapport-en-verspringing">Wat betekent 64/32 bij behang?</a></span>
+                    <span class="tap-error" id="aansluiting-error" aria-live="polite"></span>
+                </div>
+                <div id="rapportField" hidden>
+                <div class="field">
+                    <label for="rapportCm">Rapport</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="rapportCm" value="" autocomplete="off" aria-describedby="rapportCm-error"><span class="unit">cm</span></div>
+                    <span class="hint">Afstand waarna het patroon zich herhaalt, bijvoorbeeld 64 cm.</span>
+                    <span class="tap-error" id="rapportCm-error" aria-live="polite"></span>
+                </div>
+                </div>
+                <div class="field">
+                    <label for="toeslagCm">Toeslag per baan</label>
+                    <div class="input-row"><input type="text" inputmode="decimal" id="toeslagCm" value="10" autocomplete="off" aria-describedby="toeslagCm-error"><span class="unit">cm</span></div>
+                    <span class="hint">Overstek om bij plafond en plint af te snijden; 5 tot 10 cm is gebruikelijk.</span>
+                    <span class="tap-error" id="toeslagCm-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="reserveRollen">Reserve</label>
+                    <div class="input-row"><input type="text" inputmode="numeric" id="reserveRollen" value="0" autocomplete="off" aria-describedby="reserveRollen-error"><span class="unit">rollen</span></div>
+                    <span class="hint">Extra rollen uit hetzelfde partijnummer.</span>
+                    <span class="tap-error" id="reserveRollen-error" aria-live="polite"></span>
+                </div>
+
+                <button class="calc-btn" type="submit">Bereken behangbehoefte</button>
+                <button class="calc-btn secondary" type="button" onclick="downloadExcel()">Download Excel</button>
+            </form>
+
+            <aside class="calc-placeholder" data-result-placeholder="resultPanel"><span class="result-eyebrow">Jouw indicatie</span><p class="calc-placeholder-title">Vul je gegevens in</p><p>De uitkomst verschijnt hier.</p><p class="calc-placeholder-note">Je ziet dan het aantal rollen, het aantal banen en de baanlengte.</p></aside>
+            <div id="resultPanel" class="result-card" style="display:none;" aria-live="polite">
+                <span class="eyebrow-label">Benodigde rollen</span>
+                <div class="result-main" id="resRollen">0</div>
+                <div class="result-list">
+                    <div class="result-row"><span>Banen</span><strong id="resBanen">0</strong></div>
+                    <div class="result-row"><span>Baanlengte (incl. toeslag)</span><strong id="resBaanlengte">0 m</strong></div>
+                    <div class="result-row"><span>Banen per rol</span><strong id="resPerRol">0</strong></div>
+                    <div class="result-row"><span>Waarvan reserve</span><strong id="resReserve">0 rollen</strong></div>
+                    <div class="result-row"><span>Overgebleven hele banen</span><strong id="resRest">0</strong></div>
+                    <div class="result-row"><span>Wandoppervlakte</span><strong id="resOppervlakte">0 m&sup2;</strong></div>
+                </div>
+                <div class="result-note">* Richtwaarde. Dakschuinten, nissen, negges en het patroon van je behang kunnen de hoeveelheid veranderen. Controleer de gegevens op het etiket.</div>
+            </div>
+        </div>
+
+<section class="app-material-list" aria-labelledby="app-material-list-title">
+  <h2 id="app-material-list-title">Je materiaallijst altijd bij de hand</h2>
+  <p>Reken je klus in de gratis app en neem de materiaallijst mee naar de bouwmarkt, ook offline.</p>
+  <a class="app-material-list__link" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener"><img src="/assets/images/google-play-badge-nl.png" alt="Download gratis op Google Play" width="646" height="250"></a>
+</section>
+        <section class="calc-content">
+            <div class="calc-content-grid">
+                <div>
+                    <h2 id="banen-per-rol" style="scroll-margin-top: 6rem">Hoeveel banen haal je uit een rol behang?</h2>
+                    <p>Behang plak je in banen. Rekenen per baan is nauwkeuriger dan de vuistregel op basis van oppervlakte: een reststuk dat korter is dan de kamerhoogte kun je niet als hele baan gebruiken.</p>
+                    <div class="formula-block">Banen = wandbreedte &divide; rolbreedte (naar boven afronden)<br>Baanlengte = kamerhoogte + toeslag<br>Banen per rol = rollengte &divide; baanlengte (naar beneden afronden)<br>Rollen = banen &divide; banen per rol (naar boven afronden)</div>
+                    <p><strong>Voorbeeld:</strong> 14 m wandbreedte, 2,50 m kamerhoogte, rol van 0,53 &times; 10,05 m, 10 cm toeslag. Dat zijn 27 banen van elk 2,60 m. Uit een rol haal je 3 banen, dus je hebt <strong>9 rollen</strong> nodig.</p>
+                    <div class="expert-tip"><strong>Tip:</strong> De vuistregel &ldquo;omtrek van de kamer &times; hoogte &divide; 5&rdquo; klopt voor standaardrollen zonder patroon en kamers tot ongeveer 2,50 m hoog. Bij hogere kamers of patroonbehang rekent die regel te krap.</div>
+                </div>
+                <div>
+                    <h2 id="rapport-en-verspringing" style="scroll-margin-top: 6rem">Rapport en verspringing op het etiket lezen</h2>
+                    <p>Staat er <strong>64/32 cm</strong> op je behang, dan herhaalt het patroon zich na 64 cm. De volgende baan plak je 32 cm verschoven. Kies in de calculator &ldquo;Verspringende aansluiting&rdquo; en vul <strong>64</strong> in bij &ldquo;Rapport&rdquo;. De calculator rekent met een half rapport als verschuiving. Wijkt je etiket daarvan af, controleer dan de zaagmaat aan de hand van de fabrikantinformatie.</p>
+                    <ul>
+                        <li><strong>Zonder patroon:</strong> geen patroon dat moet aansluiten, dus geen extra verlies.</li>
+                        <li><strong>Rechte aansluiting:</strong> het patroon zit bij elke baan op dezelfde hoogte. De baanlengte wordt naar boven afgerond op een heel rapport.</li>
+                        <li><strong>Verspringende aansluiting:</strong> de buurbaan schuift een half rapport op. Er komt een half rapport bij de baanlengte, daarna wordt afgerond op een heel rapport.</li>
+                    </ul>
+                    <p><strong>Wanneer kost het patroon een rol extra?</strong> Voor een wand van 4 m breed en 2,40 m hoog heb je bij 53 cm rolbreedte acht banen nodig. Zonder patroon is elke baan met 10 cm toeslag 2,50 m lang. Uit een rol van 10,05 m haal je vier banen: twee rollen volstaan.</p>
+                    <p>Bij <strong>64 cm rapport met rechte aansluiting</strong> wordt de baanlengte 2,56 m (vier keer het rapport). Dan passen er maar drie hele banen op een rol. Voor acht banen heb je <strong>drie rollen</strong> nodig, steeds zonder reserverol gerekend.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content">
+            <div class="calc-content-grid">
+                <div>
+                    <h2>Vliesbehang en andere rolmaten</h2>
+                    <p>Een rol van 0,53 &times; 10,05 m is de gangbare maat. Vliesbehang bestaat ook in andere maten, bijvoorbeeld als bredere rol. Vul gewoon de breedte en lengte van je etiket in; de calculator werkt met elke maat.</p>
+                    <p>Bij <strong>schuine wanden en dakschuinten</strong> meet je de langste baan als kamerhoogte. Dan is elke baan lang genoeg; het verlies valt dan iets hoger uit.</p>
+                </div>
+                <div>
+                    <h2>Wat heb je verder nog nodig?</h2>
+                    <p>De hoeveelheid behanglijm of kleefstof staat op de verpakking, meestal als aantal rollen per pak of zak. Voor de muurverf op plafond of overige wanden gebruik je de <a href="/verf-berekenen/">verfcalculator</a>, voor de vloer de <a href="/laminaat-berekenen/">laminaatcalculator</a>.</p>
+                    <p>Meer achtergrond over rolmaten en het rekenen per baan: <a href="https://www.sanier.de/malerarbeiten/tapete/die-anzahl-der-benoetigten-tapetenrollen-berechnen" target="_blank" rel="noopener">sanier.de &mdash; aantal behangrollen berekenen</a> (Duits) en de uitleg over rapport en verspringing van <a href="https://www.as-creation.com/rat-hilfe/tapetenberatung/tapeziertipps" target="_blank" rel="noopener">A.S. Cr&eacute;ation</a> (Duits). De rolmaat 0,53 &times; 10,05 m zie je terug bij <a href="https://www.praxis.nl/verf-behang-wandbekleding/behang/vliesbehang" target="_blank" rel="noopener">Praxis</a>. Rapport en aansluiting staan op het etiket van je behang; bij twijfel gaat de fabrikantinformatie voor.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calc-content">
+            <h2>Veelgestelde vragen over behang berekenen</h2>
+            <div class="faq">
+                <details><summary>Hoeveel rollen behang heb ik nodig?</summary><p>Deel de breedte van alle wanden door de rolbreedte en rond naar boven af: dat is het aantal banen. Deel daarna de rollengte door de baanlengte (kamerhoogte plus toeslag) en rond naar beneden af: zoveel banen haal je uit één rol. Banen gedeeld door banen per rol, naar boven afgerond, is het aantal rollen. Voorbeeld: 14 m wand, 2,50 m hoog, standaardrol 0,53 × 10,05 m zonder patroon: 27 banen, 3 banen per rol, dus 9 rollen.</p></details>
+                <details><summary>Wat is het rapport van behang?</summary><p>Het rapport is de afstand in centimeters waarna het patroon zich herhaalt. Je vindt het op het etiket van de rol. Bij rechte aansluiting rondt de calculator de kamerhoogte plus toeslag naar boven af op een heel aantal rapporten.</p></details>
+                <details><summary>Wat is het verschil tussen rechte en verspringende aansluiting?</summary><p>Bij rechte aansluiting komt het patroon bij de naad op gelijke hoogte uit. Bij verspringende aansluiting schuift het patroon per baan op met de maat die op de rol staat. De calculator rekent met een half rapport als verschuiving. Staat er 64/32 cm op het etiket, vul dan 64 cm rapport in.</p></details>
+                <details><summary>Hoe groot is een standaard behangrol?</summary><p>Een gangbare behangrol is 0,53 m breed en 10,05 m lang, goed voor ongeveer 5 m² wand. Vliesbehang is er ook in andere maten, bijvoorbeeld breder. Vul altijd de maten van het etiket in.</p></details>
+                <details><summary>Trek ik ramen en deuren af?</summary><p>Bij het rekenen per baan laat je brede openingen zoals deuren en ramen buiten de wandbreedte. Boven en onder een raam tel je de stukken alleen mee als daar behang komt. Twijfel je, reken de opening dan mee: de restanten heb je vaak nodig voor stukken boven deuren en onder ramen.</p></details>
+                <details><summary>Hoeveel reserve moet ik nemen?</summary><p>Koop alle rollen uit hetzelfde partijnummer, want een latere partij kan iets in kleur afwijken. Een extra rol als reserve is verstandig bij patroonbehang en in kamers met veel hoeken. In de calculator stel je de reserve zelf in.</p></details>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script src="/assets/js/excel-export.js?v=20261130-rc-6" defer></script>
+<script src="/assets/js/behang-calculator.js?v=20261212-behang-1"></script>
+<script>
+    (function () {
+        const api = window.BehangCalculator;
+        const ids = ['wandbreedteM', 'kamerhoogteM', 'rolbreedteM', 'rollengteM', 'aansluiting', 'rapportCm', 'toeslagCm', 'reserveRollen'];
+        const el = (id) => document.getElementById(id);
+        const nf0 = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 0 });
+        const nf2 = new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        let last = null;
+        function read() { return ids.reduce((v, id) => { v[id] = el(id).value; return v; }, {}); }
+        function syncRapport() { el('rapportField').hidden = el('aansluiting').value === 'zonder'; }
+        function render(scroll) {
+            const result = api.calculate(read());
+            ids.forEach((id) => {
+                const message = result.errors[id] || '';
+                el(id + '-error').textContent = message;
+                el(id).setAttribute('aria-invalid', message ? 'true' : 'false');
+            });
+            const panel = el('resultPanel');
+            if (!result.valid) {
+                panel.style.display = 'none';
+                last = null;
+                const first = ids.find((id) => result.errors[id]);
+                if (first && scroll) el(first).focus();
+                return false;
+            }
+            last = result;
+            el('resRollen').textContent = nf0.format(result.rollen) + (result.rollen === 1 ? ' rol' : ' rollen');
+            el('resBanen').textContent = nf0.format(result.banen);
+            el('resBaanlengte').textContent = nf2.format(result.baanlengteM) + ' m';
+            el('resPerRol').textContent = nf0.format(result.banenPerRol);
+            el('resReserve').textContent = nf0.format(result.reserveRollen) + (result.reserveRollen === 1 ? ' rol' : ' rollen');
+            el('resRest').textContent = nf0.format(result.restbanen);
+            el('resOppervlakte').innerHTML = nf2.format(result.wandoppervlakteM2) + ' m&sup2;';
+            panel.style.display = 'block';
+            if (scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return true;
+        }
+        el('aansluiting').addEventListener('change', syncRapport);
+        el('behangForm').addEventListener('submit', (event) => { event.preventDefault(); render(true); });
+        window.downloadExcel = function () {
+            if (!render(false) || !last) return;
+            const aansluitingTekst = el('aansluiting').options[el('aansluiting').selectedIndex].text;
+            const rows = [
+                ['BEHANGBEHOEFTE - RESULTATEN'], [],
+                ['INVOER'],
+                ['Breedte van alle wanden (m)', last.wandbreedteM], ['Kamerhoogte (m)', last.kamerhoogteM],
+                ['Rolbreedte (m)', last.rolbreedteM], ['Rollengte (m)', last.rollengteM],
+                ['Patroon en aansluiting', aansluitingTekst], ['Rapport (cm)', last.rapportCm],
+                ['Toeslag per baan (cm)', last.toeslagCm], ['Reserve (rollen)', last.reserveRollen], [],
+                ['RESULTATEN'],
+                ['Benodigde rollen', last.rollen], ['Banen', last.banen],
+                ['Baanlengte (m)', Math.round(last.baanlengteM * 100) / 100],
+                ['Banen per rol', last.banenPerRol], ['Overgebleven hele banen', last.restbanen],
+                ['Wandoppervlakte (m2)', Math.round(last.wandoppervlakteM2 * 100) / 100]
+            ];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Behangbehoefte');
+            XLSX.writeFile(wb, 'behangbehoefte.xlsx');
+        };
+        syncRapport();
+    })();
+</script>
+</main>
+<section class="app-download-strip"><div><h2>Ook meten tijdens het klussen?</h2><p>Gebruik je Android-telefoon als digitale waterpas, hellingsmeter en loodlijn. Klus Rekentools bevat ook alle handige materiaalcalculators.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Download Klus Rekentools</a><small>Gratis voor Android &middot; Geen account nodig</small></div><img src="/assets/images/app/waterpas.webp" alt="Digitale waterpas in de Klus Rekentools app" loading="lazy"></section>
+</body>
+</html>
