@@ -31,3 +31,21 @@ a.offerte-shortcut-link:hover { background: #ffdb4d; color: #081321; }
 @media (max-width: 520px) {
   .offerte-shortcut { justify-content: center; }
 }
+
+/* Offerteknop direct bij de uitkomst (eenvoudige materiaalcalculators). */
+.offerte-shortcut--result {
+  justify-content: flex-start;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(217, 154, 0, .45);
+  border-radius: 12px;
+  background: rgba(255, 202, 5, .12);
+}
+.offerte-shortcut--result .offerte-shortcut-lead { flex: 1 1 100%; color: inherit; font-size: 15px; font-weight: 800; line-height: 1.3; }
+.offerte-shortcut--result .offerte-shortcut-partner { color: inherit; opacity: .8; }
+.offerte-shortcut--result a.offerte-shortcut-link:focus-visible { outline-color: currentColor; }
+@media (max-width: 520px) {
+  .offerte-shortcut--result { justify-content: flex-start; }
+  .offerte-shortcut--result a.offerte-shortcut-link { width: 100%; }
+}
+#resultPanel { scroll-margin-top: 12px; }

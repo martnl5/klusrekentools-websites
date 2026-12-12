@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081321">
-  <title>Meine Projekte | HeimwerkRechner</title>
+  <title>Materialliste fürs Heimwerken erstellen | HeimwerkRechner</title>
   <meta name="description" content="Verwalte die Materialliste für dein Projekt: Material hinzufügen, abhaken und die offene Liste per E-Mail senden.">
   <link rel="canonical" href="https://heimwerkrechner.de/meine-projekte/">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -34,7 +34,7 @@
 
   <main id="main" class="project-main">
     <section class="project-hero">
-      <div class="wrap"><div class="section-head"><span class="eyebrow">Materialliste</span><h1>Meine Projekte</h1><p>Behalte im Blick, was du noch brauchst. Deine Liste bleibt lokal in diesem Browser gespeichert.</p></div></div>
+      <div class="wrap"><div class="section-head"><span class="eyebrow">Materialliste</span><h1>Materialliste für dein Projekt</h1><p>Schreib auf, was du im Baumarkt besorgen möchtest. Wenn du später denselben Browser auf diesem Gerät öffnest, findest du deine Liste hier wieder.</p></div></div>
     </section>
 
     <p id="project-status" class="project-status" role="status" aria-live="polite" hidden></p>
@@ -43,10 +43,10 @@
       <div class="wrap project-grid">
         <article class="project-card">
           <h2>Materialliste</h2>
-          <p>Füge ein Material hinzu und hake ab, was du schon hast.</p>
+          <p>Trage Material und Menge zusammen ein, etwa „4 Rollen Tapete“. Hake vorhandene Materialien ab. Für die Einkaufsliste per E-Mail zählen nur die offenen Einträge.</p>
           <form id="project-form" class="project-form">
             <label for="project-item-input">Neues Material</label>
-            <input id="project-item-input" name="item" type="text" maxlength="120" autocomplete="off" placeholder="Zum Beispiel Schrauben" required>
+            <input id="project-item-input" name="item" type="text" maxlength="120" autocomplete="off" placeholder="Zum Beispiel 2 Packungen Schrauben" required>
             <button class="project-submit" type="submit">Eintrag hinzufügen</button>
           </form>
           <ul id="project-list" class="project-list"></ul>
@@ -54,8 +54,8 @@
         </article>
 
         <aside class="project-card">
-          <h2>Offene Liste per E-Mail</h2>
-          <p>Sende nur die Materialien, die noch nicht abgehakt sind, an deine E-Mail-Adresse.</p>
+          <h2>Einkaufsliste per E-Mail mitnehmen</h2>
+          <p>Du planst am Computer und möchtest die Liste auf dem Handy lesen? Schicke dir die offenen Einträge per E-Mail. Die gespeicherte Liste bearbeitest du weiter in diesem Browser.</p>
           <form id="project-email-form" class="project-email-form">
             <label for="project-email">E-Mail-Adresse</label>
             <input id="project-email" type="email" autocomplete="email" maxlength="254" placeholder="name@beispiel.de" required>

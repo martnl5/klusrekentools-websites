@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081321">
-  <title>Dämmung & Fenster berechnen: R-Wert, U-Wert, Kosten und BEG-Förderung | HeimwerkRechner</title>
-  <meta name="description" content="Berechne Dämmstärke oder R-Wert, Fenster, Material, Kosten, Energieeinsparung und eine vorsichtige Einschätzung der BEG-Förderung 2026.">
+  <title>Dämmrechner: U-Wert der Wand, Dämmstärke und Fensterglas</title>
+  <meta name="description" content="Wie verändert Dämmung den U-Wert deiner Wand? Berechne Dämmstärke, R-Wert und Materialbedarf. Für Fenster: Verglasung vergleichen und den Uw-Wert verstehen.">
   <link rel="canonical" href="https://heimwerkrechner.de/daemmung-berechnen/">
   <meta property="og:title" content="Dämmung &amp; Fenster Rechner | HeimwerkRechner">
   <meta property="og:description" content="Dach, Boden, Kerndämmung, Außenwand oder Fenster mit sichtbaren Annahmen und den BEG-Anforderungen berechnen.">
@@ -76,8 +76,8 @@
         <div>
           <a href="/nachhaltig-wohnen/" class="back-link">← Zurück zu Nachhaltig Wohnen</a>
           <span class="eyebrow">Gebäudehülle berechnen</span>
-          <h1>Dämmung &amp; Fenster Rechner</h1>
-          <p>Vom Produktwert zur benötigten Menge, zum Transmissionsszenario und zu einer vorsichtigen Einschätzung der BEG-Förderung. Jede Annahme bleibt sichtbar und änderbar.</p>
+          <h1>Dämmrechner für Wände, Dach, Boden und Fenster</h1>
+          <p>Berechne, wie dick die Dämmschicht sein muss und wie sich der U-Wert deiner Wand verändert. Für ein Fenster kannst du die alte und neue Verglasung vergleichen.</p>
 
         </div>
         <aside class="igx-hero-note" aria-label="Rechenbasis">
@@ -161,7 +161,7 @@
             <fieldset class="igx-step">
               <legend><span>3</span>Leistung</legend>
               <div id="insulationFields" data-scenario-panel>
-                <p class="igx-step-help">Der R-Wert gilt für die neue Schicht. Prüfe Wärmeleitfähigkeit und Dicke im Produktdatenblatt.</p>
+                <p class="igx-step-help">Dicke und Wärmeleitfähigkeit findest du im Datenblatt des Dämmstoffs. <a href="#u-wert-wand">Beispiel: U-Wert einer Wand nach der Dämmung berechnen</a></p>
                 <div class="field igx-field">
                   <label for="materialPreset">Material mit Beispielwert</label>
                   <select id="materialPreset" aria-describedby="materialPresetHelp">
@@ -217,7 +217,7 @@
               </div>
 
               <div id="glassFields" data-scenario-panel hidden>
-                <p class="igx-step-help">Ug gilt nur für die Verglasung. Den Wert des ganzen Fensters (Uw) leitet der Rechner nicht ab.</p>
+                <p class="igx-step-help">Trage hier den Ug-Wert des Glases ein. <a href="#u-wert-holzfenster">Wie berechne ich den Uw-Wert eines Holzfensters?</a></p>
                 <div class="field-grid">
                   <div class="field igx-field">
                     <label for="currentGlassType">Heutige Verglasung</label>
@@ -396,12 +396,14 @@
           <div class="calc-content-grid">
             <div>
               <h2 id="methode-title">Wie berechnest du Dämmung mit R-Wert, U-Wert und Ug?</h2>
-              <h3>Dämmschicht</h3>
+              <h3 id="u-wert-wand" style="scroll-margin-top: 6rem">U-Wert einer Wand nach der Dämmung berechnen</h3>
               <p>Der zusätzliche Wärmedurchlasswiderstand ergibt sich aus Material und Dicke. Bei einem Ziel-R-Wert dreht der Rechner dieselbe Formel um.</p>
               <div class="formula-block">R = Dicke in Metern ÷ λ<br>benötigte Dicke = Ziel-R × λ × 1.000<br>neuer U-Wert = 1 ÷ (1 ÷ heutiger U-Wert + R)</div>
+              <p><strong>Beispiel Außenwand:</strong> Die vorhandene Wand hat einen U-Wert von 1,40 W/(m²·K). Du ergänzt außen 140 mm Dämmung mit λ = 0,035 W/(m·K). Die Dämmschicht bringt einen zusätzlichen R-Wert von 0,14 ÷ 0,035 = 4,00 m²·K/W. Für die gedämmte Wand ergibt sich damit 1 ÷ (1 ÷ 1,40 + 4,00) ≈ <strong>0,21 W/(m²·K)</strong>. Die Rechnung setzt eine durchgehende Dämmschicht voraus. Für diese Schätzung brauchst du den U-Wert der vorhandenen Wand, etwa aus einer Berechnung ihres Schichtaufbaus.</p>
               <p>Der <strong>R-Wert</strong> gilt nur für die neue Schicht. Der <strong>U-Wert</strong> des ganzen Bauteils berücksichtigt auch die vorhandenen Schichten. Sowohl die BEG-Förderung als auch das GModG stellen Anforderungen an den U-Wert; deshalb braucht der Rechner für diese Prüfung den heutigen U-Wert.</p>
-              <h3>Fenster</h3>
-              <p><strong>Ug</strong> ist der Produktwert der Verglasung. <strong>Uw</strong> umfasst zusätzlich Rahmen, Abstandhalter und Randverbund. Der Rechner arbeitet mit dem eingegebenen Ug und leitet keinen Uw ab.</p>
+              <h3 id="u-wert-holzfenster" style="scroll-margin-top: 6rem">Wie berechne ich den U-Wert eines Holzfensters?</h3>
+              <p><strong>Ug</strong> ist der Produktwert der Verglasung. <strong>Uw</strong> umfasst zusätzlich Rahmen, Abstandhalter und Randverbund. Für ein Holzfenster brauchst du also auch den Uf-Wert des Rahmenprofils. Im Datenblatt oder Angebot findest du häufig schon den Uw-Wert für das Fenster in der angegebenen Größe.</p>
+              <p><strong>Beispiel mit angenommenen Produktwerten:</strong> 1,00 m² Glas mit Ug 1,0 und 0,30 m² Holzrahmen mit Uf 1,3 ergeben zusammen 1,39 W/K. Hinzu kommen 4 m Glasrand mit einem längenbezogenen Wärmebrückenwert von 0,04 W/(m·K), also 0,16 W/K. Geteilt durch 1,30 m² Fensterfläche ergibt das einen <strong>Uw-Wert von rund 1,19 W/(m²·K)</strong>. Für den Glasvergleich oben trägst du in diesem Beispiel 1,0 als Ug ein. <a href="https://www.verbraucherzentrale-rlp.de/sites/default/files/2024-07/240612_bhp_vz_fenster_tueren_04.pdf#page=3">Verbraucherzentrale Rheinland-Pfalz: Kennwerte von Glas und Rahmen</a></p>
             </div>
             <div>
               <h2>Wie viel spart Dämmung?</h2>
@@ -431,6 +433,7 @@
 
         <section class="calc-content igx-method" aria-labelledby="premie-title">
           <h2 id="premie-title">Anforderungen und Förderung in Deutschland</h2>
+          <p>Planst du eine Sanierung zum Effizienzhaus mit dem <a href="https://www.kfw.de/261">KfW-Kredit 261</a>? Dafür zählt die Energiebilanz des gesamten Hauses. Der hier berechnete U-Wert hilft dir beim Vergleich von Dämmvarianten für ein einzelnes Bauteil. Die Förderprüfung im Rechner bezieht sich auf Einzelmaßnahmen an der Gebäudehülle beim BAFA.</p>
           <p><strong>BEG-Einzelmaßnahmen (BAFA):</strong> <span data-ld-prozent="FOERDERUNG.gebaeudehuelle.foerdersatz">15 %</span> der förderfähigen Ausgaben, höchstens <span data-ld-euro="FOERDERUNG.gebaeudehuelle.hoechstgrenzeErsteWohneinheit">30.000 €</span> förderfähige Ausgaben je Wohneinheit und Kalenderjahr. Mit iSFP gilt eine Grenze von <span data-ld-euro="FOERDERUNG.gebaeudehuelle.hoechstgrenzeMitIsfp">60.000 €</span>, und der Teil oberhalb von 30.000 € erhält zusätzlich 5 Prozentpunkte. Beispiel: 20.000 € Ausgaben ergeben 3.000 € Zuschuss; mit iSFP und 40.000 € sind es 6.500 €. Mindestens 300 € förderfähige Ausgaben, Antrag vor Vorhabenbeginn, kein Rechtsanspruch.</p>
           <p><strong>GModG, Anlage 7:</strong> Wer Außenbauteile erneuert oder ersetzt, muss grundsätzlich die gesetzlichen Höchstwerte einhalten; Ausnahmen regelt das Gesetz. Die BEG-Anforderungen liegen deutlich darunter.</p>
           <div class="tb-tabel" role="region" aria-label="U-Wert-Anforderungen BEG und GModG" tabindex="0">

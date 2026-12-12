@@ -18,11 +18,11 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Warmtepomp Calculator",
+    "name": "Vermogen warmtepomp berekenen met je gasverbruik",
     "url": "https://klusrekentools.nl/warmtepomp-berekenen/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web",
-    "description": "Indicatieve calculator voor warmtepompvermogen, verbruik, gasbesparing en variabele kosten.",
+    "description": "Bereken het benodigde vermogen in kW met je jaarlijkse gasverbruik. Vergelijk een hybride en volledig elektrische warmtepomp op stroomverbruik en gasbesparing.",
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
   }
   </script>
@@ -60,29 +60,29 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
+  <link rel="stylesheet" href="/assets/css/inter.css?v=20261130-rc-6">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
-  <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
-  <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261128-rc-3">
-  <link rel="stylesheet" href="/assets/css/lead-module.css?v=20261128-rc-3">
-  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
-  <script src="/assets/js/consent.js?v=20261128-rc-3" defer></script>
-  <script src="/assets/js/analytics.js?v=20261128-rc-3" defer></script>
-  <script src="/assets/js/site-shell.js?v=20261128-rc-3" defer></script>
-  <script src="/assets/js/energy-rules.js?v=20261128-rc-3" defer></script>
-  <script src="/assets/js/heat-pump-calculator.js?v=20261128-rc-3" defer></script>
-  <script src="/assets/js/heat-pump-expert.js?v=20261128-rc-3" defer></script>
-  <script src="/assets/js/lead-module.js?v=20261128-rc-3" defer></script>
-<script src="/assets/js/slimster-warmtepomp.js?v=20261128-rc-3" defer></script>
-<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261128-rc-3">
-<script src="/assets/js/offerte-shortcut.js?v=20261128-rc-3" defer></script>
-  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261128-rc-3">
-  <script src="/assets/js/affiliate-config.js?v=20261128-rc-3" defer></script><script src="/assets/js/affiliate-providers.js?v=20261128-rc-3" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6">
+  <link rel="stylesheet" href="/assets/css/calculator.css?v=20261130-rc-6">
+  <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261130-rc-6">
+  <link rel="stylesheet" href="/assets/css/lead-module.css?v=20261130-rc-6">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261130-rc-6">
+  <script src="/assets/js/consent.js?v=20261130-rc-6" defer></script>
+  <script src="/assets/js/analytics.js?v=20261130-rc-6" defer></script>
+  <script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
+  <script src="/assets/js/energy-rules.js?v=20261130-rc-6" defer></script>
+  <script src="/assets/js/heat-pump-calculator.js?v=20261130-rc-6" defer></script>
+  <script src="/assets/js/heat-pump-expert.js?v=20261130-rc-6" defer></script>
+  <script src="/assets/js/lead-module.js?v=20261130-rc-6" defer></script>
+<script src="/assets/js/slimster-warmtepomp.js?v=20261130-rc-6" defer></script>
+<link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261130-rc-6">
+<script src="/assets/js/offerte-shortcut.js?v=20261130-rc-6" defer></script>
+  <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261130-rc-6">
+  <script src="/assets/js/affiliate-config.js?v=20261130-rc-6" defer></script><script src="/assets/js/affiliate-providers.js?v=20261130-rc-6" defer></script>
   <script>window.KRT_UX_CONFIG={calculatorId:"warmtepomp",market:'nl',form:"#heatPumpForm",readySelector:"#heatPumpResult",advanced:{fields:["hotWaterShare","boilerEfficiency","hybridShare","hotWaterCop","fullLoadHours","electricityPrice","gasPrice"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."}};</script>
-  <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+  <script src="/assets/js/ux-laag.js?v=20261130-rc-6" defer></script>
 </head>
 <body class="light-page igx-page">
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
@@ -130,7 +130,7 @@
       <div class="wrap">
         <div class="igx-section-intro">
           <h2 id="calculator-title">Vul je woning en systeem in</h2>
-          <p>Gebruik je jaarlijkse gasverbruik als je dat hebt. Anders laat je de tool met vloeroppervlak en bouwperiode een eerste warmtevraag schatten.</p>
+          <p>Gebruik je jaarlijkse gasverbruik als je dat hebt. Anders laat je de tool met vloeroppervlak en bouwperiode een eerste warmtevraag schatten. <a href="#gasverbruik-kw-title">Bekijk het geschatte vermogen in kW bij verschillende gasverbruiken</a>.</p>
         </div>
         <div class="calc-grid igx-calc-grid">
           <form id="heatPumpForm" class="calc-card igx-form" novalidate>
@@ -222,6 +222,10 @@
             <span class="result-eyebrow">Jouw indicatie</span>
             <h2 id="result-title">Warmtepomp in beeld</h2>
             <dl id="heatPumpResult" aria-live="polite"></dl>
+            <div id="loodgietersaanbod" hidden>
+              <p>Doe je het leidingwerk voor een klant? Leg je uren en materialen vast op de werkbon en maak de factuur.</p>
+              <a class="offerte-shortcut-link" id="loodgieterscalculator-etsy" href="https://www.etsy.com/nl/listing/4633845821" target="_blank" rel="noopener sponsored">Bekijk de loodgieterscalculator op Etsy</a>
+            </div>
             <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor een warmtepomp aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
             <div class="igx-caution" style="color: var(--ink)"><strong>Wat deze berekening niet doet</strong><p>Indicatieve keuzehulp. Laat voor een definitieve keuze altijd een warmteverliesberekening en controle van afgiftesysteem, geluid en netaansluiting door een installateur uitvoeren.</p></div>
           </aside>
@@ -338,5 +342,44 @@
       <div class="footer-bottom"><span>© 2026 Klusrekentools.nl</span><span>Meten is weten.</span></div>
     </div>
   </footer>
+<script>
+    (() => {
+        const link = document.getElementById('loodgieterscalculator-etsy');
+        window.addEventListener('klusrekentools:calculator-result', ({ detail }) => {
+            if (detail?.calculatorId === 'warmtepomp') {
+                document.getElementById('loodgietersaanbod').hidden = !detail.leads?.length;
+            }
+        });
+        let visible = false;
+        let viewSent = false;
+
+        function track(eventName) {
+            if (window.KlusConsent?.getState() !== 'granted' || typeof window.gtag !== 'function') return false;
+            window.gtag('event', eventName, { listing_id: '4633845821' });
+            return true;
+        }
+
+        function recordView() {
+            if (visible && !viewSent && document.visibilityState === 'visible') {
+                viewSent = track('loodgieterscalculator_etsy_view');
+            }
+        }
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+                recordView();
+                if (viewSent) observer.disconnect();
+            }, { threshold: 0.5 });
+            observer.observe(link);
+            window.addEventListener('klusrekentools:consent', recordView);
+            document.addEventListener('visibilitychange', recordView);
+        }
+        link.addEventListener('click', () => track('loodgieterscalculator_etsy_click'));
+        link.addEventListener('auxclick', event => {
+            if (event.button === 1) track('loodgieterscalculator_etsy_click');
+        });
+    })();
+</script>
 </body>
 </html>

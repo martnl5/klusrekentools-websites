@@ -107,7 +107,7 @@
                         <div class="field"><label for="complexiteit">Complexiteit project</label><select id="complexiteit">
                                 <option value="eenvoudig">Eenvoudig (rechte vormen, standaard dikte)</option>
                                 <option value="complex">Complex (veel hoeken, variabele dikte, obstakels)</option>
-                            </select></div><button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Bereken benodigdheden</button><button class="calc-btn secondary" onclick="downloadExcel()">Download Excel</button>
+                            </select></div><p class="igx-step-help"><strong>Voorbeeld betonplaat:</strong> 5 × 4 m en 10 cm dik wordt 5 × 4 × 0,10 = 2 m³. Bij ‘Eenvoudig’ telt het model 10% reserve bij: 2,20 m³. De mengverhouding bepaalt geen gegarandeerde betonsterkte. <a href="#betonvolume">Lees hoe je het betonvolume controleert</a>.</p><button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Bereken benodigdheden</button><button class="calc-btn secondary" onclick="downloadExcel()">Download Excel</button>
                     </div>
                     <aside class="calc-placeholder" data-result-placeholder="resultPanel"><span class="result-eyebrow">Jouw indicatie</span><p class="calc-placeholder-title">Vul je gegevens in</p><p>De uitkomst verschijnt hier.</p><p class="calc-placeholder-note">Je ziet dan het betonvolume en hoeveel cement, zand en grind je nodig hebt.</p></aside>
 <section class="app-material-list" aria-labelledby="app-material-list-title">
@@ -127,7 +127,7 @@
                     </aside>
                 </div>
 <section class="calc-content igx-method">
-                    <h2>Hoe bereken je hoeveel beton je nodig hebt?</h2>
+                    <h2 id="betonvolume">Hoe bereken je hoeveel beton je nodig hebt?</h2>
                     <p>De basis is lengte maal breedte maal diepte. Omdat je alle maten in meters invult, levert de vermenigvuldiging kubieke meters op. De calculator voegt bij een eenvoudig project 10 procent reserve toe en bij een complex project 15 procent. Rechte bekisting met een vaste dikte laat zich beter meten dan een strook langs bochten, obstakels of een ondergrond met hoogteverschillen. Reserve is daarom een praktische buffer, geen oplossing voor een fout gemeten sleuf.</p>
                     <p>Daarna vertaalt de tool volume naar een geschat totaalgewicht. De gekozen mengverhouding verdeelt dit gewicht over cement, zand en grind. Standaard beton gebruikt 1:2:3; sterk en mager beton verschuiven de verhouding. De uitkomst is een bestelhulp voor materiaal, geen recept voor een dragende constructie. Sterkte, water-cementfactor, milieuklasse, verdichting en wapening horen bij ontwerp en uitvoering, niet bij deze volumecheck.</p>
                     <p>Meet de binnenmaten van bekisting of sleuf, niet alleen maten op een schets. Controleer diepte op meerdere plekken: een lokale kuil telt mee, een hoger deel van de ondergrond verlaagt de werkelijke dikte. Bij funderingen, vloeren die belasting dragen of werk rond wapening bepaalt een constructeur de noodzakelijke opbouw en betondekking.</p>

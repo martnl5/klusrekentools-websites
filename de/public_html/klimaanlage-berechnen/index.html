@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Klimaanlage berechnen: Kühlleistung und Kosten | HeimwerkRechner</title>
-    <meta name="description" content="Schätze Kühlleistung, BTU/h, Stromverbrauch und Jahreskosten einer Klimaanlage mit sichtbaren Annahmen.">
+    <meta name="description" content="Wie viel Kühlleistung braucht dein Raum? Berechne kW, BTU/h und jährliche Stromkosten. Zwei Beispiele zeigen den Unterschied zwischen 20 und 30 m².">
     <link rel="canonical" href="https://heimwerkrechner.de/klimaanlage-berechnen/">
     <link rel="icon" href="/assets/icons/icon-192.png">
     <meta property="og:title" content="Klimaanlagen-Rechner | HeimwerkRechner">
@@ -46,8 +46,8 @@
         <header class="calc-hero igx-hero">
             <div class="wrap igx-hero-layout">
                 <div><a href="/nachhaltig-wohnen/" class="back-link">&larr; Zurück zu Nachhaltig Wohnen</a><span class="eyebrow">Nachhaltig Wohnen</span>
-                    <h1>Klimaanlagen-Rechner</h1>
-                    <p>Schätze Kühlleistung, BTU/h, Stromverbrauch und eine passende Geräteklasse für deinen Raum und deine Nutzung.</p>
+                    <h1>Kühlleistung und Stromkosten einer Klimaanlage berechnen</h1>
+                    <p>Gib die Maße deines Raums ein. Der Rechner schätzt, wie viel Kühlleistung du brauchst und was der Betrieb bei deinem Strompreis kostet.</p>
 
                 </div>
                 <aside class="igx-hero-note" aria-label="Rechenbasis"><strong>Rechenbasis 2026</strong><span>Regeln für Deutschland geprüft am 7. November 2026</span><span>Richtwert für die Kühllast, keine Anlagenplanung</span></aside>
@@ -57,7 +57,7 @@
             <div class="wrap">
                 <div class="calc-grid igx-calc-grid">
                     <form class="calc-card igx-form" id="airco" data-analytics-action="calculate" novalidate>
-                        <h2>Deine Rechenbasis</h2>
+                        <h2>Deine Rechenbasis</h2><p>Miss neben der Grundfläche auch die Raumhöhe. <a href="#kuehlleistung-raumgroesse">Rechenbeispiele für 20 und 30 m² ansehen</a></p>
                         <div class="field"><label for="l">Raumlänge</label><input id="l" value="5" type="number" step="0.01" aria-describedby="l-error"><span class="unit">m</span><span class="field-error" id="l-error" hidden></span></div>
                         <div class="field"><label for="b">Raumbreite</label><input id="b" value="4" type="number" step="0.01" aria-describedby="b-error"><span class="unit">m</span><span class="field-error" id="b-error" hidden></span></div>
                         <div class="field"><label for="h">Raumhöhe</label><input id="h" value="2.5" type="number" step="0.01" aria-describedby="h-error"><span class="unit">m</span><span class="field-error" id="h-error" hidden></span></div>
@@ -115,8 +115,11 @@
                     <p>Das Kostenergebnis hilft vor allem, Szenarien nebeneinanderzustellen. Ändere jeweils nur eine Eingabe, etwa nur die Betriebsstunden oder den Strompreis, damit du siehst, welche Annahme den Unterschied macht. Der Rechner berücksichtigt keinen Grundpreis, keinen eigenen Solarstrom und keine künftigen Preisentwicklungen.</p>
                 <div class="igx-caution"><strong>Klimaanlage in Deutschland</strong><p>Split-Klimageräte und andere Anlagen mit fluorierten Kältemitteln (F-Gase) dürfen nach der EU-F-Gase-Verordnung (EU) 2024/573 nur von zertifiziertem Fachpersonal installiert werden, weil dabei der Kältekreis geschlossen wird; Laien dürfen das nicht, auch nicht mit Schnellkupplungen. Steckerfertige Monoblock-Geräte, die nur aufgestellt werden, sind davon ausgenommen (Umweltbundesamt). Klimageräte mit mehr als 4,2 kW Netzanschlussleistung, die seit 2024 installiert werden, gelten als steuerbare Verbrauchseinrichtung nach § 14a EnWG; dafür gibt es ein reduziertes Netzentgelt, dessen Höhe vom Netzbetreiber abhängt. Ein reines Kühlgerät ist keine Heizungsanlage im Sinne der BEG-Heizungsförderung.</p></div></section>
                 <section class="calc-content igx-method">
-                    <h2>Praxisbeispiele für Klimaanlagen</h2>
-                    <article><h3>Gut oder mäßig gedämmt</h3><p>Bei gleichem Volumen rechnet der Rechner mit 30 oder 50 W pro m³. Dieser Unterschied ist ein sichtbarer Szenariofaktor, kein Urteil über das ganze Haus. Ein gut gedämmtes Schlafzimmer kann also niedriger ausfallen, während ein mäßig gedämmter Raum gleicher Größe mehr Kühlleistung braucht.</p></article>
+                    <h2 id="kuehlleistung-raumgroesse" style="scroll-margin-top: 6rem">Wie viel Kühlleistung brauche ich für 20 oder 30 m²?</h2>
+                    <p>Vergleiche zwei Wohnzimmer mit 2,50 m Deckenhöhe, durchschnittlicher Dämmung, normaler Sonneneinstrahlung und zwei Personen. Zusätzliche Wärmequellen sind in beiden Beispielen ausgeschaltet.</p>
+                    <article><h3>20 m²: 2,3 kW Kühlleistung</h3><p>Ein Zimmer mit 5 × 4 m hat 50 m³ Raumvolumen. Der Rechner setzt hier 40 W/m³ an, multipliziert mit dem Sonnenfaktor 1,10 und addiert 100 W für die zweite Person. Das ergibt 2.300 W oder rund 7.850 BTU/h.</p></article>
+                    <article><h3>30 m²: 3,4 kW Kühlleistung</h3><p>Bei 6 × 5 m und gleicher Höhe sind es 75 m³. Unter denselben Annahmen ergibt die Rechnung 75 × 40 × 1,10 + 100 = 3.400 W oder rund 11.600 BTU/h.</p></article>
+                    <p>Die Kühlleistung beschreibt die Wärme, die das Gerät dem Raum entzieht. Für den Stromverbrauch rechnet das Modell mit dem SEER des Geräts. Bei einem angenommenen SEER von 5,4, 500 Betriebsstunden und 0,35 €/kWh ergeben sich für die beiden Räume rund <strong>213 kWh und 75 €</strong> bzw. <strong>315 kWh und 110 €</strong> im Jahr. <a href="#l">Mit meinen Raummaßen rechnen</a></p>
                     <article><h3>Dachgeschoss mit viel Sonne</h3><p>Die Sonneneinstrahlung zählt über den Faktor 1,20. Dachfenster, Verschattung und tatsächliche Nutzung können die Praxis trotzdem verändern. Wähle bei Dachgeschoss oder Wintergarten auch die richtige Raumart, damit der eigene Faktor 1,15 nicht unbemerkt auf 1,00 bleibt.</p></article>
                     <article><h3>Küche mit Geräten</h3><p>Trage Wärme durch Kochen oder Geräte separat ein, wenn sie während des Kühlens anfällt. So wird diese Last nicht in einem höheren Dämmfaktor versteckt. Der Küchenfaktor 1,10 beschreibt die Raumart; ein gleichzeitig laufender Backofen ist dagegen eine zusätzliche, zeitweise Wärmelast.</p></article>
                     <article><h3>Viele Anwesende</h3><p>Ab der zweiten Person rechnet das Modell mit 100 W pro Person. Ein ruhiges Schlafzimmer und ein volles Wohnzimmer erhalten dadurch nicht denselben Richtwert. Gib die Personenzahl ein, die beim Kühlen normalerweise anwesend ist, nicht die höchste, die nur gelegentlich vorkommt.</p></article>
