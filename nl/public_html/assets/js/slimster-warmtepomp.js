@@ -81,7 +81,7 @@
   card.setAttribute('aria-labelledby', 'slimster-heading');
   const heading = node('h2', 'lead-cta-title', 'Wil je een offerte voor een warmtepomp aanvragen?');
   heading.id = 'slimster-heading';
-  const intro = node('p', 'lead-cta-text', 'Via Slimster kun je een aanvraag doen voor een nieuwe warmtepomp, onderhoud of reparatie. Je vult eerst je wensen en contactgegevens in.');
+  const intro = node('p', 'lead-cta-text', 'Via Slimster kun je een aanvraag doen voor een nieuwe warmtepomp, onderhoud of reparatie. In twee korte stappen, gratis en vrijblijvend.');
   const open = node('button', 'lead-cta-button', 'Offerte voor een warmtepomp aanvragen');
   open.type = 'button';
   open.setAttribute('aria-expanded', 'false');
@@ -201,6 +201,58 @@
     const submit = node('button', 'lead-cta-button', sandbox ? 'Testaanvraag versturen' : 'Offerteaanvraag versturen');
     submit.type = 'submit';
     form.append(privacy, submit, status);
+    // Twee stappen: eerst de klus en het adres, daarna de contactgegevens.
+    const holderOf = (name) => fields[name].closest('.lead-form-field') || fields[name].closest('div');
+    const step1 = node('div', 'offerte-stap');
+    const step2 = node('div', 'offerte-stap');
+    step2.hidden = true;
+    const next = node('button', 'lead-cta-button', 'Volgende stap');
+    next.type = 'button';
+    const back = node('button', 'offerte-terug', 'Terug naar stap 1');
+    back.type = 'button';
+    const addressNote = node('p', 'offerte-hint', 'Straat en woonplaats vullen we in met je postcode, via de openbare adresservice van de overheid (PDOK). Klopt het niet? Pas het aan.');
+    const more = node('details', 'offerte-meer');
+    more.append(node('summary', '', 'Meer invullen (optioneel)'), holderOf('extraPhone'), holderOf('gender'), extras);
+    step1.append(node('h3', 'offerte-stap-titel', 'Stap 1 van 2: je aanvraag'), summary,
+      ...['requestType','buildType','heatPumpType','fullType','brand','houseOwnership','postcode','houseNumber','houseNumberAddition'].map(holderOf), next);
+    step2.append(node('h3', 'offerte-stap-titel', 'Stap 2 van 2: waar kunnen vakbedrijven je bereiken?'),
+      ...['givenName','familyName','email','phone','street','city'].map(holderOf), addressNote, more, holderOf('comments'),
+      holderOf('includeCalculation'), calculationPreview, honeypot, holderOf('consentGiven'), privacy, submit, back);
+    form.append(step1, step2, status);
+    fields.houseNumber.pattern = '[1-9][0-9]{0,5}';
+    fields.houseNumber.inputMode = 'numeric';
+    const showStep = (which) => { step1.hidden = which !== 1; step2.hidden = which !== 2; };
+    let lastLookup = '';
+    const lookupAddress = async () => {
+      const pc = fields.postcode.value.replace(/\s/g, '').toUpperCase();
+      const nr = fields.houseNumber.value.trim();
+      if (lastLookup === pc + '|' + nr) return;
+      lastLookup = pc + '|' + nr;
+      try {
+        const q = `postcode:${pc} and huisnummer:${nr}`;
+        const response = await fetch(`https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=${encodeURIComponent(q)}&fq=type:adres&rows=1&fl=straatnaam,woonplaatsnaam`, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(5000)});
+        const found = (await response.json())?.response?.docs?.[0];
+        if (found && typeof found.straatnaam === 'string') { fields.street.value = found.straatnaam.slice(0, 160); fields.city.value = String(found.woonplaatsnaam || '').slice(0, 100); }
+      } catch (_) { /* geen adres gevonden: de bezoeker vult straat en plaats zelf in */ }
+    };
+    next.addEventListener('click', async () => {
+      Object.entries(errors).forEach(([name, error]) => { error.textContent = ''; fields[name]?.removeAttribute('aria-invalid'); });
+      const invalid = Object.values(fields).filter(field => step1.contains(field) && !field.hidden && !field.disabled && !field.checkValidity());
+      if (invalid.length) {
+        for (const field of invalid) { field.setAttribute('aria-invalid', 'true'); errors[field.name].textContent = 'Vul dit veld geldig in of maak een keuze.'; }
+        status.textContent = 'Controleer de gemarkeerde velden.';
+        invalid[0].focus();
+        return;
+      }
+      status.textContent = '';
+      next.disabled = true;
+      await lookupAddress();
+      next.disabled = false;
+      showStep(2);
+      track('lead_form_step2');
+      fields.givenName.focus();
+    });
+    back.addEventListener('click', () => { status.textContent = ''; showStep(1); next.focus(); });
     form.addEventListener('focusin', () => track('lead_form_start'));
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -213,6 +265,7 @@
           errors[field.name].textContent = 'Vul dit veld geldig in of bevestig deze keuze.';
         }
         status.textContent = 'Controleer de gemarkeerde velden. Er is niets verstuurd.';
+        if (step1.contains(invalid[0])) showStep(1);
         invalid[0].focus();
         return;
       }

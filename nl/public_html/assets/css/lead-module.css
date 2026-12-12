@@ -92,3 +92,11 @@
   .lead-cta-summary-row { grid-template-columns: 1fr; gap: 2px; }
   .lead-cta-summary dd { text-align: left; }
 }
+/* Offerteformulier in twee stappen */
+.lead-form .offerte-stap { display: grid; gap: 14px; }
+.lead-form .offerte-stap-titel { margin: 4px 0 0; font-size: 18px; }
+.lead-form .offerte-hint { margin: -6px 0 0; font-size: 13px; color: #4a5562; }
+.lead-form .offerte-meer summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
+.lead-form .offerte-meer[open] { display: grid; gap: 14px; }
+.lead-form .offerte-terug { background: none; border: 0; padding: 8px 0; color: #17212b; text-decoration: underline; font: inherit; cursor: pointer; justify-self: start; }
+.lead-form .offerte-stap[hidden] { display: none !important; }

@@ -5,6 +5,29 @@
   const slot = document.getElementById('offerte-aanvraag');
   if (!shortcut || !slot) return;
 
+  // Bij de eenvoudige materiaalcalculators staat de offerteknop direct bij de uitkomst:
+  // wie alleen snel rekent, is vaak iemand die het werk laat uitvoeren. De knop zelf, de
+  // bestemming en de meting (lead_cta_click via de bestaande partnerknop) blijven gelijk.
+  const IN_RESULT = {
+    klinkers: 'Liever laten leggen?',
+    tegels: 'Liever laten zetten?',
+    laminaat: 'Liever laten leggen?',
+    verf: 'Liever laten schilderen?',
+    beton: 'Liever laten storten?',
+    metselwerk: 'Liever laten metselen?'
+  };
+  const wrap = shortcut.closest('.offerte-shortcut');
+  const panel = document.getElementById('resultPanel');
+  const question = IN_RESULT[slot.getAttribute('data-slimster-offerte')];
+  if (wrap && panel && question) {
+    const lead = document.createElement('span');
+    lead.className = 'offerte-shortcut-lead';
+    lead.textContent = question;
+    wrap.insertBefore(lead, wrap.firstChild);
+    wrap.classList.add('offerte-shortcut--result');
+    panel.insertBefore(wrap, panel.firstChild);
+  }
+
   shortcut.addEventListener('click', function (event) {
     const open = slot.querySelector('.lead-cta-button');
     if (!open) return;
