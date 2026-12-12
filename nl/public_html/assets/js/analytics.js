@@ -33,7 +33,7 @@
   // Leadfunnel: alleen vaste labels, nooit contact- of projectgegevens.
   const LEAD_TYPES = new Set(['warmtepomp', 'zonnepanelen', 'thuisbatterij', 'isolatie', 'airco', 'laadpaal', 'verf', 'laminaat', 'klinkers', 'tegels', 'metselwerk', 'energiebesparing', 'beton']);
   const LEAD_VARIANTS = new Set(['gunstig', 'neutraal']);
-  const LEAD_EVENTS = Object.freeze(['lead_cta_view', 'lead_cta_click', 'lead_form_start', 'lead_submit']);
+  const LEAD_EVENTS = Object.freeze(['lead_cta_view', 'lead_cta_click', 'lead_form_start', 'lead_form_step2', 'lead_submit']);
   const PLATFORMS = new Set(['ios', 'android', 'desktop']);
   const MARKETS = new Set(['nl', 'be', 'de', 'fr']);
   const CATEGORY_SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;
@@ -54,6 +54,8 @@
   const EVENT_PARAMETERS = Object.freeze({
     page_view: new Set(['page_path', 'page_title', 'page_section', 'debug_mode']),
     app_cta_click: new Set(['site', 'calculator']),
+    // Proef 30-11-2026: klik op de Etsy-regel onderaan /digitale-waterpas/ (geen parameters).
+    etsy_click: new Set(['debug_mode']),
     cta_click: new Set(['cta_name', 'debug_mode']),
     calculator_open: new Set(['calculator_id', 'debug_mode']),
     calculator_calculate: new Set(['calculator_id', 'debug_mode']),
@@ -81,6 +83,7 @@
     lead_cta_view: new Set(['lead_type', 'calculator_id', 'lead_variant', 'debug_mode']),
     lead_cta_click: new Set(['lead_type', 'calculator_id', 'lead_variant', 'lead_partner', 'debug_mode']),
     lead_form_start: new Set(['lead_type', 'calculator_id', 'lead_variant', 'debug_mode']),
+    lead_form_step2: new Set(['lead_type', 'calculator_id', 'lead_variant', 'debug_mode']),
     lead_submit: new Set(['lead_type', 'calculator_id', 'lead_variant', 'debug_mode'])
   });
 
@@ -409,6 +412,7 @@
     document.addEventListener('click', (event) => {
       const target = event.target && typeof event.target.closest === 'function' ? event.target : null;
       if (!target) return;
+      if (target.closest('a[data-etsy-link]')) analytics.track('etsy_click', {});
       if (target.closest('a[data-app-material-list]')) {
         analytics.track('app_cta_click', {
           site: 'klusrekentools.nl',

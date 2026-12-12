@@ -57,7 +57,8 @@
         <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
         <span class="eyebrow">Duurzaam Rekenen</span>
         <h1>Thuisbatterij berekenen: rendabel in Vlaanderen?</h1>
-        <p>Met de digitale meter levert ge&iuml;njecteerde zonnestroom maar enkele cent per kWh op, terwijl je voor afgenomen stroom de volle afnameprijs betaalt. Bereken of een thuisbatterij dat verschil in jouw situatie waard maakt &mdash; met je eigen opwek, verbruik en contract.</p>
+        <p>Een thuisbatterij verschuift zonnestroom naar een later moment, met opslagverlies. Bereken wat dat in jouw situatie extra waard is tegenover injecteren: met je eigen opwek, verbruik, batterijprijs en energietarieven. Dit model volgt de Vlaamse digitale meter.</p>
+            <div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor een thuisbatterij aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
     </div>
 </header>
 
@@ -74,6 +75,7 @@
                 <div class="field">
                     <label for="opwek">Jaarlijkse opwek zonnepanelen</label>
                     <div class="input-row"><input type="number" id="opwek" step="10" placeholder="3500" value="3500"><span class="unit">kWh/jaar</span></div>
+                    <p class="field-help">Ken je je jaarlijkse opwek nog niet? <a href="/zonnepanelen-berekenen/">Bereken eerst de opbrengst van je zonnepanelen</a>. Neem daarna je eigen opwek en verbruik over.</p>
                     <span class="hint">Staat in je omvormer-app; je geïnjecteerde kWh zie je ook in Mijn Fluvius.</span>
                 </div>
                 <div class="field">
@@ -151,6 +153,7 @@
                     <div class="result-row"><span>Gebruikte cycli per jaar (indicatief)</span><strong id="effectieveCycli">&mdash;</strong></div>
                 </div>
                 <div class="result-note">* Indicatieve bovengrens op basis van jouw invoer, zonder premie (de Vlaamse batterijpremie is stopgezet). Geen financieel advies. Tarieven verschillen per leverancier, contract en netgebied.</div>
+                <p class="field-help">Voorbeeld voor alleen de stroomwaarde: 1.000 kWh opslaan met 90% rendement levert 900 kWh terug. Bij aangenomen tarieven van € 0,35/kWh afname en € 0,03/kWh injectie is de extra waarde 900 × € 0,35 − 1.000 × € 0,03 = € 285. Dat veronderstelt genoeg zonneoverschot en later verbruik; piekverlaging telt hier niet mee.</p>
             </div>
         </div>
 <section class="calc-content igx-method" aria-labelledby="methode-title">
@@ -258,7 +261,7 @@
         </section>
     </div>
 </section>
-<div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor een thuisbatterij aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
+
 <section class="bobex-offertes" data-bobex-offertes aria-label="Offertes aanvragen via Bobex" hidden></section>
 
 

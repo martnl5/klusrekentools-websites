@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verf berekenen: hoeveel liter heb je nodig? | Klusrekentools</title>
-    <meta name="description" content="Bereken hoeveel liter verf je nodig hebt voor muren of plafonds, inclusief lagen, ondergrond en reserve.">
+    <meta name="description" content="Hoeveel liter verf voor je muren of plafond? Bereken met je oppervlakte, lagen, ondergrond en reserve. Bekijk het rekenvoorbeeld voor 40 m².">
     <link rel="canonical" href="https://klusrekentools.be/verf-berekenen/">
     <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/verf-berekenen/">
     <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/verf-berekenen/">
@@ -16,7 +16,7 @@
       "name": "Verf Calculator",
       "operatingSystem": "Web",
       "applicationCategory": "UtilityApplication",
-      "description": "Een professionele calculator voor het berekenen van verfverbruik op basis van oppervlakte, ondergrond en aantal lagen.",
+      "description": "Calculator voor verfverbruik op basis van oppervlakte, aantal lagen, ondergrond en zichtbare rekenaannames.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
     }
     </script>
@@ -42,6 +42,7 @@
   <script>window.KRT_UX_CONFIG={calculatorId:"verf",market:'be',form:".calc-card",resultPanel:"#resultPanel",summary:[{"label":"Benodigde verf","output":"totalLiters"},{"label":"Aantal lagen","output":"resLagen"}],materials:{title:"Benodigde materialen",intro:"Indicatief op basis van je berekening. Controleer aantallen voor je bestelt.",buyLabel:"Bekijk koopoptie",commercialNote:"Kooplinks zijn commercieel (affiliate).",derive:function(doc){var txt=function(id){var el=doc.getElementById(id);return el?el.textContent.trim():'';};var num=function(id){var el=doc.getElementById(id);if(!el)return 0;var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)?v:0;};var numFrom=function(s){var m=String(s).match(/[\d.,]+/);return m?parseFloat(m[0].replace(/\./g,'').replace(',','.')):0;};var liters=txt('totalLiters');var area=num('oppervlakte');var items=[];if(/\d/.test(liters))items.push({category:'verf',label:"Verf",quantity:liters});if(area>0){var m2=Math.ceil(area);items.push({category:'primer',label:"Primer (indien nodig)",quantity:"voor ±"+m2+" m²"});items.push({category:'afdekmateriaal',label:"Afdekmateriaal",quantity:"voor ±"+m2+" m²"});}items.push({category:'rollers',label:"Rollers",quantity:"±1–2"});items.push({category:'kwasten',label:"Kwasten",quantity:"±1–2"});items.push({category:'tape',label:"Afplaktape",quantity:"±1 rol"});return items;}}};</script>
   <script src="/assets/js/calc-inline.js?v=20261128-rc-3" defer></script>
   <script src="/assets/js/ux-laag.js?v=20261128-rc-3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hoeveel lagen verf heb ik echt nodig?","acceptedAnswer":{"@type":"Answer","text":"De calculator gebruikt 2 lagen bij een lichte kleur en 3 lagen bij een donkere kleur of groot contrast. Dat is een rekenkeuze. Het werkelijke aantal lagen hangt af van de verf, de ondergrond en de dekking; volg de technische fiche van jouw product."}},{"@type":"Question","name":"Wat is het verschil tussen gladde en zuigende muren?","acceptedAnswer":{"@type":"Answer","text":"De calculator neemt voor gladde muren 10 m² per liter en voor sterk zuigende muren 7 m² per liter aan. Bij dezelfde oppervlakte en hetzelfde aantal lagen geeft die tweede modelwaarde dus meer liters. Dit zijn rekenaannames, geen gegarandeerde productrendementen. Volg de technische fiche van je verf en bereid de ondergrond voor zoals de fabrikant voorschrijft."}},{"@type":"Question","name":"Kan ik deze calculator ook gebruiken voor lakverf?","acceptedAnswer":{"@type":"Answer","text":"Ja, selecteer \"Ramen / deuren (lak)\" bij het type ruimte. De calculator past dan automatisch het rendement aan naar de standaard voor lakken."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Ga naar de inhoud</a><header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Android-app</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav></div></div></header>
@@ -53,6 +54,7 @@
         <span class="eyebrow">Materiaalcalculator</span>
         <h1>Verf berekenen: hoeveel liter heb je nodig?</h1>
         <p>Vul je oppervlakte in en zie hoeveel liter verf je moet kopen, inclusief het aantal lagen en 10% reserve.</p>
+            <div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor schilderwerk aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
     </div>
 </header>
 
@@ -98,6 +100,7 @@
                         <option value="complex">Complex (veel hoeken, plinten, radiatoren)</option>
                     </select>
                 </div>
+<p class="igx-step-help"><strong>Voorbeeld gladde muur:</strong> 40 m² × 2 lagen ÷ 10 m²/liter × 1,10 reserve = 8,8 liter. Kies ‘Eenvoudig’ om dit voorbeeld na te rekenen. <a href="#verf-oppervlakte">Nog geen oppervlakte? Meet eerst je muren op</a>.</p>
                 <button class="calc-btn" data-analytics-action="calculate" onclick="calculate()">Bereken verbruik</button>
                 <button class="calc-btn secondary" onclick="downloadExcel()">Download Excel</button>
             </div>
@@ -119,14 +122,14 @@
             <div class="calc-content-grid">
                 <div>
                     <h2>Hoeveel verf heb je per m² nodig?</h2>
-                    <p>Niets is frustrerender dan halverwege de laatste muur ontdekken dat je pot verf leeg is. Zeker bij mengkleuren is het bijna onmogelijk om exact dezelfde tint te krijgen bij een tweede aankoop.</p>
+                    <p>De hoeveelheid verf volgt uit je te schilderen oppervlakte, het aantal lagen en het rendement in m² per liter. Deze calculator gebruikt modelwaarden: 10 m²/liter voor gladde muren, 7 m²/liter voor sterk zuigende muren en 12 m²/liter voor lak. Controleer het rendement en de voorbereiding op de verpakking van jouw verf.</p>
                     <div class="expert-tip">
                         <strong>Tip:</strong> Gebruik een grondlaag (primer) op nieuwe of sterk zuigende muren. Dan trekt de muurverf minder in de muur en heb je voor de toplaag minder verf nodig.
                     </div>
                     <p>Onze calculator houdt rekening met het rendement van de verf, wat sterk varieert per type ondergrond en verfsoort.</p>
                 </div>
                 <div>
-                    <h2>Hoe meet je jouw muren correct op?</h2>
+                    <h2 id="verf-oppervlakte">Hoe meet je jouw muren correct op?</h2>
                     <p>Volg dit stappenplan voor de meest accurate resultaten:</p>
                     <ul>
                         <li><strong>Stap 1:</strong> Meet de totale breedte en hoogte van elke muur.</li>
@@ -142,11 +145,11 @@
                 <h2 style="margin-bottom:16px;">Veelgestelde vragen</h2>
                 <details>
                     <summary>Hoeveel lagen verf heb ik echt nodig?</summary>
-                    <p>Gemiddeld zijn 2 lagen voldoende voor een egaal resultaat. Echter, bij een zeer donkere kleur op een lichte muur (of andersom) is vaak een 3e laag nodig voor volledige dekking.</p>
+                    <p>De calculator gebruikt 2 lagen bij een lichte kleur en 3 lagen bij een donkere kleur of groot contrast. Dat is een rekenkeuze. Het werkelijke aantal lagen hangt af van de verf, de ondergrond en de dekking; volg de technische fiche van jouw product.</p>
                 </details>
                 <details>
                     <summary>Wat is het verschil tussen gladde en zuigende muren?</summary>
-                    <p>Een gladde, bepleisterde wand neemt minder verf op. Een ruwe bakstenen muur of onbehandeld gips zuigt de verf als een spons, waardoor je tot 30% meer verbruik hebt.</p>
+                    <p>De calculator neemt voor gladde muren 10 m² per liter en voor sterk zuigende muren 7 m² per liter aan. Bij dezelfde oppervlakte en hetzelfde aantal lagen geeft die tweede modelwaarde dus meer liters. Dit zijn rekenaannames, geen gegarandeerde productrendementen. Volg de technische fiche van je verf en bereid de ondergrond voor zoals de fabrikant voorschrijft.</p>
                 </details>
                 <details>
                     <summary>Kan ik deze calculator ook gebruiken voor lakverf?</summary>
@@ -156,7 +159,7 @@
         </section>
     </div>
 </section>
-<div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor schilderwerk aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
+
 <section class="bobex-offertes" data-bobex-offertes aria-label="Offertes aanvragen via Bobex" hidden></section>
 <section class="app-material-list" aria-labelledby="app-material-list-title">
   <h2 id="app-material-list-title">Je materiaallijst altijd bij de hand</h2>

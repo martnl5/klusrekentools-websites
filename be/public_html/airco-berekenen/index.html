@@ -5,13 +5,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Airco vermogen berekenen: kW, BTU en verbruik | Klusrekentools</title>
-    <meta name="description" content="Bereken welk vermogen in kW en BTU je airco nodig heeft, met stroomverbruik en jaarkosten. Met uitleg over de premie voor een lucht-luchtwarmtepomp in Vlaanderen.">
+    <meta name="description" content="Bereken het koelvermogen van je airco in kW en BTU/h en schat het stroomverbruik per jaar. Met je kamerafmetingen, SEER, gebruiksuren en stroomprijs.">
     <link rel="canonical" href="https://klusrekentools.be/airco-berekenen/">
     <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/airco-berekenen/">
     <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/airco-berekenen/">
     <link rel="icon" href="/assets/icons/icon-192.png">
     <meta property="og:title" content="Airco vermogen berekenen: kW, BTU en verbruik | Klusrekentools">
-    <meta property="og:description" content="Bereken welk vermogen in kW en BTU je airco nodig heeft, met stroomverbruik en jaarkosten. Met uitleg over de premie voor een lucht-luchtwarmtepomp in Vlaanderen.">
+    <meta property="og:description" content="Bereken het koelvermogen van je airco in kW en BTU/h en schat het stroomverbruik per jaar. Met je kamerafmetingen, SEER, gebruiksuren en stroomprijs.">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
     <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
@@ -50,8 +50,9 @@
         <header class="calc-hero igx-hero">
             <div class="wrap igx-hero-layout">
                 <div><a href="/duurzaam-wonen/" class="back-link">&larr; Terug naar Duurzaam Rekenen</a><span class="eyebrow">Duurzaam Rekenen</span>
-                    <h1>Airco vermogen berekenen</h1>
-                    <p>Schat koelvermogen, BTU/h, stroomverbruik en een passende klasse met je eigen ruimte en gebruik.</p>
+                    <h1>Airco berekenen: koelvermogen en verbruik</h1>
+                    <p>Hoeveel koelvermogen vraagt je kamer en hoeveel stroom kost het gebruik? Bereken kW en BTU/h voor de ruimte; SEER, gebruiksuren en je eigen stroomprijs geven een indicatie in kWh en euro per jaar.</p>
+            <div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor airco aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
                 </div>
                 <aside class="igx-hero-note" aria-label="Rekenbasis"><strong>Rekenbasis 2026</strong><span>Vlaamse regels gecontroleerd 7 november 2026</span><span>Indicatieve koellast, geen installatie-ontwerp</span></aside>
             </div>
@@ -77,12 +78,13 @@
                             </select></div>
                         <div class="field"><label for="people">Aantal personen</label><input id="people" value="2" type="number" aria-describedby="people-error"><span class="field-error" id="people-error" hidden></span></div>
                         <div class="field"><label for="extra">Extra warmtebronnen</label><input id="extra" value="0" type="number" aria-describedby="extra-error"><span class="unit">W</span><span class="field-error" id="extra-error" hidden></span></div>
-                        <div class="field"><label for="seer">SEER</label><input id="seer" value="5.4" type="number" step="0.01" aria-describedby="seer-error"><span class="field-error" id="seer-error" hidden></span></div>
+                        <div class="field"><label for="seer">SEER</label><input id="seer" value="5.4" type="number" step="0.01" aria-describedby="seer-error"><span class="field-error" id="seer-error" hidden></span><span class="hint">5,4 is hier een instelbare rekenaanname. Gebruik de SEER van het energielabel van je eigen toestel.</span></div>
                         <div class="field"><label for="hours">Gebruiksuren per jaar</label><input id="hours" value="500" type="number" aria-describedby="hours-error"><span class="field-error" id="hours-error" hidden></span></div>
                         <div class="field"><label for="price">Afnameprijs elektriciteit</label><input id="price" value="0.35" data-vl-standaard="ENERGIE.afnameprijsPerKwh" type="number" step="0.0001" aria-describedby="price-error"><span class="unit">&euro;/kWh</span><span class="hint">Variabele afnameprijs incl. btw; standaard <span data-vl-waarde="ENERGIE.afnameprijsPerKwh">0,35 €/kWh</span>.</span><span class="field-error" id="price-error" hidden></span></div><p class="form-status" id="airco-status" role="alert" hidden></p><button class="calc-btn">Bereken indicatie</button>
                     </form>
                     <aside class="calc-result igx-result"><span class="result-eyebrow">Jouw indicatie</span>
                         <h2>Koelen in beeld</h2>
+                        <p class="hint">Rekenvoorbeeld: 2,7 kW koelvraag ÷ SEER 5,4 × 500 gebruiksuren = 250 kWh per jaar. Met een aangenomen € 0,35/kWh is dat € 87,50. Dit is een modelvoorbeeld, geen specificatie van een bepaald toestel.</p>
                         <dl id="result">
                             <dt>Vul je rekenbasis in</dt>
                             <dd>De uitkomst verschijnt hier.</dd>
@@ -178,7 +180,7 @@
                 </section>
             </div>
         </section>
-<div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor airco aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
+
 <section class="bobex-offertes" data-bobex-offertes aria-label="Offertes aanvragen via Bobex" hidden></section>
 
     </main>

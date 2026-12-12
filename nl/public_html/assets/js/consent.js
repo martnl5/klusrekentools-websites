@@ -107,7 +107,7 @@
       const stylesheet = document.createElement('link');
       stylesheet.id = 'krt-consent-styles';
       stylesheet.rel = 'stylesheet';
-      stylesheet.href = '/assets/css/consent.css?v=20261128-rc-3';
+      stylesheet.href = '/assets/css/consent.css?v=20261130-rc-6';
       document.head.appendChild(stylesheet);
     }
 
