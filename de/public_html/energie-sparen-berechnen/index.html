@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081321">
-  <title>Energie sparen berechnen: Wähle deinen nächsten Schritt | HeimwerkRechner</title>
-  <meta name="description" content="Mach den Energiespar-Check mit deinem Haus, Verbrauch und vorhandenen Maßnahmen. Erhalte nächste Schritte für Dämmung, Photovoltaik, Wärmepumpe und Stromspeicher.">
+  <title>Energiesparrechner fürs Haus – Heizenergie und Stromverbrauch</title>
+  <meta name="description" content="Berechne den Heizenergieverbrauch je Quadratmeter und den Stromverbrauch pro Person. Finde heraus, welche Energiesparmaßnahmen zu deinem Haus passen.">
   <link rel="canonical" href="https://heimwerkrechner.de/energie-sparen-berechnen/">
   <link rel="icon" href="/assets/icons/icon-192.png">
-  <meta property="og:title" content="Energiespar-Check | HeimwerkRechner">
-  <meta property="og:description" content="Orientiere dich an passenden nächsten Schritten mit deinem Haus, Energieverbrauch und vorhandenen Maßnahmen.">
+  <meta property="og:title" content="Energiesparrechner fürs Haus – Heizenergie und Stromverbrauch">
+  <meta property="og:description" content="Berechne den Heizenergieverbrauch je Quadratmeter und den Stromverbrauch pro Person. Finde heraus, welche Energiesparmaßnahmen zu deinem Haus passen.">
   <meta property="og:url" content="https://heimwerkrechner.de/energie-sparen-berechnen/">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
@@ -41,17 +41,17 @@
     </div>
   </header>
   <main id="main">
-    <header class="calc-hero igx-hero"><div class="wrap igx-hero-grid"><div><span class="eyebrow">Energie sparen berechnen</span><h1>Energiespar-Check</h1><p>Erhalte nächste Schritte auf Basis deines Hauses, deines Energieverbrauchs und bereits vorhandener Maßnahmen.</p>
+    <header class="calc-hero igx-hero"><div class="wrap igx-hero-grid"><div><h1>Energiesparrechner fürs Haus</h1><p>Wie viel Gas oder Heizöl verbrauchst du pro Quadratmeter? Wie viel Strom entfällt auf eine Person? Trage die Werte aus deiner Jahresabrechnung ein. Anhand der bereits umgesetzten Maßnahmen zeigt dir der Rechner, wo du beim Energiesparen ansetzen kannst.</p>
 </div><aside class="igx-hero-note" aria-label="Rechenbasis"><strong>Rechenbasis 2026</strong><span>Regeln für Deutschland geprüft am 7. November 2026</span><span>Orientierung, keine individuelle Energieberatung; Einsparungen werden nicht addiert</span></aside></div></header>
     <section class="calc-section"><div class="wrap">
       <div class="calc-grid igx-calc-grid">
-        <form class="calc-card igx-form" id="energy-saving" data-analytics-action="calculate"><h2>Deine Situation</h2>
+        <form class="calc-card igx-form" id="energy-saving" data-analytics-action="calculate"><h2>Dein Haus und dein Jahresverbrauch</h2>
           <h3>Haus &amp; Haushalt</h3>
           <div class="field"><label for="dwellingType">Gebäudetyp</label><select id="dwellingType"><option>Wohnung</option><option>Reihenhaus</option><option selected>Doppelhaushälfte</option><option>Freistehendes Haus</option></select></div>
           <div class="field"><label for="buildingPeriod">Baujahr</label><select id="buildingPeriod"><option>Vor 1978</option><option selected>1978–1994</option><option>1995–2013</option><option>Ab 2014</option></select></div>
           <div class="field"><label for="householdSize">Anzahl Personen</label><input id="householdSize" type="number" min="1" step="1" value="2"></div>
           <div class="field"><label for="floorArea">Wohnfläche</label><input id="floorArea" type="number" min="1" value="100"><span class="unit">m²</span></div>
-          <h3>Energieverbrauch</h3>
+          <h3>Energieverbrauch</h3><p>Nutze für Heizung und Strom denselben Zeitraum von zwölf Monaten. <a href="#verbrauchsbeispiel">Beispiel mit 100 m² und zwei Personen ansehen</a></p>
           <div class="field"><label for="fuelType">Heizung</label><select id="fuelType"><option value="gas" selected>Erdgas</option><option value="oil">Heizöl</option><option value="none">Weder Erdgas noch Heizöl</option></select></div>
           <div class="field"><label for="gasUse" id="gasUseLabel">Gasverbrauch pro Jahr (laut Abrechnung)</label><input id="gasUse" type="number" min="0" value="17000"><span class="unit" id="gasUseUnit">kWh</span></div>
           <div class="field"><label for="electricityUse">Stromverbrauch pro Jahr</label><input id="electricityUse" type="number" min="0" value="2900"><span class="unit">kWh</span></div>
@@ -84,10 +84,14 @@
         <p>Danach gibst du an, welche Maßnahmen bereits vorhanden sind. Fehlende Dämmung an Dach, Wand, Boden oder Fenstern erscheint zuerst, weil die Gebäudehülle den Wärmebedarf beeinflusst. Photovoltaik erscheint als möglicher Schritt, wenn Stromverbrauch vorhanden ist und noch keine Anlage angegeben wurde. Eine Wärmepumpe erscheint erst, wenn mindestens drei der vier Hüllmaßnahmen vorhanden sind, noch mit Erdgas oder Heizöl geheizt wird und noch keine Wärmepumpe installiert ist. Ein Stromspeicher wird nur genannt, wenn eine PV-Anlage vorhanden ist und ein Speicher fehlt.</p>
         <p>Der Check addiert mögliche Einsparungen bewusst nicht. Dämmung senkt zum Beispiel den Wärmebedarf; eine Wärmepumpe, die später zu diesem niedrigeren Bedarf passt, spart dann auf einer bereits veränderten Ausgangslage. Auch PV-Anlage und Stromspeicher betreffen teilweise denselben Stromverbrauch und Eigenverbrauch. Einzelbeträge zu addieren würde so tun, als rechne jede Maßnahme weiter mit dem ursprünglichen Haus. Für ein belastbares Maßnahmenpaket braucht es Zusammenhang, Reihenfolge, Ausführung und tatsächliche Nutzung. Dieser Rechner ordnet deshalb nächste Schritte und lässt eine kombinierte Euro-Einsparung leer.</p>
       </section>
-      <section class="calc-content igx-method"><h2>Was bringt dir dieser Check?</h2>
-        <p>Das Ergebnis ist eine kurze Prioritätenliste, kein versprochener Einsparbetrag. Du siehst zuerst, welche Teile der Gebäudehülle noch Aufmerksamkeit brauchen. Danach folgen passende Vertiefungen, etwa eine PV-Anlage auf deinen Stromverbrauch abstimmen oder eine Wärmepumpe prüfen, wenn die angegebene Hülle dafür ein sinnvoller Ausgangspunkt ist. Sind die wichtigsten Maßnahmen bereits vorhanden, verschiebt sich der Hinweis darauf, den Verbrauch je Saison zu beobachten.</p>
-        <p>Damit eignet sich der Check als Startpunkt für einen Instandhaltungs- oder Sanierungsplan. Du kannst klären, welche Frage du zuerst beantworten solltest, und anschließend mit einem spezifischen Rechner weiterrechnen. Der Dämmrechner hilft bei Bauteilen und Fenstern, der Photovoltaik-Rechner bei Dach und Ertrag und der Wärmepumpen-Rechner bei Leistung und Energieverbrauch. Ein Stromspeicher braucht wiederum echte Erzeugung, Eigenverbrauch und Vertragspreise.</p>
-        <p>Gebäudetyp und Baujahr werden als Kontext angezeigt, steuern die Empfehlungen aber nicht über versteckte Durchschnittswerte. Maßgeblich sind deine Ja/Nein-Angaben und dein Verbrauch. Das vermeidet Scheingenauigkeit: Zwei Häuser aus demselben Baujahr können sich durch Sanierungen stark unterscheiden. Nutze die Liste, um Daten, Angebote und weitere Berechnungen zu sammeln; endgültige Entscheidungen sollten sich am tatsächlichen Haus und an der tatsächlichen Anlage orientieren.</p>
+      <section class="calc-content igx-method" aria-labelledby="verbrauchsbeispiel">
+        <h2 id="verbrauchsbeispiel">Rechenbeispiel für ein Haus mit 100 m² und zwei Personen</h2>
+        <p>Auf der Gasrechnung stehen 17.000 kWh, auf der Stromrechnung 2.900 kWh für dasselbe Jahr. Mit diesen Werten erhältst du zwei Ergebnisse:</p>
+        <ul><li><strong>Heizenergie:</strong> 17.000 kWh Gas ÷ 100 m² Wohnfläche = 170 kWh je Quadratmeter und Jahr. Bereitet die Gasheizung auch das Warmwasser, ist dieser Verbrauch im Ergebnis enthalten.</li>
+        <li><strong>Strom:</strong> 2.900 kWh ÷ 2 Personen = 1.450 kWh pro Person und Jahr. Das ist der rechnerische Anteil am Haushaltsverbrauch.</li></ul>
+        <p>Ist das Dach bereits gedämmt, wähle unter „Berechnung verfeinern“ bei der Dachdämmung „Ja“. Die beiden Verbrauchswerte bleiben gleich. Auf der Liste der nächsten Schritte stehen jetzt die Bauteile, bei denen du noch „Nein“ angegeben hast.</p>
+        <h3>Wie viel Geld spare ich bei geringerem Stromverbrauch?</h3>
+        <p>Rechne mit dem Arbeitspreis aus deinem Vertrag. Sinkt dein Jahresverbrauch zum Beispiel von 2.900 auf 2.600 kWh, sind das 300 kWh weniger. Bei angenommenen 30 Cent je kWh sinken die jährlichen Verbrauchskosten um 90 Euro. Der Grundpreis läuft weiter. Wie viel eine bestimmte Sanierung bei dir einspart, kannst du anschließend im passenden <a href="#next-title">Rechner für deine Maßnahme</a> abschätzen.</p>
       </section>
       <section class="calc-content igx-method"><h2>Praxisbeispiele zum Energiesparen</h2>
         <article><h3>Ein Haus ohne Maßnahmen</h3><p>Stehen alle sieben Maßnahmen auf „Nein“, beginnt die Liste mit den vier Teilen der Gebäudehülle und danach mit der PV-Anlage. Das ist kein Werturteil über das Haus, sondern eine ruhige Reihenfolge, um zuerst die fehlende Basis zu erfassen, bevor Anlagen verglichen werden.</p></article>

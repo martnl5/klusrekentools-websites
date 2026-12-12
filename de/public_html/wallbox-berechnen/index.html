@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wallbox berechnen: Ladezeit und Ladekosten zu Hause | HeimwerkRechner</title>
-    <meta name="description" content="Berechne Ladezeit und Ladekosten deines E-Autos an der Wallbox pro Ladevorgang, Monat und Jahr – mit Hinweisen zu Anmeldung und § 14a EnWG.">
+    <meta name="description" content="Wie lange lädt dein E-Auto an der Wallbox? Vergleiche 3,7, 11 und 22 kW und berechne die Kosten pro Ladung mit deinem Strompreis und den Ladeverlusten.">
     <link rel="canonical" href="https://heimwerkrechner.de/wallbox-berechnen/">
     <link rel="icon" href="/assets/icons/icon-192.png">
     <meta property="og:title" content="Wallbox-Rechner | HeimwerkRechner">
@@ -38,7 +38,7 @@
     <main id="main">
         <header class="calc-hero">
             <div class="wrap igx-hero-layout"><div><a href="/nachhaltig-wohnen/" class="back-link">&larr; Zurück zu Nachhaltig Wohnen</a><span class="eyebrow">Nachhaltig Wohnen</span>
-                <h1>Wallbox-Rechner</h1><p>Berechne Netzenergie, Ladezeit und Kosten pro Ladevorgang, Monat und Jahr mit deinem eigenen Auto, Anschluss und Strompreis.</p></div>
+                <h1>Wallbox-Rechner für Ladezeit und Ladekosten</h1><p>Berechne Netzenergie, Ladezeit und Kosten pro Ladevorgang, Monat und Jahr mit deinem eigenen Auto, Anschluss und Strompreis.</p></div>
                 <aside class="igx-hero-note" aria-label="Rechenbasis"><strong>Rechenbasis 2026</strong><span>Regeln für Deutschland geprüft am 7. November 2026</span><span>Richtwert, keine Installationsplanung</span></aside>
             </div>
         </header>
@@ -60,7 +60,7 @@
                                 <option value="3.7">1-phasig 230 V, 16 A &mdash; 3,7 kW</option>
                                 <option value="11" selected>3-phasig 400 V, 16 A &mdash; 11 kW</option>
                                 <option value="22">3-phasig 400 V, 32 A &mdash; 22 kW (zustimmungspflichtig)</option>
-                            </select></div>
+                            </select><span class="hint">Wähle die Leistung, die dein Auto an der Wallbox tatsächlich aufnehmen kann. <a href="#ladezeit-vergleich">Ladezeiten für 3,7, 11 und 22 kW vergleichen</a></span></div>
                         <div class="field"><label for="efficiency">Ladewirkungsgrad</label>
                             <div class="input-row"><input id="efficiency" type="number" value="90" min="1" max="100"><span class="unit">%</span></div>
                         </div>
@@ -132,7 +132,10 @@
                     <div class="calc-content-grid">
                         <div>
                             <article><h3>Von 20 auf 80 Prozent</h3><p>Bei einem 60-kWh-Akku sind das 36 kWh im Akku. Mit 90 Prozent Wirkungsgrad rechnet der Rechner 40 kWh aus dem Netz, egal ob du einphasig oder dreiphasig lädst.</p></article>
-                            <article><h3>Einphasig gegenüber dreiphasig</h3><p>Dieselbe Netzenergie dauert bei 3,7 kW länger als bei 11 kW. Ob die schnellere Variante zu Hause passt, ist eine Installationsfrage und kein Ergebnis dieses Rechners.</p></article>
+                            <article><h3 id="ladezeit-vergleich" style="scroll-margin-top: 6rem">Wie lange lädt ein E-Auto mit 11 kW oder 22 kW?</h3>
+                                <p>Für den Sprung von 20 auf 80 % im 60-kWh-Akku liefert die Wallbox im Beispiel 40 kWh einschließlich Ladeverlusten. Bei gleichbleibender Leistung ergeben sich diese Ladezeiten:</p>
+                                <ul><li><strong>3,7 kW:</strong> etwa 10 Stunden und 49 Minuten.</li><li><strong>11 kW:</strong> etwa 3 Stunden und 38 Minuten.</li><li><strong>22 kW:</strong> etwa 1 Stunde und 49 Minuten.</li></ul>
+                                <p>Bei angenommenen 0,35 €/kWh kostet die Ladung in allen drei Fällen <strong>14 €</strong> (40 kWh × 0,35 €/kWh). Kann dein Auto an Wechselstrom höchstens 11 kW aufnehmen, gilt auch an einer 22-kW-Wallbox die Zeit für 11 kW. <a href="#power">Mit den Daten meines Autos rechnen</a></p></article>
                         </div>
                         <div>
                             <article><h3>Dynamisch laden</h3><p>Ein dynamischer Tarif kann je nach Zeitpunkt schwanken. Trag den Preis eines gewählten Ladezeitpunkts ein und vergleiche ihn mit deinem Szenario zu Hause, statt einen Jahresdurchschnitt als sicher zu behandeln.</p></article>

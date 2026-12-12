@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wandfarbe berechnen: Wie viele Liter brauchst du? | HeimwerkRechner</title>
-    <meta name="description" content="Berechne, wie viele Liter Wandfarbe du für Wände oder Decken brauchst – mit Anstrichen, Untergrund und Reserve.">
+    <meta name="description" content="Wie viel Wandfarbe brauchst du für 10 oder 20 m²? Berechne den Bedarf mit Reserve und sieh am Beispiel, wie weit 5 oder 10 Liter Farbe reichen.">
     <link rel="canonical" href="https://heimwerkrechner.de/wandfarbe-berechnen/">
 
     <script type="application/ld+json">
@@ -46,8 +46,8 @@
     <div class="wrap">
         <a href="/" class="back-link">&larr; Zurück zur Startseite</a>
         <span class="eyebrow">Materialrechner</span>
-        <h1>Farbrechner</h1>
-        <p>Berechne genau, wie viele Liter Farbe du brauchst. Vermeide Engpässe und unnötige Reste.</p>
+        <h1>Wandfarbe berechnen</h1>
+        <p>Gib die Fläche deiner Wände oder Decken ein, um den Farbbedarf für alle Anstriche zu schätzen. Du hast die Farbe schon? <a href="#reichweite">So weit reichen 5 oder 10 Liter.</a></p>
     </div>
 </header>
 
@@ -73,7 +73,7 @@
                     </select>
                 </div>
                 <div class="field">
-                    <label for="oppervlakte">Gesamtfläche</label>
+                    <label for="oppervlakte">Zu streichende Fläche in m²</label>
                     <div class="input-row">
                         <input type="number" id="oppervlakte" step="0.1" placeholder="0,0">
                         <span class="unit">m&sup2;</span>
@@ -108,33 +108,32 @@
                 <div class="result-main" id="totalLiters">0,0 L</div>
                 <div class="result-list">
                     <div class="result-row"><span>Anzahl Anstriche</span><strong id="resLagen">0</strong></div>
-                    <div class="result-row"><span>Geschätzte Ergiebigkeit</span><strong id="rendement">0 m&sup2;</strong></div>
+                    <div class="result-row"><span>Geschätzte Ergiebigkeit</span><strong id="rendement">0 m²/L</strong></div>
                     <div class="result-row"><span>Zu streichen (Fläche × Anstriche)</span><strong id="totalSchilderen">0,00 m&sup2;</strong></div>
                 </div>
                 <div id="adviceBox" class="expert-tip" style="margin-top:22px;"></div>
-                <div class="result-note">* Berechnung inklusive standardmäßig 10 % Reserve für Verluste und Saugfähigkeit.</div>
+                <div class="result-note">Die Rechnung enthält 10 % Reserve bei einfachen und 15 % bei aufwendigen Malerarbeiten.</div>
             </div>
         </div>
 <section class="calc-content">
             <div class="calc-content-grid">
                 <div>
-                    <h2>Warum eine genaue Farbberechnung wichtig ist</h2>
-                    <p>Nichts ist ärgerlicher, als mitten an der letzten Wand festzustellen, dass der Eimer leer ist. Gerade bei gemischten Farbtönen ist es kaum möglich, beim Nachkauf exakt denselben Ton zu bekommen.</p>
-                    <div class="expert-tip">
-                        <strong>Profi-Tipp:</strong> Verwende auf neuen oder stark saugenden Wänden immer eine Grundierung (Tiefengrund). So zieht die Deckfarbe weniger in die Wand ein, und du brauchst für den Deckanstrich weniger Farbe.
-                    </div>
-                    <p>Unser Rechner berücksichtigt die Ergiebigkeit der Farbe, die je nach Untergrund und Farbsorte stark schwankt. Willst du tapezieren statt streichen? Dann hilft dir der <a href="/tapete-berechnen/">Tapetenrechner mit Rapport und Versatz</a>.</p>
+                    <h2 id="reichweite">Für wie viele Quadratmeter reichen 5 oder 10 Liter Wandfarbe?</h2>
+                    <p>Das hängt von der Ergiebigkeit auf dem Eimer und der Anzahl der Anstriche ab. Für Alpinaweiß Das Original nennt der Hersteller auf glattem Untergrund etwa 8,5 m² pro Liter und Anstrich. Ohne zusätzliche Reserve gilt bei dieser Farbe:</p>
+                    <ul><li><strong>5 Liter</strong> reichen für rund 42,5 m² bei einem Anstrich oder gut 21 m² bei zwei Anstrichen.</li><li><strong>10 Liter</strong> reichen für rund 85 m² bei einem Anstrich oder 42,5 m² bei zwei Anstrichen.</li></ul>
+                    <p>Für deine eigene Farbe gilt: Liter × Ergiebigkeit in m² je Liter ÷ Anzahl der Anstriche. Möchtest du wie im Rechner 10 % Reserve einplanen, teile das Ergebnis zusätzlich durch 1,10. Aus 42,5 m² werden so rund 38,6 m². Auf rauem Putz kann derselbe Eimer für weniger Fläche reichen. <a href="https://alpina-farben.de/fileadmin/InterfaceAssets/assets/pdf/TI_3224320260116.pdf">Technisches Merkblatt von Alpina (PDF)</a></p>
+                    <p>Willst du tapezieren statt streichen? Dann hilft dir der <a href="/tapete-berechnen/">Tapetenrechner mit Rapport und Versatz</a>.</p>
                 </div>
                 <div>
-                    <h2>Wie misst du deine Wände richtig aus?</h2>
-                    <p>Folge diesen Schritten für möglichst genaue Ergebnisse:</p>
+                    <h2>Wie viel Farbe brauche ich für eine Wand?</h2>
+                    <p>Miss die Wandfläche, die du tatsächlich streichst. Bei einem Zimmer mit 20 m² Grundfläche sind die Wände meist deutlich größer.</p>
                     <ul>
                         <li><strong>Schritt 1:</strong> Miss Breite und Höhe jeder Wand.</li>
                         <li><strong>Schritt 2:</strong> Berechne die Fläche (Breite &times; Höhe).</li>
                         <li><strong>Schritt 3:</strong> Ziehe Fenster und Türen von der Summe ab.</li>
                         <li><strong>Schritt 4:</strong> Addiere alle Wände zur Gesamtfläche in m&sup2;.</li>
                     </ul>
-                    <div class="formula-block">(Fläche &times; Anstriche) / Ergiebigkeit &times; 1,10 (Reserve)</div>
+                    <p><strong>Beispiel für 10 und 20 m²:</strong> Eine Wand mit 4 m Breite und 2,5 m Höhe hat 10 m². Für glatten Putz rechnet der Rechner mit 10 m² je Liter und Anstrich. Bei zwei Anstrichen und 10 % Reserve brauchst du für diese Wand 2,2 Liter. Für 20 m² unter denselben Bedingungen sind es 4,4 Liter.</p><div class="formula-block">Farbbedarf in Litern = Wandfläche × Anstriche ÷ Ergiebigkeit × Reservefaktor</div>
                 </div>
             </div>
 
@@ -199,7 +198,7 @@
         }
 
         document.getElementById('totalSchilderen').innerHTML = totaalSchilderen.toFixed(2).replace('.', ',') + ' m&sup2;';
-        document.getElementById('rendement').innerHTML = rendement + ' m&sup2;';
+        document.getElementById('rendement').innerHTML = rendement + ' m²/L';
         document.getElementById('resLagen').textContent = lagen;
         document.getElementById('totalLiters').textContent = benodigd.toFixed(1).replace('.', ',') + ' L';
         document.getElementById('adviceBox').innerHTML = advice;
