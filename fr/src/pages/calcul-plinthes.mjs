@@ -44,6 +44,8 @@ export default {
   faq: [
     { q: 'Comment calculer le nombre de plinthes ?', a: 'Mesurez le périmètre de la pièce, retirez la largeur des portes, ajoutez une marge de coupe d’environ 10 %, puis divisez par la longueur d’une plinthe et arrondissez au-dessus.' },
     { q: 'Faut-il compter les portes ?', a: 'Non : la plinthe s’arrête au chambranle. Déduisez la largeur de chaque porte, ainsi que les meubles encastrés devant lesquels vous ne posez pas de plinthe.' },
+    { q: 'Quelle est la longueur d’une plinthe ?', a: 'En magasin de bricolage, les plinthes en MDF se vendent surtout en 2,20 m, 2,24 m, 2,40 m ou 2,44 m. Certaines se vendent au mètre linéaire. Vérifiez la longueur sur l’étiquette : elle change le nombre de plinthes à acheter.' },
+    { q: 'Quelle hauteur de plinthe choisir ?', a: 'Les hauteurs courantes vont d’environ 7 cm à 15 cm ; 7 à 8 cm est la plus courante dans les gammes standard, 10 à 15 cm se voit dans les pièces hautes ou de style ancien. Ce n’est pas une norme : c’est un choix esthétique, et la plinthe doit couvrir le joint de dilatation du sol.' },
   ],
 };
 
@@ -66,6 +68,22 @@ const mistakes = [
   ['Raisonner en mètres au lieu de pièces.', 'Les plinthes se vendent en longueurs fixes (par exemple 2,40 m) : c’est le nombre de pièces qu’il faut commander.'],
   ['Sous-estimer les angles.', 'Chaque angle rentrant ou sortant demande une coupe ou une pièce d’angle : plus il y a d’angles, plus la marge doit être élevée.'],
 ];
+const ex22 = calcPlinths({ ...exInput, pieceLength: '2,2' });
+const dimensions = `<section class="dimensions" aria-labelledby="dim-title">
+  <h2 id="dim-title">Dimensions courantes des plinthes</h2>
+  <p>Repères relevés en décembre 2026 dans les gammes de plinthes en MDF de grandes enseignes de bricolage en France (Leroy Merlin, Brico Dépôt). Ce ne sont pas des normes : vérifiez toujours l’étiquette du produit choisi.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Dimensions courantes des plinthes"><table>
+    <caption>Dimensions courantes des plinthes en MDF</caption>
+    <thead><tr><th scope="col">Dimension</th><th scope="col">Valeurs courantes</th><th scope="col">À savoir</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Longueur</th><td>2,20 m · 2,24 m · 2,40 m · 2,44 m</td><td>Certaines plinthes se vendent aussi au mètre linéaire.</td></tr>
+      <tr><th scope="row">Hauteur</th><td>environ 5 · 7 · 8 · 10 · 12 · 15 cm</td><td>7 à 8 cm est le plus courant dans les gammes standard ; 10 à 15 cm pour un style ancien ou une pièce haute.</td></tr>
+      <tr><th scope="row">Épaisseur</th><td>9 à 16 mm</td><td>Une plinthe plus épaisse cache mieux un mur irrégulier ou une ancienne plinthe (surplinthe de rénovation ≈ 19 mm).</td></tr>
+    </tbody>
+  </table></div>
+  <p>La longueur de vente compte : pour la chambre de l’exemple (${n(ex.withWaste)} m avec la marge), il faut <strong>${ex.pieces} plinthes de 2,40 m</strong> mais <strong>${ex22.pieces} plinthes de 2,20 m</strong>. Saisissez la longueur exacte du produit dans le calculateur.</p>
+</section>`;
+
 const next = [
   ['calcul-parquet-stratifie/', 'Parquet & stratifié', 'Paquets de lames et sous-couche pour la même pièce.'],
   ['calcul-carrelage/', 'Calcul carrelage', 'Plinthes carrelées assorties au sol.'],
@@ -79,5 +97,14 @@ export const body = calculatorPage({
   intro: 'Indiquez le périmètre ou la longueur de chaque mur, les longueurs à exclure et la longueur de vente : vous obtenez le nombre de plinthes entières à acheter.',
   form, result, method,
   lead: { categories: [['sols', 'Pose de sol et plinthes']] },
+  extra: dimensions,
+  sources: [
+    { title: 'Leroy Merlin — Plinthe médium (MDF) réversible 12 × 70 mm, L. 2,44 m', url: 'https://www.leroymerlin.fr/produits/plinthe-medium-mdf-reversible-12-x-70-mm-l-2-44-m-68770170.html', badge: 'reference' },
+    { title: 'Leroy Merlin — Plinthe médium (MDF) arrondie 14 × 80 mm, L. 2,2 m', url: 'https://www.leroymerlin.fr/produits/plinthe-medium-mdf-arrondie-14-x-80-mm-l-2-2-m-68766733.html', badge: 'reference' },
+    { title: 'Leroy Merlin — Plinthe médium (MDF) moulurée 16 × 150 mm, L. 2,24 m', url: 'https://www.leroymerlin.fr/produits/plinthe-medium-mdf-mouluree-16-x-150-mm-l-2-24-m-68766831.html', badge: 'reference' },
+    { title: 'Leroy Merlin — Surplinthe de rénovation MDF 19 × 110 mm, L. 2,4 m', url: 'https://www.leroymerlin.fr/produits/surplinthe-de-renovation-medium-mdf-melamine-blanc-19-x-110-mm-l-2-4-m-70540995.html', badge: 'reference' },
+    { title: 'Brico Dépôt — Plinthe MDF brut réversible 9 × 69 × 2400 mm', url: 'https://www.bricodepot.fr/p/5059340803326/plinthe-mdf-brut-reversible-9x69x2400-mm', badge: 'reference' },
+  ],
+  sourcesMeta: { checked: '3 décembre 2026', note: 'Dimensions relevées dans les fiches produits ; les gammes changent selon les magasins.' },
   example: exampleView, mistakes, next,
 });

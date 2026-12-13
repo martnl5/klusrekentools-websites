@@ -42,6 +42,8 @@ export default {
   faq: [
     { q: 'Combien de sacs de ciment pour 1 m³ de béton ?', a: 'Avec un dosage de 350 kg/m³, il faut 10 sacs de 35 kg ou 14 sacs de 25 kg, sans compter la réserve.' },
     { q: 'Comment calculer le volume d’une dalle ?', a: 'Multipliez la longueur par la largeur et par l’épaisseur en mètres. Une dalle de 4 × 3 m et 12 cm d’épaisseur représente 1,44 m³, avant réserve.' },
+    { q: 'Quel est le poids d’un m³ de béton ?', a: 'Un béton courant pèse environ 2,4 tonnes par m³, et environ 2,5 tonnes une fois armé (valeurs de calcul de l’Eurocode 1). La norme NF EN 206 range dans les bétons « normaux » ceux de 2 000 à 2 600 kg/m³.' },
+    { q: 'Comment calculer le béton d’une fondation (semelle filante) ?', a: 'Multipliez la longueur totale des semelles par leur largeur et leur profondeur, en mètres. 12 m de semelle de 40 cm de large et 30 cm de profondeur représentent 1,44 m³ avant réserve. Les dimensions de la semelle dépendent du sol et des charges : faites-les définir par un professionnel.' },
     { q: 'Quel dosage pour une dalle ?', a: 'Le dosage de 350 kg/m³ est couramment utilisé pour les dalles et fondations de particuliers. Pour un ouvrage porteur, faites valider la composition par un professionnel.' },
   ],
 };
@@ -67,6 +69,17 @@ const mistakes = [
   ['Oublier la fondation de la dalle.', 'La couche de forme compactée (grave, hérisson) et l’isolant éventuel se calculent à part.'],
   ['Ignorer le ferraillage et les joints.', 'Treillis soudé, joints de fractionnement et épaisseur minimale dépendent de l’usage (terrasse, garage) : ils ne sont pas calculés ici.'],
 ];
+const fInput = { length: '12', width: '0,4', thicknessCm: '30', reserve: '5', cementBag: '35' };
+const f = calcConcrete(fInput);
+const extra = `<section class="foundation" aria-labelledby="foundation-title">
+  <h2 id="foundation-title">Fondation : volume de béton d’une semelle filante</h2>
+  <p>Une semelle filante se calcule comme une dalle très étroite : <strong>longueur totale × largeur × profondeur</strong>. Saisissez la longueur totale des semelles dans « Longueur », leur largeur dans « Largeur » et leur profondeur dans « Épaisseur ou profondeur ».</p>
+  <p>Exemple pour un petit abri de 3 × 3 m : 12 m de semelle de 40 cm de large et 30 cm de profondeur donnent ${n(f.netVolume, 2)} m³, soit ${n(f.volume, 2)} m³ avec 5 % de réserve, ${f.cementBags} sacs de ciment de 35 kg pour un dosage de 350 kg/m³, et environ ${n(f.volume * 2.4, 1)} t de béton frais.</p>
+  <p>Ces dimensions sont un exemple de calcul, pas une recommandation : la largeur et la profondeur d’une fondation dépendent du sol, du gel et des charges (DTU 13.1). Faites-les définir par un professionnel.</p>
+  <h3>Poids du béton</h3>
+  <p>Pour estimer une livraison ou la charge d’une remorque, comptez environ <strong>2,4 t par m³</strong> de béton courant et <strong>2,5 t par m³</strong> de béton armé (valeurs de calcul de l’Eurocode 1). La norme NF EN 206 range dans les bétons « normaux » ceux de 2 000 à 2 600 kg/m³ ; au-dessous on parle de béton léger, au-dessus de béton lourd.</p>
+</section>`;
+
 const next = [
   ['calcul-parpaings-briques/', 'Parpaings & briques', 'Monter un mur sur votre fondation : blocs et mortier.'],
   ['calcul-paves/', 'Calcul pavés', 'Pour une allée ou une terrasse posée sur lit de sable plutôt que coulée.'],
@@ -81,5 +94,10 @@ export const body = calculatorPage({
   intro: 'Calculez le volume de béton d’une dalle, d’une semelle ou d’un plot, puis les quantités de ciment, de sable et de gravillons pour un béton dosé à 350 kg/m³.',
   form, result, method,
   lead: { categories: [['beton', 'Dalle / béton'], ['maconnerie', 'Maçonnerie']] },
+  extra,
+  sources: [
+    { title: 'Wikipédia — Béton : classification selon la masse volumique (NF EN 206)', url: 'https://fr.wikipedia.org/wiki/B%C3%A9ton#Classification_des_b%C3%A9tons', badge: 'reference' },
+  ],
+  sourcesMeta: { checked: '3 décembre 2026' },
   example: exampleView, mistakes, next,
 });
