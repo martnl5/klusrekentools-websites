@@ -4,12 +4,36 @@ import { url } from '../templates/layout.mjs';
 import frFR from '../assets/js/regions/fr-FR.js';
 import { heatPumpSizing } from '../assets/js/calc/energy.js';
 import { n } from '../templates/fmt.mjs';
+import { costTop, costTable } from '../templates/cost.mjs';
 
 const mpr = frFR.datasets.mprParGeste;
 const ceil = frFR.datasets.incomeCeilings;
 const elec = frFR.datasets.electricityPrice;
 const euro = n => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
 const priceStr = String(elec.value).replace('.', ',');
+
+const costDate = 'Mis à jour le 13 décembre 2026. Prix indicatifs TTC, pose comprise, avant aides.';
+const costTopHtml = costTop({
+  title: 'Combien coûte une pompe à chaleur ? L’essentiel',
+  date: costDate,
+  cards: [['9 000 – 18 000 €', 'PAC air/eau posée (TVA 5,5 %)'], ['10 000 – 25 000 €', 'PAC géothermique (sur devis après étude)'], [`jusqu’à ${euro(mpr.gestures.pac_air_eau.tres_modeste)}`, 'MaPrimeRénov’ par geste, air/eau, revenus très modestes (2026)']],
+  category: '158', ctaText: 'Obtenir un chiffrage pour votre logement : comparez des devis d’installateurs.',
+  small: 'Les fourchettes varient selon la source et le logement. <a href="#prix-pac">Voir le tableau des prix et des aides</a>. Formulaire hébergé par notre partenaire ViteUnDevis.com, qui nous verse une commission si votre demande est transmise.',
+});
+const costTableHtml = costTable({
+  id: 'prix-pac', title: 'Prix d’une pompe à chaleur et aides en 2026', date: costDate,
+  blocks: [
+    ['table', 'Prix indicatifs par type de pompe à chaleur', ['Type', 'Prix posé (TTC)', 'Aide MaPrimeRénov’ par geste'], [
+      ['Air/air (climatisation réversible)', 'monosplit 2 000 – 4 000 € ; multisplit 3 000 – 13 000 €', 'Non éligible'],
+      ['Air/eau', '9 000 – 18 000 €', `${euro(mpr.gestures.pac_air_eau.tres_modeste)} / ${euro(mpr.gestures.pac_air_eau.modeste)} / ${euro(mpr.gestures.pac_air_eau.intermediaire)}*`],
+      ['Géothermique (sol/eau, eau/eau)', '10 000 – 25 000 € environ, sur devis après étude', `${euro(mpr.gestures.pac_geo.tres_modeste)} / ${euro(mpr.gestures.pac_geo.modeste)} / ${euro(mpr.gestures.pac_geo.intermediaire)}*`]]],
+    ['small', `* Forfaits 2026 pour les revenus très modestes / modestes / intermédiaires (métropole), pour une demande déposée en 2026, sous conditions (entreprise RGE, logement de plus de 15 ans). Plafond de dépenses : ${euro(mpr.gestures.pac_air_eau.expenseCap)} (air/eau), ${euro(mpr.gestures.pac_geo.expenseCap)} (géothermique).`],
+    ['h3', 'TVA et autres aides'],
+    ['p', 'La TVA est de 5,5 % pour l’achat et la pose d’une pompe à chaleur air/eau ou géothermique dans un logement de plus de deux ans, par une entreprise RGE. Un appareil acheté seul est à 20 %. Les primes CEE (Coup de pouce Chauffage) s’ajoutent selon le fournisseur : demandez le montant avant de signer.'],
+    ['p', `<strong>2027 :</strong> ${mpr.announcement.text} Vérifiez les règles en vigueur à la date de votre devis.`],
+    ['small', 'Sources prix : <a href="https://proxi.totalenergies.fr/particuliers/actualites/prix-d-une-pompe-a-chaleur-le-guide-complet-2026" target="_blank" rel="noopener">TotalEnergies Proxi (30 novembre 2026)</a> et <a href="https://www.hellowatt.fr/pompe-a-chaleur/installation-pompe-chaleur/prix-pompe-a-chaleur" target="_blank" rel="noopener">Hello Watt (11 décembre 2026)</a> ; ce sont des guides commerciaux, les prix réels viennent des devis. Aides : voir les sources officielles en bas de page.'],
+  ],
+});
 
 const form = `
 ${group('1. Puissance indicative', `
@@ -102,6 +126,8 @@ export default {
   breadcrumb: 'Simulateur pompe à chaleur', kind: 'calculator',
   scripts: ['pages/pac.js', 'ui/lead.js'],
   faq: [
+    { q: 'Combien coûte une pompe à chaleur posée ?', a: 'D’après deux guides de prix de fin 2026, une pompe à chaleur air/eau coûte environ 9 000 à 18 000 € TTC pose comprise, une géothermique environ 10 000 à 25 000 € après étude. Une air/air monosplit coûte 2 000 à 4 000 €. Le prix dépend du logement, de la puissance et de l’installateur : comparez plusieurs devis.' },
+    { q: 'Quelle TVA pour une pompe à chaleur ?', a: 'Une TVA de 5,5 % s’applique à l’achat et à la pose d’une pompe à chaleur air/eau ou géothermique dans un logement de plus de deux ans, par une entreprise RGE. Un appareil acheté seul est à 20 %.' },
     { q: 'Quelle puissance de pompe à chaleur pour 100 m² ?', a: 'Cela dépend surtout de l’isolation et du climat. Pour 100 m² sous 2,5 m avec une isolation partielle et −7 °C de température de base, l’ordre de grandeur est d’environ 8 kW, mais seul un calcul des déperditions par un professionnel permet de choisir le modèle.' },
     { q: 'Quel montant MaPrimeRénov’ pour une pompe à chaleur air/eau en 2026 ?', a: 'En métropole, le forfait par geste est de 5 000 € pour les revenus très modestes, 4 000 € pour les revenus modestes et 3 000 € pour les revenus intermédiaires, sous conditions. Les revenus supérieurs n’y ont pas droit.' },
     { q: 'La pompe à chaleur air/air est-elle aidée par MaPrimeRénov’ ?', a: 'Non, pas dans le parcours par geste. Elle peut éventuellement être prise en compte dans une rénovation d’ampleur accompagnée.' },
@@ -140,9 +166,10 @@ export const body = calculatorPage({
   breadcrumb: 'Simulateur pompe à chaleur',
   h1: 'Simulateur pompe à chaleur : puissance, coûts et MaPrimeRénov’',
   intro: 'Trois estimations séparées : un ordre de grandeur de puissance, la comparaison de vos coûts de chauffage, et le forfait MaPrimeRénov’ par geste en vigueur depuis le 1er septembre 2026. Chaque partie fonctionne seule.',
+  costTop: costTopHtml, costTable: costTableHtml,
   form, result, method,
-  sources: [...mpr.sources.map(x => ({ ...x, badge: 'official' })), { ...mpr.announcement.source, badge: 'announcement' }, ...elec.sources.map(x => ({ ...x, badge: 'secondary' }))],
-  sourcesMeta: { checked: '27 novembre 2026', note: `${elec.note} Le barème utilisé correspond aux demandes déposées du 1er septembre au 31 décembre 2026.` },
+  sources: [...mpr.sources.map(x => ({ ...x, badge: 'official' })), { title: 'TotalEnergies Proxi — prix d’une pompe à chaleur (30 novembre 2026)', url: 'https://proxi.totalenergies.fr/particuliers/actualites/prix-d-une-pompe-a-chaleur-le-guide-complet-2026', badge: 'secondary' }, { title: 'Hello Watt — prix d’une pompe à chaleur (11 décembre 2026)', url: 'https://www.hellowatt.fr/pompe-a-chaleur/installation-pompe-chaleur/prix-pompe-a-chaleur', badge: 'secondary' }, { ...mpr.announcement.source, badge: 'announcement' }, ...elec.sources.map(x => ({ ...x, badge: 'secondary' }))],
+  sourcesMeta: { checked: '27 novembre 2026 (prix : 13 décembre 2026)', note: `${elec.note} Le barème utilisé correspond aux demandes déposées du 1er septembre au 31 décembre 2026.` },
   lead: { categories: [['pompe-a-chaleur', 'Pompe à chaleur']] },
   example: exampleView, mistakes, next,
 });

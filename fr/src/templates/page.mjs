@@ -67,6 +67,7 @@ export function calculatorPage(p) {
     <p class="lead">${p.intro}</p>
   </div>
 </div>
+${p.costTop || ''}
 <div class="wrap calc-layout">
   <section class="calc-card" aria-labelledby="form-title">
     <h2 id="form-title" class="sr-only">Vos données</h2>
@@ -90,6 +91,7 @@ export function calculatorPage(p) {
     <div class="method-body">${p.method}</div>
   </details>
   ${p.extra || ''}
+  ${p.costTable || ''}
   ${nextBlock(p.next)}
   ${p.lead ? leadDrawer(p.lead) : ''}
   ${p.sources ? sourcesBlock(p.sources, p.sourcesMeta || {}) : ''}
