@@ -480,3 +480,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .krt-material-detail { flex: 1 1 100%; margin: 0; color: #4f5d6d; font-size: 13px; line-height: 1.5; }
 .calc-result[data-state="invalid"] .result-main, [data-state="invalid"] .result-main { opacity: .55; }
 .krt-material-row .krt-material-name::after { content: none; }
+
+/* Icônes d'application sur les tuiles de l'accueil */
+.tile-ico { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-bottom: 6px; background: var(--white); border: 2px solid var(--amber); border-radius: 14px; color: var(--amber); font-style: normal; }
+.tile-ico img { width: 44px; height: 44px; object-fit: contain; display: block; }
