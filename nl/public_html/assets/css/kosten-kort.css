@@ -1,0 +1,31 @@
+/* Kostenblok bovenaan de warmtepomppagina: prijsrange, één postcodeveld en één offerteknop. */
+.kosten-kort { padding: 28px 0 8px; background: var(--cream, #f6f3ec); color: var(--ink, #081321); }
+.kosten-kort-card { padding: 24px 26px; border: 1px solid var(--line-light, #d4d8de); border-left: 5px solid var(--yellow, #ffc400); border-radius: 18px; background: var(--paper, #fffdfa); box-shadow: var(--soft-shadow, 0 12px 30px rgba(15,25,39,.09)); }
+.kosten-kort h2 { margin: 0 0 4px; color: var(--ink, #081321); font-family: var(--display); font-size: clamp(22px, 3vw, 30px); font-weight: 950; line-height: 1.15; }
+.kosten-bijgewerkt { margin: 0 0 16px; color: var(--muted-dark, #4f5d6d); font-size: 14px; }
+.kosten-range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; padding: 0; list-style: none; }
+.kosten-range li { padding: 14px 16px; border: 1px solid var(--line-light, #d4d8de); border-radius: 12px; background: #fff; }
+.kosten-range strong { display: block; color: var(--ink, #081321); font-size: clamp(19px, 2.4vw, 24px); font-weight: 900; line-height: 1.2; }
+.kosten-range span { display: block; margin-top: 2px; color: var(--muted-dark, #4f5d6d); font-size: 14px; }
+.kosten-form { display: grid; grid-template-columns: minmax(0, 260px) max-content; gap: 8px 12px; align-items: end; }
+.kosten-form label { grid-column: 1 / -1; color: var(--ink, #081321); font-size: 15px; font-weight: 800; }
+.kosten-form input { box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1px solid #8a94a3; border-radius: 10px; background: #fff; color: var(--ink, #081321); font: inherit; font-size: 17px; text-transform: uppercase; }
+.kosten-form input[aria-invalid="true"] { border-color: #b3261e; }
+.kosten-form button { min-height: 48px; padding: 10px 20px; border: 1px solid #f5be00; border-radius: 10px; background: #ffca05; color: #081321; cursor: pointer; font: inherit; font-size: 15px; font-weight: 900; }
+.kosten-form button:hover { background: #ffdb4d; }
+.kosten-form input:focus-visible, .kosten-form button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.kosten-fout { grid-column: 1 / -1; min-height: 0; margin: 0; color: #b3261e; font-size: 14px; }
+.kosten-fout:empty { display: none; }
+.kosten-klein { margin: 12px 0 0; color: var(--muted-dark, #4f5d6d); font-size: 13px; }
+.kosten-klein a { color: inherit; }
+@media (max-width: 720px) {
+  .kosten-kort-card { padding: 18px 16px; }
+  .kosten-range { grid-template-columns: 1fr; }
+  .kosten-form { grid-template-columns: 1fr; }
+  .kosten-form button { width: 100%; }
+}
+.kosten-tabel { width: 100%; margin: 16px 0 14px; border-collapse: collapse; font-size: 15px; }
+.kosten-tabel caption { padding: 0 0 10px; color: var(--ink, #081321); font-weight: 850; text-align: left; }
+.kosten-tabel th, .kosten-tabel td { padding: 10px 12px; border-bottom: 1px solid var(--line-light, #d4d8de); color: var(--ink, #081321); text-align: left; vertical-align: top; }
+.kosten-tabel thead th { background: #eef1f5; font-weight: 850; }
+.kosten-scroll { overflow-x: auto; }
