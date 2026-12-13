@@ -29,3 +29,11 @@
 .kosten-tabel th, .kosten-tabel td { padding: 10px 12px; border-bottom: 1px solid var(--line-light, #d4d8de); color: var(--ink, #081321); text-align: left; vertical-align: top; }
 .kosten-tabel thead th { background: #eef1f5; font-weight: 850; }
 .kosten-scroll { overflow-x: auto; }
+
+/* Variant zonder postcodeveld (partnerformulier van Bobex): één knop. */
+.kosten-form--knop { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.kosten-form--knop .kosten-label { margin: 0; color: var(--ink, #081321); font-size: 15px; font-weight: 800; }
+.kosten-knop { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; width: max-content; max-width: 100%; padding: 10px 22px; border: 1px solid #f5be00; border-radius: 10px; background: #ffca05; color: #081321; font-size: 15px; font-weight: 900; text-decoration: none; }
+.kosten-knop:hover { background: #ffdb4d; }
+.kosten-knop:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+@media (max-width: 720px) { .kosten-knop { width: 100%; } }

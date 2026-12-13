@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laadpaal berekenen: laadtijd en kosten | Klusrekentools</title>
-    <meta name="description" content="Bereken netenergie, laadtijd en kosten van je laadpaal per sessie, maand en jaar.">
+    <meta name="description" content="Wat kost een laadpaal thuis? Paal vanaf ca. €644, extra groep €200–€350, graafwerk ca. €45 per meter. Bereken ook laadtijd en laadkosten.">
     <link rel="canonical" href="https://klusrekentools.nl/laadpaal-berekenen/">
     <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/laadpaal-berekenen/">
     <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/laadpaal-berekenen/">
@@ -56,6 +56,7 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6">
+<link rel="stylesheet" href="/assets/css/kosten-kort.css?v=20261130-rc-6">
     <link rel="stylesheet" href="/assets/css/calculator.css?v=20261130-rc-6">
     <meta name="theme-color" content="#081321">
     <script src="/assets/js/consent.js?v=20261130-rc-6" defer></script>
@@ -70,6 +71,7 @@
   <script src="/assets/js/affiliate-config.js?v=20261130-rc-6" defer></script><script src="/assets/js/affiliate-providers.js?v=20261130-rc-6" defer></script>
   <script>window.KRT_UX_CONFIG={calculatorId:"laadpaal",market:'nl',form:"#evForm",readySelector:"#result",advanced:{fields:["efficiency","tariffType","price","comparisonPower","comparisonPrice"],toggleLabel:"Berekening verfijnen",hideLabel:"Verberg geavanceerde instellingen",note:"Technische aannames en tarieven. Er wordt met gangbare standaardwaarden gerekend; pas ze hier aan voor jouw situatie."}};</script>
   <script src="/assets/js/ux-laag.js?v=20261130-rc-6" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wat kost een laadpaal thuis?","acceptedAnswer":{"@type":"Answer","text":"De laadpaal zelf kost ongeveer €644 tot €1.028. Daar komen installatiekosten bij: gemiddeld €200 tot €350 voor een extra groep in de meterkast en ongeveer €45 per meter graafwerk. Het totaal hangt af van je situatie, vraag daarom offertes aan."}},{"@type":"Question","name":"Kan ik thuis met 11 of 22 kW laden?","acceptedAnswer":{"@type":"Answer","text":"Alleen met een 3-fase aansluiting en een auto die dat laadvermogen ondersteunt. Op een standaard 1-fase aansluiting is het maximum 7,4 kW."}}]}</script>
 </head>
 
 <body><a class="skip-link" href="#main">Ga naar de inhoud</a>
@@ -89,6 +91,24 @@
                 <aside class="igx-hero-note" aria-label="Rekenbasis"><strong>Rekenbasis 2026</strong><span>Bronnen gecontroleerd 8 september 2026</span><span>Indicatie, geen installatie-ontwerp</span></aside>
             </div>
         </header>
+
+    <section class="kosten-kort" aria-labelledby="kosten-kort-title">
+      <div class="wrap">
+        <div class="kosten-kort-card">
+          <h2 id="kosten-kort-title">Wat kost een laadpaal thuis? In het kort</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Prijspeil maart 2026 (bron), incl. btw.</p>
+          <ul class="kosten-range"><li><strong>€644 – €1.028</strong><span>Laadpaal zelf (wandmodel, 22 kW)</span></li><li><strong>€200 – €350</strong><span>Extra groep in de meterkast</span></li><li><strong>ca. €45 per meter</strong><span>Graafwerk voor de kabel</span></li></ul>
+          <form class="kosten-form" data-kosten-form action="#offerte-aanvraag" novalidate>
+            <label for="kosten-postcode">Wat kost het bij jou? Vraag gratis offertes voor een laadpaal aan met je postcode</label>
+            <input id="kosten-postcode" name="postcode" type="text" inputmode="text" autocomplete="postal-code" maxlength="7" placeholder="1234 AB" aria-describedby="kosten-fout">
+            <button type="submit">Vraag offertes aan</button>
+            <p id="kosten-fout" class="kosten-fout" data-kosten-error aria-live="polite"></p>
+          </form>
+          <p class="kosten-klein">Gratis en vrijblijvend, via Slimster. Het formulier heeft drie korte stappen. <a href="#prijstabel">Bekijk de kostenopbouw</a>. Het totaal hangt af van je meterkast en de afstand tot de paal.</p>
+        </div>
+      </div>
+    </section>
+
         <section class="calc-section">
             <div class="wrap">
                 <div class="calc-grid igx-calc-grid">
@@ -144,7 +164,15 @@
                     </aside>
                 </div>
                 <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor een laadpaal aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
-<div class="lead-slot" data-slimster-offerte="laadpaal" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-laadpaal-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-laadpaal-heading">Wil je een laadpaal laten plaatsen?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor een laadpaal thuis of op een bedrijfslocatie. In twee korte stappen, gratis en vrijblijvend.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-laadpaal-panel">Offerte voor een laadpaal aanvragen</button><div class="lead-cta-panel" id="offerte-laadpaal-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<div class="lead-slot" data-slimster-offerte="laadpaal" data-postcode-first id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-laadpaal-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-laadpaal-heading">Wil je een laadpaal laten plaatsen?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor een laadpaal thuis of op een bedrijfslocatie. In drie korte stappen, gratis en vrijblijvend.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-laadpaal-panel">Offerte voor een laadpaal aanvragen</button><div class="lead-cta-panel" id="offerte-laadpaal-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="calc-content igx-method" id="prijstabel" aria-labelledby="prijs-title">
+          <h2 id="prijs-title">Wat kost een laadpaal thuis? Kostenopbouw 2026</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Prijspeil maart 2026 (bron), incl. btw.</p>
+          <div class="kosten-scroll"><table class="kosten-tabel"><caption>Richtprijzen laadpaal en installatie</caption><thead><tr><th scope="col">Onderdeel</th><th scope="col">Richtprijs</th></tr></thead><tbody><tr><th scope="row">Laadpaal (wandmodel, 22 kW; de bron noemt €644 tot €1.028)</th><td>€644 – €1.028</td></tr><tr><th scope="row">Extra groep / meterkastaanpassing (gemiddeld)</th><td>€200 – €350</td></tr><tr><th scope="row">Graafwerk (kabel door de tuin of oprit)</th><td>ca. €45 per meter greppel</td></tr><tr><th scope="row">Montagepaal met fundering in plaats van wandmontage</th><td>€150 – €1.000 extra</td></tr><tr><th scope="row">Netverzwaring voor 3-fase aansluiting</th><td>Meestal gratis, wel mogelijk wachttijd</td></tr></tbody></table></div>
+          <h3>1-fase of 3-fase?</h3>
+          <p>Op een standaard 1-fase aansluiting laad je met maximaal 7,4 kW. Voor 11 of 22 kW heb je 3 fasen nodig, en alleen als je auto dat ondersteunt. Een slimme laadpaal laat je goedkoper laden op momenten met een lage stroomprijs; de bron noemt een extra besparing tot €455 per jaar.</p>
+          <p class="kosten-klein">Bron: <a href="https://www.frankenergie.nl/nl/kennisbank/laadpaal/wat-kost-een-laadpaal-thuis" target="_blank" rel="noopener">Frank Energie, laatst bewerkt 20 maart 2026</a>. Een vast totaalbedrag geeft de bron niet; richtprijzen, geen offerte. Subsidie vermeldt de bron niet.</p>
+          </section>
 <section class="calc-content igx-method">
                     <div class="calc-content-grid">
                         <div>
@@ -204,7 +232,7 @@
                 </section>
                 <section class="igx-sources">
                     <h2>Bronnen en actualiteit</h2>
-                    <p>Gecontroleerd op 8 september 2026. Controleer voor aanschaf of installatie altijd auto, meterkast, laadpunt en contractvoorwaarden.</p>
+                    <p>Prijzen gecontroleerd op 13 december 2026; rekenmodel gecontroleerd op 8 september 2026. Controleer voor aanschaf of installatie altijd auto, meterkast, laadpunt en contractvoorwaarden.</p>
                     <ul>
                         <li><a href="https://www.rvo.nl/onderwerpen/elektrisch-rijden" target="_blank" rel="noopener">RVO &mdash; elektrisch rijden</a></li>
                         <li><a href="https://www.milieucentraal.nl/duurzaam-vervoer/elektrische-auto/opladen-elektrische-auto/" target="_blank" rel="noopener">Milieu Centraal &mdash; opladen elektrische auto</a></li>
@@ -214,6 +242,8 @@
                 <section class="igx-faq-section">
                     <h2>Veelgestelde vragen</h2>
                     <div class="faq">
+            <details><summary><h3>Wat kost een laadpaal thuis?</h3></summary><p>De laadpaal zelf kost ongeveer €644 tot €1.028. Daar komen installatiekosten bij: gemiddeld €200 tot €350 voor een extra groep in de meterkast en ongeveer €45 per meter graafwerk. Het totaal hangt af van je situatie, vraag daarom offertes aan.</p></details>
+            <details><summary><h3>Kan ik thuis met 11 of 22 kW laden?</h3></summary><p>Alleen met een 3-fase aansluiting en een auto die dat laadvermogen ondersteunt. Op een standaard 1-fase aansluiting is het maximum 7,4 kW.</p></details>
                         <details>
                             <summary>
                                 <h3>Wat is het verschil tussen 1-fase en 3-fase laden?</h3>
@@ -252,6 +282,23 @@
             </div>
         </section>
     </main>
+<script>
+(function(){
+  var f=document.querySelector('[data-kosten-form]');
+  if(!f)return;
+  var input=f.querySelector('input'),err=f.querySelector('[data-kosten-error]');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=input.value.trim().toUpperCase().replace(/^(\d{4})\s*([A-Z]{2})$/,'$1 $2');
+    if(!/^[1-9][0-9]{3} [A-Z]{2}$/.test(v)){err.textContent='Vul een geldige postcode in, bijvoorbeeld 1234 AB.';input.setAttribute('aria-invalid','true');input.focus();return;}
+    err.textContent='';input.removeAttribute('aria-invalid');
+    var slot=document.querySelector('[data-slimster-warmtepomp],[data-slimster-offerte]');
+    if(slot){slot.dataset.prefillPostcode=v;slot.dispatchEvent(new CustomEvent('krt:prefill-postcode'));}
+    var go=document.querySelector('[data-offerte-shortcut]');
+    if(go)go.click();else if(slot)slot.scrollIntoView();
+  });
+})();
+</script>
     <script src="/assets/js/ev-charger-calculator.js?v=20261130-rc-6"></script>
     <script>
         const n = id => Number(document.getElementById(id).value),

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thuisbatterij kosten en terugverdientijd berekenen</title>
-    <meta name="description" content="Wat kost een thuisbatterij en loont hij na 2027? Reken met je eigen opwek, verbruik en tarieven.">
+    <meta name="description" content="Wat kost een thuisbatterij in 2026? Vast systeem 5 kWh ca. €3.800, 10 kWh ca. €6.000, incl. installatie. Bereken of hij loont na het einde van salderen.">
     <link rel="canonical" href="https://klusrekentools.nl/thuisbatterij-berekenen/">
     <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/thuisbatterij-berekenen/">
     <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/thuisbatterij-berekenen/">
@@ -12,13 +12,14 @@
     <meta property="og:description" content="Bereken wat het einde van salderen jou kost en of een thuisbatterij loont.">
     <meta property="og:type" content="website">
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wanneer stopt de salderingsregeling?","acceptedAnswer":{"@type":"Answer","text":"De salderingsregeling voor zonnepanelen stopt per 1 januari 2027. Vanaf die datum wordt teruggeleverde stroom niet langer verrekend tegen het volledige leveringstarief."}},{"@type":"Question","name":"Wat krijg je nog voor teruggeleverde stroom na 2027?","acceptedAnswer":{"@type":"Answer","text":"Energieleveranciers zijn verplicht minimaal 50% van het kale leveringstarief te vergoeden voor teruggeleverde stroom, tot 2030."}},{"@type":"Question","name":"Welke gegevens heb je nodig voor deze berekening?","acceptedAnswer":{"@type":"Answer","text":"Gebruik je jaaropwek, jaarlijks stroomverbruik, direct eigen verbruik, stroomprijs, terugleververgoeding en terugleverkosten (per kWh en eventueel een vast bedrag per jaar). Voor de batterij vul je capaciteit, prijs, cycli en rendement in."}},{"@type":"Question","name":"Waarom verschilt de uitkomst per energiecontract?","acceptedAnswer":{"@type":"Answer","text":"De stroomprijs, terugleververgoeding en terugleverkosten komen uit je contract en kunnen veranderen. De tool laat zien hoe dat verschil de indicatieve jaarlijkse opbrengst van verschoven zonnestroom be\u00efnvloedt."}},{"@type":"Question","name":"Loont een thuisbatterij na het einde van salderen?","acceptedAnswer":{"@type":"Answer","text":"Dat hangt af van je opwek, verbruik, energieprijzen en de prijs van de batterij. Een thuisbatterij verschuift zelf opgewekte stroom naar momenten dat je hem zelf gebruikt, in plaats van hem voor een lage vergoeding terug te leveren."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wat kost een thuisbatterij in 2026?","acceptedAnswer":{"@type":"Answer","text":"Een vast systeem van 5 kWh kost ongeveer €3.800 inclusief installatie en btw (offertes €3.000 tot €4.800), een systeem van 10 kWh ongeveer €6.000 (€5.200 tot €8.200). Een stekkerbatterij kost ongeveer €250 tot €500 per kWh opslag."}},{"@type":"Question","name":"Is er subsidie voor een thuisbatterij?","acceptedAnswer":{"@type":"Answer","text":"Er is geen rijkssubsidie. Soms is er een regeling van je gemeente of provincie; controleer dat vóór je een offerte accepteert."}},{"@type":"Question","name":"Heb ik een eigen groep nodig voor een thuisbatterij?","acceptedAnswer":{"@type":"Answer","text":"Vaak wel. Een extra groep in de meterkast kost ongeveer €100 tot €450."}},{"@type":"Question","name":"Wanneer stopt de salderingsregeling?","acceptedAnswer":{"@type":"Answer","text":"De salderingsregeling voor zonnepanelen stopt per 1 januari 2027. Vanaf die datum wordt teruggeleverde stroom niet langer verrekend tegen het volledige leveringstarief."}},{"@type":"Question","name":"Wat krijg je nog voor teruggeleverde stroom na 2027?","acceptedAnswer":{"@type":"Answer","text":"Energieleveranciers zijn verplicht minimaal 50% van het kale leveringstarief te vergoeden voor teruggeleverde stroom, tot 2030."}},{"@type":"Question","name":"Welke gegevens heb je nodig voor deze berekening?","acceptedAnswer":{"@type":"Answer","text":"Gebruik je jaaropwek, jaarlijks stroomverbruik, direct eigen verbruik, stroomprijs, terugleververgoeding en terugleverkosten (per kWh en eventueel een vast bedrag per jaar). Voor de batterij vul je capaciteit, prijs, cycli en rendement in."}},{"@type":"Question","name":"Waarom verschilt de uitkomst per energiecontract?","acceptedAnswer":{"@type":"Answer","text":"De stroomprijs, terugleververgoeding en terugleverkosten komen uit je contract en kunnen veranderen. De tool laat zien hoe dat verschil de indicatieve jaarlijkse opbrengst van verschoven zonnestroom be\u00efnvloedt."}},{"@type":"Question","name":"Loont een thuisbatterij na het einde van salderen?","acceptedAnswer":{"@type":"Answer","text":"Dat hangt af van je opwek, verbruik, energieprijzen en de prijs van de batterij. Een thuisbatterij verschuift zelf opgewekte stroom naar momenten dat je hem zelf gebruikt, in plaats van hem voor een lage vergoeding terug te leveren."}}]}</script>
 
     <link rel="stylesheet" href="/assets/css/inter.css?v=20261130-rc-6">
     <link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6">
     <link rel="stylesheet" href="/assets/css/calculator.css?v=20261130-rc-6">
     <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261130-rc-6">
     <link rel="stylesheet" href="/assets/css/lead-module.css?v=20261130-rc-6">
+<link rel="stylesheet" href="/assets/css/kosten-kort.css?v=20261130-rc-6">
     <style>
         /* Alleen deze pagina: kort antwoord, voorbeeldtabel en regels. */
         .tb-kort { margin: 0 0 28px; padding: 18px 20px; border: 1px solid #d4d8de; border-left: 5px solid var(--yellow-deep, #d99a00); border-radius: 12px; background: #fffdfa; color: #101927; }
@@ -63,6 +64,23 @@
         <div class="deadline-banner">&#9888;&nbsp; Salderen stopt op 1 januari 2027 &mdash; <a href="/salderen-stopt/">lees hier wat er verandert</a></div>
     </div>
 </header>
+
+    <section class="kosten-kort" aria-labelledby="kosten-kort-title">
+      <div class="wrap">
+        <div class="kosten-kort-card">
+          <h2 id="kosten-kort-title">Wat kost een thuisbatterij? In het kort</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Richtprijzen inclusief btw en installatie.</p>
+          <ul class="kosten-range"><li><strong>€250 – €500 per kWh</strong><span>Stekkerbatterij (klein, zelf aansluiten)</span></li><li><strong>ca. €3.800</strong><span>Vast systeem 5 kWh (offertes €3.000 – €4.800)</span></li><li><strong>ca. €6.000</strong><span>Vast systeem 10 kWh (offertes €5.200 – €8.200)</span></li></ul>
+          <form class="kosten-form" data-kosten-form action="#offerte-aanvraag" novalidate>
+            <label for="kosten-postcode">Wat kost het bij jou? Vraag gratis offertes voor een vaste thuisbatterij aan met je postcode</label>
+            <input id="kosten-postcode" name="postcode" type="text" inputmode="text" autocomplete="postal-code" maxlength="7" placeholder="1234 AB" aria-describedby="kosten-fout">
+            <button type="submit">Vraag offertes aan</button>
+            <p id="kosten-fout" class="kosten-fout" data-kosten-error aria-live="polite"></p>
+          </form>
+          <p class="kosten-klein">Gratis en vrijblijvend, via Slimster. Het formulier heeft drie korte stappen. <a href="#prijstabel">Bekijk de prijstabel</a>. Er is geen rijkssubsidie voor een thuisbatterij.</p>
+        </div>
+      </div>
+    </section>
 
 <section class="calc-section">
     <div class="wrap">
@@ -146,7 +164,18 @@
         
 
         <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor een thuisbatterij aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
-<div class="lead-slot" data-slimster-offerte="thuisbatterij" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-thuisbatterij-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-thuisbatterij-heading">Wil je een vaste thuisbatterij laten installeren?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor een vaste thuisbatterij met installatie door een vakbedrijf. In twee korte stappen, gratis en vrijblijvend. Een vakbedrijf neemt daarna contact met je op.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-thuisbatterij-panel">Offerte voor een thuisbatterij aanvragen</button><div class="lead-cta-panel" id="offerte-thuisbatterij-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<div class="lead-slot" data-slimster-offerte="thuisbatterij" data-postcode-first id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-thuisbatterij-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-thuisbatterij-heading">Wil je een vaste thuisbatterij laten installeren?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor een vaste thuisbatterij met installatie door een vakbedrijf. In drie korte stappen, gratis en vrijblijvend. Een vakbedrijf neemt daarna contact met je op.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-thuisbatterij-panel">Offerte voor een thuisbatterij aanvragen</button><div class="lead-cta-panel" id="offerte-thuisbatterij-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<section class="calc-content igx-method" id="prijstabel" aria-labelledby="prijs-title">
+          <h2 id="prijs-title">Wat kost een thuisbatterij? Prijstabel 2026</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Richtprijzen inclusief btw en installatie.</p>
+          <div class="kosten-scroll"><table class="kosten-tabel"><caption>Richtprijzen per type thuisbatterij</caption><thead><tr><th scope="col">Type</th><th scope="col">Richtprijs</th><th scope="col">Prijs per kWh</th><th scope="col">Terugverdientijd in het bronvoorbeeld</th></tr></thead><tbody><tr><th scope="row">Stekkerbatterij</th><td>vanaf ca. €1.150 (bijv. 4,6 kWh)</td><td>€250 – €500</td><td>ca. 4,6 jaar</td></tr><tr><th scope="row">Vast systeem 5 kWh</th><td>ca. €3.800 (offertes €3.000 – €4.800)</td><td>ca. €800</td><td>ca. 14,7 jaar</td></tr><tr><th scope="row">Vast systeem 10 kWh</th><td>ca. €6.000 (offertes €5.200 – €8.200)</td><td>ca. €630</td><td>ca. 17,8 jaar</td></tr></tbody></table></div>
+          <h3>Wat komt er nog bij?</h3>
+          <div class="kosten-scroll"><table class="kosten-tabel"><caption>Extra kosten en voorwaarden</caption><thead><tr><th scope="col">Onderdeel</th><th scope="col">Richtprijs</th></tr></thead><tbody><tr><th scope="row">Eigen groep in de meterkast (vaak nodig)</th><td>€100 – €450</td></tr><tr><th scope="row">Btw</th><td>21% (in de prijzen hierboven inbegrepen)</td></tr><tr><th scope="row">Rijkssubsidie</th><td>Geen; soms wel een gemeentelijke of provinciale regeling</td></tr></tbody></table></div>
+          <h3>Loont het? Let op de aannames</h3>
+          <p>De terugverdientijden in de tabel komen uit een voorbeeldhuishouden van de bron (3.000 kWh afname, 2.450 kWh teruglevering, vast contract). Ze wijken af van het voorbeeld in “Kort antwoord” hierboven, omdat die andere aannames gebruikt (onder meer 3.500 kWh opwek en een vergoeding van €0,10 per kWh). Stekkerbatterijen verdienen zich in het bronvoorbeeld als enige terug binnen de garantie van 10 jaar. Vul daarom hierboven je eigen opwek, verbruik en tarieven in.</p>
+          <p>Salderen stopt op 1 januari 2027. Daarna krijg je alleen een terugleververgoeding en rekenen leveranciers vaak terugleverkosten; de bron rekent met een netto-opbrengst van €0,02 per kWh. Een batterij bespaart die terugleverkosten over de opgeslagen stroom.</p>
+          <p class="kosten-klein">Bron: <a href="https://www.energievergelijk.nl/onderwerpen/thuisbatterij" target="_blank" rel="noopener">Energievergelijk.nl (bijgewerkt 6 november 2026, prijzen van 24 september 2026)</a>. Richtprijzen, geen offerte.</p>
+          </section>
 <section class="calc-content igx-method" aria-labelledby="methode-title">
             <div class="calc-content-grid">
                 <div>
@@ -229,8 +258,9 @@
 
         <section class="igx-sources" aria-labelledby="sources-title">
             <h2 id="sources-title">Bronnen en actualiteit</h2>
-            <p>Gecontroleerd op 8 september 2026. Controleer voor een beslissing altijd je actuele energiecontract, offerte en technische voorwaarden.</p>
+            <p>Rekenmodel en regels gecontroleerd op 8 september 2026; prijzen op 13 december 2026. Controleer voor een beslissing altijd je actuele energiecontract, offerte en technische voorwaarden.</p>
             <ul>
+                <li><a href="https://www.energievergelijk.nl/onderwerpen/thuisbatterij" target="_blank" rel="noopener">Energievergelijk.nl &mdash; prijzen thuisbatterij (6 november 2026)</a></li>
                 <li><a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling" target="_blank" rel="noopener">Rijksoverheid &mdash; salderingsregeling stopt in 2027</a></li>
                 <li><a href="https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen" target="_blank" rel="noopener">ACM ConsuWijzer &mdash; salderen en terugleveren</a></li>
                 <li><a href="https://www.rvo.nl/onderwerpen/zonne-energie/wetgeving" target="_blank" rel="noopener">RVO &mdash; wetgeving zonne-energie</a></li>
@@ -240,6 +270,9 @@
         <section class="igx-faq-section" aria-labelledby="faq-title">
             <h2 id="faq-title">Veelgestelde vragen</h2>
             <div class="faq">
+            <details><summary><h3>Wat kost een thuisbatterij in 2026?</h3></summary><p>Een vast systeem van 5 kWh kost ongeveer €3.800 inclusief installatie en btw (offertes €3.000 tot €4.800), een systeem van 10 kWh ongeveer €6.000 (€5.200 tot €8.200). Een stekkerbatterij kost ongeveer €250 tot €500 per kWh opslag.</p></details>
+            <details><summary><h3>Is er subsidie voor een thuisbatterij?</h3></summary><p>Er is geen rijkssubsidie. Soms is er een regeling van je gemeente of provincie; controleer dat vóór je een offerte accepteert.</p></details>
+            <details><summary><h3>Heb ik een eigen groep nodig voor een thuisbatterij?</h3></summary><p>Vaak wel. Een extra groep in de meterkast kost ongeveer €100 tot €450.</p></details>
                 <details><summary><h3>Wanneer stopt de salderingsregeling?</h3></summary><p>De salderingsregeling voor zonnepanelen stopt per 1 januari 2027. Vanaf die datum wordt teruggeleverde stroom niet langer verrekend tegen het volledige leveringstarief.</p></details>
                 <details><summary><h3>Wat krijg je nog voor teruggeleverde stroom na 2027?</h3></summary><p>Energieleveranciers zijn verplicht minimaal 50% van het kale leveringstarief te vergoeden voor teruggeleverde stroom, tot 2030.</p></details>
                 <details><summary><h3>Welke gegevens heb je nodig voor deze berekening?</h3></summary><p>Gebruik je jaaropwek, jaarlijks stroomverbruik, direct eigen verbruik, stroomprijs, terugleververgoeding en terugleverkosten (per kWh en eventueel een vast bedrag per jaar). Voor de batterij vul je capaciteit, prijs, cycli en rendement in.</p></details>
@@ -449,6 +482,23 @@
     }
 </script>
 </main>
+<script>
+(function(){
+  var f=document.querySelector('[data-kosten-form]');
+  if(!f)return;
+  var input=f.querySelector('input'),err=f.querySelector('[data-kosten-error]');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=input.value.trim().toUpperCase().replace(/^(\d{4})\s*([A-Z]{2})$/,'$1 $2');
+    if(!/^[1-9][0-9]{3} [A-Z]{2}$/.test(v)){err.textContent='Vul een geldige postcode in, bijvoorbeeld 1234 AB.';input.setAttribute('aria-invalid','true');input.focus();return;}
+    err.textContent='';input.removeAttribute('aria-invalid');
+    var slot=document.querySelector('[data-slimster-warmtepomp],[data-slimster-offerte]');
+    if(slot){slot.dataset.prefillPostcode=v;slot.dispatchEvent(new CustomEvent('krt:prefill-postcode'));}
+    var go=document.querySelector('[data-offerte-shortcut]');
+    if(go)go.click();else if(slot)slot.scrollIntoView();
+  });
+})();
+</script>
 <section class="app-download-strip"><div><h2>Ook onderweg berekenen?</h2><p>De Thuisbatterij Calculator zit ook in de Klus Rekentools-app, samen met de digitale waterpas en alle andere materiaalcalculators.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Download Klus Rekentools</a><small>Gratis voor Android &middot; Geen account nodig</small></div><img src="/assets/images/app/waterpas.webp" alt="Klus Rekentools app" loading="lazy"></section>
 </body>
 </html>

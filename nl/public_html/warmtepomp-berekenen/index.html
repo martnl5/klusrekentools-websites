@@ -158,7 +158,7 @@
             <li><strong>€7.000 – €16.000</strong><span>Volledig elektrisch (lucht-water)</span></li>
             <li><strong>€15.000 – €30.000</strong><span>Bodemwarmtepomp</span></li>
           </ul>
-          <form class="kosten-form" data-kosten-form novalidate>
+          <form class="kosten-form" data-kosten-form action="#offerte-aanvraag" novalidate>
             <label for="kosten-postcode">Wat kost het bij jou? Vraag gratis offertes aan met je postcode</label>
             <input id="kosten-postcode" name="postcode" type="text" inputmode="text" autocomplete="postal-code" maxlength="7" placeholder="1234 AB" aria-describedby="kosten-fout">
             <button type="submit">Vraag offertes aan</button>
@@ -413,6 +413,23 @@
       </div>
     </section>
   </main>
+<script>
+(function(){
+  var f=document.querySelector('[data-kosten-form]');
+  if(!f)return;
+  var input=f.querySelector('input'),err=f.querySelector('[data-kosten-error]');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=input.value.trim().toUpperCase().replace(/^(\d{4})\s*([A-Z]{2})$/,'$1 $2');
+    if(!/^[1-9][0-9]{3} [A-Z]{2}$/.test(v)){err.textContent='Vul een geldige postcode in, bijvoorbeeld 1234 AB.';input.setAttribute('aria-invalid','true');input.focus();return;}
+    err.textContent='';input.removeAttribute('aria-invalid');
+    var slot=document.querySelector('[data-slimster-warmtepomp],[data-slimster-offerte]');
+    if(slot){slot.dataset.prefillPostcode=v;slot.dispatchEvent(new CustomEvent('krt:prefill-postcode'));}
+    var go=document.querySelector('[data-offerte-shortcut]');
+    if(go)go.click();else if(slot)slot.scrollIntoView();
+  });
+})();
+</script>
 
   <footer class="site-footer">
     <div class="wrap">

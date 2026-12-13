@@ -378,25 +378,4 @@
   }
   window.addEventListener('klusrekentools:consent', () => { if (project && card.getBoundingClientRect().top < innerHeight && card.getBoundingClientRect().bottom > 0) track('lead_cta_view'); });
 
-  // Blok "Wat kost een warmtepomp?" bovenaan: één veld (postcode), daarna opent het offerteformulier.
-  const kostenForm = document.querySelector('[data-kosten-form]');
-  if (kostenForm) {
-    const kostenInput = kostenForm.querySelector('input');
-    const kostenError = kostenForm.querySelector('[data-kosten-error]');
-    kostenForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const value = kostenInput.value.trim().toUpperCase().replace(/^(\d{4})\s*([A-Z]{2})$/, '$1 $2');
-      if (!/^[1-9][0-9]{3} [A-Z]{2}$/.test(value)) {
-        kostenError.textContent = 'Vul een geldige postcode in, bijvoorbeeld 1234 AB.';
-        kostenInput.setAttribute('aria-invalid', 'true');
-        kostenInput.focus();
-        return;
-      }
-      kostenError.textContent = '';
-      kostenInput.removeAttribute('aria-invalid');
-      slot.dataset.prefillPostcode = value;
-      slot.dispatchEvent(new CustomEvent('krt:prefill-postcode'));
-      document.querySelector('[data-offerte-shortcut]')?.click();
-    });
-  }
 })();

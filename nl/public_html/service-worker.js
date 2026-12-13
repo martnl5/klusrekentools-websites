@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'klusrekentools-';
-const CACHE_NAME = 'klusrekentools-v2026-11-30-rc-6-k1213';
+const CACHE_NAME = 'klusrekentools-v2026-11-30-rc-6-k1213b';
 const APP_SHELL = [
   '/',
   '/app/',
