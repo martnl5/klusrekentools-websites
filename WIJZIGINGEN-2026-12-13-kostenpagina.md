@@ -1,5 +1,5 @@
 # NL warmtepomp-berekenen: kostenpagina-proef (13-12-2026) — NOG NIET LIVE
-Bestanden: warmtepomp-berekenen/index.html, assets/js/slimster-warmtepomp.js, nieuw assets/css/kosten-kort.css (alle drie met ?v=20261213-kosten).
+Bestanden: warmtepomp-berekenen/index.html, assets/js/slimster-warmtepomp.js, nieuw assets/css/kosten-kort.css (assetversie blijft rc-6 i.v.m. test; service-worker CACHE_NAME gebumpt + kosten-kort.css in precache).
 ## Wat
 1. Blok "Wat kost een warmtepomp? In het kort" direct onder de kop: datum "bijgewerkt 13 december 2026", 3 prijsranges, één postcodeveld + knop "Vraag offertes aan" (opent het bestaande Slimster-formulier met postcode ingevuld; meting = bestaande lead_cta_click).
 2. Prijstabel per type + extra kosten + "wat bepaalt de prijs" + ISDE 2026/2027, 4 kosten-FAQ's (ook in FAQPage-schema), meta description met prijzen.
