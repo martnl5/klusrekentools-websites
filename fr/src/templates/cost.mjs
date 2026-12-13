@@ -1,11 +1,11 @@
 // Kostenblok (korte prijsrange bovenaan) en prijstabel-sectie voor rekenpagina's.
-import { quoteUrl, esc } from './page.mjs';
 import cfg from '../site.config.mjs';
 
 export function costTop(c) {
   const cards = c.cards.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join('');
+  // Verwijst naar het bestaande offerteblok (partnerknop) verderop op de pagina; geen tweede partnerlink.
   const quote = cfg.quotePartner?.pid
-    ? `<div class="cost-cta"><p>${c.ctaText}</p><a class="btn btn-quote" href="${esc(quoteUrl(c.category))}" target="_blank" rel="sponsored noopener" data-quote-cta data-quote-cat="${esc(String(c.category))}">Demander des devis gratuits<span class="sr-only"> (nouvel onglet)</span></a></div>`
+    ? `<div class="cost-cta"><p>${c.ctaText}</p><a class="btn" href="#devis">Comparer des devis gratuits</a></div>`
     : '';
   return `<section class="cost-short" aria-labelledby="cost-short-title">
   <div class="wrap">

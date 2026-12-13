@@ -12,8 +12,8 @@ const costTopHtml = costTop({
   title: 'Combien coûtent des panneaux solaires ? L’essentiel',
   date: 'Mis à jour le 13 décembre 2026. Prix indicatifs TTC, pose comprise.',
   cards: [['6 700 – 12 000 €', 'Installation de 3 kWc'], ['10 900 – 20 000 €', 'Installation de 6 kWc'], ['14 000 – 22 000 €', 'Installation de 9 kWc']],
-  category: '37', ctaText: 'Obtenir un chiffrage pour votre toiture : comparez des devis d’installateurs.',
-  small: 'La TVA de 5,5 % peut s’appliquer jusqu’à 9 kWc sous conditions. <a href="#prix-solaire">Voir le tableau des prix</a>. Formulaire hébergé par notre partenaire ViteUnDevis.com, qui nous verse une commission si votre demande est transmise.',
+  ctaText: 'Un chiffrage pour votre toiture ? Comparez des devis d’installateurs.',
+  small: 'La TVA de 5,5 % peut s’appliquer jusqu’à 9 kWc sous conditions. <a href="#prix-solaire">Voir le tableau des prix</a>.',
 });
 const costTableHtml = costTable({
   id: 'prix-solaire', title: 'Prix d’une installation solaire en 2026', date: 'Mis à jour le 13 décembre 2026. Prix indicatifs TTC, pose comprise.',

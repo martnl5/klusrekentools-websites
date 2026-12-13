@@ -17,8 +17,8 @@ const costTopHtml = costTop({
   title: 'Combien coûte une pompe à chaleur ? L’essentiel',
   date: costDate,
   cards: [['9 000 – 18 000 €', 'PAC air/eau posée (TVA 5,5 %)'], ['10 000 – 25 000 €', 'PAC géothermique (sur devis après étude)'], [`jusqu’à ${euro(mpr.gestures.pac_air_eau.tres_modeste)}`, 'MaPrimeRénov’ par geste, air/eau, revenus très modestes (2026)']],
-  category: '158', ctaText: 'Obtenir un chiffrage pour votre logement : comparez des devis d’installateurs.',
-  small: 'Les fourchettes varient selon la source et le logement. <a href="#prix-pac">Voir le tableau des prix et des aides</a>. Formulaire hébergé par notre partenaire ViteUnDevis.com, qui nous verse une commission si votre demande est transmise.',
+  ctaText: 'Un chiffrage pour votre logement ? Comparez des devis d’installateurs.',
+  small: 'Les fourchettes varient selon la source et le logement. <a href="#prix-pac">Voir le tableau des prix et des aides</a>.',
 });
 const costTableHtml = costTable({
   id: 'prix-pac', title: 'Prix d’une pompe à chaleur et aides en 2026', date: costDate,
