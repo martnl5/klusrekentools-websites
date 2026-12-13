@@ -107,18 +107,32 @@
         if(found&&typeof found.straatnaam==='string'){controls.street.value=found.straatnaam.slice(0,160);controls.city.value=String(found.woonplaatsnaam||'').slice(0,100);}
       }catch(_){/* geen adres gevonden: de bezoeker vult straat en plaats zelf in */}
     }
+    // Postcode uit het kostenblok bovenaan de pagina vooraf invullen.
+    function applyPrefill(focus){
+      const value=slot.dataset.prefillPostcode;
+      if(!value||!controls.postcode)return;
+      controls.postcode.value=value;
+      if(focus&&controls.houseNumber&&!controls.houseNumber.closest('[hidden]'))controls.houseNumber.focus({preventScroll:true});
+    }
+    slot.addEventListener('krt:prefill-postcode',()=>applyPrefill(true));
     function buildForm(){
       form=node('form','lead-form');form.noValidate=true;form.autocomplete='on';
       const sandbox=config.mode==='sandbox';
       if(sandbox)form.append(node('p','lead-cta-status','Teststand: dit is geen offerteaanvraag. Gegevens gaan naar de testfunctie van Slimster.'));
+      const postcodeFirst=slot.hasAttribute('data-postcode-first');
       const step1=node('div','offerte-stap');const step2=node('div','offerte-stap');step2.hidden=true;
-      step1.append(node('h3','offerte-stap-titel','Stap 1 van 2: je klus'),node('p','lead-cta-text','Vertel kort wat je wilt laten doen. Gratis en vrijblijvend via Slimster.'));
-      for(const field of config.fields)step1.append(projectField(field));
+      const stepMid=postcodeFirst?node('div','offerte-stap'):null;if(stepMid)stepMid.hidden=true;
+      const projectTarget=postcodeFirst?stepMid:step1;
+      if(postcodeFirst){step1.append(node('h3','offerte-stap-titel','Stap 1 van 3: waar moet het werk gebeurd?'));stepMid.append(node('h3','offerte-stap-titel','Stap 2 van 3: je klus'),node('p','lead-cta-text','Vertel kort wat je wilt laten doen. Gratis en vrijblijvend via Slimster.'));}
+      else step1.append(node('h3','offerte-stap-titel','Stap 1 van 2: je klus'),node('p','lead-cta-text','Vertel kort wat je wilt laten doen. Gratis en vrijblijvend via Slimster.'));
+      for(const field of config.fields)projectTarget.append(projectField(field));
       step1.append(textField('postcode','Postcode','text','postal-code',true,7),textField('houseNumber','Huisnummer','text','address-line2',true,6),
         textField('houseNumberAddition','Toevoeging (optioneel)','text','off',false,16));
       controls.postcode.pattern='[1-9][0-9]{3} ?[A-Za-z]{2}';controls.houseNumber.pattern='[1-9][0-9]{0,5}';controls.houseNumber.inputMode='numeric';
       const next=node('button','lead-cta-button','Volgende stap');next.type='button';step1.append(next);
-      step2.append(node('h3','offerte-stap-titel','Stap 2 van 2: waar kunnen vakbedrijven je bereiken?'),
+      const next2=node('button','lead-cta-button','Volgende stap');next2.type='button';const back2=node('button','offerte-terug','Terug naar stap 1');back2.type='button';
+      if(stepMid)stepMid.append(next2,back2);
+      step2.append(node('h3','offerte-stap-titel',postcodeFirst?'Stap 3 van 3: waar kunnen vakbedrijven je bereiken?':'Stap 2 van 2: waar kunnen vakbedrijven je bereiken?'),
         textField('givenName','Voornaam','text','given-name',true,80),textField('familyName','Achternaam','text','family-name',true,120),
         textField('email','E-mailadres','email','email',true,254),textField('phone','Telefoonnummer','tel','tel',true,24),
         textField('street','Straat','text','address-line1',true,160),textField('city','Woonplaats','text','address-level2',true,100));
@@ -135,11 +149,12 @@
       controls.consentGiven.required=true;
       const privacy=node('p');const link=node('a','','Privacy- en cookiebeleid van Slimster');link.href='https://slimster.nl/over/privacy-en-cookiebeleid/';link.target='_blank';link.rel='noopener';privacy.append(link,doc.createTextNode('. Je wordt niet aangemeld voor een nieuwsbrief.'));
       const submit=node('button','lead-cta-button',sandbox?'Testaanvraag versturen':'Offerteaanvraag versturen');submit.type='submit';
-      const back=node('button','offerte-terug','Terug naar stap 1');back.type='button';
+      const back=node('button','offerte-terug',postcodeFirst?'Terug naar stap 2':'Terug naar stap 1');back.type='button';
       step2.append(privacy,submit,back);
-      form.append(step1,step2,status);
+      if(stepMid)form.append(step1,stepMid,step2,status);else form.append(step1,step2,status);
+      const steps=stepMid?[step1,stepMid,step2]:[step1,step2];
       for(const name of AREA_FIELDS[slug]||[]){const control=controls[name];if(control&&!Array.isArray(control))control.addEventListener('input',()=>{control.dataset.touched='1';});}
-      function showStep(which){step1.hidden=which!==1;step2.hidden=which!==2;}
+      function showStep(which){steps.forEach((st,i)=>{st.hidden=i+1!==which;});}
       function invalidIn(container){
         updateConditions();let invalid=null;const current=answers();
         for(const field of config.fields){if(!container.contains(holders[field.name])||!isActive(field,current,config.fields))continue;const value=current[field.name];if(multiple(field)&&(field.required||(field.condition&&field.conditionalRequired))&&!value.length){errorField(field.name,'Maak ten minste één keuze.');invalid=invalid||controls[field.name][0];}}
@@ -150,16 +165,24 @@
         clearErrors();const invalid=invalidIn(step1);
         if(invalid){status.textContent='Controleer de gemarkeerde velden.';invalid.focus();return;}
         status.textContent='';next.disabled=true;await lookupAddress();next.disabled=false;
-        showStep(2);track('lead_form_step2');controls.givenName.focus();
+        showStep(2);track('lead_form_step2');
+        if(stepMid){const first=stepMid.querySelector('input:not([type="hidden"]):not([disabled]),select,textarea');(first||next2).focus();}else controls.givenName.focus();
       });
-      back.addEventListener('click',()=>{status.textContent='';showStep(1);next.focus();});
+      next2.addEventListener('click',()=>{
+        clearErrors();const invalid=invalidIn(stepMid);
+        if(invalid){status.textContent='Controleer de gemarkeerde velden.';invalid.focus();return;}
+        status.textContent='';showStep(3);controls.givenName.focus();
+      });
+      back2.addEventListener('click',()=>{status.textContent='';showStep(1);next.focus();});
+      back.addEventListener('click',()=>{status.textContent='';if(stepMid){showStep(2);next2.focus();}else{showStep(1);next.focus();}});
       form.addEventListener('change',()=>{updateConditions();prefillArea();});form.addEventListener('focusin',()=>track('lead_form_start'));
+      applyPrefill(false);
       updateConditions();prefillArea();form.addEventListener('submit',async event=>{
         event.preventDefault();if(pending||finished)return;updateConditions();clearErrors();
         let invalid=null;const current=answers();
         for(const field of config.fields){if(!isActive(field,current,config.fields))continue;const value=current[field.name];if(multiple(field)&&(field.required||(field.condition&&field.conditionalRequired))&&!value.length){errorField(field.name,'Maak ten minste één keuze.');invalid=invalid||controls[field.name][0];}}
         for(const control of Object.values(controls).flat())if(!control.disabled&&!control.hidden&&!control.checkValidity()){errorField(control.name,'Vul dit veld geldig in of bevestig deze keuze.');invalid=invalid||control;}
-        if(invalid){status.textContent='Controleer de gemarkeerde velden. Er is niets verstuurd.';if(step1.contains(invalid))showStep(1);invalid.focus();return;}
+        if(invalid){status.textContent='Controleer de gemarkeerde velden. Er is niets verstuurd.';{const at=steps.findIndex(st=>st.contains(invalid));if(at>=0)showStep(at+1);}invalid.focus();return;}
         const payload={csrf:config.csrf,requestId:config.requestId,answers:{}};
         for(const field of config.fields)if(isActive(field,current,config.fields))payload.answers[field.name]=current[field.name];
         for(const name of ['givenName','familyName','postcode','houseNumber','houseNumberAddition','street','city','email','phone','extraPhone','gender','comments','website'])payload[name]=controls[name].value;

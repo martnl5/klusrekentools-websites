@@ -484,3 +484,19 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Icônes d'application sur les tuiles de l'accueil */
 .tile-ico { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-bottom: 6px; background: var(--white); border: 2px solid var(--amber); border-radius: 14px; color: var(--amber); font-style: normal; }
 .tile-ico img { width: 44px; height: 44px; object-fit: contain; display: block; }
+
+/* Kostenblok en prijstabel (rekenpagina's pompe à chaleur / panneaux solaires) */
+.cost-short { padding: clamp(1rem, 3vw, 1.75rem) 0 0; }
+.cost-card { background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--amber); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.5rem); }
+.cost-card h2 { margin: 0 0 .25rem; font-family: var(--display); font-size: clamp(1.25rem, 3.5vw, 1.7rem); color: var(--ink); }
+.cost-date { margin: 0 0 .9rem; font-size: .9rem; color: var(--muted); }
+.cost-range { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.cost-range li { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .75rem .9rem; display: flex; flex-direction: column; gap: .2rem; }
+.cost-range strong { font-family: var(--display); font-size: 1.2rem; color: var(--ink); }
+.cost-range span { font-size: .9rem; color: var(--muted); }
+.cost-cta { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-bottom: .75rem; }
+.cost-cta p { margin: 0; font-weight: 600; color: var(--ink); }
+.cost-small { margin: .5rem 0 0; font-size: .85rem; color: var(--muted); }
+.cost-table { margin: 2rem 0; }
+.cost-table h2 { font-family: var(--display); }
+.cost-table .table-wrap { margin: 1rem 0; }

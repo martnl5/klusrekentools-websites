@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'heimwerkrechner-';
-const CACHE_NAME = 'heimwerkrechner-de-v2026-11-28-rc-3';
+const CACHE_NAME = 'heimwerkrechner-de-v2026-11-28-rc-3-k1213';
 const APP_SHELL = [
   '/',
   '/app/',
@@ -36,6 +36,7 @@ const APP_SHELL = [
   '/assets/css/app-material-list.css?v=20261128-rc-3',
   '/assets/css/app-promo.css?v=20261128-rc-3',
   '/assets/css/aroundhome.css?v=20261128-rc-3',
+  '/assets/css/kosten-kort.css?v=20261128-rc-3',
   '/assets/css/calculator.css?v=20261128-rc-3',
   '/assets/css/consent.css?v=20261128-rc-3',
   '/assets/css/home-mockups.css?v=20261128-rc-3',

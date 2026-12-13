@@ -3,9 +3,29 @@ import { calculatorPage } from '../templates/page.mjs';
 import frFR from '../assets/js/regions/fr-FR.js';
 import { solar } from '../assets/js/calc/energy.js';
 import { n } from '../templates/fmt.mjs';
+import { costTop, costTable } from '../templates/cost.mjs';
 
 const d = frFR.datasets;
 const dec = v => String(v).replace('.', ',');
+
+const costTopHtml = costTop({
+  title: 'Combien coûtent des panneaux solaires ? L’essentiel',
+  date: 'Mis à jour le 13 décembre 2026. Prix indicatifs TTC, pose comprise.',
+  cards: [['6 700 – 12 000 €', 'Installation de 3 kWc'], ['10 900 – 20 000 €', 'Installation de 6 kWc'], ['14 000 – 22 000 €', 'Installation de 9 kWc']],
+  ctaText: 'Un chiffrage pour votre toiture ? Comparez des devis d’installateurs.',
+  small: 'La TVA de 5,5 % peut s’appliquer jusqu’à 9 kWc sous conditions. <a href="#prix-solaire">Voir le tableau des prix</a>.',
+});
+const costTableHtml = costTable({
+  id: 'prix-solaire', title: 'Prix d’une installation solaire en 2026', date: 'Mis à jour le 13 décembre 2026. Prix indicatifs TTC, pose comprise.',
+  blocks: [
+    ['table', 'Prix indicatifs par puissance installée', ['Puissance', 'Prix posé (TTC)', 'Production indicative'], [
+      ['3 kWc', '6 700 – 12 000 €', 'environ 2 900 – 4 000 kWh/an'], ['6 kWc', '10 900 – 20 000 €', 'environ 5 800 – 8 000 kWh/an'], ['9 kWc', '14 000 – 22 000 €', 'environ 8 700 – 12 000 kWh/an']]],
+    ['small', 'Les fourchettes mélangent des offres très différentes (kits, marques, pose) : c’est un ordre de grandeur, pas un devis. La production dépend de la région, de l’orientation et de l’ombrage (voir PVGIS).'],
+    ['h3', 'TVA et aides'],
+    ['p', 'La TVA de 5,5 % peut s’appliquer aux installations jusqu’à 9 kWc sous conditions techniques. Elle est de 20 % pour une batterie, au-delà de 9 kWc et pour un kit posé soi-même. La prime à l’autoconsommation n’existe plus pour les demandes de contrat complètes depuis le 5 juin 2026. Le surplus injecté est racheté à 0,011 €/kWh (voir le détail dans la méthode).'],
+    ['small', 'Sources prix : <a href="https://www.edf-solutions-solaires.com/guide-solaire/prix-panneau-solaire-3kwc-6kwc-9kwc/" target="_blank" rel="noopener">EDF Solutions Solaires (12 novembre 2026)</a> et <a href="https://www.potentielsolaire.com/prix-panneaux-solaires" target="_blank" rel="noopener">Potentiel Solaire (3 décembre 2026)</a> ; guides commerciaux, les prix réels viennent des devis.'],
+  ],
+});
 
 const form = `
 ${group('Installation', `
@@ -60,6 +80,7 @@ export default {
   breadcrumb: 'Simulateur panneaux solaires', kind: 'calculator',
   scripts: ['pages/solaire.js', 'ui/lead.js'],
   faq: [
+    { q: 'Combien coûte une installation de panneaux solaires ?', a: 'D’après deux guides de prix de fin 2026, une installation de 3 kWc coûte environ 6 700 à 12 000 € TTC posée, 6 kWc environ 10 900 à 20 000 € et 9 kWc environ 14 000 à 22 000 €. Comparez plusieurs devis.' },
     { q: 'Combien produit une installation de 3 kWc ?', a: 'Environ 2 900 à 4 000 kWh par an en France métropolitaine selon la région, l’orientation et l’ombrage. Utilisez PVGIS pour votre adresse exacte.' },
     { q: 'Quel est le tarif de rachat du surplus en 2026 ?', a: 'Pour une installation éligible au contrat S21 et une demande complète de contrat depuis le 5 juin 2026, le tarif initial est de 0,011 € par kWh hors TVA, avec un plafond de 1 600 kWh rémunérés par kWc et par an. Si vous avez déjà un contrat, vérifiez le tarif qui y figure.' },
     { q: 'Pourquoi le simulateur n’affiche-t-il pas de CO₂ évité ?', a: 'Le résultat dépend du facteur d’émission choisi pour l’électricité remplacée (moyen ou marginal) et de l’empreinte de fabrication des panneaux. Faute de facteur suffisamment établi pour ce calcul, nous préférons ne pas afficher de chiffre.' },
@@ -99,8 +120,10 @@ export const body = calculatorPage({
   breadcrumb: 'Simulateur panneaux solaires',
   h1: 'Simulateur panneaux solaires : production et rentabilité',
   intro: 'Convertissez la puissance de vos panneaux (kWc) en production annuelle (kWh), puis répartissez-la entre autoconsommation et surplus injecté. Prix et tarif d’achat restent modifiables.',
+  costTop: costTopHtml, costTable: costTableHtml,
   form, result, method,
   sources: [
+    { title: 'EDF Solutions Solaires — prix 3, 6 et 9 kWc (12 novembre 2026)', url: 'https://www.edf-solutions-solaires.com/guide-solaire/prix-panneau-solaire-3kwc-6kwc-9kwc/', badge: 'secondary' }, { title: 'Potentiel Solaire — prix des panneaux solaires (3 décembre 2026)', url: 'https://www.potentielsolaire.com/prix-panneaux-solaires', badge: 'secondary' },
     { ...d.pvFeedIn.sources[0], badge: 'official' }, { ...d.pvFeedIn.sources[1], badge: 'reference' },
     ...d.pvYieldPresets.sources.map(x => ({ ...x, badge: 'reference' })), ...d.electricityPrice.sources.map(x => ({ ...x, badge: 'secondary' })),
   ],

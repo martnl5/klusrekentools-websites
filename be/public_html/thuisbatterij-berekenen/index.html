@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thuisbatterij prijs en terugverdientijd in Vlaanderen</title>
-    <meta name="description" content="Wat kost een thuisbatterij in Vlaanderen en is hij rendabel? Simulatie met je eigen opwek, verbruik, afnameprijs en injectievergoeding.">
+    <meta name="description" content="Wat kost een thuisbatterij in Vlaanderen? Vast systeem 5 kWh ca. €3.250–€6.500, 10 kWh ca. €5.000–€9.000. Simuleer of hij rendabel is.">
     <link rel="canonical" href="https://klusrekentools.be/thuisbatterij-berekenen/">
     <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/thuisbatterij-berekenen/">
     <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/thuisbatterij-berekenen/">
@@ -12,10 +12,11 @@
     <meta property="og:description" content="Wat kost een thuisbatterij in Vlaanderen en is hij rendabel? Simulatie met je eigen opwek, verbruik, afnameprijs en injectievergoeding.">
     <meta property="og:type" content="website">
 
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hoe verdient een thuisbatterij zich in Vlaanderen terug?", "acceptedAnswer": {"@type": "Answer", "text": "Door zonnestroom die je anders injecteert later zelf te verbruiken. Elke verschoven kWh levert het verschil op tussen je variabele afnameprijs en je injectievergoeding, min het rendementsverlies van de batterij. Met de digitale meter is dat verschil groot, omdat de injectievergoeding meestal maar enkele cent per kWh is."}}, {"@type": "Question", "name": "Is er nog een premie voor een thuisbatterij?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De Vlaamse premie voor een thuisbatterij kan sinds 1 december 2024 niet meer worden aangevraagd. De calculator rekent daarom zonder premie."}}, {"@type": "Question", "name": "Verlaagt een thuisbatterij mijn capaciteitstarief?", "acceptedAnswer": {"@type": "Answer", "text": "Alleen als de batterij gestuurd wordt om je maandpieken af te vlakken. Een batterij die enkel op zonneoverschot laadt, verlaagt je piek niet vanzelf. Daarom staat de piekverlaging standaard op 0 kW; vul alleen een waarde in als je installatie daar echt op stuurt."}}, {"@type": "Question", "name": "Welke gegevens heb je nodig voor deze berekening?", "acceptedAnswer": {"@type": "Answer", "text": "Je jaaropwek, jaarlijks stroomverbruik, direct eigen verbruik, variabele afnameprijs, injectievergoeding en eventuele injectiekosten uit je contract. Voor de batterij vul je capaciteit, prijs, cycli en rendement in."}}, {"@type": "Question", "name": "Waarom is de uitkomst een bovengrens?", "acceptedAnswer": {"@type": "Answer", "text": "De calculator rekent met een gemiddelde dag per maand. In werkelijkheid wisselen zonnige en bewolkte dagen elkaar af, waardoor de batterij op sommige dagen niet vol raakt. De werkelijke besparing ligt daarom meestal lager."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type":"Question","name":"Wat kost een thuisbatterij in Vlaanderen?","acceptedAnswer":{"@type":"Answer","text":"Een vast systeem van 5 kWh kost circa €3.250 tot €6.500 en een systeem van 10 kWh circa €5.000 tot €9.000, inclusief plaatsing en btw. Een stekkerbatterij kost gemiddeld ongeveer €417 per kWh."}},{"@type":"Question","name":"Is er een premie voor een thuisbatterij in Vlaanderen?","acceptedAnswer":{"@type":"Answer","text":"Nee, de Vlaamse premie geldt niet meer voor batterijen die na 31 maart 2023 gekeurd zijn. In enkele gemeenten bestaat nog een lokale premie."}},{"@type": "Question", "name": "Hoe verdient een thuisbatterij zich in Vlaanderen terug?", "acceptedAnswer": {"@type": "Answer", "text": "Door zonnestroom die je anders injecteert later zelf te verbruiken. Elke verschoven kWh levert het verschil op tussen je variabele afnameprijs en je injectievergoeding, min het rendementsverlies van de batterij. Met de digitale meter is dat verschil groot, omdat de injectievergoeding meestal maar enkele cent per kWh is."}}, {"@type": "Question", "name": "Is er nog een premie voor een thuisbatterij?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De Vlaamse premie voor een thuisbatterij kan sinds 1 december 2024 niet meer worden aangevraagd. De calculator rekent daarom zonder premie."}}, {"@type": "Question", "name": "Verlaagt een thuisbatterij mijn capaciteitstarief?", "acceptedAnswer": {"@type": "Answer", "text": "Alleen als de batterij gestuurd wordt om je maandpieken af te vlakken. Een batterij die enkel op zonneoverschot laadt, verlaagt je piek niet vanzelf. Daarom staat de piekverlaging standaard op 0 kW; vul alleen een waarde in als je installatie daar echt op stuurt."}}, {"@type": "Question", "name": "Welke gegevens heb je nodig voor deze berekening?", "acceptedAnswer": {"@type": "Answer", "text": "Je jaaropwek, jaarlijks stroomverbruik, direct eigen verbruik, variabele afnameprijs, injectievergoeding en eventuele injectiekosten uit je contract. Voor de batterij vul je capaciteit, prijs, cycli en rendement in."}}, {"@type": "Question", "name": "Waarom is de uitkomst een bovengrens?", "acceptedAnswer": {"@type": "Answer", "text": "De calculator rekent met een gemiddelde dag per maand. In werkelijkheid wisselen zonnige en bewolkte dagen elkaar af, waardoor de batterij op sommige dagen niet vol raakt. De werkelijke besparing ligt daarom meestal lager."}}]}</script>
 
     <link rel="stylesheet" href="/assets/css/inter.css?v=20261128-rc-3">
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+<link rel="stylesheet" href="/assets/css/kosten-kort.css?v=20261128-rc-3">
     <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
     <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261128-rc-3">
     <style>
@@ -61,6 +62,19 @@
             <div class="bobex-intro" data-bobex-intro hidden><button type="button" class="btn btn-primary bobex-intro-button" data-bobex-open>Offerte voor een thuisbatterij aanvragen</button><span class="bobex-intro-partner">Via Bobex</span></div>
     </div>
 </header>
+
+
+    <section class="kosten-kort" aria-labelledby="kosten-kort-title">
+      <div class="wrap">
+        <div class="kosten-kort-card">
+          <h2 id="kosten-kort-title">Wat kost een thuisbatterij in Vlaanderen? In het kort</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Richtprijzen inclusief plaatsing en btw (6% in een woning ouder dan 10 jaar, anders 21%).</p>
+          <ul class="kosten-range"><li><strong>€3.250 – €6.500</strong><span>Vast systeem 5 kWh</span></li><li><strong>€5.000 – €9.000</strong><span>Vast systeem 10 kWh</span></li><li><strong>ca. €417 per kWh</strong><span>Stekkerbatterij (gemiddelde augustus 2026)</span></li></ul>
+          <div class="kosten-form kosten-form--knop"><p class="kosten-label">Wat kost het bij jou? Vraag gratis offertes aan voor een thuisbatterij</p><a class="kosten-knop" data-kosten-knop href="#bobex-form-panel">Vraag offertes aan</a></div>
+          <p class="kosten-klein">Via Bobex (extern formulier, je berekening wordt niet meegestuurd). <a href="#prijstabel">Bekijk de prijstabel</a>. Er is geen Vlaamse premie meer voor een thuisbatterij.</p>
+        </div>
+      </div>
+    </section>
 
 <section class="calc-section">
     <div class="wrap">
@@ -233,9 +247,19 @@
             </div>
         </section>
 
+<section class="calc-content igx-method" id="prijstabel" aria-labelledby="prijs-title">
+          <h2 id="prijs-title">Wat kost een thuisbatterij in Vlaanderen? Prijstabel 2026</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Richtprijzen inclusief plaatsing en btw (6% in een woning ouder dan 10 jaar, anders 21%).</p>
+          <div class="kosten-scroll"><table class="kosten-tabel"><caption>Richtprijzen per type thuisbatterij</caption><thead><tr><th scope="col">Type</th><th scope="col">Richtprijs geplaatst</th><th scope="col">Prijs per kWh</th></tr></thead><tbody><tr><th scope="row">Stekkerbatterij</th><td>gemiddeld ca. €417 per kWh</td><td>ca. €417</td></tr><tr><th scope="row">Vast systeem 5 kWh</th><td>€3.250 – €6.500</td><td>ca. €650 – €1.160</td></tr><tr><th scope="row">Vast systeem 10 kWh</th><td>€5.000 – €9.000</td><td>ca. €500 – €950</td></tr></tbody></table></div>
+          <h3>Regels en kosten in Vlaanderen</h3>
+          <div class="kosten-scroll"><table class="kosten-tabel"><caption>Extra regels</caption><thead><tr><th scope="col">Onderwerp</th><th scope="col">Wat geldt</th></tr></thead><tbody><tr><th scope="row">Premie</th><td>Geen Vlaamse premie meer voor batterijen met een keuring na 31 maart 2023</td></tr><tr><th scope="row">Keuring en melding</th><td>AREI-keuring, en melding bij Fluvius binnen 30 dagen na de keuring</td></tr><tr><th scope="row">Digitale meter</th><td>Nodig om van opslag te profiteren; Fluvius plaatst de laatste tot 2029</td></tr><tr><th scope="row">Capaciteitstarief</th><td>Ca. €53,39 per kW per jaar excl. btw; een batterij kan je maandpiek helpen afvlakken</td></tr></tbody></table></div>
+          <h3>Loont het?</h3>
+          <p>Voor een vaste batterij noemen de bronnen meestal 10 tot 15 jaar terugverdientijd; een rekenvoorbeeld (4,5 kWp, 6 kWh, €5.000) komt op ongeveer €450 besparing per jaar en 11 jaar. Reken je eigen situatie door in de calculator hierboven.</p>
+          <p class="kosten-klein">Bronnen: <a href="https://www.energiebewustontwerpen.be/thuisbatterijen/prijs/" target="_blank" rel="noopener">Energiebewust ontwerpen (bijgewerkt 24 april 2026)</a>, <a href="https://energiehulp.be/thuisbatterij/" target="_blank" rel="noopener">Energiehulp.be (marktpeiling augustus 2026)</a>, <a href="https://zonr.be/kosten/thuisbatterij" target="_blank" rel="noopener">Zonr (juli 2026)</a> en <a href="https://www.solvari.be/nl/thuisbatterij/terugverdientijd" target="_blank" rel="noopener">Solvari (november 2026)</a>. Prijsranges zijn de ruimste van de bronnen; richtprijzen, geen offerte.</p>
+          </section>
         <section class="igx-sources" aria-labelledby="sources-title">
             <h2 id="sources-title">Bronnen en actualiteit</h2>
-            <p>Gecontroleerd op 7 november 2026. Controleer voor een beslissing altijd je actuele energiecontract, offerte en technische voorwaarden. Deze standaardwaarden gebruikt de calculator:</p>
+            <p>Prijzen gecontroleerd op 13 december 2026; rekenmodel gecontroleerd op 7 november 2026. Controleer voor een beslissing altijd je actuele energiecontract, offerte en technische voorwaarden. Deze standaardwaarden gebruikt de calculator:</p>
             <ul data-vl-overzicht="ENERGIE.afnameprijsPerKwh,ENERGIE.injectievergoedingPerKwh,ENERGIE.capaciteitstariefPerKwJaar,ENERGIE.capaciteitMinimumKw"></ul>
             <ul>
                 <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/groene-energie/zonnepanelen/thuisbatterij/premie-voor-de-aankoop-of-leasing-van-een-thuisbatterij-voor-zelf-opgewekte-energie-stopgezet" target="_blank" rel="noopener">Vlaanderen.be &mdash; premie voor een thuisbatterij stopgezet</a></li>
@@ -248,6 +272,8 @@
         <section class="igx-faq-section" aria-labelledby="faq-title">
             <h2 id="faq-title">Veelgestelde vragen</h2>
             <div class="faq">
+            <details><summary><h3>Wat kost een thuisbatterij in Vlaanderen?</h3></summary><p>Een vast systeem van 5 kWh kost circa €3.250 tot €6.500 en een systeem van 10 kWh circa €5.000 tot €9.000, inclusief plaatsing en btw. Een stekkerbatterij kost gemiddeld ongeveer €417 per kWh.</p></details>
+            <details><summary><h3>Is er een premie voor een thuisbatterij in Vlaanderen?</h3></summary><p>Nee, de Vlaamse premie geldt niet meer voor batterijen die na 31 maart 2023 gekeurd zijn. In enkele gemeenten bestaat nog een lokale premie.</p></details>
                 <details><summary><h3>Hoe verdient een thuisbatterij zich in Vlaanderen terug?</h3></summary><p>Door zonnestroom die je anders injecteert later zelf te verbruiken. Elke verschoven kWh levert het verschil op tussen je variabele afnameprijs en je injectievergoeding, min het rendementsverlies van de batterij. Met de digitale meter is dat verschil groot, omdat de injectievergoeding meestal maar enkele cent per kWh is.</p></details>
                 <details><summary><h3>Is er nog een premie voor een thuisbatterij?</h3></summary><p>Nee. De Vlaamse premie voor een thuisbatterij kan sinds 1 december 2024 niet meer worden aangevraagd. De calculator rekent daarom zonder premie.</p></details>
                 <details><summary><h3>Verlaagt een thuisbatterij mijn capaciteitstarief?</h3></summary><p>Alleen als de batterij gestuurd wordt om je maandpieken af te vlakken. Een batterij die enkel op zonneoverschot laadt, verlaagt je piek niet vanzelf. Daarom staat de piekverlaging standaard op 0 kW; vul alleen een waarde in als je installatie daar echt op stuurt.</p></details>
@@ -458,6 +484,17 @@
     }
 </script>
 </main>
+<script>
+(function(){
+  var b=document.querySelector('[data-kosten-knop]');
+  if(!b)return;
+  b.addEventListener('click',function(e){
+    var go=document.querySelector('[data-bobex-intro] [data-bobex-open]')||document.querySelector('[data-bobex-open]');
+    var sec=document.querySelector('[data-bobex-offertes]');
+    if(go&&sec&&!sec.hidden){e.preventDefault();go.click();sec.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+})();
+</script>
 <section class="app-download-strip"><div><h2>Ook meten tijdens het klussen?</h2><p>Gebruik je Android-telefoon als digitale waterpas, hellingsmeter en loodlijn. De app bevat ook de materiaalcalculators voor klinkers, tegels, laminaat, verf, beton en metselwerk.</p><a data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.be" target="_blank" rel="noopener">Download Klus Rekentools</a><small>Gratis voor Android &middot; Geen account nodig</small></div><img src="/assets/images/app/waterpas.webp" alt="Klus Rekentools app" loading="lazy"></section>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081321">
   <title>Warmtepomp prijs en premie berekenen in Vlaanderen</title>
-  <meta name="description" content="Wat kost een warmtepomp in Vlaanderen en welke premie krijg je? Bereken vermogen, stroomverbruik en kosten tegenover aardgas of stookolie, met een indicatie van de Mijn VerbouwPremie 2026.">
+  <meta name="description" content="Wat kost een warmtepomp in Vlaanderen? Hybride ca. €6.000–€15.000, lucht-water ca. €7.000–€18.000, premie vanaf €800. Bereken ook vermogen en verbruik.">
   <link rel="canonical" href="https://klusrekentools.be/warmtepomp-berekenen/">
   <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/warmtepomp-berekenen/">
   <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/warmtepomp-berekenen/">
@@ -30,7 +30,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
+  "mainEntity": [{"@type":"Question","name":"Wat kost een warmtepomp in Vlaanderen?","acceptedAnswer":{"@type":"Answer","text":"Een hybride warmtepomp kost ongeveer €6.000 tot €15.000, een lucht-water warmtepomp €7.000 tot €18.000 en een bodem-water warmtepomp €15.000 tot €30.000, inclusief btw en plaatsing en vóór premie. Bronnen lopen uiteen, dus vraag meerdere offertes."}},{"@type":"Question","name":"Hoeveel Mijn VerbouwPremie krijg ik voor een warmtepomp?","acceptedAnswer":{"@type":"Answer","text":"Sinds 1 maart 2026 is de premie voor inkomenscategorie 1 en 2 €1.500 voor lucht-water, €800 voor hybride en €4.000 voor bodem-water. Voor categorie 3 en 4 is de premie hoger, tot 35% of 50% van de factuur excl. btw."}},
     {
       "@type": "Question",
       "name": "Rekent de tool met mijn verbruik of met mijn vloeroppervlak?",
@@ -80,6 +80,7 @@
   <link rel="icon" href="/assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261128-rc-3">
+<link rel="stylesheet" href="/assets/css/kosten-kort.css?v=20261128-rc-3">
   <link rel="stylesheet" href="/assets/css/calculator.css?v=20261128-rc-3">
   <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261128-rc-3">
   <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261128-rc-3">
@@ -140,6 +141,19 @@
         </aside>
       </div>
     </header>
+
+
+    <section class="kosten-kort" aria-labelledby="kosten-kort-title">
+      <div class="wrap">
+        <div class="kosten-kort-card">
+          <h2 id="kosten-kort-title">Wat kost een warmtepomp in Vlaanderen? In het kort</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Richtprijzen inclusief btw en plaatsing, vóór premie.</p>
+          <ul class="kosten-range"><li><strong>€6.000 – €15.000</strong><span>Hybride warmtepomp</span></li><li><strong>€7.000 – €18.000</strong><span>Lucht-water (volledig elektrisch)</span></li><li><strong>€15.000 – €30.000</strong><span>Bodem-water (geothermisch)</span></li></ul>
+          <div class="kosten-form kosten-form--knop"><p class="kosten-label">Wat kost het bij jou? Vraag gratis offertes aan voor een warmtepomp</p><a class="kosten-knop" data-kosten-knop href="#bobex-form-panel">Vraag offertes aan</a></div>
+          <p class="kosten-klein">Via Bobex (extern formulier, je berekening wordt niet meegestuurd). <a href="#prijstabel">Bekijk de prijstabel en premie</a>. De bronnen lopen uiteen: vraag meerdere offertes.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="calc-section igx-calculator-section" aria-labelledby="calculator-title">
       <div class="wrap">
@@ -333,9 +347,18 @@
           </div>
         </section>
 
+<section class="calc-content igx-method" id="prijstabel" aria-labelledby="prijs-title">
+          <h2 id="prijs-title">Wat kost een warmtepomp in Vlaanderen? Prijstabel en premie 2026</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Richtprijzen inclusief btw en plaatsing, vóór premie.</p>
+          <div class="kosten-scroll"><table class="kosten-tabel"><caption>Richtprijzen en Mijn VerbouwPremie per type</caption><thead><tr><th scope="col">Type</th><th scope="col">Richtprijs geplaatst (incl. btw)</th><th scope="col">Premie voor inkomenscategorie 1 en 2*</th></tr></thead><tbody><tr><th scope="row">Hybride</th><td>€6.000 – €15.000</td><td>€800</td></tr><tr><th scope="row">Lucht-water</th><td>€7.000 – €18.000</td><td>€1.500</td></tr><tr><th scope="row">Bodem-water (geothermisch)</th><td>€15.000 – €30.000</td><td>€4.000</td></tr></tbody></table></div>
+          <p class="kosten-klein">* Mijn VerbouwPremie sinds 1 maart 2026 (bedragen volgens Vlaanderen, excl. btw op de factuur). Voor inkomenscategorie 3 en 4 ligt de premie hoger, tot maximaal 35% (cat. 3) of 50% (cat. 4) van de factuur excl. btw; controleer je categorie en bedrag bij Vlaanderen.</p>
+          <h3>Voorwaarden voor de premie in het kort</h3>
+          <p>De factuur bedraagt minstens €1.000 excl. btw, de installatie gebeurt door een RESCert-installateur en het afgiftesysteem werkt op maximaal 55 °C. Je krijgt de premie eenmaal per 10 jaar per woning. Lucht-water vraagt minstens label A+, bodem-water minstens A++ en hybride een pakketlabel van minstens 110%.</p>
+          <p class="kosten-klein">Bronnen: <a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-warmtepomp" target="_blank" rel="noopener">Vlaanderen, Mijn VerbouwPremie voor warmtepomp</a> (premies); prijzen uit twee gidsen: <a href="https://energiehulp.be/warmtepomp/" target="_blank" rel="noopener">Energiehulp.be (marktpeiling augustus 2026)</a> en <a href="https://meemetdestroom.be/blog/warmtepomp-terugverdientijd-vlaanderen-2026/" target="_blank" rel="noopener">Mee met de Stroom (4 augustus 2026)</a>. Prijsranges zijn de ruimste van beide bronnen; richtprijzen, geen offerte.</p>
+          </section>
         <section class="igx-sources" aria-labelledby="sources-title">
           <h2 id="sources-title">Bronnen en actualiteit</h2>
-          <p>Gecontroleerd op 7 november 2026. Controleer vóór aanschaf en uitvoering altijd de offerte, productdocumentatie en de actuele premievoorwaarden. Deze standaardwaarden gebruikt de calculator:</p>
+          <p>Prijzen en premiebedragen gecontroleerd op 13 december 2026; rekenmodel gecontroleerd op 7 november 2026. Controleer vóór aanschaf en uitvoering altijd de offerte, productdocumentatie en de actuele premievoorwaarden. Deze standaardwaarden gebruikt de calculator:</p>
           <ul data-vl-overzicht="ENERGIE.afnameprijsPerKwh,ENERGIE.gasprijsPerKwh,ENERGIE.stookolieprijsPerLiter,ENERGIE.stookolieKwhPerLiter"></ul>
           <ul>
             <li><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-warmtepomp" target="_blank" rel="noopener">Vlaanderen.be — Mijn VerbouwPremie voor warmtepomp</a></li>
@@ -348,6 +371,8 @@
         <section class="igx-faq-section" aria-labelledby="faq-title">
           <h2 id="faq-title">Veelgestelde vragen</h2>
           <div class="faq">
+            <details><summary><h3>Wat kost een warmtepomp in Vlaanderen?</h3></summary><p>Een hybride warmtepomp kost ongeveer €6.000 tot €15.000, een lucht-water warmtepomp €7.000 tot €18.000 en een bodem-water warmtepomp €15.000 tot €30.000, inclusief btw en plaatsing en vóór premie. Bronnen lopen uiteen, dus vraag meerdere offertes.</p></details>
+            <details><summary><h3>Hoeveel Mijn VerbouwPremie krijg ik voor een warmtepomp?</h3></summary><p>Sinds 1 maart 2026 is de premie voor inkomenscategorie 1 en 2 €1.500 voor lucht-water, €800 voor hybride en €4.000 voor bodem-water. Voor categorie 3 en 4 is de premie hoger, tot 35% of 50% van de factuur excl. btw.</p></details>
             <details><summary><h3>Rekent de tool met mijn verbruik of met mijn vloeroppervlak?</h3></summary><p>Een ingevuld jaarverbruik aan aardgas (in kWh, zoals op je factuur) of stookolie (in liter) krijgt voorrang. Laat je dit veld leeg, dan schat de tool de warmtevraag uit verwarmd vloeroppervlak en de gekozen bouwperiode. Een ingevulde 0 betekent bekend nulverbruik en geeft geen oppervlakschatting.</p></details>
             <details><summary><h3>Wat is het verschil tussen hybride en volledig elektrisch?</h3></summary><p>In dit model elektrificeert een hybride warmtepomp alleen het ingestelde deel van de ruimteverwarming; warm tapwater blijft op de ketel. Bij volledig elektrisch gaan ruimteverwarming en warm tapwater naar de warmtepomp.</p></details>
             <details><summary><h3>Waarom verandert het verbruik met het afgiftesysteem?</h3></summary><p>De calculator gebruikt een zichtbare SCOP-aanname per afgiftesysteem. Vloerverwarming of lage temperatuur krijgt 4,0, lage-temperatuurradiatoren 3,5 en hoge-temperatuurradiatoren 3,0.</p></details>
@@ -364,6 +389,17 @@
 <section class="bobex-offertes" data-bobex-offertes aria-label="Offertes aanvragen via Bobex" hidden></section>
 
   </main>
+<script>
+(function(){
+  var b=document.querySelector('[data-kosten-knop]');
+  if(!b)return;
+  b.addEventListener('click',function(e){
+    var go=document.querySelector('[data-bobex-intro] [data-bobex-open]')||document.querySelector('[data-bobex-open]');
+    var sec=document.querySelector('[data-bobex-offertes]');
+    if(go&&sec&&!sec.hidden){e.preventDefault();go.click();sec.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+})();
+</script>
 
   <footer class="site-footer">
     <div class="wrap">

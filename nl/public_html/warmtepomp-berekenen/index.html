@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081321">
   <title>Warmtepomp berekenen: kosten, vermogen en ISDE-subsidie</title>
-  <meta name="description" content="Wat kost een warmtepomp en waar let je op bij de ISDE-subsidie? Bereken vermogen, stroomverbruik en gasbesparing met je gasverbruik.">
+  <meta name="description" content="Wat kost een warmtepomp in 2026? Hybride ca. €4.000–€8.500, volledig elektrisch ca. €7.000–€16.000, incl. installatie. Prijstabel, ISDE-subsidie en vermogen berekenen.">
   <link rel="canonical" href="https://klusrekentools.nl/warmtepomp-berekenen/">
   <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/warmtepomp-berekenen/">
   <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/warmtepomp-berekenen/">
   <meta property="og:title" content="Warmtepomp berekenen: kosten, vermogen en ISDE-subsidie">
-  <meta property="og:description" content="Wat kost een warmtepomp en waar let je op bij de ISDE-subsidie? Bereken vermogen, stroomverbruik en gasbesparing met je gasverbruik.">
+  <meta property="og:description" content="Wat kost een warmtepomp in 2026? Hybride ca. €4.000–€8.500, volledig elektrisch ca. €7.000–€16.000, incl. installatie. Prijstabel, ISDE-subsidie en vermogen berekenen.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://klusrekentools.nl/warmtepomp-berekenen/">
 
@@ -31,6 +31,26 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wat kost een warmtepomp in 2026?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Een hybride warmtepomp kost ongeveer €4.000 tot €8.500 inclusief installatie en btw, een volledig elektrische lucht-water warmtepomp ongeveer €7.000 tot €16.000. Dit zijn richtprijzen vóór subsidie; de prijs voor jouw woning hangt af van type, vermogen en extra onderdelen."}
+      },
+      {
+        "@type": "Question",
+        "name": "Wat kost een hybride warmtepomp?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Ongeveer €4.000 tot €8.500 inclusief installatie, waarvan de installatie meestal €1.000 tot €3.000 is. Je cv-ketel blijft in gebruik voor warm tapwater en de koudste dagen."}
+      },
+      {
+        "@type": "Question",
+        "name": "Wat kost een volledig elektrische warmtepomp?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Ongeveer €7.000 tot €16.000 inclusief installatie. Daar komen vaak extra kosten bij, zoals een boilervat (€1.000 tot €2.000) en lage-temperatuurradiatoren (€150 tot €400 per stuk)."}
+      },
+      {
+        "@type": "Question",
+        "name": "Hoeveel ISDE-subsidie krijg ik voor een warmtepomp?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Minimaal €500 voor een (hybride) warmtepomp. Het precieze bedrag hangt af van het apparaat en staat op de meldcodelijst van RVO. Voor lucht-water warmtepompen is het in 2026 €225 per kW en vanaf 2027 €120 per kW."}
+      },
       {
         "@type": "Question",
         "name": "Rekent de tool met mijn gasverbruik of met mijn vloeroppervlak?",
@@ -68,6 +88,7 @@
   <link rel="stylesheet" href="/assets/css/calculator.css?v=20261130-rc-6">
   <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261130-rc-6">
   <link rel="stylesheet" href="/assets/css/lead-module.css?v=20261130-rc-6">
+  <link rel="stylesheet" href="/assets/css/kosten-kort.css?v=20261130-rc-6">
   <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261130-rc-6">
   <script src="/assets/js/consent.js?v=20261130-rc-6" defer></script>
   <script src="/assets/js/analytics.js?v=20261130-rc-6" defer></script>
@@ -120,11 +141,33 @@
           <strong>Rekenbasis 2026</strong>
           
           <span>Bronnen gecontroleerd 8 september 2026</span>
+          <span>Prijzen en ISDE bijgewerkt 13 december 2026</span>
           <span>Standaardtarieven 3 november 2026</span>
           <span>Indicatief vermogen, geen installateursontwerp</span>
         </aside>
       </div>
     </header>
+
+    <section class="kosten-kort" aria-labelledby="kosten-kort-title">
+      <div class="wrap">
+        <div class="kosten-kort-card">
+          <h2 id="kosten-kort-title">Wat kost een warmtepomp? In het kort</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Richtprijzen inclusief installatie en btw, vóór subsidie.</p>
+          <ul class="kosten-range">
+            <li><strong>€4.000 – €8.500</strong><span>Hybride warmtepomp (naast je cv-ketel)</span></li>
+            <li><strong>€7.000 – €16.000</strong><span>Volledig elektrisch (lucht-water)</span></li>
+            <li><strong>€15.000 – €30.000</strong><span>Bodemwarmtepomp</span></li>
+          </ul>
+          <form class="kosten-form" data-kosten-form action="#offerte-aanvraag" novalidate>
+            <label for="kosten-postcode">Wat kost het bij jou? Vraag gratis offertes aan met je postcode</label>
+            <input id="kosten-postcode" name="postcode" type="text" inputmode="text" autocomplete="postal-code" maxlength="7" placeholder="1234 AB" aria-describedby="kosten-fout">
+            <button type="submit">Vraag offertes aan</button>
+            <p id="kosten-fout" class="kosten-fout" data-kosten-error aria-live="polite"></p>
+          </form>
+          <p class="kosten-klein">Gratis en vrijblijvend, via Slimster. Het formulier heeft drie korte stappen. <a href="#prijstabel">Bekijk de prijstabel</a>. Je prijs hangt af van je woning en installateur.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="calc-section igx-calculator-section" aria-labelledby="calculator-title">
       <div class="wrap">
@@ -233,6 +276,41 @@
 
         <div class="lead-slot" data-slimster-warmtepomp id="offerte-aanvraag" tabindex="-1"></div>
 
+        <section class="calc-content igx-method" id="prijstabel" aria-labelledby="prijs-title">
+          <h2 id="prijs-title">Wat kost een warmtepomp per type? Prijstabel 2026</h2>
+          <p class="kosten-bijgewerkt">Bijgewerkt op 13 december 2026. Richtprijzen inclusief btw en installatie, vóór subsidie.</p>
+          <div class="kosten-scroll">
+            <table class="kosten-tabel">
+              <caption>Richtprijzen per type warmtepomp</caption>
+              <thead><tr><th scope="col">Type</th><th scope="col">Totaalprijs</th><th scope="col">Waarvan installatie</th><th scope="col">Kenmerk</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Hybride</th><td>€4.000 – €8.500</td><td>€1.000 – €3.000</td><td>Ketel blijft voor tapwater en de koudste dagen</td></tr>
+                <tr><th scope="row">Volledig elektrisch (lucht-water)</th><td>€7.000 – €16.000</td><td>€2.500 – €7.500</td><td>Geen gas meer; vraagt goede isolatie en passende afgifte</td></tr>
+                <tr><th scope="row">Bodemwarmtepomp</th><td>€15.000 – €30.000</td><td>€8.000 – €18.000</td><td>Warmte uit de bodem; hogere investering door de bodemlus</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Extra kosten die vaak meespelen</h3>
+          <div class="kosten-scroll">
+            <table class="kosten-tabel">
+              <caption>Richtprijzen extra onderdelen</caption>
+              <thead><tr><th scope="col">Onderdeel</th><th scope="col">Richtprijs</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Boilervat (150–300 liter), vooral bij volledig elektrisch</th><td>€1.000 – €2.000</td></tr>
+                <tr><th scope="row">Buffervat</th><td>€500 – €1.000</td></tr>
+                <tr><th scope="row">Lage-temperatuurradiator</th><td>€150 – €400 per stuk</td></tr>
+                <tr><th scope="row">Meterkast verzwaren of extra groep</th><td>enkele honderden euro’s tot circa €1.000</td></tr>
+                <tr><th scope="row">Geluidsarme opstelling of omkasting</th><td>€300 – €1.500</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Wat bepaalt de prijs?</h3>
+          <p>Vooral het type warmtepomp, het benodigde vermogen en of je radiatoren geschikt zijn voor lagere temperaturen. Daarbij komen een boilervat, een eventuele verzwaring van de meterkast en de keuze voor een geluidsarme opstelling. Het benodigde vermogen kun je hierboven berekenen met je gasverbruik. Neem die uitkomst mee als je offertes vergelijkt.</p>
+          <h3>ISDE-subsidie in 2026 en 2027</h3>
+          <p>Voor een (hybride) warmtepomp krijg je minimaal €500 ISDE; het precieze bedrag staat per apparaat op de meldcodelijst van RVO. Voor lucht-water warmtepompen is het bedrag in 2026 €225 per kW. Vanaf 2027 daalt dat volgens RVO naar €120 per kW. Een warmtepomp die je uiterlijk op 31 december 2026 koopt en in 2027 laat installeren, valt nog onder het 2026-bedrag. Controleer de voorwaarden altijd bij <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" target="_blank" rel="noopener">RVO</a>.</p>
+          <p class="kosten-klein">Bronnen: <a href="https://www.consumentenbond.nl/warmtepomp/kosten-warmtepomp" target="_blank" rel="noopener">Consumentenbond (12 februari 2026)</a>, <a href="https://warmtepompradar.nl/warmtepomp-kosten/" target="_blank" rel="noopener">Warmtepompradar (6 oktober 2026)</a> en <a href="https://www.rvo.nl/subsidies-financiering/isde-wat-wijzigt-er-2027" target="_blank" rel="noopener">RVO: ISDE vanaf 2027</a>. Prijzen zijn richtwaarden, geen offerte.</p>
+        </section>
+
         <section class="calc-content igx-method" aria-labelledby="methode-title">
           <div class="calc-content-grid">
             <div>
@@ -305,7 +383,7 @@
 
         <section class="igx-sources" aria-labelledby="sources-title">
           <h2 id="sources-title">Bronnen en actualiteit</h2>
-          <p>Gecontroleerd op 8 september 2026. Controleer vóór aanschaf en uitvoering altijd de offerte, productdocumentatie, meldcode en actuele regeling.</p>
+          <p>Rekenmodel en regels gecontroleerd op 8 september 2026; prijzen en ISDE-bedragen op 13 december 2026. Controleer vóór aanschaf en uitvoering altijd de offerte, productdocumentatie, meldcode en actuele regeling.</p>
           <ul>
             <li><a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp" target="_blank" rel="noopener">RVO — ISDE-warmtepomp voor woningeigenaren</a></li>
             <li><a href="https://www.rvo.nl/subsidies-financiering/isde/meldcodelijsten" target="_blank" rel="noopener">RVO — meldcodelijsten voor warmtepompen</a></li>
@@ -317,6 +395,10 @@
         <section class="igx-faq-section" aria-labelledby="faq-title">
           <h2 id="faq-title">Veelgestelde vragen</h2>
           <div class="faq">
+            <details><summary><h3>Wat kost een warmtepomp in 2026?</h3></summary><p>Een hybride warmtepomp kost ongeveer €4.000 tot €8.500 inclusief installatie en btw, een volledig elektrische lucht-water warmtepomp ongeveer €7.000 tot €16.000. Dit zijn richtprijzen vóór subsidie; de prijs voor jouw woning hangt af van type, vermogen en extra onderdelen.</p></details>
+            <details><summary><h3>Wat kost een hybride warmtepomp?</h3></summary><p>Ongeveer €4.000 tot €8.500 inclusief installatie, waarvan de installatie meestal €1.000 tot €3.000 is. Je cv-ketel blijft in gebruik voor warm tapwater en de koudste dagen.</p></details>
+            <details><summary><h3>Wat kost een volledig elektrische warmtepomp?</h3></summary><p>Ongeveer €7.000 tot €16.000 inclusief installatie. Daar komen vaak extra kosten bij, zoals een boilervat (€1.000 tot €2.000) en lage-temperatuurradiatoren (€150 tot €400 per stuk).</p></details>
+            <details><summary><h3>Hoeveel ISDE-subsidie krijg ik voor een warmtepomp?</h3></summary><p>Minimaal €500 voor een (hybride) warmtepomp. Het precieze bedrag hangt af van het apparaat en staat op de meldcodelijst van RVO. Voor lucht-water warmtepompen is het in 2026 €225 per kW en vanaf 2027 €120 per kW.</p></details>
             <details><summary><h3>Rekent de tool met mijn gasverbruik of met mijn vloeroppervlak?</h3></summary><p>Een ingevuld gasverbruik krijgt voorrang. Laat je dit veld leeg of vul je 0 in, dan schat de tool de warmtevraag uit verwarmd vloeroppervlak en de gekozen bouwperiode.</p></details>
             <details><summary><h3>Wat is het verschil tussen hybride en volledig elektrisch?</h3></summary><p>In dit model elektrificeert een hybride warmtepomp alleen het ingestelde deel van de ruimteverwarming; warm tapwater blijft op gas. Bij volledig elektrisch gaan ruimteverwarming en warm tapwater naar de warmtepomp.</p></details>
             <details><summary><h3>Waarom verandert het verbruik met het afgiftesysteem?</h3></summary><p>De calculator gebruikt een zichtbare SCOP-aanname per afgiftesysteem. Vloerverwarming of lage temperatuur krijgt 4,0, lage-temperatuurradiatoren 3,5 en hoge-temperatuurradiatoren 3,0.</p></details>
@@ -331,6 +413,23 @@
       </div>
     </section>
   </main>
+<script>
+(function(){
+  var f=document.querySelector('[data-kosten-form]');
+  if(!f)return;
+  var input=f.querySelector('input'),err=f.querySelector('[data-kosten-error]');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=input.value.trim().toUpperCase().replace(/^(\d{4})\s*([A-Z]{2})$/,'$1 $2');
+    if(!/^[1-9][0-9]{3} [A-Z]{2}$/.test(v)){err.textContent='Vul een geldige postcode in, bijvoorbeeld 1234 AB.';input.setAttribute('aria-invalid','true');input.focus();return;}
+    err.textContent='';input.removeAttribute('aria-invalid');
+    var slot=document.querySelector('[data-slimster-warmtepomp],[data-slimster-offerte]');
+    if(slot){slot.dataset.prefillPostcode=v;slot.dispatchEvent(new CustomEvent('krt:prefill-postcode'));}
+    var go=document.querySelector('[data-offerte-shortcut]');
+    if(go)go.click();else if(slot)slot.scrollIntoView();
+  });
+})();
+</script>
 
   <footer class="site-footer">
     <div class="wrap">

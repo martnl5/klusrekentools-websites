@@ -42,7 +42,7 @@ export function quoteUrl(category) {
 export function quoteBlock(quote) {
   if (!quote || !cfg.quotePartner?.pid) return '';
   const map = quote.map ? ` data-quote-map="${esc(JSON.stringify(quote.map))}"` : '';
-  return `<aside class="quote-cta" aria-labelledby="quote-title"${map}>
+  return `<aside class="quote-cta" id="devis" aria-labelledby="quote-title"${map}>
   <h2 id="quote-title" class="quote-title">${quote.title}</h2>
   <p class="quote-text">${quote.text}</p>
   <a class="btn btn-quote" href="${esc(quoteUrl(quote.category))}" target="_blank" rel="sponsored noopener" data-quote-cta data-quote-cat="${esc(String(quote.category))}">Demander des devis gratuits<span class="sr-only"> (nouvel onglet)</span></a>
@@ -67,6 +67,7 @@ export function calculatorPage(p) {
     <p class="lead">${p.intro}</p>
   </div>
 </div>
+${p.costTop || ''}
 <div class="wrap calc-layout">
   <section class="calc-card" aria-labelledby="form-title">
     <h2 id="form-title" class="sr-only">Vos données</h2>
@@ -90,6 +91,7 @@ export function calculatorPage(p) {
     <div class="method-body">${p.method}</div>
   </details>
   ${p.extra || ''}
+  ${p.costTable || ''}
   ${nextBlock(p.next)}
   ${p.lead ? leadDrawer(p.lead) : ''}
   ${p.sources ? sourcesBlock(p.sources, p.sourcesMeta || {}) : ''}

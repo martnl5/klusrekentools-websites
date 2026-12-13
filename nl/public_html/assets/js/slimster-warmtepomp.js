@@ -81,7 +81,7 @@
   card.setAttribute('aria-labelledby', 'slimster-heading');
   const heading = node('h2', 'lead-cta-title', 'Wil je een offerte voor een warmtepomp aanvragen?');
   heading.id = 'slimster-heading';
-  const intro = node('p', 'lead-cta-text', 'Via Slimster kun je een aanvraag doen voor een nieuwe warmtepomp, onderhoud of reparatie. In twee korte stappen, gratis en vrijblijvend.');
+  const intro = node('p', 'lead-cta-text', 'Via Slimster kun je een aanvraag doen voor een nieuwe warmtepomp, onderhoud of reparatie. In drie korte stappen, gratis en vrijblijvend.');
   const open = node('button', 'lead-cta-button', 'Offerte voor een warmtepomp aanvragen');
   open.type = 'button';
   open.setAttribute('aria-expanded', 'false');
@@ -104,6 +104,15 @@
     summary.hidden = false;
     updateCalculationPreview();
   }
+
+  // Postcode uit het blok bovenaan de pagina ("Wat kost een warmtepomp?") vooraf invullen.
+  function applyPrefill(focus) {
+    const value = slot.dataset.prefillPostcode;
+    if (!value || !fields.postcode) return;
+    fields.postcode.value = value;
+    if (focus && fields.houseNumber && !fields.houseNumber.closest('[hidden]')) fields.houseNumber.focus({ preventScroll: true });
+  }
+  slot.addEventListener('krt:prefill-postcode', () => applyPrefill(true));
 
   function buildForm() {
     status.textContent = '';
@@ -201,27 +210,37 @@
     const submit = node('button', 'lead-cta-button', sandbox ? 'Testaanvraag versturen' : 'Offerteaanvraag versturen');
     submit.type = 'submit';
     form.append(privacy, submit, status);
-    // Twee stappen: eerst de klus en het adres, daarna de contactgegevens.
+    // Drie korte stappen, zoals bij de grote offertesites: eerst alleen de postcode (met huisnummer),
+    // dan de aanvraag, dan de contactgegevens. De ingestuurde gegevens zijn ongewijzigd.
     const holderOf = (name) => fields[name].closest('.lead-form-field') || fields[name].closest('div');
     const step1 = node('div', 'offerte-stap');
     const step2 = node('div', 'offerte-stap');
+    const step3 = node('div', 'offerte-stap');
     step2.hidden = true;
-    const next = node('button', 'lead-cta-button', 'Volgende stap');
-    next.type = 'button';
-    const back = node('button', 'offerte-terug', 'Terug naar stap 1');
-    back.type = 'button';
+    step3.hidden = true;
+    const next1 = node('button', 'lead-cta-button', 'Volgende stap');
+    next1.type = 'button';
+    const next2 = node('button', 'lead-cta-button', 'Volgende stap');
+    next2.type = 'button';
+    const back2 = node('button', 'offerte-terug', 'Terug naar stap 1');
+    back2.type = 'button';
+    const back3 = node('button', 'offerte-terug', 'Terug naar stap 2');
+    back3.type = 'button';
     const addressNote = node('p', 'offerte-hint', 'Straat en woonplaats vullen we in met je postcode, via de openbare adresservice van de overheid (PDOK). Klopt het niet? Pas het aan.');
     const more = node('details', 'offerte-meer');
     more.append(node('summary', '', 'Meer invullen (optioneel)'), holderOf('extraPhone'), holderOf('gender'), extras);
-    step1.append(node('h3', 'offerte-stap-titel', 'Stap 1 van 2: je aanvraag'), summary,
-      ...['requestType','buildType','heatPumpType','fullType','brand','houseOwnership','postcode','houseNumber','houseNumberAddition'].map(holderOf), next);
-    step2.append(node('h3', 'offerte-stap-titel', 'Stap 2 van 2: waar kunnen vakbedrijven je bereiken?'),
+    step1.append(node('h3', 'offerte-stap-titel', 'Stap 1 van 3: waar komt de warmtepomp?'),
+      ...['postcode','houseNumber','houseNumberAddition'].map(holderOf), next1);
+    step2.append(node('h3', 'offerte-stap-titel', 'Stap 2 van 3: wat wil je laten doen?'), summary,
+      ...['requestType','buildType','heatPumpType','fullType','brand','houseOwnership'].map(holderOf), next2, back2);
+    step3.append(node('h3', 'offerte-stap-titel', 'Stap 3 van 3: waar kunnen vakbedrijven je bereiken?'),
       ...['givenName','familyName','email','phone','street','city'].map(holderOf), addressNote, more, holderOf('comments'),
-      holderOf('includeCalculation'), calculationPreview, honeypot, holderOf('consentGiven'), privacy, submit, back);
-    form.append(step1, step2, status);
+      holderOf('includeCalculation'), calculationPreview, honeypot, holderOf('consentGiven'), privacy, submit, back3);
+    form.append(step1, step2, step3, status);
     fields.houseNumber.pattern = '[1-9][0-9]{0,5}';
     fields.houseNumber.inputMode = 'numeric';
-    const showStep = (which) => { step1.hidden = which !== 1; step2.hidden = which !== 2; };
+    const steps = [step1, step2, step3];
+    const showStep = (which) => { steps.forEach((step, i) => { step.hidden = i + 1 !== which; }); };
     let lastLookup = '';
     const lookupAddress = async () => {
       const pc = fields.postcode.value.replace(/\s/g, '').toUpperCase();
@@ -235,28 +254,38 @@
         if (found && typeof found.straatnaam === 'string') { fields.street.value = found.straatnaam.slice(0, 160); fields.city.value = String(found.woonplaatsnaam || '').slice(0, 100); }
       } catch (_) { /* geen adres gevonden: de bezoeker vult straat en plaats zelf in */ }
     };
-    next.addEventListener('click', async () => {
+    const validateStep = (step) => {
       Object.entries(errors).forEach(([name, error]) => { error.textContent = ''; fields[name]?.removeAttribute('aria-invalid'); });
-      const invalid = Object.values(fields).filter(field => step1.contains(field) && !field.hidden && !field.disabled && !field.checkValidity());
+      const invalid = Object.values(fields).filter(field => step.contains(field) && !field.hidden && !field.disabled && !field.checkValidity());
       if (invalid.length) {
         for (const field of invalid) { field.setAttribute('aria-invalid', 'true'); errors[field.name].textContent = 'Vul dit veld geldig in of maak een keuze.'; }
         status.textContent = 'Controleer de gemarkeerde velden.';
         invalid[0].focus();
-        return;
+        return false;
       }
       status.textContent = '';
-      next.disabled = true;
+      return true;
+    };
+    next1.addEventListener('click', async () => {
+      if (!validateStep(step1)) return;
+      next1.disabled = true;
       await lookupAddress();
-      next.disabled = false;
+      next1.disabled = false;
       showStep(2);
       track('lead_form_step2');
+      fields.requestType.focus();
+    });
+    next2.addEventListener('click', () => {
+      if (!validateStep(step2)) return;
+      showStep(3);
       fields.givenName.focus();
     });
-    back.addEventListener('click', () => { status.textContent = ''; showStep(1); next.focus(); });
+    back2.addEventListener('click', () => { status.textContent = ''; showStep(1); next1.focus(); });
+    back3.addEventListener('click', () => { status.textContent = ''; showStep(2); next2.focus(); });
     form.addEventListener('focusin', () => track('lead_form_start'));
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (pending || finished || !project) return;
+      if (pending || finished) return;
       Object.entries(errors).forEach(([name, error]) => { error.textContent = ''; fields[name]?.removeAttribute('aria-invalid'); });
       const invalid = Object.values(fields).filter(field => !field.hidden && !field.disabled && !field.checkValidity());
       if (invalid.length) {
@@ -265,7 +294,8 @@
           errors[field.name].textContent = 'Vul dit veld geldig in of bevestig deze keuze.';
         }
         status.textContent = 'Controleer de gemarkeerde velden. Er is niets verstuurd.';
-        if (step1.contains(invalid[0])) showStep(1);
+        const owner = steps.findIndex(step => step.contains(invalid[0]));
+        if (owner >= 0) showStep(owner + 1);
         invalid[0].focus();
         return;
       }
@@ -302,6 +332,7 @@
         finished = true;
       } finally { pending = false; }
     });
+    applyPrefill(false);
     panel.replaceChildren(form);
   }
 
@@ -346,4 +377,5 @@
     observer.observe(card);
   }
   window.addEventListener('klusrekentools:consent', () => { if (project && card.getBoundingClientRect().top < innerHeight && card.getBoundingClientRect().bottom > 0) track('lead_cta_view'); });
+
 })();
