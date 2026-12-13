@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'klusrekentools-';
-const CACHE_NAME = 'klusrekentools-be-v2026-12-08-seo-4';
+const CACHE_NAME = 'klusrekentools-be-v2026-12-08-seo-4-k1213';
 const APP_SHELL = [
   '/',
   '/app/',
@@ -39,6 +39,7 @@ const APP_SHELL = [
   '/assets/css/consent.css?v=20261128-rc-3',
   '/assets/css/home-mockups.css?v=20261128-rc-3',
   '/assets/css/insulation-glass-expert.css?v=20261128-rc-3',
+  '/assets/css/kosten-kort.css?v=20261128-rc-3',
   '/assets/css/inter.css?v=20261128-rc-3',
   '/assets/css/mijn-klussen.css?v=20261128-rc-3',
   '/assets/css/site.css?v=20261128-rc-3',
