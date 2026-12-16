@@ -184,20 +184,33 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, één assetversie', 
   }
   for (const market of ['nl', 'be', 'de']) {
     const sw = fs.readFileSync(path.join(DIR[market], 'service-worker.js'), 'utf8');
+    const aparteVersies = new Map([
+      ['/assets/js/tapeten-calculator.js', '20261128-tapete-1'],
+      ['/assets/js/site-shell.js', '20261128-rc-3-nav1215'],
+      ['/assets/css/planung.css', '20261216-bad1'],
+      ['/assets/js/planung.js', '20261216-bad1'],
+      ['/assets/js/analytics.js', '20261216-bad1'],
+    ]);
+    const aangetroffen = new Set();
     const versies = new Set(); // 12-12: live NL draait rc-6; per markt moet er precies één assetversie zijn
 
     const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.html') ? [path.join(dir, e.name)] : []));
     for (const file of walk(DIR[market])) {
       const html = fs.readFileSync(file, 'utf8');
       for (const m of html.matchAll(/(?:src|href)="(\/(?:assets\/(?:js|css)|js)\/[^"]+\.(?:js|css)[^"]*)"/g)) {
-        // Uitzondering: de Duitse behangfix (28-11) geeft tapeten-calculator.js een eigen versie.
-        if (m[1] !== '/assets/js/tapeten-calculator.js?v=20261128-tapete-1') {
+        // DE heeft afzonderlijke releases voor behang, navigatie en renovatie.
+        const asset = m[1].split('?')[0];
+        if (market === 'de' && aparteVersies.has(asset)) {
+          assert.equal(m[1], asset + '?v=' + aparteVersies.get(asset), file);
+          aangetroffen.add(asset);
+        } else {
           assert.match(m[1], /\?v=\d{8}-rc-\d+$/, market + ' ' + file + ' ' + m[1]);
           versies.add(m[1].split('?v=')[1]);
         }
         assert.ok(sw.includes("'" + m[1] + "'"), 'in precache: ' + m[1]);
       }
     }
+    if (market === 'de') assert.deepEqual(aangetroffen, new Set(aparteVersies.keys()));
     assert.ok(versies.size <= 1, market + ' heeft meerdere assetversies: ' + [...versies].join(', '));
   }
 });
