@@ -1,6 +1,17 @@
 const CACHE_PREFIX = 'heimwerkrechner-';
-const CACHE_NAME = 'heimwerkrechner-de-v2026-11-28-rc-3-k1213';
+const CACHE_NAME = 'heimwerkrechner-de-v2026-11-28-rc-3-k1213-nav1215-plan1-wd11-dach1-bad1-pdf1';
 const APP_SHELL = [
+  '/badsanierung-kosten-rechner/',
+  '/dachsanierung-kosten-rechner/',
+  '/gefaelle-berechnen/',
+  '/quadratmeter-berechnen/',
+  '/hauskosten-berechnen/',
+  '/dachflaeche-berechnen/',
+  '/kubikmeter-berechnen/',
+  '/assets/css/planung.css?v=20261216-bad1',
+  '/assets/js/planung.js?v=20261216-bad1',
+  '/assets/js/analytics.js?v=20261216-bad1',
+
   '/',
   '/app/',
   '/beton-berechnen/',
@@ -48,7 +59,7 @@ const APP_SHELL = [
   '/assets/js/affiliate-config.js?v=20261128-rc-3',
   '/assets/js/affiliate-providers.js?v=20261128-rc-3',
   '/assets/js/airco-calculator.js?v=20261128-rc-3',
-  '/assets/js/analytics.js?v=20261128-rc-3',
+
   '/assets/js/calc-inline.js?v=20261128-rc-3',
   '/assets/js/consent.js?v=20261128-rc-3',
   '/assets/js/digital-level.js?v=20261128-rc-3',
@@ -65,7 +76,7 @@ const APP_SHELL = [
   '/assets/js/mijn-klussen.js?v=20261128-rc-3',
   '/assets/js/result-placeholder.js?v=20261128-rc-3',
   '/assets/js/season-links.js?v=20261128-rc-3',
-  '/assets/js/site-shell.js?v=20261128-rc-3',
+  '/assets/js/site-shell.js?v=20261128-rc-3-nav1215',
   '/assets/js/solar-comparison.js?v=20261128-rc-3',
   '/assets/js/tapeten-calculator.js?v=20261128-tapete-1',
   '/assets/js/ux-laag.js?v=20261128-rc-3',

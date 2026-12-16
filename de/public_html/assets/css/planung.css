@@ -1,0 +1,72 @@
+.site-footer .footer-grid>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:950px){.site-footer .footer-grid{grid-template-columns:1fr}}
+#planung{background:#f5f4ee;color:#101927;padding:clamp(18px,4vw,48px) 0 56px;font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
+#planung *{min-width:0}
+#planung :is(h1,h2,h3,p){margin:0 0 .65em;letter-spacing:normal;color:inherit}
+#planung h1{font-size:clamp(1.7rem,4vw,3rem);line-height:1.12;letter-spacing:-.035em;max-width:32ch;text-wrap:balance}
+#planung h2{font-size:1.28rem;line-height:1.25}
+#planung h3{font-size:1.06rem}
+#planung .label{display:block;color:#705000;letter-spacing:.1em;font-size:.81rem;font-weight:850;text-transform:uppercase;margin-bottom:8px}
+#planung .intro{max-width:72ch;margin-bottom:22px}
+#planung .grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:start;gap:22px}
+#planung :is(.card,aside,.guide){padding:clamp(15px,2.4vw,30px);border-radius:22px;border:1px solid #d5dadf;background:white}
+#planung aside#summary{background:#0e1a2a;color:#fff;border:0}
+#planung aside .label,#planung aside a{color:#ffcf50}
+#planung .metric{display:block;font-weight:850;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.2;margin:.2em 0;color:#ffcf50;font-variant-numeric:tabular-nums}
+#planung .line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 12px;padding:10px 0;border-bottom:1px solid #ffffff36}
+#planung .line strong{margin-left:auto}
+#planung .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:12px;margin:10px 0}
+#planung label{font-size:.96rem;font-weight:650;display:flex;flex-direction:column;justify-content:end;gap:4px}
+#planung :is(input,select,button){border:1px solid #8a9aab;border-radius:11px;font:inherit;min-height:46px;padding:10px;color:#101927;background:white;width:100%;margin:0}
+#planung input,#planung select{font-size:1rem;font-weight:500}
+#planung button{font-weight:750;width:auto;cursor:pointer;line-height:1.3}
+#planung button:hover{border-color:#101927;box-shadow:0 2px 6px #10192722}
+#planung .primary,#planung aside .offer{display:block;width:100%;text-align:center;background:#ffc400;color:#081321;border:0;padding:14px;border-radius:12px;text-decoration:none;font-weight:800;margin:16px 0 0}
+#planung :focus-visible{outline:3px solid #087ab2;outline-offset:3px}
+#planung aside :focus-visible{outline-color:#ffcf50}
+#planung fieldset{margin:14px 0;padding:12px;border:1px solid #c7d0db;border-radius:14px}
+#planung legend{font-weight:800;padding:0 5px}
+#planung .remove{font-size:.9rem;color:#943128;border:none;text-decoration:underline;padding:4px}
+#planung .group{border-top:1px solid #cdd4db;margin-top:22px;padding-top:22px}
+#planung .muted,#planung small{display:block;font-size:.93rem;color:#48576a;margin:9px 0}
+#planung aside small{color:#ced9e7}
+#planung .actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#planung .guide{margin-top:22px;max-width:85ch}
+#planung .guide h2:not(:first-child),#planung aside h3{margin-top:1.15em}
+#planung .next a{display:block;padding:11px 0;font-weight:700}
+#planung [aria-invalid=true]{border:2px solid #b31b21;background:#fff2ef}
+#planung .error{color:#9e201c;font-weight:700}
+#planung .fig{width:100%;display:block;background:#142941;border-radius:14px;margin-top:16px}
+#planung .ledger{padding:.75em 0;border-bottom:1px solid #ffffff40}
+#planung .ledger span{display:block;color:#cfdaea}
+#planung .income{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:center;margin-bottom:10px}
+#planung .income label{display:block}
+#planung .income select{padding-inline:6px}
+#planung .costs{container-type:inline-size}
+@container(max-width:27em){#planung .income{grid-template-columns:1fr 1fr}#planung .income label{grid-column:1/-1}}
+@container(max-width:16em){#planung .income{grid-template-columns:1fr}}
+@media(max-width:900px){#planung .grid{grid-template-columns:1fr}}
+@media print{body.light-page{background:white!important;min-width:0}body > :not(main),#planung :is(button,.next,.guide,.ads,.privacy,.fig,.intro,.actions),#planung form{display:none!important}#planung .grid{display:block}#planung,#planung aside,#planung aside *{color:black!important;background:white!important;padding:0}#planung .line,#planung .ledger{border-bottom:1px solid #aaa;padding:4px;break-inside:avoid}#planung h3{break-after:avoid}#planung .wrap{width:100%}}
+
+#planung.reno [hidden]{display:none!important}
+#planung.reno .tick{display:flex;flex-direction:row;align-items:center;justify-content:start;min-height:46px;gap:12px;cursor:pointer}
+#planung.reno input[type=checkbox]{width:22px;height:22px;min-height:22px;flex:none;accent-color:#ffc400}
+#planung.reno select{width:100%;text-overflow:ellipsis}
+#planung.reno .metric{font-size:clamp(1.4rem,3vw,2.4rem)}
+#planung.reno .estimateDetails{margin:12px 0;color:#cfdaea}
+#planung.reno .crumb{margin-bottom:16px;font-size:.94rem}
+#planung.reno :is(form,.guide,.crumb) a{color:#184672;text-decoration:underline}
+#planung.reno .guide{max-width:84ch;margin:30px auto 0}
+#planung.reno table{border-collapse:collapse;width:100%;margin:1em 0;table-layout:fixed}
+#planung.reno :is(th,td){text-align:left;padding:.55em .25em;border-bottom:1px solid #d5dadf;vertical-align:top}
+#planung.reno tr>:first-child{width:45%}
+#planung.reno .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#planung.reno .ads .offer{color:#081321}
+#planung.reno .ads{margin-bottom:20px}
+#planung.reno #figure{margin:10px 0}
+#planung.reno #figure svg{width:100%;display:block}
+#planung.reno #transfer{margin:10px 0}
+#planung.reno :focus-visible{outline:3px solid #19628f;outline-offset:3px}
+#planung.reno aside :focus-visible{outline-color:#ffcf50}
+@media(max-width:550px){#planung.reno .card,#planung.reno aside#summary{padding:14px}#planung.reno .fields{display:block}#planung.reno label{margin:8px 0}#planung.reno table{font-size:.92em}#planung.reno .actions button{width:100%}}
+@media print{#planung.reno .crumb,#planung.reno #figure{display:none}#planung.reno .line{padding:2px;font-size:10pt}#planung.reno h1{font-size:18pt}#planung.reno .metric{font-size:16pt}#planung.reno .estimateDetails{color:black!important}}

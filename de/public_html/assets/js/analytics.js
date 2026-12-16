@@ -11,6 +11,14 @@
   const GA4_MEASUREMENT_ID = 'G-Z7523QXCKE';
   const CONSENT_GRANTED = 'granted';
   const CALCULATORS = Object.freeze({
+    '/badsanierung-kosten-rechner/': 'badsanierung',
+    '/dachsanierung-kosten-rechner/': 'dachsanierung',
+    '/gefaelle-berechnen/': 'gefaelle',
+    '/quadratmeter-berechnen/': 'quadratmeter',
+    '/hauskosten-berechnen/': 'hauskosten',
+    '/dachflaeche-berechnen/': 'dachflaeche',
+    '/kubikmeter-berechnen/': 'kubikmeter',
+
     '/pflastersteine-berechnen/': 'klinkers',
     '/fliesen-berechnen/': 'tegels',
     '/laminat-berechnen/': 'laminaat',
@@ -33,7 +41,7 @@
   const HOMEPAGE_MOCKUP_CTA_NAMES = ['homepage_tools', 'homepage_waterpas', 'homepage_duurzaam', 'homepage_mijn_klussen', ...[...CALCULATOR_IDS].map((id) => `homepage_${id}`)];
   // Klikbare app-schermafbeeldingen op de overzichtspagina's (Duurzaam Rekenen en Digitale klusgereedschappen).
   const HUB_MOCKUP_CTA_NAMES = ['hub_tools', 'hub_waterpas', 'hub_duurzaam', 'hub_mijn_klussen', 'hub_isolatie', 'hub_zonnepanelen', 'hub_beton', 'hub_metselwerk'];
-  const CTA_NAMES = new Set(['open_webapp', 'install_webapp', 'download_android', 'view_calculators', 'digital_level', 'sustainable_living', 'woningdossier_view', 'woningdossier_download', 'woningdossier_view_home', ...NEXT_STEP_CTA_NAMES, ...HOMEPAGE_MOCKUP_CTA_NAMES, ...HUB_MOCKUP_CTA_NAMES]);
+  const CTA_NAMES = new Set(['print_badsanierung', 'scenario_badsanierung', 'print_dachsanierung', 'scenario_dachsanierung', 'next_step_wasserwaage', 'open_webapp', 'install_webapp', 'download_android', 'view_calculators', 'digital_level', 'sustainable_living', 'woningdossier_view', 'woningdossier_download', 'woningdossier_view_home', ...NEXT_STEP_CTA_NAMES, ...HOMEPAGE_MOCKUP_CTA_NAMES, ...HUB_MOCKUP_CTA_NAMES]);
   const PLATFORMS = new Set(['ios', 'android', 'desktop']);
   const MARKETS = new Set(['nl', 'be', 'de', 'fr']);
   const CATEGORY_SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;

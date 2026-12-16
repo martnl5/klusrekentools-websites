@@ -42,6 +42,44 @@
     }
   });
 
+  const tabs = document.querySelector('.platform-nav-row .product-tabs');
+  if (tabs) {
+    const labels = {
+      'Nachhaltig Wohnen': 'Energie',
+      'Heimwerker-Rechner': 'Rechner',
+      'Digitale Wasserwaage': 'Wasserwaage'
+    };
+    const mobile = window.matchMedia('(max-width: 760px)');
+    const links = Array.from(tabs.querySelectorAll('a'), link => [link, link.textContent.trim()]);
+    const updateLabels = () => {
+      for (const [link, full] of links) {
+        if (labels[full]) link.textContent = mobile.matches ? labels[full] : full;
+      }
+    };
+    updateLabels();
+    mobile.addEventListener('change', updateLabels);
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .platform-topbar { flex-wrap: wrap; }
+      .platform-nav-row .product-tabs { display: flex; flex-wrap: wrap; }
+      .platform-nav-row .product-tabs a { flex: 1 1 0; min-width: min-content; overflow-wrap: normal; hyphens: none; }
+      .platform-nav-row .projects-button { min-width: min-content; }
+      @media (max-width: 760px) {
+        .platform-topbar { align-items: center; gap: 6px; }
+        .platform-topbar .brand { flex-wrap: wrap; column-gap: 5px; row-gap: 0; line-height: 1.15; }
+        .platform-topbar .utility-primary { min-width: max-content; padding-inline: 7px; white-space: nowrap; }
+        .platform-nav-row .projects-button span { line-height: 1.4; }
+        .platform-nav-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+        .platform-nav-row .projects-button { width: 48px; min-height: 58px; padding: 0; gap: 0; border-radius: 16px; }
+        .platform-nav-row .product-tabs { gap: 2px; padding: 3px; border-radius: 16px; }
+        .platform-nav-row .product-tabs a { min-width: max-content; min-height: 48px; padding: 8px 3px; border-radius: 12px; }
+      }
+    `;
+    document.head.append(style);
+  }
+
+
   const navRow = document.querySelector('.platform-nav-row');
   if (navRow && !navRow.querySelector('.projects-button')) {
     const projectsButton = document.createElement('a');
