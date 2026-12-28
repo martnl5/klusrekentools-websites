@@ -5,6 +5,11 @@
   const endpoint = '/api/slimster-warmtepomp.php';
   const sentEvents = new Set();
   let project = null;
+  const planner = slot.hasAttribute('data-planner');
+  if (planner) slot.dataset.plannerVersion = '1';
+  let prefill = null;
+  let setChoices = () => {};
+  const planText = () => typeof project?.plannerSummary === 'string' ? project.plannerSummary.slice(0,4000) : '';
   let variant = 'neutraal';
   let form = null;
   let config = null;
@@ -22,8 +27,8 @@
     return element;
   }
   function track(name) {
-    if (sentEvents.has(name)) return;
-    if (window.KlusAnalytics?.track(name, { lead_type:'warmtepomp', calculator_id:'warmtepomp', lead_variant:variant }) === true) sentEvents.add(name);
+    if ((planner && name==='lead_cta_view') || sentEvents.has(name)) return;
+    if (window.KlusAnalytics?.track(name, { lead_type:'warmtepomp', calculator_id:'warmtepomp', lead_variant:planner?'studio3d':variant,lead_partner:'slimster' }) === true) sentEvents.add(name);
   }
   function input(name, label, type, autocomplete) {
     const field = node('input');
@@ -97,10 +102,18 @@
   card.append(node('span', 'lead-cta-eyebrow', 'Volgende stap'), heading, intro, open, panel);
   slot.append(card);
 
+  function matchesPlan(){
+    return fields.requestType?.value==='1234' && fields.heatPumpType?.value===prefill?.heatPumpType &&
+      (prefill?.heatPumpType!=='368'||fields.fullType?.value==='369');
+  }
   function summaryText() {
-    if (fields.includeCalculation) fields.includeCalculation.disabled = !project;
+    if (fields.includeCalculation) fields.includeCalculation.disabled = planner || !project;
     if (!project) { summary.hidden = true; return; }
     summary.textContent = `Je berekende scenario: ${project.systeemType || 'warmtepomp'}. Kies hieronder wat je wilt aanvragen. Je bepaalt zelf of je de indicatieve berekening meestuurt.`;
+    if (planner) {
+      summary.textContent = (form?.dataset.initialized && !matchesPlan() ? 'Je eigen keuzes blijven staan. Controleer het type. De toelichting uit de planner vervalt.' : project.systeemType) + (planText() ? '\n' + planText() : ' · zonder plekgegevens');
+      summary.style.whiteSpace = 'pre-line';
+    }
     summary.hidden = false;
     updateCalculationPreview();
   }
@@ -166,10 +179,11 @@
     const calculationPreview = node('p', 'lead-cta-text');
     calculationPreview.hidden = true;
     const projectSummary = () => {
+      if (planner) return planText();
       const labels = {systeemType:'Systeem',afgiftesysteem:'Afgifte',bouwperiode:'Bouwperiode',vloeroppervlakM2:'Verwarmd oppervlak (m²)',gasverbruikM3:'Gasverbruik (m³/jaar)',warmtevraagKwh:'Warmtevraag (kWh/jaar)'};
       return 'Klusrekentools-berekening (indicatief): ' + Object.entries(labels).filter(([key])=>project?.[key]!==null && project?.[key]!==undefined).map(([key,label])=>`${label}: ${project[key]}`).join('; ');
     };
-    updateCalculationPreview=()=>{calculationPreview.hidden=!fields.includeCalculation.checked; calculationPreview.textContent=projectSummary();};
+    updateCalculationPreview=()=>{calculationPreview.hidden=planner?!planText():!fields.includeCalculation.checked; calculationPreview.textContent=projectSummary();};
     fields.includeCalculation.addEventListener('change',updateCalculationPreview);
     form.append(calculationPreview);
     fields.houseNumberAddition.required = false;
@@ -187,7 +201,26 @@
     };
     fields.heatPumpType.addEventListener('change', updateChoices);
     fields.requestType.addEventListener('change', updateChoices);
-    updateChoices();
+    setChoices = () => {
+      if (planner && prefill && !form.dataset.initialized) {
+        form.dataset.initialized="1";
+        for (const key of ['requestType','heatPumpType','fullType']) {
+          const field = fields[key], value = prefill[key] || '';
+          field.value = [...field.options].some(o=>o.value===value) ? value : '';
+        }
+      }
+      updateChoices();
+    };
+    setChoices();
+    if (planner) {
+      for(const field of [fields.requestType,fields.heatPumpType,fields.fullType]) field.addEventListener('change',()=>{
+        if (!matchesPlan()) project.plannerSummary='';
+        fields.consentGiven.checked=false;
+        summaryText();
+      });
+      if(!matchesPlan()) project.plannerSummary='';
+      summaryText();
+    }
     for (const [name, max] of Object.entries({givenName:80,familyName:120,postcode:7,houseNumber:6,street:160,city:100,email:254,phone:24})) fields[name].maxLength = max;
     fields.postcode.pattern = '[1-9][0-9]{3} ?[A-Za-z]{2}';
     const honeypot = node('input');
@@ -231,11 +264,16 @@
     more.append(node('summary', '', 'Meer invullen (optioneel)'), holderOf('extraPhone'), holderOf('gender'), extras);
     step1.append(node('h3', 'offerte-stap-titel', 'Stap 1 van 3: waar komt de warmtepomp?'),
       ...['postcode','houseNumber','houseNumberAddition'].map(holderOf), next1);
+    if(planner) step1.insertBefore(node('p','offerte-hint','Bij Volgende stap zoeken we met postcode en huisnummer je straat en woonplaats op via PDOK. Je kunt ze ook zelf invullen als dit niet lukt.'),next1);
     step2.append(node('h3', 'offerte-stap-titel', 'Stap 2 van 3: wat wil je laten doen?'), summary,
       ...['requestType','buildType','heatPumpType','fullType','brand','houseOwnership'].map(holderOf), next2, back2);
     step3.append(node('h3', 'offerte-stap-titel', 'Stap 3 van 3: waar kunnen vakbedrijven je bereiken?'),
       ...['givenName','familyName','email','phone','street','city'].map(holderOf), addressNote, more, holderOf('comments'),
       holderOf('includeCalculation'), calculationPreview, honeypot, holderOf('consentGiven'), privacy, submit, back3);
+    if (planner) {
+      holderOf('includeCalculation').remove();
+      fields.includeCalculation.disabled = true;
+    }
     form.append(step1, step2, step3, status);
     fields.houseNumber.pattern = '[1-9][0-9]{0,5}';
     fields.houseNumber.inputMode = 'numeric';
@@ -282,7 +320,7 @@
     });
     back2.addEventListener('click', () => { status.textContent = ''; showStep(1); next1.focus(); });
     back3.addEventListener('click', () => { status.textContent = ''; showStep(2); next2.focus(); });
-    form.addEventListener('focusin', () => track('lead_form_start'));
+    form.addEventListener(planner?'input':'focusin', () => track('lead_form_start'));
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (pending || finished) return;
@@ -302,7 +340,11 @@
       const payload = { csrf:config.csrf, requestId:config.requestId };
       for (const [name, field] of Object.entries(fields)) if (!field.disabled && !name.startsWith('interest_') && name!=='includeCalculation') payload[name] = field.type === 'checkbox' ? field.checked : field.value;
       payload.additionalInterests = Object.keys(config.choices.additionalInterests).filter(id=>fields[`interest_${id}`].checked);
-      if (fields.includeCalculation.checked) payload.comments = [payload.comments, projectSummary()].filter(Boolean).join('\n\n');
+      if (planner ? matchesPlan() && !!planText() : fields.includeCalculation.checked) payload.comments = [payload.comments, projectSummary()].filter(Boolean).join('\n\n');
+      if (planner && payload.comments.length > 4000) {
+        status.textContent = 'Maak de toelichting korter. Inclusief berekening is er ruimte voor 4.000 tekens.';
+        return;
+      }
       pending = true;
       submit.disabled = true;
       status.textContent = 'Bezig met versturen...';
@@ -332,6 +374,10 @@
         finished = true;
       } finally { pending = false; }
     });
+    if(planner) {
+      calculationPreview.style.whiteSpace='pre-line';
+      updateCalculationPreview();
+    }
     applyPrefill(false);
     panel.replaceChildren(form);
   }
@@ -365,17 +411,45 @@
   window.addEventListener('klusrekentools:calculator-result', (event) => {
     if (event.detail?.calculatorId !== 'warmtepomp') return;
     const lead = event.detail.leads?.find(item => item.leadType === 'warmtepomp');
+    if (planner && (pending || finished || lead?.variant!=='gunstig' || lead.choices?.requestType!=='1234' || !['367','368'].includes(lead.choices?.heatPumpType))) return;
     project = lead?.project || null;
     slot.hidden = false;
     if (!project) return;
     variant = lead.variant === 'neutraal' ? 'neutraal' : 'gunstig';
     heading.textContent = variant === 'neutraal' ? 'Wil je je warmtepompkeuze laten beoordelen?' : 'Wil je een offerte voor een warmtepomp aanvragen?';
     summaryText();
+    if (planner) {
+      prefill = lead.choices;
+      if(form) {
+        fields.consentGiven.checked=false;
+        if(!matchesPlan()) project.plannerSummary='';
+        summaryText();
+      }
+      setChoices();
+      if (!form) open.click();
+    }
   });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting) && project) track('lead_cta_view'); }, {threshold:0.2});
-    observer.observe(card);
+  if (!planner) {
+    const entrances=[open,document.querySelector('[data-kosten-form] button'),document.getElementById('kosten-postcode'),document.querySelector('[data-offerte-shortcut]')].filter(Boolean);
+    const visible=el=>{
+      if(!el?.isConnected||document.hidden||el.closest('[hidden],[inert]'))return false;
+      const style=getComputedStyle(el),r=el.getBoundingClientRect();
+      if(style.visibility!=='visible'||style.opacity==='0'||!r.width||!r.height)return false;
+      const x1=Math.max(0,r.left),x2=Math.min(innerWidth,r.right),y1=Math.max(0,r.top),y2=Math.min(innerHeight,r.bottom);
+      if(x2<=x1||y2<=y1)return false;
+      const top=document.elementFromPoint((x1+x2)/2,(y1+y2)/2);
+      return top&&el.contains(top);
+    };
+    const view=()=>{if(!sentEvents.has('lead_cta_view')&&entrances.some(visible))track('lead_cta_view')};
+    if('IntersectionObserver' in window){
+      const views=new IntersectionObserver(view,{threshold:[0,.1,.5,1]});
+      entrances.forEach(el=>views.observe(el));
+    }
+    let viewFrame;
+    const schedule=()=>{if(!viewFrame)viewFrame=requestAnimationFrame(()=>{viewFrame=0;view()})};
+    for(const ev of ['load','resize','scroll','klusrekentools:consent'])window.addEventListener(ev,schedule,{passive:true});
+    document.addEventListener('visibilitychange',schedule);
+    schedule();
   }
-  window.addEventListener('klusrekentools:consent', () => { if (project && card.getBoundingClientRect().top < innerHeight && card.getBoundingClientRect().bottom > 0) track('lead_cta_view'); });
 
 })();

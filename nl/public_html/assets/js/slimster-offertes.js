@@ -1,7 +1,10 @@
 (function(root,factory){
   const api=factory();
   if(typeof module==='object'&&module.exports)module.exports=api;
-  if(root?.document)api.bootstrap(root,root.document);
+  if(root?.document){
+    if(root.document.querySelector('[data-klusofferte]')) root.KlusOfferteForm=api.bootstrap;
+    api.bootstrap(root,root.document);
+  }
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
   const multiple=f=>['multipleChoice','upsell'].includes(f.type);
@@ -15,15 +18,15 @@
     const value=answers[parent.name];const values=Array.isArray(value)?value:[value];
     return values.some(v=>field.condition.values.includes(v));
   }
-  function bootstrap(win,doc){
-    const slot=doc.querySelector('[data-slimster-offerte]');
+  function bootstrap(win,doc,offer){
+    const slot=offer?.host || doc.querySelector('[data-slimster-offerte]');
     if(!slot)return;
     const slug=slot.dataset.slimsterOfferte;
     const endpoint=`/api/slimster-offertes.php?dienst=${encodeURIComponent(slug)}`;
     const sent=new Set();let config=null,form=null,loading=false,pending=false,finished=false;
     const controls={},holders={},errors={};
     function node(tag,cls,text){const el=doc.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
-    function track(name){if(!sent.has(name)&&win.KlusAnalytics?.track(name,{lead_type:slug,calculator_id:slug,lead_variant:'neutraal'})===true)sent.add(name);}
+    function track(name){if(offer)return offer.track(name);if(!sent.has(name)&&win.KlusAnalytics?.track(name,{lead_type:slug,calculator_id:slug,lead_partner:'slimster',lead_variant:slot.dataset.studio==='1'&&slug==='laminaat'?'studio3d':'neutraal'})===true)sent.add(name);}
     const card=slot.querySelector('.lead-cta');
     const open=slot.querySelector('[data-offerte-open]');
     const panel=slot.querySelector('[data-offerte-panel]');
@@ -83,16 +86,22 @@
     function clearErrors(){for(const [name,error]of Object.entries(errors)){error.textContent='';const list=Array.isArray(controls[name])?controls[name]:[controls[name]];for(const control of list||[])control?.removeAttribute('aria-invalid');}}
     const AREA_FIELDS={verf:['surface_paint','surface_spray_paint','surface_wallpaper','surface_fleece_wallpaper'],laminaat:['surface_floor'],tegels:['surface_floor'],klinkers:['surface_total']};
     function calcArea(){
-      const num=id=>{const el=doc.getElementById(id);if(!el)return 0;const v=parseFloat(String(el.value).replace(',','.'));return Number.isFinite(v)&&v>0?v:0;};
+      if(offer||(slot.dataset.studio==='1'&&slug==='laminaat'))return 0;
+      const num=id=>{const el=doc.getElementById(id);if(!el)return 0;const v=Number(String(el.value).replace(',','.'));return Number.isFinite(v)&&v>0?v:0;};
       const RESULT={verf:'totalLiters',laminaat:'totalPacks',tegels:'totalTiles',klinkers:'resultTotaal'};
       const shown=doc.getElementById(RESULT[slug]||'');if(!shown||!/[1-9]/.test(shown.textContent||''))return 0;
       let area=0;
       if(slug==='verf')area=num('oppervlakte');
-      else if(slug==='laminaat'||slug==='tegels')area=num('length')*num('width');
+      else if(slug==='laminaat'||slug==='tegels'){
+        const deduction=slug==='tegels'?doc.getElementById('deduction'):null;
+        const value=deduction?Number(deduction.value.replace(',','.')):0;
+        if(!Number.isFinite(value)||value<0)return 0;
+        area=num('length')*num('width')-value;
+      }
       else if(slug==='klinkers')area=num('oppervlakM2');
       return area>=1&&area<=99999?Math.round(area*100)/100:0;
     }
-    function prefillArea(){
+    function prefillArea(){if(slot.dataset.studio==='1'&&slug==='laminaat')return;
       const area=calcArea();if(!area)return;
       for(const name of AREA_FIELDS[slug]||[]){const control=controls[name];if(control&&!Array.isArray(control)&&!control.disabled&&control.value===''&&!control.dataset.touched)control.value=String(area);}
     }
@@ -176,6 +185,28 @@
       back2.addEventListener('click',()=>{status.textContent='';showStep(1);next.focus();});
       back.addEventListener('click',()=>{status.textContent='';if(stepMid){showStep(2);next2.focus();}else{showStep(1);next.focus();}});
       form.addEventListener('change',()=>{updateConditions();prefillArea();});form.addEventListener('focusin',()=>track('lead_form_start'));
+      // A fixed service option, shown for review and editable before submission.
+      if(offer?.field){
+        const field=controls[offer.field];
+        if(Array.isArray(field)){
+          const match=field.find(input=>input.value===offer.choice);
+          if(match)match.checked=true;
+        }else if(field?.options && Array.from(field.options).some(o=>o.value===offer.choice)){
+          field.value=offer.choice;
+        }
+      }
+      // Partnerdefinitie is leidend. Nooit zelf het type werk kiezen.
+      if(!offer && slug==='laminaat' && slot.dataset.studio!=='1'){
+        const material=config.fields.find(f=>f.name==='materials');
+        if(material && Array.isArray(material.options) && !material.condition && !material.neverActive && isActive(material,{},config.fields)){
+          const options=material.options.filter(o=>o&&typeof o.label==='string'&&o.label.trim().toLowerCase()==='laminaat');
+          const boxes=controls.materials;
+          if(options.length===1 && Array.isArray(boxes) && !boxes.some(x=>x.checked)){
+            const box=boxes.find(x=>x.value===String(options[0].id));
+            if(box && !box.disabled)box.checked=true;
+          }
+        }
+      }
       applyPrefill(false);
       updateConditions();prefillArea();form.addEventListener('submit',async event=>{
         event.preventDefault();if(pending||finished)return;updateConditions();clearErrors();
@@ -214,8 +245,27 @@
       }catch(_){status.textContent='Offerte aanvragen is op dit moment niet beschikbaar. Er is niets verstuurd.';open.disabled=false;}
       finally{loading=false;}
     });
-    if('IntersectionObserver'in win){const observer=new win.IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))track('lead_cta_view');},{threshold:0.2});observer.observe(card);}
-    win.addEventListener('klusrekentools:consent',()=>{const rect=card.getBoundingClientRect();if(rect.top<win.innerHeight&&rect.bottom>0)track('lead_cta_view');});
+    if(offer)return;
+    const entrances=[open,...doc.querySelectorAll('[data-kosten-form] button,#kosten-postcode,[data-offerte-shortcut]')].filter(Boolean);
+    const visible=el=>{
+      if(!el?.isConnected||document.hidden||el.closest('[hidden],[inert]'))return false;
+      const style=getComputedStyle(el),r=el.getBoundingClientRect();
+      if(style.visibility!=='visible'||style.opacity==='0'||!r.width||!r.height)return false;
+      const x1=Math.max(0,r.left),x2=Math.min(innerWidth,r.right),y1=Math.max(0,r.top),y2=Math.min(innerHeight,r.bottom);
+      if(x2<=x1||y2<=y1)return false;
+      const top=document.elementFromPoint((x1+x2)/2,(y1+y2)/2);
+      return top&&el.contains(top);
+    };
+    const view=()=>{if(!sent.has('lead_cta_view')&&entrances.some(visible))track('lead_cta_view')};
+    if('IntersectionObserver' in window){
+      const views=new IntersectionObserver(view,{threshold:[0,.1,.5,1]});
+      entrances.forEach(el=>views.observe(el));
+    }
+    let viewFrame;
+    const schedule=()=>{if(!viewFrame)viewFrame=requestAnimationFrame(()=>{viewFrame=0;view()})};
+    for(const ev of ['load','resize','scroll','klusrekentools:consent'])window.addEventListener(ev,schedule,{passive:true});
+    document.addEventListener('visibilitychange',schedule);
+    schedule();
   }
   return {isActive,bootstrap};
 });

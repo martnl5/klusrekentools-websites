@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 132,
+    "count": 157,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -24,8 +24,8 @@
       },
       {
         "path": "public_html/index.html",
-        "sha256": "f307ce83733e53a53f67a6f8e26c11c2dcebf3e507ef67f69aa52b072e0fc282",
-        "bytes": 18104
+        "sha256": "f0429f940f3d34b67f9d5e067dfe842cafd7f37238af295bc3637d8c436fee60",
+        "bytes": 41436
       },
       {
         "path": "public_html/manifest.webmanifest",
@@ -39,18 +39,18 @@
       },
       {
         "path": "public_html/service-worker.js",
-        "sha256": "8c85cca88458ac2b07266b7b62556b20e84a9136e08fe19321c6edfce3df64aa",
-        "bytes": 5166
+        "sha256": "00e0087d3b491b2292c3765c10afef61918b2812609fe4b38e8cc56ae7445de0",
+        "bytes": 9793
       },
       {
         "path": "public_html/sitemap.xml",
-        "sha256": "c77d89ef155f0428213ad425e547d0ae9fb5f7abb90feb39703957f1107d47a8",
-        "bytes": 13388
+        "sha256": "a78fa9aef55e23d754d7385db83e234955e5d1dbd9c107400e9c0bf6f0062be8",
+        "bytes": 15569
       },
       {
         "path": "public_html/airco-berekenen/index.html",
-        "sha256": "472951013c6757014049ac845688822f40210b9da98305ec95d298ccd785d7c8",
-        "bytes": 23448
+        "sha256": "c9ae8123a03cc6f34aa0e12f2f6479ea9516d50df6c6369c16aa7cb96a1d1586",
+        "bytes": 29699
       },
       {
         "path": "public_html/api/slimster-catalogus.php",
@@ -69,8 +69,8 @@
       },
       {
         "path": "public_html/app/index.html",
-        "sha256": "f6dd60d05395dfb44f2e599706449057c9e36f95081248d66d5c2337b8a1ec80",
-        "bytes": 6837
+        "sha256": "a8010e5ea660f82a2737ca40535e4316078502d3f587da1d6c809fa06552f576",
+        "bytes": 10331
       },
       {
         "path": "public_html/assets/css/app-material-list.css",
@@ -94,8 +94,8 @@
       },
       {
         "path": "public_html/assets/css/consent.css",
-        "sha256": "5739b2fbd1557a7dde60f483181f72f7e7a457d6116dfbddf71bf60a2bc72dea",
-        "bytes": 3252
+        "sha256": "bfee6a7ea1f74358d98af27cd0dbe0d9a529a530a7feec131fa64ed051fa69c3",
+        "bytes": 4144
       },
       {
         "path": "public_html/assets/css/home-mockups.css",
@@ -404,13 +404,13 @@
       },
       {
         "path": "public_html/assets/js/bobex-offertes.js",
-        "sha256": "5bb1b21f37b3d5f406591215bd7ed5101a521fd4a1e25d9a45a9497ddf1ecc72",
-        "bytes": 2490
+        "sha256": "2f62fcf925880d8ad3b576f9f68708ffa73b6dccf2fe7ea563f753c1bd4e3534",
+        "bytes": 3972
       },
       {
         "path": "public_html/assets/js/consent.js",
-        "sha256": "017a9f3d775831f70fbea64529dbc35cdf23ebab3db179a3585d43a51621842c",
-        "bytes": 9072
+        "sha256": "5b9f6ae999d58f97d86653d7607e9ef30c6a158c88cbdf8a9738f8aaf43b211f",
+        "bytes": 9239
       },
       {
         "path": "public_html/assets/js/digital-level.js",
@@ -449,13 +449,13 @@
       },
       {
         "path": "public_html/assets/js/insulation-glass-calculator.js",
-        "sha256": "7304f4c2017850f9e664319e44c317fb9d99df83587f44ef6734f75b3d9abb98",
-        "bytes": 20893
+        "sha256": "596070eabf1a7825bb5dd3e44c841a9c2c2611e992c84a96ce4a8ab16d892d7c",
+        "bytes": 21781
       },
       {
         "path": "public_html/assets/js/insulation-glass-expert.js",
-        "sha256": "9ca1f7933c1664b123ee5e0bada2036cee27f735c2774fd6433f3b797f599db6",
-        "bytes": 20800
+        "sha256": "440c9e5036520ed21741b0df784d30eb4ee5107bd8bfb87f0c484d573ea0a773",
+        "bytes": 23055
       },
       {
         "path": "public_html/assets/js/lead-module.js",
@@ -494,13 +494,13 @@
       },
       {
         "path": "public_html/assets/js/slimster-offertes.js",
-        "sha256": "5865f4709abe851b3f1c07528c811565bfe721a54a2b33a3a5115f952b820928",
-        "bytes": 13979
+        "sha256": "8933fa1adc6ce476aacc36759d14a9ce7143dff2767321d5cac6607a5a31b3b3",
+        "bytes": 23294
       },
       {
         "path": "public_html/assets/js/slimster-warmtepomp.js",
-        "sha256": "7711ea66bd01decbeb85246ee33170f43ce1148f0414e00353c9e27e439ec674",
-        "bytes": 15074
+        "sha256": "d3a714d71e59515ba2585c0fa9be621b260018e7070000a06fceb171ac56d4e1",
+        "bytes": 23892
       },
       {
         "path": "public_html/assets/js/solar-comparison.js",
@@ -529,8 +529,8 @@
       },
       {
         "path": "public_html/beton-berekenen/index.html",
-        "sha256": "fb929e8d82df1cd1c54a981ac1781dbdcfadc9be2b159abd0c23d9a9b329131d",
-        "bytes": 23514
+        "sha256": "2da5e5bd62be136ca55f64393c20bb4818627ad01cbc93a4c05a522617d489bb",
+        "bytes": 31177
       },
       {
         "path": "public_html/cgi-bin/.htaccess",
@@ -539,38 +539,38 @@
       },
       {
         "path": "public_html/contact/index.html",
-        "sha256": "ac121f4fbc06727ba1c54b2f9f04e1b5af147281b4d0da863c641abdddb2b249",
-        "bytes": 3514
+        "sha256": "637b48e36ec2515a13838add36362694e70b9fc54f13c381368498c6aa7588be",
+        "bytes": 6797
       },
       {
         "path": "public_html/digitale-klusgereedschappen/index.html",
-        "sha256": "65eb04a0ed253e0372f331b7df6613946aaa9ad511626f5019adfec7236dbbd3",
-        "bytes": 7271
+        "sha256": "aadce517acc2c0dc928936d2c240b8b77c98ec1cff3cb333825b966c06dd8e1b",
+        "bytes": 12480
       },
       {
         "path": "public_html/digitale-waterpas/index.html",
-        "sha256": "89236c074ed91ecd4ea1bd6ca45a0df9b2a2397fbc71c2daaf409752f63f94b4",
-        "bytes": 14367
+        "sha256": "67b10dca2966d849da4e746aa0c7a266f7908b3c19e0cc15ad0229c62af2ef18",
+        "bytes": 22099
       },
       {
         "path": "public_html/duurzaam-wonen/index.html",
-        "sha256": "043e46642b76a467984ee7f6bc9e90ae782aeac8401d1dbc32b15bd4870698db",
-        "bytes": 10484
+        "sha256": "0a359f2b14b8f924b25661118d22bab81ce55f1d3d555788dc3e662da35081a9",
+        "bytes": 16847
       },
       {
         "path": "public_html/energiebesparing-berekenen/index.html",
-        "sha256": "802830ad5b04c65eeec546bcbae95cc0cbe2ba8722b8ee5bd2b66aefb643d1bf",
-        "bytes": 21568
+        "sha256": "74162d959f0c6998d88bf6cd7b3173d1aab20c57311f9a444b805c7fe9092095",
+        "bytes": 27754
       },
       {
         "path": "public_html/informatie/index.html",
-        "sha256": "7cad1d7d512ef71cc9ee0cd5931dc18a340611759fc4455935238f7511b59f28",
-        "bytes": 5057
+        "sha256": "b0ffa3fe734c2577b6ef94f85a6719212beb253ed7e635723af54b8bd1795c23",
+        "bytes": 8323
       },
       {
         "path": "public_html/isolatie-berekenen/index.html",
-        "sha256": "25ac32de8710598da460df8ccbb0a8eedcf90eb1529abbe481a9cb4180930617",
-        "bytes": 41363
+        "sha256": "79ed8285cb5dfefeb078f7c3939a4ddf9e40d3fc7ad9b6e864c52967c76185f6",
+        "bytes": 49680
       },
       {
         "path": "public_html/js/klinker-calculator.js",
@@ -579,28 +579,28 @@
       },
       {
         "path": "public_html/klinkers-per-m2-berekenen/index.html",
-        "sha256": "f9ec9b4d083ac333b9bf55344a999dbd1d7cc1f9721a18dcf16e7ce06f23c116",
-        "bytes": 49995
+        "sha256": "731dde008e25851356dd05202c96672a4dbd4fc34dfd7bd462dc26a9c89e227d",
+        "bytes": 55061
       },
       {
         "path": "public_html/laadpaal-berekenen/index.html",
-        "sha256": "7963fccf54b7b810274803013dff4ef5875cf86ab58121b1d43e8e50000ff756",
-        "bytes": 22581
+        "sha256": "f30e0037e7957c640a263dccbc09a0b4f5862778a24d021578140dea3da07471",
+        "bytes": 35740
       },
       {
         "path": "public_html/laminaat-berekenen/index.html",
-        "sha256": "cd8ddda4c2769f77c8d7a4afd4c57fa73cef7e82a3083fb22af0f6989065d103",
-        "bytes": 21498
+        "sha256": "04f4505e242316e41c551dcf352cc440e4cc4593a71b6d9c62647f54ceb0a6f5",
+        "bytes": 31761
       },
       {
         "path": "public_html/metselwerk-berekenen/index.html",
-        "sha256": "ca387ea9145b9095460e66bebd979610ee02bce54261405602e120686aa2726a",
-        "bytes": 24459
+        "sha256": "d57c2f298012b3d39771181b5109dc325e00916b1e5c554128cc03c743c5b3bc",
+        "bytes": 32460
       },
       {
         "path": "public_html/mijn-klussen/index.html",
-        "sha256": "d5f1d917911fbe6b5c6698609b3674dfb6ee07fa92507795002a41f19271318f",
-        "bytes": 6409
+        "sha256": "fd32714a3eaeb66744a62ec2dd932623db4d8bf5053b3f6e76cb9500d3a8180f",
+        "bytes": 10241
       },
       {
         "path": "public_html/mijn-klussen/send-list.php",
@@ -614,55 +614,352 @@
       },
       {
         "path": "public_html/privacybeleid/index.html",
-        "sha256": "aed1af8afcb309692dfd3fd25e714fce7cd6541326a8c6ca9a43b465a095acac",
-        "bytes": 13285
+        "sha256": "99c4f3eb78cf868710f8da5a35409f082d0caa7e530f0f5920a7f5a86f5bbc69",
+        "bytes": 19445
       },
       {
         "path": "public_html/salderen-stopt/index.html",
-        "sha256": "0165e939aca3b65ba0d65e61a8df82592bd47d3d2ae8c2238f9ca83491e444d0",
-        "bytes": 19620
+        "sha256": "c6249b7698cae1dcc8ec35f3075ebd068466aef7ddcee8e9fad1f2800ca4778f",
+        "bytes": 24271
       },
       {
         "path": "public_html/tegels-berekenen/index.html",
-        "sha256": "350da74358e4534a46de81e6425a13c50dc8a1f5599841fdff14d1e343459acd",
-        "bytes": 29046
+        "sha256": "f1e43424f50090084b07193282df073d0d7cf2344a3ba47fee0d8d134de5d532",
+        "bytes": 38978
       },
       {
         "path": "public_html/thuisbatterij-berekenen/index.html",
-        "sha256": "dc3aaf2c574108829d0ce7d5b0ce950fcef638f85995c1196e50e5cb17921bf3",
-        "bytes": 42161
+        "sha256": "4990cab6cff4dc5c0fdf850644d0b980463e0da87b6ed5caf881d4258ef9b620",
+        "bytes": 57377
       },
       {
         "path": "public_html/verf-berekenen/index.html",
-        "sha256": "fa4cfe79e2d29a95b32999d6de751f3eac8f72a21823776b6823f3c2180f5277",
-        "bytes": 19152
+        "sha256": "649207471c5453863e12d7dee69d0264d65bcbc6a07a1e3955f707d7a37ee359",
+        "bytes": 31439
       },
       {
         "path": "public_html/warmtepomp-berekenen/index.html",
-        "sha256": "9dc73b317462f77f5b84a3c09df35438c8c816eb4065d2ef249c4039260a06e3",
-        "bytes": 27870
+        "sha256": "b3e7c094b4f969eed4fa2fddd2416831c5a802efc4325a1bd40c8d64b063be2e",
+        "bytes": 49515
       },
       {
         "path": "public_html/webapp/index.html",
-        "sha256": "c1f88197696580701b5e8b7eeee4f60ef01011d5f02278f3200bd1e0e05f8701",
-        "bytes": 6246
+        "sha256": "f188fa8fa63c774e42db4b3e1f82421a200e6f5d01b01d9d323b7c97288c0087",
+        "bytes": 9739
       },
       {
         "path": "public_html/woningdossier/index.html",
-        "sha256": "b7a885e4a37bc39b0ed39a21bdd80f1592cd4818a0ad76d65c7b8e9ef5680e10",
-        "bytes": 7328
+        "sha256": "ed061e728f63d1d00f65c7a179282a5dd582de4838e27c3c423ade870bd8d457",
+        "bytes": 29294
       },
       {
         "path": "public_html/zonnepanelen-berekenen/index.html",
-        "sha256": "75209f527a8675e7cb3a520fd1ba6a93c89ce5b339b6c4ee37f3706c4b7e89e7",
-        "bytes": 92915
+        "sha256": "0137c788f887752759ef64b2bc2eb04f8daf5ef5bbc9b762090d3992905091b9",
+        "bytes": 105375
       },
       {
         "path": "public_html/assets/js/calc-inline.js",
         "sha256": "4bac889e62fbcb081b321bd6ecec1962a214e218b727c94ac883df729e9077c6",
         "bytes": 2448
+      },
+      {
+        "path": "public_html/assets/css/rekenstand.css",
+        "sha256": "2a6a3e4fa51008590cf810e90ff494aacaaa96edbdc64cd5f193f8d0a845f9fb",
+        "bytes": 11118
+      },
+      {
+        "path": "public_html/assets/css/woonstijl.css",
+        "sha256": "64f0d3e464f6502a2a3d8dd24cdc8c8db57799d8052c6df08f5c429e126f32f4",
+        "bytes": 8969
+      },
+      {
+        "path": "public_html/assets/js/klusmaat.js",
+        "sha256": "63f7474ef4130ab3690a1388f8a78ce5c6d76287e4d55c3516109cb370893677",
+        "bytes": 17588
+      },
+      {
+        "path": "public_html/assets/js/rekenstand.js",
+        "sha256": "c2b91da532a75f7393f258f8575caaebc80da89ddd57fca18754035a6e11d766",
+        "bytes": 10379
+      },
+      {
+        "path": "public_html/assets/js/subsidie-home.js",
+        "sha256": "b52357451bb3ee013e1a7625552b54f3fa3933aba424c3ccb91a476541651071",
+        "bytes": 13215
+      },
+      {
+        "path": "public_html/assets/js/tuinplanner-offerte-20261223.js",
+        "sha256": "bf6f655453773d49d007d4bfbafe72c2081c726a891cb99aa379a3d2946320fc",
+        "bytes": 3755
+      },
+      {
+        "path": "public_html/subsidies/app.js",
+        "sha256": "6dcda42605881c0be05eadacabe5263f9e36b8cab4e2508a2a2b46de8f4b1b45",
+        "bytes": 31674
+      },
+      {
+        "path": "public_html/subsidies/later.js",
+        "sha256": "ea79d384dac08acd1ece25f230695417804a9825fa4910ce6a78ac96074ae83b",
+        "bytes": 1923
+      },
+      {
+        "path": "public_html/3d-vloerplanner/index.html",
+        "sha256": "b277274d0450a9e41e543c85d924240ee003ea2aded75b60ca7696b796571cda",
+        "bytes": 10795
+      },
+      {
+        "path": "public_html/behang-berekenen/index.html",
+        "sha256": "624c37e3d760c7591c2505d9883f4c2928f198c4b0f23664e420bd8dd96f83d8",
+        "bytes": 33132
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/index.html",
+        "sha256": "a4b28b76ea14874f65522a20857d4321914d89608034583f6ae84e75d3f33871",
+        "bytes": 15404
+      },
+      {
+        "path": "public_html/egaline-berekenen/index.html",
+        "sha256": "4778bcc9aa8474887767aac494b286e444b33f0b08513d0486d2cc5af65a6837",
+        "bytes": 15616
+      },
+      {
+        "path": "public_html/graszoden-berekenen/index.html",
+        "sha256": "b05f2b2343f924d7267660891873408d1965be2db7e9b9578c675a9d221db838",
+        "bytes": 23807
+      },
+      {
+        "path": "public_html/grind-berekenen/index.html",
+        "sha256": "5aafb8834e16d760479225f57433ba8a3d1a43c4a9d96cc22f76d8edd812dd10",
+        "bytes": 15437
+      },
+      {
+        "path": "public_html/hellingshoek-berekenen/index.html",
+        "sha256": "81d729e4fda1048f6f44bd73925ea7bf83918f56e10700d526f90c9ac667a10e",
+        "bytes": 14586
+      },
+      {
+        "path": "public_html/m3-berekenen/index.html",
+        "sha256": "bb811026001e7c9482e4ee552848645fe9c12e1d67464df9562c7d2a88dd3191",
+        "bytes": 15613
+      },
+      {
+        "path": "public_html/ophoogzand-berekenen/index.html",
+        "sha256": "ad701505e2f36de55343f012af419c40153e4907f961e98ecd9078acb2daa440",
+        "bytes": 25512
+      },
+      {
+        "path": "public_html/radiator-vermogen-berekenen/index.html",
+        "sha256": "83fced2d1adb9e7be578fa44aa2000a01d06d1ff547be5c438072b19c07e959f",
+        "bytes": 15721
+      },
+      {
+        "path": "public_html/schutting-berekenen/index.html",
+        "sha256": "12b137073b2c59f743d210eb17b9d9365192dcf148d2a8c1dd57cacd1cf9a9e2",
+        "bytes": 27273
+      },
+      {
+        "path": "public_html/subsidies/index.html",
+        "sha256": "6d6b4282a19890084c03e1d2200f6c159239f8618ddd843dae98132332910fc7",
+        "bytes": 17156
+      },
+      {
+        "path": "public_html/tuinaanleg/index.html",
+        "sha256": "4764aaa63e187a98c1ed05d820f2f25a168b4123bed83e0e893b802cebf6b7f5",
+        "bytes": 54384
+      },
+      {
+        "path": "public_html/tuinhuis-berekenen/index.html",
+        "sha256": "98102e55ccfb85eb6f432f7cf36608f0193369fa42d2796e7075ffe6fbe50848",
+        "bytes": 36181
+      },
+      {
+        "path": "public_html/vierkante-meter-berekenen/index.html",
+        "sha256": "aa9cb9346d84057890bfc3666f449f97e328c1997b400556cf6835bfe02e4212",
+        "bytes": 15456
+      },
+      {
+        "path": "public_html/voor-makelaars/index.html",
+        "sha256": "d9cd864251e9e8923b8277630f357376db4710633423dbefa33f59b4ea7936e5",
+        "bytes": 14714
+      },
+      {
+        "path": "public_html/warmtepomp-plaatsen/index.html",
+        "sha256": "d8c2395b9ba54a1f745c8d09fd8652e52f2fb51bd90263616da17feb845dbe8d",
+        "bytes": 13269
       }
-    ]
+    ],
+    "release": {
+      "id": "nl2812r2",
+      "published": "2026-12-28T21:21:04+01:00",
+      "paths": [
+        "assets/css/consent.css",
+        "assets/css/rekenstand.css",
+        "assets/css/woonstijl.css",
+        "assets/js/bobex-offertes.js",
+        "assets/js/consent.js",
+        "assets/js/insulation-glass-calculator.js",
+        "assets/js/insulation-glass-expert.js",
+        "assets/js/klusmaat.js",
+        "assets/js/rekenstand.js",
+        "assets/js/slimster-offertes.js",
+        "assets/js/slimster-warmtepomp.js",
+        "assets/js/subsidie-home.js",
+        "assets/js/tuinplanner-offerte-20261223.js",
+        "subsidies/app.js",
+        "subsidies/later.js",
+        "3d-vloerplanner/index.html",
+        "airco-berekenen/index.html",
+        "app/index.html",
+        "behang-berekenen/index.html",
+        "beton-berekenen/index.html",
+        "contact/index.html",
+        "dakoppervlak-berekenen/index.html",
+        "digitale-klusgereedschappen/index.html",
+        "digitale-waterpas/index.html",
+        "duurzaam-wonen/index.html",
+        "egaline-berekenen/index.html",
+        "energiebesparing-berekenen/index.html",
+        "graszoden-berekenen/index.html",
+        "grind-berekenen/index.html",
+        "hellingshoek-berekenen/index.html",
+        "index.html",
+        "informatie/index.html",
+        "isolatie-berekenen/index.html",
+        "klinkers-per-m2-berekenen/index.html",
+        "laadpaal-berekenen/index.html",
+        "laminaat-berekenen/index.html",
+        "m3-berekenen/index.html",
+        "metselwerk-berekenen/index.html",
+        "mijn-klussen/index.html",
+        "ophoogzand-berekenen/index.html",
+        "privacybeleid/index.html",
+        "radiator-vermogen-berekenen/index.html",
+        "salderen-stopt/index.html",
+        "schutting-berekenen/index.html",
+        "subsidies/index.html",
+        "tegels-berekenen/index.html",
+        "thuisbatterij-berekenen/index.html",
+        "tuinaanleg/index.html",
+        "tuinhuis-berekenen/index.html",
+        "verf-berekenen/index.html",
+        "vierkante-meter-berekenen/index.html",
+        "voor-makelaars/index.html",
+        "warmtepomp-berekenen/index.html",
+        "warmtepomp-plaatsen/index.html",
+        "webapp/index.html",
+        "woningdossier/index.html",
+        "zonnepanelen-berekenen/index.html",
+        "sitemap.xml",
+        "service-worker.js"
+      ],
+      "cache": "klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2",
+      "baseFiles": {
+        "3d-vloerplanner/kamer.webp": "514fab3b2d853721cd806e5e7d031345438101e1a782cde382ca964ffdf3c69f",
+        "3d-vloerplanner/koppeling.js": "22dfbeee5acf1f27e1096a4a671ae9d57335771d670b994985322ce8ec0fc7cd",
+        "3d-vloerplanner/stijl.css": "e1743a35c78976f5a9740d6fd2310cea6913a5f520390dca86e31b63c4d10dde",
+        "apple-touch-icon.png": "f6c09585a63668bfac0723114d1235271cccde7d56c8cdd6faa1a5924b41ab20",
+        "assets/css/app-material-list.css": "f8299c081ca719c01642dd7316a5f935c005a7f316c90b4c1948b0af062eb039",
+        "assets/css/app-promo.css": "8669fcd2fa4c51788acead23495331441fdea74c2e41f1e2861e9557d01c97dd",
+        "assets/css/appbeelden.css": "4c8b054d6932e103a47e267fc209a84e9f33aa4c2975cba5bd067c921b28d830",
+        "assets/css/bobex-offertes.css": "a78cc8e617704f1f3cdd8c70af633e7b4c59f087a5ea4c4a8c6bbd08be11a130",
+        "assets/css/calculator.css": "e9286330b357253a9e1dc8a879380d7b78e07b0f65723ede73b4e337a5f53945",
+        "assets/css/home-mockups.css": "c3f004c77502139cb819e22d638c378d2c4e875c0bb0d3c5dbbe6b59fee5bcca",
+        "assets/css/insulation-glass-expert.css": "7adee11b692db7ad3b90e8225d8e7d1ff4c4264cd48f29bd9cd8eb55debb1a66",
+        "assets/css/inter.css": "9abe67be1926f903ab816776bcdf238ff65a15720a0e3b9ee1cf81335eb57a1d",
+        "assets/css/klusmaat.css": "d46bee21069d1cfa9d6690ffa1b69fefcaa85e54af6606c95ace3783ad7668d9",
+        "assets/css/klusofferte.css": "ae20953cb28eddee259c47c03bc4300e1fd8c84d01e64599fa8a968361bc1796",
+        "assets/css/kosten-kort.css": "d0c6c72f2da4d05d446a51925c8d8e389d8f06357b4053b271654ea1f5b7e434",
+        "assets/css/lead-module.css": "b20fbe35798e931acf8908dca8b035120bb44242bf6bc09caeebcc72fbeaf811",
+        "assets/css/materiaal-overdracht.css": "3d847a333f16701f9df59fc04116d67df3d1f82801ab3a55da5c2241cdb21fd5",
+        "assets/css/mijn-klussen.css": "0a1ea18afcf1147edbbccc9999f16d41a6d5d6af3194ce1514fac5638cd3fd5b",
+        "assets/css/offerte-shortcut.css": "aa5ed1a0c2581dadee0e6270171eeda9957ba106d11302d34ad3347c7193f63e",
+        "assets/css/site.css": "adc0b90c7bdcaed9ca7f4d720be9e61a3720a7ce1e574ec2d102e2da8ae54543",
+        "assets/css/sleutel.css": "7429d9886a2729aca9515c2430957b33ad18d6db74a78c9cbe101cb9e57cb2eb",
+        "assets/css/slimster-offertes.css": "7de63e1c7436bc31e3e2b0d6054251657d7f4fa412fba0e8e4b7fc4e7bb18c44",
+        "assets/css/tuin-191226-v7.css": "7b573b9ce5edf56a065e8ffa6cf8a0e54741a88e8d017e2fb5e64507010ef460",
+        "assets/css/tuin-offerte-191226.css": "d93a8849ee796e0970b7bed2f840d4a5a0e6744c06bd1bbc83edb78de0b8264d",
+        "assets/css/ux-laag.css": "727cda8901219878608935de54552c69e292e326d77df9f44dbb28bb1c5f502d",
+        "assets/css/waterpas-mobiel-231226.css": "9af04955d6ae75f6e7c5329933fefb2a7c716d6a4f4a030049883585f2eb4f29",
+        "assets/css/woonhuis.css": "91b4d758cefaded9db46833e1c3b3305b3e10ac1767822cfe6a036ef98951fad",
+        "assets/huisiconen.9c875355362b.css": "9c875355362bce381353faf81e1db65c1822042d95126eab9580ec3a490c198d",
+        "assets/images/app-nl2/dak-360.webp": "fb142e4454f5415602ae426c95247d44875813cb443677fb0b5ebfc10204c8dc",
+        "assets/images/app-nl2/energie-360.webp": "d126e26cef9a22c17d0375342eb4c82cf0b8ca47db8f65597f34a2778d59ff81",
+        "assets/images/app-nl2/rekenen-360.webp": "f8e3b19b453621ffdcb9593a024b743ce48b76c7383f58abefd28510562e664e",
+        "assets/images/app-nl2/start-360.webp": "405369593b54adb1cc699249fe43caaf8563e1aa34ada95196e2927a181139cd",
+        "assets/images/app-nl2/waterpas-360.webp": "4bcd20e48f57249990d9551cfced4b556ef34fe0078055bea24d547931b0d0e2",
+        "assets/images/bomen-v3.webp": "dd681969f10eadcde3db6b8be28d69b41613343a3d803a660e4c08c4c169cd19",
+        "assets/images/gereedschap-a1.webp": "1d208f50557362547673514e0f2ccf65de595c1186b50eba519094163c55a6f5",
+        "assets/images/google-play-badge-nl.png": "eee155542a2ce35619a7941837d72844beaa8ece34dbf90e958b057004c7e4de",
+        "assets/images/tuindetails-v3.webp": "57ef591b64860cd8535ba828c59b1baf94df7829ef41200f735bb7fbb4c1c509",
+        "assets/images/woning-a1.webp": "8dc9a0412b0335e7d404fda7534d576aa781bb42dfce5cfd484dcb4915319bf6",
+        "assets/images/woning-klein-a1.webp": "90cf77c515f4f5599fd4b25d8a0384c4a09d0bb08df7c17e6b32602f3ffd6ef3",
+        "assets/js/affiliate-config.js": "012c6371e89c581851af4acdda74dfb64661b2ede35676dc9282dbaeba6683e4",
+        "assets/js/affiliate-providers.js": "a1b8b3364481220603094c02d93e641b8c412faef4a70331a1121376a7baa622",
+        "assets/js/airco-calculator.js": "4fe118cf57de4c60b93d41bda55b1ac9b94385ccf4031ed6d0b8f433be73dff3",
+        "assets/js/analytics.js": "051dd66affbe67dfc7dc9b8c17ed3c730b91ba0c3eda70b5f24b2a29be781cc7",
+        "assets/js/behang-calculator.js": "12e47e2f4dd0c02454ed04ba86c94dc71ba5f5c0e30f91c64247323bf69004cd",
+        "assets/js/calc-inline.js": "4bac889e62fbcb081b321bd6ecec1962a214e218b727c94ac883df729e9077c6",
+        "assets/js/digital-level.js": "06703eb668b859a6bb62e5d3891fe7cd1d2e42ef048ee42b0921c4630fbf378e",
+        "assets/js/energy-rules.js": "06087afce556e24e31a87ec15769d40695162931332fe2f5379c9ef04c3342c4",
+        "assets/js/energy-saving-calculator.js": "198241b2530b8598de651943d3967fe3b76686c00b9f9ae85b18378bc8fcee65",
+        "assets/js/ev-charger-calculator.js": "6296b560d05105fdf3a862fafea585ccc8a3774917fd0388981d18fa045927e1",
+        "assets/js/excel-export.js": "3af1e7b5a921bf70309ac6e172978f99d0579322887e374150c6858da5916ee6",
+        "assets/js/heat-pump-calculator.js": "57dfd16c7063accd15d749e00028adbdecf5c7ae0aa87761fdc2463b929f577c",
+        "assets/js/heat-pump-expert.js": "2e6e95d0d34c8b39b9159e4f9b028cf8c641ec8517373d789ff7f3fb5b024517",
+        "assets/js/klusofferte.js": "6bec28187dcfce43c5ab9fbf7f68b4efc9241b915fb8734c3d755df37c0d4269",
+        "assets/js/lead-module.js": "9de03aff1413ee28c01b72b508426d7d8ada495e76de5024f42d2919dc2bcada",
+        "assets/js/materiaal-overdracht.js": "33392b243c53886caaec24fd4471f2866ea7b0368a8c9c3c4b7c3bc0882a64ba",
+        "assets/js/mijn-klussen.js": "2a46bdbb3f5a3db70419755b0bd66a75dee6d876a4eb0527776df03b093bcf13",
+        "assets/js/offerte-shortcut.js": "a1ddbdf5dd91a35a83df1f6ee8cd6b10d4a37d6626f81d7381376e91b1a3a81e",
+        "assets/js/result-placeholder.js": "4d8d889347d0ee5357549c6c4071e92a6cd32172305c3995c90f4104cfcc33f6",
+        "assets/js/season-links.js": "1b924492d36bbf69effa73420c4469155d1ccee50395a01b575401d3cde75b53",
+        "assets/js/site-shell.js": "b59c4713abcc87db80afd3755d68f602ea2f5d807a4c73b68d87cbb9afa1f487",
+        "assets/js/solar-comparison.js": "3a92ee459fdbce9a8eb5d83a713fc43cdb7d37d0da5fac7a09b87e41ab7e8bb8",
+        "assets/js/tuin-191226-v7.js": "84a0004d4cb02453eedc035cdd6526e15a0522d4e7a296ae32f119b3e3ac2b31",
+        "assets/js/tuin-offerte-191226.js": "e38d4285d9546f3d8273a96ade78fee3984c5990d79565e02069b618e05c53b5",
+        "assets/js/tuinplanner-20261223.d9dd29c2408c.js": "d9dd29c2408ca9586e98294f3213c92da346989e0868dde084d3bb1501030f7f",
+        "assets/js/ux-laag.js": "e7b4db4ec47d1ea9288546fe02ac0720d6732230c26ed31cd67b8fc97f47a57c",
+        "assets/js/waterpas-mobiel-231226.js": "9c0bc826903f5362b85eae093c29792d4b6c5f378441c31a1fae03b21b17f917",
+        "assets/js/webapp.js": "4c1e4b7d2fc6a93f99a35c71048bd371bfa970ed73efccfd21d85697ee10e6af",
+        "assets/js/woonhuis.js": "7e0f7000ba07a8a36f943b5a6ef7022e3999fabef9daf3fc5da1f3ecaa06ca2d",
+        "assets/kit-apps-1712.css": "a8e2ec4ac9302588f83e9d555b069192a380e971c54ed526262220b9c982bc46",
+        "assets/wd20-nl-nl/01-360.webp": "7065207a286f98b990e208616c8eb74f75f06f39eea8d62c48fdcfd3803bf00b",
+        "assets/wd20-nl-nl/02-360.webp": "190d5c4d1f5c73829a07e40198af99d27d483cc1e88e363078c716eef7c6ff34",
+        "assets/wd20-nl-nl/04-360.webp": "7a9bc08752a5bce466b52186a88b39c721207a437636f75d5dde78dff7e4126c",
+        "assets/wd20-nl-nl/05-360.webp": "cdabfce33a55cdf3f56dd01b35ab513ebbf99ae782cda9bb027bf5cf3e5311dc",
+        "assets/wd20-nl-nl/screens-13.css": "48de20d3f23e43fa180a588938462151ace5ca997612e2945883cff28c942f5c",
+        "favicon-huis39-16.png": "a26b7f1ea0aea3ae26a7cbe26288b8ab8982bfcdbef9f6a17b3a45bdaeb1765c",
+        "favicon-huis39-32.png": "36da2789d66fdaabd3c18050bfb15355cb3b3edd21606a34892c4b1ba4901fe6",
+        "favicon-huis39-48.png": "d08128efc972a53cdbed04c309c4836106a7cbd891422fef735c6648f23323c8",
+        "favicon.ico": "a2730a7315c080288a74eeb146b46db8d45082909581c08597e465e2f43d5c7c",
+        "huis/ingang.js": "9e985fd183ea558f463b058fb53a2440b02f439f181c2a8d9afb4934d9069f52",
+        "huis/keuze.js": "85af781e24cb59331789cc2526dab7ad5c20ec13643999baef70b8efc8575627",
+        "huis39-192.png": "9339a8aa29deb84e3d091042164bb5cdf52e679a9beef990e454e982ff91d4b1",
+        "huis39-512.png": "234a8a79f931d6cba932779fa4b809851e5ffc830a5da7e3e479e4a902fd33d6",
+        "huis39-maskable-512.png": "e50b7196d6a95e74502b72f711d89b18c525eca8ea123cb5ca6d63d841a31fa0",
+        "js/klinker-calculator.js": "70ebd93be3aba692d78b897181271743a07d28f8d34a9de26dae8bdf8d49a833",
+        "manifest.webmanifest": "d9b11a98243986ae647aa8f3de2c336af77726bf28ae4614e200be2cb21b6cf8",
+        "offline/index.html": "031cc768b19c9d814a9ba842246639afc646091b1cb0463debb144736f395df2",
+        "subsidies/atlas.webp": "b959d146e60049ff9bb52d361c94bff0849e665f5b88246e2a5b1600069d7f17",
+        "subsidies/bronnen.js": "701af3d28c9f37eeaa0beb33c4018f00ba8e72f44440c8875ce2119762e67585",
+        "subsidies/check.css": "4e108a984c9fbc325aed5b4052b40212204d3f392c2054158077d198aa9eb01e",
+        "subsidies/investering.js": "3b4df1d26dc7317596cc2b156b6a8cfcc1c31b2fa608b2a31d5ab906f56f3684",
+        "subsidies/kern.js": "5ad6c197ce4da73fcc2b8829ccad8ed602fb482d0a7a8d3f617364bbe053ec6d",
+        "subsidies/maatregelen.webp": "0e27b183e7efde2255ea577c531a1421d9d1ab15297309cce352d260a3a1b166",
+        "subsidies/plaats.js": "81b15d14668aba1f6ba2f43e5d856f76f56fd73a13666e6236f711bd9730bd6d",
+        "subsidies/plaatsen.json": "73ebcb1fd0a1214048dcbfdc0aa15b5a9cc4178b608ae3204748b9671ee64d69",
+        "subsidies/regels.js": "74abffe818eaa9425087d9b799a2d1583c609b1e2ecd560c9ac8d25c22c35a30",
+        "subsidies/zoek.js": "314728869feebfd431cc9d8c94e460a8fa4fdb551d311dc2aecbbe5236b5238b",
+        "voor-makelaars/sleuteloverdracht-660.webp": "f9900a7c8845125655faa2df1e9b67c2613b4dbbbe16d3ddac9d1d60d6057b1b",
+        "warmtepomp-plaatsen/huis.jpg": "143ea8db561792b3cbcbac638733059852b613a6f8de57fa7051502d6e9b3d25",
+        "warmtepomp-plaatsen/kaart.css": "ec3a05e3f8bd1cdfa85297ba83a6441bca95a9b643ff2c5984dcb2c5eb86d74c",
+        "warmtepomp-plaatsen/meenemen.js": "76f5b98dc21958938e862325440dc1bf5879f7e2c48f8dd0e5ba3f5ff2318f51",
+        "warmtepomp-plaatsen/plaats.css": "f6b7a6547c4081e5c9d823380d1643bb53650a5116fd72725731a3458feea78c",
+        "warmtepomp-plaatsen/plaats.js": "fb8fba275d8aa0651a9cba56ad83fdec7309c4eb47cb9d7de1e6f889f25b0da5",
+        "warmtepomp-plaatsen/product.js": "e014e039b9e9e072dfcdc65cc9d862635c442897d33d6b45b9b9c57979fb4a93",
+        "woningdossier/onderhoudsmap-660.webp": "d9a50d0ff319ce521155ef4bcd64a10bbc082eba72242c29ead7b1bce420b26e"
+      }
+    }
   },
   "de": {
     "count": 123,

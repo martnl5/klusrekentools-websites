@@ -1,0 +1,90 @@
+:root,html body{
+ --navy:#153f34;--navy-2:#1d493d;--panel:#255847;--panel-raised:#2a604e;--yellow:#f3be6c;--yellow-deep:#ac6e22;
+ --white:#fffef9;--cream:#f6f4ea;--paper:#fff;--ink:#163f34;--muted:#d0e2d7;--muted-dark:#455e52;--line:#648474;--line-light:#d9dfd4;
+ --body:"Segoe UI",Arial,sans-serif;--display:Georgia,serif;--soft-shadow:0 6px 24px #2646320a;
+ font-family:var(--body);background:#fffef9;color:#163f34
+}
+#rond{position:relative;z-index:90;background:white;color:#163f34;border-bottom:1px solid #dedfd5;line-height:1.5;font:600 16px/1.5 "Segoe UI",Arial,sans-serif}
+#rond .top{display:flex;align-items:center;gap:14px;min-height:84px;justify-content:space-between;margin:auto;width:min(90%,1290px)}
+#rond a{text-decoration:none;color:inherit;display:flex;align-items:center;min-height:44px}
+#rond .woord{font-size:26px;font-weight:750;letter-spacing:-1px;gap:8px}
+#rond nav{display:flex;gap:22px;align-items:center}
+#rond a:hover,#rond summary:hover{color:#aa461e}
+#rond .actie{background:#154c3b;color:white;padding:13px 20px;border-radius:11px}
+#rond .actie:hover{background:#27644c}
+#rond details{position:relative;margin:0;padding:0;border:0;background:none}
+#rond summary{display:flex;align-items:center;cursor:pointer;min-height:44px;list-style:none;background:none;padding:0;color:inherit;font:inherit}
+#rond summary:after{content:"⌄";margin-left:7px}
+#rond .compact{display:none}
+#rond .keuzes{position:absolute;top:100%;left:0;padding:14px 20px;width:min(310px,92vw);box-shadow:0 10px 24px #17372b26;border-radius:12px;border:1px solid #dde5da;background:#fff}
+#rond .keuzes a+a{border-top:1px solid #edf1ec}
+#rond .keuzes a{padding:9px 0}
+#rond :focus-visible{outline:3px solid #ae5429;outline-offset:3px}
+main :is(h1,h2,h3),.site-footer h2{font-family:Georgia,serif;font-weight:700;letter-spacing:-.03em;line-height:1.14;text-transform:none;text-wrap:pretty}
+main .calc-hero,main .page-header,#rekentool,main .project-hero{background:#fffef9;color:#163f34;border-bottom:1px solid #e6e5d9}
+main .calc-hero,main .project-hero{padding-block:clamp(24px,3vw,46px)}
+main .calc-hero h1,#rekentool h1,main .page-header h1,main .project-hero h1{font-size:clamp(30px,3.8vw,56px);color:#163f34;line-height:1.1;letter-spacing:-.035em;font-weight:700;font-family:Georgia,serif}
+main .calc-hero p,#rekentool .kr-intro,main .page-header p,main .project-hero p,main .calc-hero .back-link,main .calc-hero .back-link:hover{color:#455e52}
+main .calc-hero .back-link{margin-right:18px}
+main .calc-hero .eyebrow,#rekentool>.wrap>.eyebrow,main .project-hero .eyebrow{color:#87551a}
+main .calc-hero .igx-hero-note,.calc-hero .igx-hero-note strong,body:not(.igx-page) .calc-hero .igx-hero-note strong,main .calc-hero .igx-hero-note p{color:#163f34!important}
+main .calc-hero .igx-hero-note{background:#edf3e9!important;border-left:4px solid #c28b40!important;border-radius:0 14px 14px 0}
+main .calc-card h2,main .calc-panel h2,main .calc-placeholder-title{font:700 1.55rem/1.2 Georgia,serif!important;letter-spacing:-.03em;text-transform:none;color:#153f34}
+main .calc-section{background:#f6f4ea;padding-top:34px}
+main :is(.calc-card,.result-card,.content-card,.calc-placeholder,.calc-panel){border-radius:18px;box-shadow:0 6px 25px #17372b09}
+main :is(.calc-btn,.btn-primary,.lead-cta-button,.ko-button,button[type=submit]):not(:disabled){background:#154c3b!important;border-color:#154c3b!important;color:white!important;border-radius:11px;box-shadow:none}
+main :is(.calc-btn,.btn-primary,.lead-cta-button,.ko-button,button[type=submit]):not(:disabled):hover{background:#27644c!important}
+main :is(.result-card,.calc-card,.calc-panel,.content-card,.kr-shell) :is(input,textarea,select){background-color:#fffefa}
+body .site-footer{background:#153f34;color:#e3ede6}
+body .site-footer .brand{font-family:var(--body)}
+/* Bij vertraagde scripts blijft ruimte vrij voor de standenschakelaar en kluskeuze.
+   De rij groeit met de tekst. Na berekenen of zonder JavaScript geldt de gewone opmaak. */
+body footer:not([class]) a[href="/voor-makelaars/"]{color:var(--ink);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.18em}
+main .section-light,main .section-panel{color:#163f34}
+@media(min-width:1000px){
+ main .calc-hero>.wrap:not(:has(.igx-hero-note,.igx-hero-layout,.igx-hero-grid)):not(.igx-hero-layout,.igx-hero-grid),main.container .page-header{position:relative;padding-right:min(26vw,340px);min-height:180px}
+ main .calc-hero>.wrap:not(:has(.igx-hero-note,.igx-hero-layout,.igx-hero-grid)):not(.igx-hero-layout,.igx-hero-grid):after,main.container .page-header:after{content:"";position:absolute;top:50%;right:0;transform:translateY(-50%);width:min(23vw,300px);aspect-ratio:1.5;background:url(/assets/images/woning-klein-a1.webp) center/contain no-repeat;mix-blend-mode:multiply;pointer-events:none}
+}
+@media(max-width:1100px){
+ #rond nav{display:none}#rond .compact{display:block}#rond .actie{margin-left:auto}#rond .keuzes{right:0;left:auto;max-height:75vh;overflow:auto}#rond summary{font-size:23px;width:36px;justify-content:center}#rond summary:after{content:none}
+}
+@media(max-width:800px){
+ #rond .top{min-height:68px;width:91%;gap:6px;flex-wrap:wrap;padding:6px 0}#rond .woord{font-size:clamp(17px,5vw,24px);gap:4px}#rond .woord svg{width:32px}#rond .actie{font-size:15px;padding:8px 10px}#rond .compact{position:static}#rond .keuzes{right:4%}
+ main .calc-hero .back-link{display:block;margin-bottom:12px}
+}
+@media(max-width:370px){#rond .actie{font-size:13px;padding:6px}}
+body main .project-hero .section-head h1,body main .project-hero .section-head p{color:#163f34}
+main .calc-hero .deadline-banner,main .calc-hero .deadline-banner a{color:#6e470e}
+.webapp-shell>.platform-nav-row{padding:10px 4%;background:#fff}.webapp-shell>.platform-nav-row .projects-button{color:white;background:#154c3b}
+main.broker .intro,main.broker .screens,main .kr-aside{background:#153f34}
+main.broker .intro .btn-primary,main .section-dark .btn-primary,main .section-dark .btn-primary:hover{background:#ffdfaa!important;color:#163f34!important}
+#rond .keuzes{max-height:calc(100vh - 106px);max-height:calc(100dvh - 106px);overflow-y:auto;overscroll-behavior:contain}
+/* Rustige achtergrond voor de informatiepagina’s en de webapp. */
+#main:not(.dossier) .section-dark:not(#android-en-webapp){background:#fffef9;color:#163f34}
+#main:not(.dossier) .section-dark :is(.section-head,.product-copy,.app-panel,.mode-card):is(div,article) :is(h1,h2,h3,p,li){color:#163f34}
+#main:not(.dossier) .section-dark :is(.eyebrow,.mode-symbol),#main .dark-intro :is(.energy-line,.eyebrow){color:#904911}
+#main .dark-intro,#main .mode-card,#main .browser-level{background:#fff;color:#163f34;border:1px solid #dfe4d8;border-radius:20px;box-shadow:0 6px 24px #26463208}
+#main .dark-intro:after{display:none}
+#main .dark-intro :is(h1,h2,p),#main .section-dark .product-copy .notice{color:#163f34}
+#main .dark-intro .wire{background:#b27626}
+#main .dark-intro .deadline-banner,#main .section-dark .product-copy .notice{background:#f8f4e7;border-color:#dfa54d;color:#654314}
+#main .dark-intro .deadline-banner a{color:#154c3b}
+#main:not(.dossier) :is(.dark-intro,.section-dark) a.btn-primary{background:#154c3b!important;color:white!important}
+#main:not(.dossier) :is(.dark-intro,.section-dark) a.btn-primary:hover{background:#246449!important}
+#main:not(.dossier) :is(.dark-intro,.section-dark) a.btn-secondary{background:#e8f0e5!important;border-color:#dbe4d9!important;color:#163f34!important}
+.webapp-shell .platform-nav-row .app-tab-controls{box-shadow:none;background:#eef2e9;border:1px solid #dae1d7}
+.webapp-shell .platform-nav-row .app-tab-controls a{color:#154c3b;background:transparent}
+.webapp-shell .platform-nav-row .app-tab-controls a:is([aria-selected=true],:hover){background:#154c3b;color:white;box-shadow:none}
+
+#main #voor-kantoren a,#main .mode-card a{color:#154c3b!important;text-decoration:underline;text-underline-offset:.18em}
+@media(min-width:761px){.app-tab-controls .kort{display:none}}
+@media(max-width:760px){
+ .webapp-shell>.platform-nav-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 4%}
+ .webapp-shell .platform-nav-row .app-tab-controls{flex:1 1 232px;display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:14px}
+ .webapp-shell .platform-nav-row .app-tab-controls .lang{display:none}
+ .webapp-shell .platform-nav-row .app-tab-controls a{flex:1 1 auto;padding:7px 4px;min-width:max-content;min-height:44px;font-size:.86rem;hyphens:none;overflow-wrap:normal;border-radius:10px}
+ .webapp-shell>.platform-nav-row .projects-button{width:44px;min-height:50px;height:50px;padding:0;gap:0;border-radius:12px}
+ #main.app-stage .app-heading{display:flex;align-items:start;gap:16px;flex-direction:column;margin:0 0 24px;height:auto}
+ #main.app-stage .app-heading h1{font-size:clamp(1.7rem,7.8vw,2.4rem);line-height:1.13;margin-bottom:0;hyphens:manual}
+ #main.app-stage .webapp-notice{margin:0;padding:5px 12px}
+}

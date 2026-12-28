@@ -101,13 +101,14 @@
   function createBrowserUi(root, document) {
     let manager = null;
     let banner = null;
+    let returnFocus = null;
 
     function ensureStylesheet() {
-      if (document.getElementById('krt-consent-styles')) return;
+      if (document.getElementById('krt-consent-styles') || document.querySelector?.('link[href="/assets/css/consent.css?v=nl2812r2"]')) return;
       const stylesheet = document.createElement('link');
       stylesheet.id = 'krt-consent-styles';
       stylesheet.rel = 'stylesheet';
-      stylesheet.href = '/assets/css/consent.css?v=20261130-rc-6';
+      stylesheet.href = '/assets/css/consent.css?v=nl2812r2';
       document.head.appendChild(stylesheet);
     }
 
@@ -133,7 +134,7 @@
       banner.className = 'krt-consent-banner';
       banner.setAttribute('role', 'dialog');
       banner.setAttribute('aria-modal', 'false');
-      banner.setAttribute('aria-labelledby', 'krt-consent-title');
+      banner.setAttribute('aria-label', 'Analytische cookies');
       banner.setAttribute('aria-describedby', 'krt-consent-description');
       banner.setAttribute('aria-live', 'polite');
       banner.hidden = true;
@@ -142,19 +143,16 @@
       inner.className = 'krt-consent-inner';
       const copy = document.createElement('div');
       copy.className = 'krt-consent-copy';
-      const label = document.createElement('span');
-      label.className = 'krt-consent-label';
-      label.textContent = 'Privacyvoorkeur';
-      const title = document.createElement('h2');
-      title.id = 'krt-consent-title';
-      title.textContent = 'Help Klusrekentools verbeteren';
       const description = document.createElement('p');
       description.id = 'krt-consent-description';
-      description.textContent = 'Met jouw toestemming meten we pagina- en functiegebruik met Google Analytics 4. Invoer uit calculators en projecten sturen we nooit mee.';
+      const formal = /^\/(?:voor-makelaars|woningdossier)(?:\/|$)/.test(root.location?.pathname || '');
+      description.textContent = 'Mogen we met Google Analytics-cookies meten hoe ' + (formal ? 'u' : 'je') + ' de site gebruikt? ';
       const privacyLink = document.createElement('a');
       privacyLink.href = '/privacybeleid/';
-      privacyLink.textContent = 'Lees het privacybeleid';
-      copy.append(label, title, description, privacyLink);
+      privacyLink.textContent = 'Privacy';
+      privacyLink.setAttribute('aria-label', 'Privacy en cookiebeleid lezen');
+      description.append(privacyLink);
+      copy.append(description);
 
       const actions = document.createElement('div');
       actions.className = 'krt-consent-actions';
@@ -181,7 +179,12 @@
       button.className = 'krt-consent-settings';
       button.dataset.cookieSettings = '';
       button.textContent = 'Cookie-instellingen';
-      button.addEventListener('click', () => manager && manager.openSettings());
+      button.addEventListener('click', () => {
+        if (!manager) return;
+        returnFocus = button;
+        manager.openSettings();
+        banner?.querySelector('button')?.focus({ preventScroll: true });
+      });
       return button;
     }
 
@@ -209,6 +212,8 @@
 
     function close() {
       if (banner) banner.hidden = true;
+      returnFocus?.focus({ preventScroll: true });
+      returnFocus = null;
     }
 
     return {

@@ -62,7 +62,7 @@
             ]
         }
     </script>
-    <link rel="icon" href="/assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-huis39-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-huis39-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-huis39-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
     <link rel="stylesheet" href="/assets/css/inter.css?v=20261130-rc-6">
 
@@ -678,38 +678,36 @@
     <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261130-rc-6">
     <meta name="theme-color" content="#081321">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
-    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261130-rc-6">
-    <script src="/assets/js/consent.js?v=20261130-rc-6" defer></script>
-    <script src="/assets/js/analytics.js?v=20261130-rc-6" defer></script>
+    
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=nl2812r2">
+    <script src="/assets/js/consent.js?v=nl2812r2" defer></script>
+    <script src="/assets/js/analytics.js?v=20261216-m2" defer></script>
     <script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
 <link rel="stylesheet" href="/assets/css/lead-module.css?v=20261130-rc-6">
 <link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261130-rc-6">
-<script src="/assets/js/slimster-offertes.js?v=20261130-rc-6" defer></script>
+<script src="/assets/js/slimster-offertes.js?v=nl2812r2" defer></script>
 <link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261130-rc-6">
 <script src="/assets/js/offerte-shortcut.js?v=20261130-rc-6" defer></script>
 <link rel="stylesheet" href="/assets/css/materiaal-overdracht.css?v=20261130-rc-6">
-<script src="/assets/js/mijn-klussen.js?v=20261130-rc-6" defer></script>
+<script src="/assets/js/mijn-klussen.js?v=20261215-nl7a" defer></script>
 <script src="/assets/js/materiaal-overdracht.js?v=20261130-rc-6" defer></script>
   <link rel="stylesheet" href="/assets/css/app-material-list.css?v=20261130-rc-6">
   <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261130-rc-6">
   <script src="/assets/js/affiliate-config.js?v=20261130-rc-6" defer></script><script src="/assets/js/affiliate-providers.js?v=20261130-rc-6" defer></script>
   <script>window.KRT_UX_CONFIG={calculatorId:"klinkers",market:'nl',form:"#klinkerForm",resultPanel:"#resultPanel",readySelector:"#resultTotaal",summary:[{"label":"Aantal klinkers","output":"resultTotaal"}],materials:{title:"Benodigde materialen",intro:"Indicatief op basis van je berekening. Controleer aantallen voor je bestelt.",buyLabel:"Bekijk koopoptie",commercialNote:"Kooplinks zijn commercieel (affiliate).",derive:function(doc){var txt=function(id){var el=doc.getElementById(id);return el?el.textContent.trim():'';};var num=function(id){var el=doc.getElementById(id);if(!el)return 0;var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)?v:0;};var numFrom=function(s){var m=String(s).match(/[\d.,]+/);return m?parseFloat(m[0].replace(/\./g,'').replace(',','.')):0;};var items=[];var totaal=txt('resultTotaal');if(/\d/.test(totaal))items.push({category:'klinkers',label:"Klinkers",quantity:totaal});var opp=numFrom(txt('resultOppervlak'));if(opp>0){var m2=Math.ceil(opp);var zandM3=Math.ceil(opp*0.05*10-1e-6)/10;items.push({category:'ophoogzand',label:"Straatzand (legbed)",quantity:"±"+String(zandM3).replace(".",",")+" m³ (≈ "+String(Math.ceil(zandM3*1.6*10)/10).replace(".",",")+" t)",note:"Aanname: legbed van 5 cm. Meer zand nodig als je de ondergrond ook ophoogt."});items.push({category:'voegmateriaal',label:"Voegmateriaal",quantity:"voor ±"+m2+" m²",note:"Indicatief; afhankelijk van voegbreedte en steenformaat."});}return items;}}};</script>
   <script src="/assets/js/ux-laag.js?v=20261130-rc-6" defer></script>
+<link rel="stylesheet" href="/assets/css/klusmaat.css?v=20261215-nl7a"><link rel="stylesheet" href="/assets/kit-apps-1712.css"><link rel="stylesheet" href="/assets/css/woonstijl.css?v=nl2812r2"><link rel="stylesheet" href="/assets/css/rekenstand.css?v=nl2812r2"><link rel="stylesheet" href="/assets/css/appbeelden.css?v=nl2app"><style data-planner-nav>body a.garden-nav{min-height:44px;display:inline-flex;align-items:center}body a.garden-nav[aria-current="page"]{text-decoration:underline;text-underline-offset:.32em}body a.garden-nav:focus-visible{outline:3px solid currentColor;outline-offset:2px}@media(max-width:1210px){#rond nav{display:none}#rond .compact{display:block}#rond .actie{margin-left:auto}#rond .compact .keuzes{right:0;left:auto;max-height:75vh;overflow:auto}#rond .compact summary{font-size:23px;width:44px;min-height:44px;justify-content:center}#rond .compact summary:after{content:none}}</style><style>
+@media (max-width: 600px) {
+table[data-mobile-fit] {width:100%; min-width:0; table-layout:fixed;}
+table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; padding-inline:.35rem;}
+}
+</style>
 </head>
 
 <body class="light-page">
     <a class="skip-link" href="#main">Ga naar de inhoud</a>
-    <header class="platform-header">
-        <div class="wrap">
-            <div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
-                <nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav>
-            </div>
-            <div class="platform-nav-row">
-                <nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" aria-current="page" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav>
-            </div>
-        </div>
-    </header>
+    <header id="rond"><div class="top"><a href="/" class="woord"><svg width="44" height="46" viewBox="0 0 48 48" fill="none" stroke="#154c3b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 24 4l21 18M9 19v23h30V19"/><path stroke="#b9762b" d="M16 34h16M17 33v-6m7 6v-4m7 4v-6"/></svg>Klusrekentools</a><nav aria-label="Hoofdnavigatie"><details><summary>Rekentools</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a></nav><a class="actie" id="header-offertes" href="/#offertes">Offertes</a><details class="compact"><summary aria-label="Menu">☰</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details></div></header>
+<script>document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#rond details[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});document.addEventListener('click',e=>{if(!e.target.closest('#rond details'))document.querySelectorAll('#rond details[open]').forEach(d=>d.open=false)})</script>
     <main id="main" class="container">
         <header class="page-header igx-hero">
             <h1>Hoeveel klinkers heb je per m² nodig?</h1>
@@ -718,7 +716,8 @@
 
         </header>
 
-        <section class="calc-container" aria-label="Klinkercalculator">
+        <div class="rs-bar" id="rekenstand"><div class="rs-switch" role="group" aria-label="Rekenstand"><button disabled type="button" aria-pressed="true">Simpel</button><button disabled type="button" aria-pressed="false">Geavanceerd</button></div><p class="rs-help" aria-live="polite">Zonder voeg, met 5% snijverlies.</p></div>
+<section class="calc-container" aria-label="Klinkercalculator">
             <form class="calc-panel igx-form" id="klinkerForm" data-analytics-action="calculate" novalidate>
                 <div class="input-group">
                     <label for="lengteCm">Lengte klinker</label>
@@ -808,19 +807,23 @@
             </aside>
         </section>
 
-        <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor bestrating aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+        <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor bestrating aanvragen</a><span class="offerte-shortcut-partner">Via Slimster. Wij kunnen een vergoeding krijgen.</span></div>
 <div class="lead-slot" data-slimster-offerte="klinkers" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-klinkers-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-klinkers-heading">Wil je bestrating laten leggen?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor bestrating of ander tuinwerk. Je kiest zelf de werkzaamheden. In twee korte stappen, gratis en vrijblijvend.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-klinkers-panel">Offerte voor bestrating aanvragen</button><div class="lead-cta-panel" id="offerte-klinkers-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
-<section class="app-material-list" aria-labelledby="app-material-list-title">
-  <h2 id="app-material-list-title">Je materiaallijst altijd bij de hand</h2>
-  <p>Reken je klus in de gratis app en neem de materiaallijst mee naar de bouwmarkt, ook offline.</p>
-  <a class="app-material-list__link" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener"><img src="/assets/images/google-play-badge-nl.png" alt="Download gratis op Google Play" width="646" height="250"></a>
-</section>
+
+<div class="kit-pair" role="group" aria-label="Android · Google Play">
+<a class="kit-link kit-tools" data-app-material-list href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;hl=nl&amp;gl=NL&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dcalculator" target="_blank" rel="noopener noreferrer">
+<span class="kit-pic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 2h14v20H5z M8 6h8v3H8z M9 13h1m4 0h1m-6 4h1m4 0h1"/></svg></span>
+<strong>Klusrekentools</strong><span class="kit-info">Bereken je materialen en neem je lijst offline mee naar de bouwmarkt.</span><span class="kit-cta">Bekijk op Google Play <span aria-hidden="true">↗</span></span></a>
+<a class="kit-link kit-home" data-analytics-cta="woningdossier_download" href="https://play.google.com/store/apps/details?id=nl.woningdossier.woningdossier&amp;hl=nl&amp;gl=NL&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dcalculator" target="_blank" rel="noopener noreferrer">
+<span class="kit-pic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg></span>
+<strong>Woningdossier</strong><span class="kit-info">Plan onderhoud en bewaar bonnen, foto’s en garanties per ruimte.</span><span class="kit-cta">Bekijk op Google Play <span aria-hidden="true">↗</span></span></a>
+</div>
 <section class="content-section" aria-label="Uitleg over klinkers berekenen">
             <article class="content-card">
                 <h2 id="klinkerformaten">Hoeveel klinkers gaan er in één vierkante meter?</h2>
                 <p>Het aantal klinkers per vierkante meter hangt vooral af van de lengte en breedte van de klinker. Daarnaast spelen voegbreedte, legverband, breuk en snijverlies mee. Een kleine voeg of een ander verband verandert het aantal niet altijd enorm, maar bij een groter oppervlak kan het verschil wel oplopen.</p>
                 <div class="table-wrap" role="region" aria-label="Klinkermaten en aantallen" tabindex="0">
-                    <table>
+                    <table data-mobile-fit>
                         <caption>Rekenkundige aantallen zonder voeg of snijverlies</caption>
                         <thead><tr><th scope="col">Formaat / legvlak</th><th scope="col">Aantal per m²</th></tr></thead>
                         <tbody>
@@ -838,9 +841,9 @@
                 <p>Dit zijn afgeronde rekenwaarden. Bereken je bestelling met de exacte maat en voegbreedte in de calculator; rond het totale aantal naar boven af. BKK, waalformaat en dikformaat zijn geen garantie voor één vaste maat. Controleer het productblad van je leverancier.</p>
                 <h3>Plat of op z'n kant: welk vlak tel je mee?</h3>
                 <p>Gebruik de lengte en breedte van het vlak dat na het leggen boven ligt. Bij een rechthoekige steen van 20 × 10 × 5 cm is dat plat 20 × 10 cm: 50 per m² zonder voeg. Op z'n kant kan het legvlak 20 × 5 cm zijn: 100 per m² zonder voeg. Controleer of je steen voor die legwijze geschikt is. Bij de straatbaksteenvoorbeelden hieronder zijn de maten opgegeven als lengte × breedte × hoogte.</p>
-                <h3>Leveranciersvoorbeelden: waalformaat, dikformaat en H-klinkers</h3>
+                <h3><span class="krt-heel-woord">Leveranciersvoorbeelden</span>: waalformaat, dikformaat en H-klinkers</h3>
                 <div class="table-wrap" role="region" aria-label="Productvoorbeelden van leveranciers" tabindex="0">
-                    <table>
+                    <table data-mobile-fit>
                         <caption>Productopgaven voor de bestrating, geen berekening zonder voeg</caption>
                         <thead><tr><th scope="col">Productvoorbeeld</th><th scope="col">Maat (l × b × h)</th><th scope="col">Opgave per m²</th></tr></thead>
                         <tbody>
@@ -952,7 +955,9 @@
                 <p>Werk je met wand- of vloertegels in plaats van klinkers? Gebruik dan de <a href="/tegels-berekenen/">tegelcalculator voor aantal en snijverlies</a>.</p>
             </article>
         </section>
-    </main>
+    <section class="kr-nav"><div class="wrap"><h2>Meer rekentools</h2><div class="kr-actions"><a data-analytics-cta="next_step_grind" href="/grind-berekenen/">Grind en split →</a><a data-analytics-cta="next_step_inhoud" href="/m3-berekenen/">Kuub en liters →</a><a data-analytics-cta="next_step_helling" href="/hellingshoek-berekenen/">Hellingshoek →</a></div></div></section></main>
+<details class="krt-gids"><summary>Verduurzamen en besparen</summary><nav aria-label="Rekentools voor verduurzaming"><a href="/subsidies/">Subsidiecheck</a><a href="/warmtepomp-berekenen/">Warmtepomp</a><a href="/isolatie-berekenen/">Isolatie en glas</a><a href="/thuisbatterij-berekenen/">Thuisbatterij</a><a href="/zonnepanelen-berekenen/">Zonnepanelen</a></nav></details>
+<footer><div class="wrap"><p><a href="/voor-makelaars/">Voor makelaars</a></p></div></footer>
 
     <script src="/js/klinker-calculator.js?v=20261130-rc-6"></script>
     <script>
@@ -1060,8 +1065,17 @@
         <div>
             <h2>Ook meten tijdens het klussen?</h2>
             <p>Gebruik je Android-telefoon als digitale waterpas, hellingsmeter en loodlijn. Klus Rekentools bevat ook alle handige materiaalcalculators.</p><a data-analytics-cta="download_android" class="play-badge" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener"><img src="/assets/images/google-play-badge-nl.png" width="646" height="250" alt="Download Klusrekentools op Google Play"></a><small>Gratis voor Android · Geen account nodig</small>
-        </div><img src="/assets/images/app/waterpas.webp" alt="Digitale waterpas in de Klus Rekentools app" loading="lazy">
+        </div><img class="appfoto" loading="lazy" src="/assets/images/app-nl2/waterpas-360.webp" srcset="/assets/images/app-nl2/waterpas-360.webp 360w, /assets/images/app-nl2/waterpas-720.webp 720w" sizes="(max-width: 420px) 85vw, 320px" width="720" height="1280" alt="De digitale waterpas van Klusrekentools met beide hoeken op nul graden">
     </section>
+<script defer src="/assets/js/rekenstand.js?v=nl2812r2"></script><script>
+document.getElementById('header-offertes').addEventListener('click', event => {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const button = document.querySelector('[data-offerte-shortcut]');
+  if (!button) return;
+  event.preventDefault();
+  button.click();
+});
+</script>
 </body>
 
 </html>

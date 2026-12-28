@@ -12,7 +12,7 @@
   'use strict';
 
   const MODEL_VERSION = 'IGX-2026-09-06';
-  const ISDE_VERSION = 'ISDE-2026-09-06';
+  const ISDE_VERSION = 'ISDE-NL-20261228';
   const LAST_VERIFIED_DATE = '2026-09-06';
 
   function deepFreeze(value) {
@@ -106,99 +106,12 @@
     { id: 'vacuum', label: 'Vacuümglas', ugValue: 0.7 },
   ]);
 
-  const ISDE_RULES = deepFreeze([
-    {
-      id: 'roof',
-      scenario: 'roof',
-      minimumAreaM2: 20,
-      maximumAreaM2: 200,
-      minimumAddedRd: 3.5,
-      baseRatePerM2: 16.25,
-      biobasedBonusPerM2: 5,
-    },
-    {
-      id: 'floor',
-      scenario: 'floor',
-      minimumAreaM2: 20,
-      maximumAreaM2: 130,
-      minimumAddedRd: 3.5,
-      baseRatePerM2: 5.5,
-      biobasedBonusPerM2: 2,
-    },
-    {
-      id: 'cavity',
-      scenario: 'cavity',
-      minimumAreaM2: 10,
-      maximumAreaM2: 170,
-      minimumAddedRd: 1.1,
-      baseRatePerM2: 5.25,
-      biobasedBonusPerM2: 1.5,
-    },
-    {
-      id: 'facade',
-      scenario: 'facade',
-      minimumAreaM2: 10,
-      maximumAreaM2: 170,
-      minimumAddedRd: 3.5,
-      baseRatePerM2: 20.25,
-      biobasedBonusPerM2: 6,
-    },
-    {
-      id: 'hr-plus-plus',
-      scenario: 'glazing',
-      glassType: 'hrPlusPlus',
-      hasNewFrames: null,
-      minimumAreaM2: 3,
-      maximumAreaM2: 45,
-      maximumGlassUg: 1.2,
-      baseRatePerM2: 25,
-      biobasedBonusPerM2: 0,
-    },
-    {
-      id: 'triple-new-frames',
-      scenario: 'glazing',
-      glassType: 'triple',
-      hasNewFrames: true,
-      minimumAreaM2: 3,
-      maximumAreaM2: 45,
-      maximumGlassUg: 0.7,
-      baseRatePerM2: 111,
-      biobasedBonusPerM2: 0,
-    },
-    {
-      id: 'triple-existing-frames',
-      scenario: 'glazing',
-      glassType: 'triple',
-      hasNewFrames: false,
-      minimumAreaM2: 3,
-      maximumAreaM2: 45,
-      maximumGlassUg: 0.7,
-      baseRatePerM2: 25,
-      biobasedBonusPerM2: 0,
-    },
-    {
-      id: 'vacuum-new-frames',
-      scenario: 'glazing',
-      glassType: 'vacuum',
-      hasNewFrames: true,
-      minimumAreaM2: 3,
-      maximumAreaM2: 45,
-      maximumGlassUg: 0.7,
-      baseRatePerM2: 111,
-      biobasedBonusPerM2: 0,
-    },
-    {
-      id: 'vacuum-existing-frames',
-      scenario: 'glazing',
-      glassType: 'vacuum',
-      hasNewFrames: false,
-      minimumAreaM2: 3,
-      maximumAreaM2: 45,
-      maximumGlassUg: 0.7,
-      baseRatePerM2: 25,
-      biobasedBonusPerM2: 0,
-    },
-  ]);
+  const ISDE_RULES = deepFreeze(['roof','floor','cavity','facade','hr-plus-plus','triple-new-frames','triple-existing-frames','vacuum-new-frames','vacuum-existing-frames'].map(id=>{
+ const glass=id.includes('-'), fresh=id.includes('new-frames'),key=glass?(fresh?'triple':'hr'):id
+ const r=globalThis.ISDE?.rules?.[key]??{min:glass?3:id==='cavity'||id==='facade'?10:20,max:glass?45:id==='roof'?200:id==='cavity'||id==='facade'?170:130,limit:id==='cavity'?1.1:3.5,bio:0,rates:{2026:null}}
+ const rule={id,scenario:glass?'glazing':id,minimumAreaM2:r.min,maximumAreaM2:r.max,baseRatePerM2:r.rates[2026],biobasedBonusPerM2:r.bio}
+ return glass?{...rule,glassType:id.startsWith('hr')?'hrPlusPlus':id.split('-')[0],hasNewFrames:id.startsWith('hr')?null:fresh,maximumGlassUg:id.startsWith('hr')?1.2:.7}:{...rule,minimumAddedRd:r.limit}
+}));
 
   const SCENARIOS = deepFreeze(['roof', 'floor', 'cavity', 'facade', 'glazing']);
   const THERMAL_BOUNDARIES = deepFreeze([
@@ -444,7 +357,12 @@
       }
     }
 
-    if (input.executionIn2026 !== 'yes') {
+    // Oudere opgeslagen invoer kon alleen expliciet 2026 bevestigen.
+    const legacy = input.executionDate===undefined && input.executionIn2026==='yes';
+    const date=typeof input.executionDate==='string'?input.executionDate:'';
+    const validDate=d=>typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+    let year=legacy?2026:Number(date.slice(0,4));
+    if(!legacy && (!validDate(date)||![2025,2026,2027].includes(year))) {
       reasonCodes.push('execution_year_needs_review');
       return { status: 'needsReview', amount: null };
     }
@@ -474,7 +392,20 @@
       }
       return { status: 'ineligible', amount: 0 };
     }
-    const subsidyArea = input.subsidyAreaM2;
+    const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'}).format(new Date());
+    if(!legacy && (year===2025 && date<'2025-01-05'||date.slice(0,4)==='2025' && '2027'+date.slice(4)<now)){
+      reasonCodes.push('outside_application_term');
+      return {status:'needsReview',amount:null};
+    }
+    if(year===2027 && rule.scenario==='glazing' && rule.hasNewFrames){
+      const buy=input.purchaseDate;
+      if(!validDate(buy)||buy>date||buy<'2026-01-01'||(buy<'2027-01-01'&&input.glassProof!==true)){
+        reasonCodes.push('transition_missing');
+        return {status:'needsReview',amount:null};
+      }
+      if(buy<'2027-01-01')year=2026;
+    }
+    const subsidyArea = rule.scenario==='glazing'&&input.subsidyAreaM2%1>=.5?Math.ceil(input.subsidyAreaM2):input.subsidyAreaM2;
     if (subsidyArea < rule.minimumAreaM2) {
       reasonCodes.push('subsidy_area_below_minimum');
       return { status: 'ineligible', amount: 0 };
@@ -503,20 +434,21 @@
     ];
     if (ordinaryAnswers.includes('unknown')) {
       status = 'needsReview';
-      reasonCodes.push('policy_answer_unknown');
+      reasonCodes.push('policy_answer_unknown');return {status,amount:null};
     }
 
-    const eligibleArea = Math.min(subsidyArea, rule.maximumAreaM2);
+    const code = rule.scenario === 'glazing' ? (rule.hasNewFrames && rule.glassType !== 'hrpp' ? 'triple' : 'hr') : rule.scenario;
+    const shared = globalThis.ISDE;
+    if (!shared || now>shared.until || shared.policy.disabled.includes(code) || !Number.isFinite(shared.rules[code]?.rates[year])){
+      reasonCodes.push('policy_expired');return {status:'needsReview',amount:null};
+    }
+    const eligibleArea = Math.min(subsidyArea, shared.rules[code].max);
     if (subsidyArea > rule.maximumAreaM2) {
       status = 'needsReview';
       reasonCodes.push('subsidy_area_capped');
     }
-    const base = eligibleArea * rule.baseRatePerM2;
     const multiplier = input.secondMeasureConfirmed ? 2 : 1;
-    const bonus = input.biobasedBonusEligible
-      ? eligibleArea * rule.biobasedBonusPerM2
-      : 0;
-    return { status, amount: base * multiplier + bonus };
+    return { status, amount: shared.price(code,year,eligibleArea,input.biobasedBonusEligible,multiplier===2).value };
   }
 
   function calculate(source) {

@@ -1,0 +1,131 @@
+/* Lokale homepage – rekentools en bijbehorende offerteacties */
+#offertes .line > a:first-child,
+#cards .card strong,
+#panel .links a[href$="-berekenen/"],
+#panel .links button[data-act="paint"]{
+ color:#092c23;font-weight:700
+}
+#offertes .line > a:first-child:hover{
+ text-decoration:underline;text-underline-offset:.2em
+}
+:is(#offertes .line > .offer, #offertes [data-act="quote"], .bar > a.btn[href="#offertes"],
+    #panel a[href*="/#offerte-"], #panel [data-act="quote"]){
+ display:inline-flex;align-items:center;min-height:44px;max-width:100%;
+ padding:5px 11px;border-block:4px solid transparent;border-radius:12px;
+ background:#eff5ed padding-box;color:#37624d;font:inherit;font-weight:600;font-size:.875rem;line-height:1.45
+}
+:is(#offertes .line > .offer, #offertes [data-act="quote"], .bar > a.btn[href="#offertes"],
+    #panel a[href*="/#offerte-"], #panel [data-act="quote"]):is(:hover,:focus-visible){
+ background-color:#dbeada;color:#153f34
+}
+
+/* Keuze en invoer */
+main #rekenstand{scroll-margin-block-start:18px}
+main #rekenstand:focus-visible,main #offerte-keuze:focus-visible{outline:2px solid #67907b;outline-offset:4px;border-radius:14px}
+main .calc-content .cta-card{background:#edf5eb;border:1px solid #cbdcca;border-radius:18px;color:#163f34}
+main .calc-content .cta-card :is(h2,p){color:#163f34}
+main :is(h1,h2,h3){hyphens:manual;overflow-wrap:anywhere}
+main .calc-hero .wrap>p[style*="--muted"]{color:#41594e!important}
+main .material-transfer small,main .project-card .project-privacy{color:#41594e}
+main .krt-material-row .krt-material-qty,body main :is(.app-heading,.section-light) .eyebrow{color:#805017!important}
+main .page-header+.rs-bar{margin-top:24px}
+main .project-card .project-delete{color:#783118;background:#fff;border-color:#ac8976}
+main .project-card .project-delete:hover{background:#ffede3;color:#662709}
+main .project-card .project-secondary{background:#e8f1e5;color:#154c3b;border-color:#96ad9c;border-radius:11px;min-height:46px}
+main .project-card .project-secondary:hover{background:#dcebdd}
+main .rs-bar .ko-button,main .offerte-shortcut-link{text-wrap:balance}
+main .project-card input::placeholder{color:#566a5d;opacity:1}
+main .waste-options .waste-chip{background:#f7faf6;color:#163f34;border:1px solid #cbdcca;min-height:44px}
+main .waste-options .waste-chip[aria-pressed=true]{background:#e5f1e7;color:#154c3b;border-color:#367456;box-shadow:inset 0 0 0 1px #367456}
+main .waste-options .waste-chip:hover{background:#dcebdd}
+main .rs-folded,main .krt-advanced-toggle[hidden]{display:none!important}
+main .rs-bar{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:0 0 22px;color:#163f34;line-height:1.45;min-width:0}
+main .rs-switch{display:flex;align-items:stretch;flex-wrap:wrap;padding:5px;border-radius:15px;background:#e4ede3;gap:3px;max-width:100%}
+main .rs-switch button{appearance:none;flex:auto;min-width:0;min-height:46px;color:#174b39;background:none;cursor:pointer;font:650 1rem/1.35 "Segoe UI",sans-serif;border:none;border-radius:11px;padding:10px 22px;overflow-wrap:anywhere}
+main .rs-switch button[aria-pressed=true]{color:white;background:#154c3b;box-shadow:0 2px 6px #113b2c18}
+main .rs-switch button:hover{background:#30654f;color:white}
+main .rs-bar .rs-help{margin:0;color:#41594e;font:400 1rem/1.5 "Segoe UI",sans-serif;flex:1 1 270px;overflow-wrap:anywhere}
+main .rs-bar>.ko-box,main .rs-bar>.offerte-shortcut{flex:1 1 100%;margin:0}
+main .rs-bar>.ko-box{display:flex;flex-wrap:wrap;align-items:center}
+main .rs-bar>.ko-box .ko-select{width:auto;max-width:100%}
+main .rs-bar>.ko-box .ko-note{flex:1 1 230px}
+main .rs-bar>.ko-box .ko-action{max-width:100%}
+main :is(.calc-btn,.btn-calculate,.igx-submit,#rekensom>.btn){min-height:48px;line-height:1.4;padding:12px 18px;font-weight:650;font-size:1rem;cursor:pointer;border:0;white-space:normal}
+main .igx-inline-choice span small{display:block;margin-left:.35em}
+main .igx-inline-choice span{flex-wrap:wrap;padding:10px}
+main .igx-inline-choice input:checked+span{background:#e5f1e7;color:#154c3b;box-shadow:inset 0 0 0 2px #367456}
+main .igx-inline-choice input:focus-visible+span{outline:3px solid #aa5618;outline-offset:3px}
+main .igx-step legend>span{background:#f1f5ea;color:#154c3b;border-color:#acc8b2}
+main .krt-advanced{padding:18px;border:1px solid #d5e0d4;background:#f7faf6;border-radius:14px}
+main .krt-advanced-note{color:#425d4c}
+main #modusUitleg{font-size:.92rem;line-height:1.55;color:#425d4c}
+main .igx-form:has(>.igx-step:first-child){padding-top:18px}
+main .igx-step+.igx-step{margin-top:16px}
+main #modusUitleg{margin-bottom:20px}
+/* Resultaten en lijsten */
+body main :is(#resultPanel,#expertResult,.calc-grid .igx-result,#uitkomst,.budget-result,.project-card,.krt-materials,.calc-placeholder,.kr-aside){
+ --navy:#fff;--panel:#f3f7ef;--panel-raised:#f7faf5;--white:#163f34;--muted:#41594e;--yellow:#895317;--line:#dde5da;
+ background:#fff!important;color:#163f34!important;border:1px solid #dbe3d7!important;border-radius:20px!important;
+ padding:clamp(18px,2.1vw,30px)!important;box-shadow:0 6px 24px #2646320a!important;
+ min-width:0;overflow-wrap:anywhere;line-height:1.5;position:static;overflow:visible
+}
+body main :is(#resultPanel,#expertResult,.calc-grid .igx-result,#uitkomst,.budget-result,.project-card,.krt-materials,.kr-aside) :is(h2,h3,h4,dt,dd,p,output,li,.igx-primary-note,.result-note,.igx-primary-value,.result-main,.result-label,.result-value,.result-unit,.result-summary,.result-eyebrow,.result-list,.result-list *, .result-grid *, .igx-primary-label,.project-empty,.project-stats,.project-item label,.project-meta,.project-status,.kr-hint,.eyebrow-label,.material-transfer-status,.project-result-link,.result-list strong){color:#163f34!important}
+main :is(.calc-grid,.calc-container) :is(.igx-result-row,.igx-result-header,.result-list>*,.igx-result-group h2){border-color:#dbe4d7!important}
+body main :is(#resultPanel,#expertResult,.calc-grid .igx-result) :is(.igx-primary-value,.result-main,.result-value,#result-title,h2){font:700 clamp(1.35rem,2.1vw,2rem)/1.16 Georgia,serif!important;letter-spacing:-.025em;margin-block:8px;overflow-wrap:anywhere}
+body main .igx-result .igx-result-group h2{font-size:1.3rem!important;border-bottom:1px solid #bccfbc}
+main .igx-result .igx-result-header{flex-wrap:wrap;gap:8px}
+main .igx-result .igx-status{color:#245640;background:#edf5eb;border-color:#bfd2bc;font-weight:650}
+main .igx-result [data-state=error],main [role=alert]:not(:empty){color:#902f12!important;background:#fff2e9}
+main .igx-result .igx-result-row{grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:10px}
+main .igx-result .igx-result-row dd{margin:0}
+main :is(.igx-result,.result-card) :is(.krt-summary,.result-grid>div,.igx-caution,.result-summary,.expert-tip),main .material-transfer,main .project-card .project-item,main .igx-result .result-list>div{background:#f3f7ef!important;border-color:#d9e4d6!important;color:#163f34!important;border-radius:13px}
+main .material-transfer a,main .project-card a,main .igx-result a:not(.btn,.offerte-shortcut-link,.ko-button){color:#18533e}
+main .material-transfer .material-transfer-button{border:1px solid #8bab98;background:white;color:#174b39;white-space:normal;line-height:1.35}
+main .material-transfer .material-transfer-button:disabled{opacity:1;color:#58665b;background:#eef0ec;border-color:#cdd5cb}
+main .material-transfer .material-transfer-button:not(:disabled):hover{background:#dcebdd}
+main.project-main,.project-main .project-workspace{background:#f6f4ea}
+main .project-card :is(input,textarea,select){background:white!important;color:#163f34!important;border-color:#97ad99}
+main .project-card .btn-secondary{color:#163f34;background:#e9f2e7}
+main .kr-aside :is(svg,.kr-figure){background:#163f34;border-radius:12px}
+main .kr-aside strong,main .kr-aside span,main .kr-aside small{color:#163f34}
+main .kr-aside svg text{fill:white}
+/* De bestaande partneracties blijven de enige bron van offerteklikken. */
+body main :is(.offerte-shortcut,.ko-box,.lead-cta){background:#edf5eb!important;color:#153f34!important;padding:16px;border:1px solid #cbdcca!important;border-radius:15px;gap:10px 14px;scroll-margin-block:22px;min-width:0;overflow-wrap:anywhere}
+body main .offerte-shortcut .offerte-shortcut-partner,body main .offerte-shortcut .offerte-shortcut-lead,body main .ko-box .ko-note,body main .lead-cta :is(p,h2,h3,small){background:transparent!important;color:#355643!important;opacity:1;padding:0}
+body main .offerte-shortcut .offerte-shortcut-lead{font:700 1.15rem/1.25 Georgia,serif}
+body main .offerte-shortcut .offerte-shortcut-partner{font:500 .9rem/1.4 "Segoe UI",sans-serif}
+body main :is(a.offerte-shortcut-link,.ko-box .ko-button,#uitkomst .ko-button,.lead-cta-button,.kosten-form button[type=submit],.kosten-kort .btn-primary){background:#154c3b!important;color:white!important;border:1px solid #154c3b!important;border-radius:11px;min-height:46px;max-width:100%;height:auto;white-space:normal;padding:11px 15px;line-height:1.4;font-weight:650;cursor:pointer;text-align:center;overflow-wrap:anywhere;text-decoration:none}
+body main :is(.offerte-shortcut-link,.ko-box .ko-button,.lead-cta-button):hover{background:#28644d!important}
+body main :is(button,a,select,input,summary):focus-visible{outline:3px solid #a34a15!important;outline-offset:3px;box-shadow:0 0 0 3px white}
+@media(max-width:700px){
+ main .rs-switch{width:100%}main .rs-switch button{padding:10px 8px}main .rs-bar{gap:10px;margin-bottom:16px}
+ main .rs-bar>.ko-box :is(.ko-action,.ko-select){width:100%}main .rs-bar>.ko-box .ko-note{flex-basis:100%}
+ main .igx-result .igx-result-row{gap:3px;grid-template-columns:minmax(0,1fr)}
+ body main .offerte-shortcut a.offerte-shortcut-link{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ main :is(.lead-slot,.material-transfer-button,.offerte-shortcut-link,.ko-button){transition:none!important}
+}
+
+
+@media (max-width: 430px) {
+  main :is(h1,h2,h3) .krt-heel-woord { white-space: nowrap; hyphens: manual; }
+  main :is(h1,h2,h3).krt-kop-praktijk { font-size: 28px; }
+  main :is(h1,h2,h3).krt-kop-verduurzaming { font-size: 32px; }
+  main :is(h1,h2,h3).krt-kop-sensoren { font-size: 26.5px; }
+}
+
+main .igx-hero-note details summary{display:list-item;cursor:pointer;line-height:1.45;padding:11px 0;min-height:44px;font-weight:650;font-size:1rem}
+main .igx-hero-note details span{display:block;padding-bottom:10px}
+@media (scripting:none){main .rs-bar{display:none!important}}
+main .naar-invoer{display:none}
+@media(max-width:860px){
+ main .calc-hero .naar-invoer,main .naar-invoer{display:inline-flex;margin-inline-end:16px;vertical-align:middle;min-height:44px;align-items:center;color:#154c3b;text-decoration:underline;font-size:1rem;font-weight:700}
+ main .rs-bar{gap:7px;margin-bottom:12px}
+ main .rs-bar .rs-help{font-size:.94rem;line-height:1.35}
+ main:has(#laminateForm,#tileForm) .igx-hero-layout{gap:12px}
+ main:has(#laminateForm,#tileForm) .igx-hero{padding-block:20px}
+ main:has(#laminateForm,#tileForm) .igx-calculator-section{padding-top:18px}
+ main:has(#laminateForm,#tileForm) .igx-hero-note{padding:0 12px;gap:4px}
+
+}

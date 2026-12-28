@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081321">
-  <title>Isolatie en glas berekenen: Rd, Ug, kosten en ISDE | Klusrekentools</title>
-  <meta name="description" content="Bereken isolatiedikte of Rd, glasverbetering, materiaal, kosten, energiebesparing en een voorzichtige ISDE-indicatie met zichtbare aannames.">
+  <title>Isolatie en glas berekenen | Dikte, besparing en subsidie</title>
+  <meta name="description" content="Bereken hoeveel isolatie je nodig hebt, wat beter glas bespaart en welke ISDE mogelijk is. Bekijk de isolatiewaarde (Rd of Ug) en je eigen kosten.">
   <link rel="canonical" href="https://klusrekentools.nl/isolatie-berekenen/">
   <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/isolatie-berekenen/">
   <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/isolatie-berekenen/">
-  <meta property="og:title" content="Isolatie &amp; Glas Expert | Klusrekentools">
+  <meta property="og:title" content="Isolatie en glas berekenen | Klusrekentools">
   <meta property="og:description" content="Reken dak, vloer, spouw, gevel of isolatieglas door met zichtbare aannames en actuele bronverwijzingen.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://klusrekentools.nl/isolatie-berekenen/">
@@ -18,7 +18,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Isolatie & Glas Expert",
+    "name": "Isolatie en glas berekenen",
     "url": "https://klusrekentools.nl/isolatie-berekenen/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web",
@@ -49,7 +49,7 @@
       {
         "@type": "Question",
         "name": "Is de ISDE-uitkomst een subsidiebesluit?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Nee. De uitkomst is een voorzichtige indicatie voor de reguliere landelijke route in 2026. Productbewijs, uitvoering en actuele RVO-voorwaarden blijven beslissend."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Nee. De uitkomst is een voorzichtige indicatie voor de reguliere landelijke route. Productbewijs, uitvoering en actuele RVO-voorwaarden blijven beslissend."}
       },
       {
         "@type": "Question",
@@ -62,21 +62,21 @@
 
   <link rel="stylesheet" href="/assets/css/inter.css?v=20261130-rc-6">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/assets/icons/icon-192.png">
-  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-huis39-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-huis39-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-huis39-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  
   <link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6">
   <link rel="stylesheet" href="/assets/css/calculator.css?v=20261130-rc-6">
   <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261130-rc-6">
   <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261130-rc-6">
-  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261130-rc-6">
-  <script src="/assets/js/consent.js?v=20261130-rc-6" defer></script>
-  <script src="/assets/js/analytics.js?v=20261130-rc-6" defer></script>
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=nl2812r2">
+  <script src="/assets/js/consent.js?v=nl2812r2" defer></script>
+  <script src="/assets/js/analytics.js?v=20261216-m2" defer></script>
   <script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
-  <script src="/assets/js/insulation-glass-calculator.js?v=20261130-rc-6" defer></script>
-  <script src="/assets/js/insulation-glass-expert.js?v=20261130-rc-6" defer></script>
+  <script src="/assets/js/insulation-glass-calculator.js?v=nl2812r2" defer></script>
+  <script src="/assets/js/insulation-glass-expert.js?v=nl2812r2" defer></script>
 <link rel="stylesheet" href="/assets/css/lead-module.css?v=20261130-rc-6">
 <link rel="stylesheet" href="/assets/css/slimster-offertes.css?v=20261130-rc-6">
-<script src="/assets/js/slimster-offertes.js?v=20261130-rc-6" defer></script>
+<script src="/assets/js/slimster-offertes.js?v=nl2812r2" defer></script>
 <link rel="stylesheet" href="/assets/css/offerte-shortcut.css?v=20261130-rc-6">
 <script src="/assets/js/offerte-shortcut.js?v=20261130-rc-6" defer></script>
   <link rel="stylesheet" href="/assets/css/ux-laag.css?v=20261130-rc-6">
@@ -84,28 +84,17 @@
   <script src="/assets/js/affiliate-providers.js?v=20261130-rc-6" defer></script>
   <script>window.KRT_UX_CONFIG={calculatorId:"isolatie",market:"nl",form:"#insulationGlassForm",resultPanel:".igx-result",resultStatus:"#resultStatus",advanced:{fields:["reservePercent","lambdaWmk","materialPricePerM2","laborCost","otherCost","degreeDays","heatingSystem","heatingEfficiencyPercent","heatPumpScop","energyPrice","currentBuildingUValue"],inPlace:true,toggleLabel:"Berekening verfijnen",hideLabel:"Sluit extra instellingen",note:"Pas hier de materiaalwaarden, kosten en aannames voor de verwarming aan."}};</script>
   <script src="/assets/js/ux-laag.js?v=20261130-rc-6" defer></script>
+<link rel="stylesheet" href="/assets/css/klusmaat.css?v=20261215-nl7a"><link rel="stylesheet" href="/assets/kit-apps-1712.css"><link rel="stylesheet" href="/assets/css/woonstijl.css?v=nl2812r2"><link rel="stylesheet" href="/assets/css/rekenstand.css?v=nl2812r2"><style data-planner-nav>body a.garden-nav{min-height:44px;display:inline-flex;align-items:center}body a.garden-nav[aria-current="page"]{text-decoration:underline;text-underline-offset:.32em}body a.garden-nav:focus-visible{outline:3px solid currentColor;outline-offset:2px}@media(max-width:1210px){#rond nav{display:none}#rond .compact{display:block}#rond .actie{margin-left:auto}#rond .compact .keuzes{right:0;left:auto;max-height:75vh;overflow:auto}#rond .compact summary{font-size:23px;width:44px;min-height:44px;justify-content:center}#rond .compact summary:after{content:none}}</style><style>
+h1,h2,h3,h4,h5,h6 {hyphens:none; overflow-wrap:anywhere;}
+</style>
+<link rel="stylesheet" href="/subsidies/check.css?v=rv281226a"><script src="/subsidies/regels.js?v=skdb80459b5092"></script><script type="module" src="/subsidies/later.js?v=nl2812r2"></script><meta property="og:image" content="https://klusrekentools.nl/klusrekentools-nl-18122026.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 </head>
 <body class="light-page igx-page">
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
-  <header class="platform-header">
-    <div class="wrap">
-      <div class="platform-topbar">
-        <a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a>
-        <nav class="utility-nav" aria-label="Aanvullende navigatie">
-          <a href="/informatie/">Informatie</a>
-          <a href="/webapp/">Webapp</a>
-          <a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a>
-        </nav>
-      </div>
-      <div class="platform-nav-row">
-        <nav class="product-tabs" aria-label="Hoofdonderdelen">
-          <a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a>
-          <a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a>
-          <a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a>
-        </nav>
-      </div>
-    </div>
-  </header>
+  <header id="rond"><div class="top"><a href="/" class="woord"><svg width="44" height="46" viewBox="0 0 48 48" fill="none" stroke="#154c3b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 24 4l21 18M9 19v23h30V19"/><path stroke="#b9762b" d="M16 34h16M17 33v-6m7 6v-4m7 4v-6"/></svg>Klusrekentools</a><nav aria-label="Hoofdnavigatie"><details><summary>Rekentools</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a></nav><a class="actie" id="header-offertes" href="/#offertes">Offertes</a><details class="compact"><summary aria-label="Menu">☰</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details></div></header>
+<script>document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#rond details[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});document.addEventListener('click',e=>{if(!e.target.closest('#rond details'))document.querySelectorAll('#rond details[open]').forEach(d=>d.open=false)})</script>
 
   <main id="main">
     <header class="calc-hero igx-hero">
@@ -113,8 +102,8 @@
         <div>
           <a href="/duurzaam-wonen/" class="back-link">← Terug naar duurzaam rekenen</a>
           <span class="eyebrow">Bouwschil doorrekenen</span>
-          <h1>Isolatie &amp; Glas Expert</h1>
-          <p>Van productwaarde naar benodigde hoeveelheid, transmissiescenario en een voorzichtige subsidie-indicatie. Elke aanname blijft zichtbaar en aanpasbaar.</p>
+          <h1>Isolatie en glas berekenen</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a><a class="sk-jump" href="#subsidie"><span class="sk-mini" style="background-position:0% 0%" aria-hidden="true"></span>Subsidie voor isolatie en glas ↓</a>
+          <p>Bereken de dikte, kosten en mogelijke besparing van isolatie of glas. Controleer ook je subsidie. Bij isolatie is een hogere Rd beter, bij glas een lagere Ug.</p>
 
         </div>
         <aside class="igx-hero-note" aria-label="Rekenbasis">
@@ -129,7 +118,7 @@
     <section class="igx-envelope-section" aria-labelledby="bouwdeel-title">
       <div class="wrap">
         <h2 id="bouwdeel-title" class="igx-visually-hidden">Ondersteunde bouwdelen</h2>
-        <div class="igx-envelope-rail">
+        <div class="igx-envelope-rail" tabindex="0">
           <div><span aria-hidden="true">⌂</span><strong>Dak</strong><small>Rd en dikte</small></div>
           <div><span aria-hidden="true">▱</span><strong>Vloer</strong><small>begrenzing telt</small></div>
           <div><span aria-hidden="true">▥</span><strong>Spouw</strong><small>dunne schil</small></div>
@@ -146,7 +135,8 @@
           <p>Begin met netto maten. Reserve beïnvloedt alleen de inkoop; de energieraming blijft op netto oppervlak rekenen.</p>
         </div>
 
-        <div class="calc-grid igx-calc-grid">
+        <div class="rs-bar" id="rekenstand"><div class="rs-switch" role="group" aria-label="Rekenstand"><button disabled type="button" aria-pressed="true">Simpel</button><button disabled type="button" aria-pressed="false">Geavanceerd</button></div><p class="rs-help" aria-live="polite">Kies Geavanceerd voor reserve, kosten en energieaannames.</p></div>
+<div class="calc-grid igx-calc-grid">
           <form id="insulationGlassForm" class="calc-card igx-form" novalidate>
             <fieldset class="igx-step">
               <legend><span>1</span>Maatregel</legend>
@@ -286,7 +276,7 @@
                     <span id="newGlassUValueError" class="igx-error" aria-live="polite"></span>
                   </div>
                 </div>
-                <label class="igx-check"><input id="hasNewFrames" type="checkbox"><span><strong>Ook nieuwe kozijnen</strong><small>Relevant voor het 2026-tarief van triple of vacuümglas.</small></span></label>
+                <label class="igx-check"><input id="hasNewFrames" type="checkbox"><span><strong>Ook nieuwe kozijnen</strong><small>Relevant voor het tarief van triple of vacuümglas.</small></span></label>
               </div>
             </fieldset>
 
@@ -356,7 +346,7 @@
 
             <fieldset class="igx-step">
               <legend><span>5</span>ISDE</legend>
-              <p class="igx-step-help">Alleen expliciet bevestigde uitvoering in 2026 via de reguliere landelijke route krijgt een tabelbedrag.</p>
+              <p class="igx-step-help">Kies de werkelijke of geplande uitvoeringsdatum. Zonder datum blijft het bedrag open. Vraag na uitvoering binnen 24 maanden aan. <a href="https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027">Tarieven en overgangsregels bij RVO</a>. <span id="isdeOpening"></span></p>
               <label class="igx-check"><input id="assessSubsidy" type="checkbox"><span><strong>Indicatieve ISDE-check uitvoeren</strong><small>Geen garantie op subsidie of meldcode.</small></span></label>
               <div id="subsidyFields" class="igx-subsidy-fields" hidden>
                 <div class="field igx-field">
@@ -368,7 +358,8 @@
                 <div class="field-grid igx-policy-grid">
                   <div class="field igx-field"><label for="ownerOccupant">Eigenaar en hoofdbewoner?</label><select id="ownerOccupant"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
                   <div class="field igx-field"><label for="existingHome">Bestaande woning?</label><select id="existingHome"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
-                  <div class="field igx-field"><label for="executionIn2026">Uitvoering in 2026?</label><select id="executionIn2026"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
+                  <div class="field igx-field"><label for="executionDate">Uitvoering (2025 t/m 2027)</label><input id="executionDate" type="date" min="2025-01-01" max="2027-12-31" aria-describedby="uitvoerHint"><small id="uitvoerHint">Nog onbekend? Laat de datum leeg.</small></div>
+                  <div class="field igx-field" id="purchaseGroup" hidden><label for="purchaseDate">Aankoop glas inclusief nieuwe kozijnen</label><input id="purchaseDate" type="date"><label id="proofGroup" hidden><input type="checkbox" id="glassProof"> Ik heb een aankoopbewijs uit 2026</label></div>
                   <div class="field igx-field"><label for="existingReplacementSurface">Bestaand oppervlak verbeterd?</label><select id="existingReplacementSurface"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
                   <div class="field igx-field"><label for="installedByCompany">Volledig door bedrijf uitgevoerd?</label><select id="installedByCompany"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
                   <div class="field igx-field"><label for="productEvidence">Productbewijs of meldcode?</label><select id="productEvidence"><option value="unknown" selected>Onbekend</option><option value="yes">Ja</option><option value="no">Nee</option></select></div>
@@ -428,9 +419,17 @@
           </aside>
         </div>
 
-        <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor isolatie of glas aanvragen</a><span class="offerte-shortcut-partner">Via Slimster</span></div>
+        <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor isolatie of glas aanvragen</a><span class="offerte-shortcut-partner">Via Slimster. Wij kunnen een vergoeding krijgen.</span></div>
 <div class="lead-slot" data-slimster-offerte="isolatie" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-isolatie-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-isolatie-heading">Wil je isolatie laten uitvoeren?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor isolatiewerk of isolatieglas. Je kiest zelf het soort werk. In twee korte stappen, gratis en vrijblijvend.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-isolatie-panel">Offerte voor isolatie of glas aanvragen</button><div class="lead-cta-panel" id="offerte-isolatie-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
-<section class="calc-content igx-method" aria-labelledby="methode-title">
+<div class="kit-pair" role="group" aria-label="Android · Google Play">
+<a class="kit-link kit-tools" data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;hl=nl&amp;gl=NL&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dcalculator" target="_blank" rel="noopener noreferrer">
+<span class="kit-pic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 2h14v20H5z M8 6h8v3H8z M9 13h1m4 0h1m-6 4h1m4 0h1"/></svg></span>
+<strong>Klusrekentools</strong><span class="kit-info">Bereken hoeveel materiaal je nodig hebt en bewaar je klus op je telefoon.</span><span class="kit-cta">Bekijk op Google Play <span aria-hidden="true">↗</span></span></a>
+<a class="kit-link kit-home" data-analytics-cta="woningdossier_download" href="https://play.google.com/store/apps/details?id=nl.woningdossier.woningdossier&amp;hl=nl&amp;gl=NL&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dcalculator" target="_blank" rel="noopener noreferrer">
+<span class="kit-pic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg></span>
+<strong>Woningdossier</strong><span class="kit-info">Plan onderhoud en bewaar bonnen, foto’s en garanties per ruimte.</span><span class="kit-cta">Bekijk op Google Play <span aria-hidden="true">↗</span></span></a>
+</div>
+<div class="sub sub-print" id="subsidie"><h2>Wat betaal je na subsidie?</h2><p>Neem je berekening over of kies hieronder je maatregelen. Tel deze indicatie niet op bij een eerdere uitkomst. <a href="/subsidies/">Bekijk uitleg en voorbeelden</a>.</p><div id="subcheck" data-mode="iso"></div></div><section class="calc-content igx-method" aria-labelledby="methode-title">
           <div class="calc-content-grid">
             <div>
               <h2 id="methode-title">Hoe kun je isolatie berekenen met Rd en Ug?</h2>
@@ -447,13 +446,13 @@
               <div class="formula-block">warmte = oppervlak × (huidige U − nieuwe U) × graaddagen × 24 ÷ 1.000</div>
               <p>De geleverde energie volgt daarna uit ketelrendement of SCOP. De zichtbare band van <strong>80–120%</strong> is een scenario-aanname, geen betrouwbaarheidsinterval.</p>
               <div class="igx-caution"><strong>Wat deze berekening niet doet</strong><p>Vloeren naar grond of kruipruimte vragen een grondgekoppeld model. Daar blijft de energiebesparing leeg, terwijl Rd, materiaal, kosten en ISDE wel beschikbaar blijven.</p></div>
-              <p>Dit is geen <strong>NTA 8800</strong>-berekening. Ventilatie, koudebruggen, kieren, zon- en interne winsten, deelverwarming en rebound zijn niet gemodelleerd.</p>
+              <p>Dit is geen <strong>NTA 8800</strong>-berekening. Ventilatie, koudebruggen, kieren, zon- en interne winsten, deelverwarming en rebound zijn niet gemodelleerd.</p><p>Welke stap past na isolatie bij jouw woning? Doe de <a href="/energiebesparing-berekenen/">energiebesparingscheck</a> met je eigen verbruik.</p>
             </div>
           </div>
         </section>
 
         <section class="calc-content igx-method" aria-labelledby="praktijk-title">
-          <h2 id="praktijk-title">Praktijkvoorbeelden voor dak, vloer, spouw, gevel en glas</h2>
+          <h2 id="praktijk-title" class="krt-kop-praktijk"><span class="krt-heel-woord">Praktijkvoorbeelden</span> voor dak, vloer, spouw, gevel en glas</h2>
           <div class="calc-content-grid">
             <div>
               <article>
@@ -499,24 +498,34 @@
             <details><summary><h3>Wat is het verschil tussen Rd en Rc?</h3></summary><p>Rd is de warmteweerstand van de toegevoegde isolatielaag. Rc geldt voor de volledige constructie en vraagt meer gegevens dan deze calculator gebruikt.</p></details>
             <details><summary><h3>Is Ug hetzelfde als Uw?</h3></summary><p>Nee. Ug beschrijft alleen het glas. Uw geldt voor het hele raam met glas, kozijn en randaansluitingen.</p></details>
             <details><summary><h3>Hoe wordt de energiebesparing geschat?</h3></summary><p>De tool gebruikt oppervlak, verbetering van de U-waarde, graaddagen en het gekozen verwarmingssysteem. De band van 80–120% is een scenario en geen betrouwbaarheidsinterval.</p></details>
-            <details><summary><h3>Is de ISDE-uitkomst een subsidiebesluit?</h3></summary><p>Nee. De uitkomst is een voorzichtige indicatie voor de reguliere landelijke route in 2026. Productbewijs, uitvoering en actuele RVO-voorwaarden blijven beslissend.</p></details>
+            <details><summary><h3>Is de ISDE-uitkomst een subsidiebesluit?</h3></summary><p>Nee. De uitkomst is een voorzichtige indicatie voor de reguliere landelijke route. Productbewijs, uitvoering en actuele RVO-voorwaarden blijven beslissend.</p></details>
             <details><summary><h3>Welke gegevens bewaar je voor een ISDE-aanvraag?</h3></summary><p>Bewaar in elk geval je factuur, betaalbewijs, meldcode en een foto waarop je woning en de uitvoering zichtbaar zijn. Laat de uitvoerder bovendien oppervlakte, dikte, isolatiewaarde en type materiaal op de factuur vermelden.</p></details>
           </div>
         </section>
-        <p>Bekijk ook <a href="/zonnepanelen-berekenen/">zonnepanelen berekenen</a>, <a href="/thuisbatterij-berekenen/">een thuisbatterij berekenen</a> en <a href="/warmtepomp-berekenen/">een warmtepomp berekenen</a> voor je energieplan.</p>
+        <p>Bekijk ook <a href="/zonnepanelen-berekenen/">zonnepanelen berekenen</a>, <a href="/thuisbatterij-berekenen/">een thuisbatterij berekenen</a> en <a href="/warmtepomp-berekenen/">een warmtepomp berekenen</a> voor je energieplan. <a href="/warmtepomp-plaatsen/">Bekijk waar een warmtepomp past in 3D</a>.</p>
       </div>
     </section>
-  </main>
+  <section class="kr-nav"><div class="wrap"><h2>Handig bij deze klus</h2><div class="kr-actions"><a data-analytics-cta="next_step_radiator" href="/radiator-vermogen-berekenen/">Radiatorvermogen →</a><a data-analytics-cta="next_step_dak" href="/dakoppervlak-berekenen/">Dakoppervlak →</a></div></div></section></main>
 
-  <footer class="site-footer">
+  <details class="krt-gids"><summary>Verduurzamen en besparen</summary><nav aria-label="Rekentools voor verduurzaming"><a href="/subsidies/">Subsidiecheck</a><a href="/warmtepomp-berekenen/">Warmtepomp</a><a href="/thuisbatterij-berekenen/">Thuisbatterij</a><a href="/zonnepanelen-berekenen/">Zonnepanelen</a></nav></details>
+<footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div><h2>Klusrekentools</h2><p>Digitale meetinstrumenten en transparante rekentools voor klussen en duurzaam wonen.</p></div>
         <div><h3>Platform</h3><div class="footer-links"><a href="/app/">Webapp</a><a href="/digitale-waterpas/">Android-app</a></div></div>
         <div><h3>Overig</h3><div class="footer-links"><a href="/informatie/">Informatie</a><a href="/privacybeleid/">Privacy</a><a href="/contact/">Contact</a></div></div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Klusrekentools.nl</span><span>Meten is weten.</span></div>
+      <div class="footer-bottom"><span>© Klusrekentools.nl</span><span>Meten is weten.</span></div>
     </div>
-  </footer>
+  <p><a href="/voor-makelaars/">Voor makelaars</a></p></footer>
+<script defer src="/assets/js/rekenstand.js?v=nl2812r2"></script><script>
+document.getElementById('header-offertes').addEventListener('click', event => {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const button = document.querySelector('[data-offerte-shortcut]');
+  if (!button) return;
+  event.preventDefault();
+  button.click();
+});
+</script>
 </body>
 </html>

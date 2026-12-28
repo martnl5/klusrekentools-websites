@@ -172,7 +172,7 @@ test('NL tegels: weigeren houdt meting tegen, late toestemming stuurt start en r
   });
 });
 
-test('NL/BE: hreflang wederzijds, eigen canonical behouden, één assetversie', () => {
+test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en offlinecache', () => {
   const fs = require('node:fs');
   for (const page of ['', 'verf-berekenen/', 'beton-berekenen/', 'tegels-berekenen/', 'warmtepomp-berekenen/']) {
     for (const [market, tld] of [['nl', 'nl'], ['be', 'be']]) {
@@ -184,6 +184,44 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, één assetversie', 
   }
   for (const market of ['nl', 'be', 'de']) {
     const sw = fs.readFileSync(path.join(DIR[market], 'service-worker.js'), 'utf8');
+    // De Nederlandse release is een delta op de bestaande productie-installatie.
+    // Verifieer zowel de precieze publicatiebestanden als iedere gebruikte cache-URL.
+    const nl = market === 'nl' ? require('../manifest.json').nl : null;
+    const cache = new Set();
+    if (nl) {
+      const { createHash } = require('node:crypto');
+      const release = nl.release;
+      assert.equal(release.paths.length, 59);
+      assert.equal(new Set(release.paths).size, release.paths.length);
+      const shell = [...sw.matchAll(/^  '(\/[^']*)',?$/gm)].map(m => m[1]);
+      assert.ok(sw.includes("const CACHE_NAME = '" + release.cache + "';"));
+      assert.equal(shell.length, 176);
+      for (const url of shell) {
+        const rel = url.split('?')[0].slice(1);
+        const name = !rel || rel.endsWith('/') ? rel + 'index.html' : rel;
+        assert.ok(release.paths.includes(name) || /^[a-f0-9]{64}$/.test(release.baseFiles[name]), url);
+        cache.add(url);
+      }
+      assert.equal(cache.size, shell.length);
+      assert.equal(Object.keys(release.baseFiles).length, 104);
+      // Optionele controle van de apart bewaarde, ongewijzigde productiebasis.
+      if (process.env.KRT_NL_BASE) {
+        for (const [file, hash] of Object.entries(release.baseFiles)) {
+          assert.ok(!file.startsWith('/') && !file.includes('..') && !file.includes('\\'));
+          const data = fs.readFileSync(path.join(process.env.KRT_NL_BASE, file));
+          assert.equal(createHash('sha256').update(data).digest('hex'), hash, file);
+        }
+      }
+      for (const file of release.paths) {
+        const entry = nl.files.find(item => item.path === 'public_html/' + file);
+        const data = fs.readFileSync(path.join(DIR.nl, file));
+        assert.equal(data.length, entry.bytes, file);
+        assert.equal(createHash('sha256').update(data).digest('hex'), entry.sha256, file);
+        if (/\.(css|js)$/.test(file) && file !== 'service-worker.js') {
+          assert.ok(cache.has('/' + file + '?v=' + release.id), file);
+        }
+      }
+    }
     const aparteVersies = new Map([
       ['/assets/js/tapeten-calculator.js', '20261128-tapete-1'],
       ['/assets/js/site-shell.js', '20261128-rc-3-nav1215'],
@@ -197,6 +235,22 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, één assetversie', 
     const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.html') ? [path.join(dir, e.name)] : []));
     for (const file of walk(DIR[market])) {
       const html = fs.readFileSync(file, 'utf8');
+      if (nl) {
+        const rel = path.relative(DIR.nl, file).split(path.sep).join('/');
+        const published = nl.release.paths.includes(rel);
+        // Deze twee oude hulppagina's vallen buiten de 42 sitemaproutes.
+        if (!published) assert.ok(['404.html', 'offline/index.html'].includes(rel), rel);
+        for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]+?\.(?:js|css)(?:\?[^"]*)?)"/g)) {
+          if (published) {
+            assert.ok(cache.has(url), rel + ' ontbreekt in precache: ' + url);
+          } else {
+            assert.match(url, /\?v=20261130-rc-6$/, rel);
+            const current = url.replace(/\?v=.+$/, '?v=' + nl.release.id);
+            assert.ok(cache.has(url) || (/^\/assets\/(?:css|js)\/consent\./.test(url) && cache.has(current)), url);
+          }
+        }
+        continue;
+      }
       for (const m of html.matchAll(/(?:src|href)="(\/(?:assets\/(?:js|css)|js)\/[^"]+\.(?:js|css)[^"]*)"/g)) {
         // DE heeft afzonderlijke releases voor behang, navigatie en renovatie.
         const asset = m[1].split('?')[0];

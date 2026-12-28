@@ -31,16 +31,18 @@
     missing_product_evidence: 'Productbewijs of meldcode ontbreekt',
     outside_application_term: 'Buiten de ingevoerde aanvraagtermijn',
     not_exterior_facade: 'Geen buitengevel in de thermische schil',
-    execution_year_needs_review: 'Uitvoering in 2026 niet bevestigd',
+    execution_year_needs_review: 'Kies een geldige uitvoeringsdatum in 2025, 2026 of 2027 voor de ISDE-indicatie',
+    transition_missing: 'Controleer de aankoopdatum van glas met kozijnen en het bewijs voor het overgangstarief bij RVO',
+    policy_expired: 'Controleer de actuele regeling en het tarief bij RVO',
     non_regular_isde_route: 'Reguliere landelijke route niet bevestigd',
     snn_route_review: 'SNN-route moet apart worden gecontroleerd',
     monument_review: 'Monumentenroute moet apart worden gecontroleerd',
     prior_subsidy_review: 'Eerdere subsidie moet apart worden gecontroleerd',
     uf_foam_transition_review: 'UF-schuim of overgangsrecht moet apart worden gecontroleerd',
-    unsupported_subsidy_scenario: 'Geen passende 2026-regel voor deze keuze',
+    unsupported_subsidy_scenario: 'Geen passende ISDE-regel voor deze keuze',
     subsidy_area_below_minimum: 'Subsidieoppervlak onder het minimum',
-    insulation_performance_below_minimum: 'Toegevoegde Rd onder de 2026-grens',
-    glass_performance_above_maximum: 'Ug boven de 2026-grens',
+    insulation_performance_below_minimum: 'Toegevoegde Rd onder de ISDE-grens',
+    glass_performance_above_maximum: 'Ug boven de ISDE-grens',
     policy_answer_unknown: 'Een gewone voorwaarde staat nog op onbekend',
     subsidy_area_capped: 'Subsidieoppervlak is begrensd op het maximum',
   });
@@ -158,7 +160,9 @@
         subsidyAreaM2: parseField('subsidyAreaM2', localErrors),
         ownerOccupant: byId('ownerOccupant').value,
         existingHome: byId('existingHome').value,
-        executionIn2026: byId('executionIn2026').value,
+        executionDate: byId('executionDate').value,
+        purchaseDate: byId('purchaseGroup').hidden?'':byId('purchaseDate').value,
+        glassProof: !byId('proofGroup').hidden&&byId('glassProof').checked,
         existingReplacementSurface: byId('existingReplacementSurface').value,
         installedByCompany: byId('installedByCompany').value,
         productEvidence: byId('productEvidence').value,
@@ -292,6 +296,7 @@
   }
 
   function renderResult(input, result) {
+    document.dispatchEvent(new CustomEvent('plan-ready',{detail:{input,result}}));
     const primary = primaryResult(input, result);
     byId('primaryResultLabel').textContent = primary.label;
     byId('primaryResult').textContent = primary.value;
@@ -473,6 +478,28 @@
     clearErrors();
   }
 
+  function dateFields(){
+    const d=byId('executionDate').value, b=byId('purchaseDate');
+    const transition=d.startsWith('2027-') && selectedValue('scenario')==='glazing' &&
+      ['vacuum','triple'].includes(byId('newGlassType').value) && byId('hasNewFrames').checked;
+    byId('purchaseGroup').hidden=!transition;
+    b.disabled=!transition;
+    b.max=d;
+    byId('proofGroup').hidden=!(transition && b.value.startsWith('2026-'));
+    if(byId('proofGroup').hidden)byId('glassProof').checked=false;
+    const opening=byId('isdeOpening');
+    opening.textContent=Date.now()<Date.parse('2027-01-05T11:00:00Z')?'Het budget van 2026 is op. RVO opent weer op 5 januari 2027 om 12.00 uur.':'Controleer het beschikbare budget bij RVO.';
+  }
+  form.addEventListener('input',e=>{
+    if(e.target.id==='purchaseDate')byId('glassProof').checked=false;
+    if(e.target.id==='purchaseDate'||e.target.id==='executionDate')dateFields();
+  });
+  form.addEventListener('change',e=>{
+    if(e.target.id==='purchaseDate'||e.target.id==='newGlassType'||e.target.name==='scenario')byId('glassProof').checked=false;
+    dateFields();
+  });
+  form.addEventListener('reset',()=>setTimeout(dateFields));
+  dateFields();
   function updateSubsidy() {
     const enabled = byId('assessSubsidy').checked;
     byId('subsidyFields').hidden = !enabled;

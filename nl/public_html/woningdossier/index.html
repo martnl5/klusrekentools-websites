@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081321">
   <title>Woningdossier: onderhoud en kosten plannen | Klusrekentools</title>
-  <meta name="description" content="Plan woningonderhoud met Woningdossier voor Android. Leg je woning per ruimte vast, bekijk gepland onderhoud en verwachte kosten voor de komende vijf jaar.">
+  <meta name="description" content="Bereken wat u per maand opzij zet voor woningonderhoud. Gebruik de checklist voor uw huis of plan vijf jaar vooruit met Woningdossier voor Android.">
   <link rel="canonical" href="https://klusrekentools.nl/woningdossier/">
   <link rel="alternate" hreflang="nl-NL" href="https://klusrekentools.nl/woningdossier/">
   <link rel="alternate" hreflang="nl-BE" href="https://klusrekentools.be/woningdossier/">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/icons/icon-192.png"><link rel="apple-touch-icon" href="/assets/icons/icon-192.png"><link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6"><link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=20261130-rc-6"><script src="/assets/js/consent.js?v=20261130-rc-6" defer></script><script src="/assets/js/analytics.js?v=20261130-rc-6" defer></script><script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-huis39-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-huis39-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-huis39-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6"><link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=nl2812r2"><script src="/assets/js/consent.js?v=nl2812r2" defer></script><script src="/assets/js/analytics.js?v=20261216-m2" defer></script><script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
   <style>
     #onderhoudsbudget { max-width: 860px; margin: 0 auto 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: var(--cream); color: var(--ink); border-radius: 20px; scroll-margin-top: 1rem }
     #onderhoudsbudget h2 { margin: 0 0 .4rem; line-height: 1.15 }
@@ -19,73 +19,114 @@
     #onderhoudsbudget .budget-result a { color: #104c76; text-decoration: underline }
     #onderhoudsbudget [hidden], [data-budget-jump][hidden] { display: none }
   </style>
+<link rel="stylesheet" href="/assets/css/klusmaat.css?v=20261215-nl7a"><meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Klusrekentools">
+<meta property="og:url" content="https://klusrekentools.nl/woningdossier/"><meta property="og:title" content="Woningdossier voor onderhoud en kosten"><meta property="og:description" content="Bereken uw maandbedrag voor een klus en maak een onderhoudsplan met de Android-app."><meta property="og:image" content="https://klusrekentools.nl/klusrekentools-delen-20261215.png"><meta property="og:image:alt" content="Klusrekentools voor materiaal en verduurzaming">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://klusrekentools.nl/klusrekentools-delen-20261215.png"><meta name="twitter:title" content="Woningdossier voor onderhoud en kosten"><meta name="twitter:description" content="Bereken uw maandbedrag voor een klus en maak een onderhoudsplan met de Android-app."><style>
+    .wdphone{display:none}
+    @media(min-width:1000px){.wdphone{display:flex;align-items:center;gap:12px;margin:18px auto;max-width:950px}}
+    #eerste-weken{max-width:950px;margin:0 auto 34px;padding:clamp(16px,3vw,34px);background:#fffdfa;color:#102337;border-top:5px solid #ffc400;scroll-margin-top:24px}
+    #eerste-weken :is(p,h2){color:inherit;margin:0 0 12px}
+    .overdracht{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));column-gap:32px;margin:18px 0}
+    .overdracht label{display:flex;gap:12px;padding:16px 0;border-top:1px solid #c9cfd5;font-weight:400;line-height:1.55;cursor:pointer;overflow-wrap:anywhere;align-items:flex-start}
+    .overdracht input{width:21px;height:21px;flex:none;margin:3px 0;accent-color:#16493b}
+    .overdracht strong{display:block;margin-bottom:3px}
+    .overdracht input:checked+span strong{text-decoration:line-through}
+    #ios-app summary{padding:20px 5%;font-weight:bold;cursor:pointer;background:#142235;color:white}
+    #ios-app .tool-grid{max-width:1050px;margin:auto}
+    #main.welkom .section-head{margin-bottom:20px}
+    #main.welkom .section-head [data-budget-jump],#main.welkom .section-head p:last-child{display:none}
+    </style><link rel="stylesheet" href="/assets/kit-apps-1712.css"><link rel="stylesheet" href="/assets/css/woonstijl.css?v=nl2812r2"><link rel="stylesheet" href="/assets/css/rekenstand.css?v=nl2812r2"><link rel="stylesheet" href="/assets/css/sleutel.css?v=20261218-s1"><link rel="stylesheet" href="/assets/css/appbeelden.css?v=nl2app"><link rel="stylesheet" href="/assets/wd20-nl-nl/screens-13.css">
+<style data-planner-nav>body a.garden-nav{min-height:44px;display:inline-flex;align-items:center}body a.garden-nav[aria-current="page"]{text-decoration:underline;text-underline-offset:.32em}body a.garden-nav:focus-visible{outline:3px solid currentColor;outline-offset:2px}@media(max-width:1210px){#rond nav{display:none}#rond .compact{display:block}#rond .actie{margin-left:auto}#rond .compact .keuzes{right:0;left:auto;max-height:75vh;overflow:auto}#rond .compact summary{font-size:23px;width:44px;min-height:44px;justify-content:center}#rond .compact summary:after{content:none}}</style><style>
+h1,h2,h3,h4,h5,h6 {hyphens:none; overflow-wrap:anywhere;}
+</style>
+<style>
+@media (max-width:600px) {
+  body { margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; }
+  .app-download-strip, .actions .btn { max-inline-size: 100%; }
+  .play-badge img, .overdracht-beeld { max-inline-size: 100%; height: auto; }
+}
+</style>
 </head>
-<body><a class="skip-link" href="#main">Ga naar de inhoud</a>
-  <header class="platform-header"><div class="wrap"><div class="platform-topbar"><a class="brand" href="/" aria-label="Klusrekentools home"><i class="brand-mark" aria-hidden="true"></i>KLUS<span>REKENTOOLS</span></a><nav class="utility-nav" aria-label="Aanvullende navigatie"><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="utility-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></nav></div><div class="platform-nav-row"><nav class="product-tabs" aria-label="Hoofdonderdelen"><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Duurzaam Rekenen</a><a data-section="klus" href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a></nav></div></div></header>
-  <main id="main">
+<body class="kr-home"><a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <header id="rond"><div class="top"><a href="/" class="woord"><svg width="44" height="46" viewBox="0 0 48 48" fill="none" stroke="#154c3b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 24 4l21 18M9 19v23h30V19"/><path stroke="#b9762b" d="M16 34h16M17 33v-6m7 6v-4m7 4v-6"/></svg>Klusrekentools</a><nav aria-label="Hoofdnavigatie"><details><summary>Rekentools</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a></nav><a class="actie" href="/#offertes">Offertes</a><details class="compact"><summary aria-label="Menu">☰</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details></div></header>
+<script>document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#rond details[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});document.addEventListener('click',e=>{if(!e.target.closest('#rond details'))document.querySelectorAll('#rond details[open]').forEach(d=>d.open=false)})</script><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)||new URLSearchParams(location.search).has('utm_content'))document.querySelectorAll('#rond [data-analytics-cta="download_android"]').forEach(a=>a.remove())</script>
+  <main id="main" class="dossier">
     <section class="section section-dark">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Woningdossier voor Android</span>
-          <h1>Plan het onderhoud van je woning.</h1>
-          <p>Woningdossier bouwt automatisch een onderhoudsplan op uit je woninggegevens, zoals bouwjaar, dak, gevel, kozijnen en verwarming. Het plan laat zien wat wanneer aan de beurt is, met de verwachte kosten voor de komende vijf jaar en een bedrag om per maand opzij te zetten. De bedragen zijn indicatief. Woningdossier is een aparte Android-app.</p>
+        <div class="woning-intro"><div class="section-head">
+          <span class="eyebrow">Woningdossier</span>
+          <h1>Wat zet u opzij voor <span class="krt-heel-woord">woningonderhoud</span>?</h1>
+          <p>Wanneer moeten de kozijnen weer in de verf? Kies een klus en bereken hoeveel u per maand opzij kunt zetten. De checklist helpt u op weg in uw nieuwe huis.</p>
           <div class="actions">
-            <a class="btn btn-primary" data-analytics-cta="woningdossier_download" href="https://play.google.com/store/apps/details?id=nl.woningdossier.woningdossier&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dwoningdossier_pagina" target="_blank" rel="noopener">Open Woningdossier op Google Play</a>
-            <a class="btn btn-secondary" href="#onderhoudsbudget" data-budget-jump hidden>Bereken je maandbedrag</a>
+            <a class="btn btn-primary" href="#onderhoudsbudget" data-budget-jump hidden>Bereken uw maandbedrag</a> <a class="btn btn-secondary" data-analytics-cta="woningdossier_download" href="https://play.google.com/store/apps/details?id=nl.woningdossier.woningdossier&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dwoningdossier_pagina" target="_blank" rel="noopener">Bekijk de Android-app ↗</a>
           </div>
-          <p>Gratis voor Android. Wil je jouw woningopname als pdf delen of afdrukken? Dat kan met een eenmalige aankoop in de app.</p>
+          <p>In de gratis Android-app plant u vijf jaar vooruit en kunt u een woningrapport als pdf delen of afdrukken.</p>
         </div>
-        <section id="onderhoudsbudget" aria-labelledby="budget-title" hidden>
-          <h2 id="budget-title">Hoeveel zet je per maand opzij voor je klus?</h2>
-          <p>Vul je eigen kostenraming in. Deze berekening blijft in dit tabblad. In de Android-app kun je een dossier met meerdere klussen bijhouden.</p>
-          <form id="budget-form">
+        <img class="overdracht-beeld" src="/woningdossier/onderhoudsmap-1320.webp" srcset="/woningdossier/onderhoudsmap-660.webp 660w, /woningdossier/onderhoudsmap-1320.webp 1320w" sizes="(max-width: 840px) 90vw, (max-width: 1380px) 47vw, 650px" width="1320" height="880" fetchpriority="high" alt="Een open woningdossier met een tekening van het huis, een checklist en de sleutels."></div><section id="eerste-weken" aria-labelledby="zes">
+    <h2 id="zes">De eerste weken in huis</h2>
+    <p>Vink af wat u hebt gedaan. De vinkjes blijven alleen op deze pagina staan.</p>
+    <div class="overdracht"><label><input type="checkbox"><span><strong>Op de dag van de overdracht</strong>Fotografeer meterstanden en noteer welke sleutels u kreeg.</span></label><label><input type="checkbox"><span><strong>Loop alle kamers langs</strong>Leg aandachtspunten vast en bewaar het overdrachtsrapport.</span></label><label><input type="checkbox"><span><strong>Verzamel de documenten</strong>Bundel handleidingen, garantiebewijzen en onderhoudsnota’s.</span></label><label><input type="checkbox"><span><strong>Bekijk het laatste onderhoud</strong>Wanneer zijn de verwarming en de ventilatie voor het laatst nagekeken?</span></label><label><input type="checkbox"><span><strong>Kies de eerste klus</strong>Noteer wat er nodig is, wanneer en tegen welke geschatte kosten.</span></label><label><input type="checkbox"><span><strong>Maak een spaarplan</strong>Reken uit wat u per maand opzij wilt zetten voor uw eerste klus.</span></label></div>
+    <a class="btn btn-primary" href="#onderhoudsbudget">Bereken uw maandbedrag</a>
+    </section>
+    <div class="wdphone"><img src="/voor-makelaars/telefoon.png" width="116" height="116" alt="QR-code voor de algemene Woningdossier-pagina">Open de checklist op uw telefoon</div><section id="onderhoudsbudget" aria-labelledby="budget-title" hidden>
+          <h2 id="budget-title">Hoeveel zet u per maand opzij voor uw klus?</h2>
+          <p>Trek het spaargeld voor deze klus af van de verwachte kosten. Deel het restant door het aantal maanden. We ronden naar boven af op centen.</p>
+          <details><summary>Rekenhulp per klus</summary><p>Vink af wat u hebt bekeken. Kies ‘Plan’ om voor één klus te rekenen. De vinkjes en bedragen blijven alleen in dit tabblad.</p><div class="kr-check"><input id="check-dakoppervlak" type="checkbox"><label for="check-dakoppervlak">Dak en goten controleren</label><button class="kr-text" type="button" data-plan="dakoppervlak" aria-label="Plan: Dak en goten controleren">Plan</button></div><div class="kr-check"><input id="check-verf" type="checkbox"><label for="check-verf">Schilderwerk nalopen</label><button class="kr-text" type="button" data-plan="verf" aria-label="Plan: Schilderwerk nalopen">Plan</button></div><div class="kr-check"><input id="check-isolatie" type="checkbox"><label for="check-isolatie">Glas en kozijnen bekijken</label><button class="kr-text" type="button" data-plan="isolatie" aria-label="Plan: Glas en kozijnen bekijken">Plan</button></div><div class="kr-check"><input id="check-radiator-vermogen" type="checkbox"><label for="check-radiator-vermogen">Verwarming controleren</label><button class="kr-text" type="button" data-plan="radiator-vermogen" aria-label="Plan: Verwarming controleren">Plan</button></div><div class="kr-check"><input id="check-egaline" type="checkbox"><label for="check-egaline">Vloer voorbereiden</label><button class="kr-text" type="button" data-plan="egaline" aria-label="Plan: Vloer voorbereiden">Plan</button></div><div class="kr-check"><input id="check-tegels" type="checkbox"><label for="check-tegels">Tegelwerk herstellen</label><button class="kr-text" type="button" data-plan="tegels" aria-label="Plan: Tegelwerk herstellen">Plan</button></div><div class="kr-check"><input id="check-warmtepomp" type="checkbox"><label for="check-warmtepomp">Warmtepomp plannen</label><button class="kr-text" type="button" data-plan="warmtepomp" aria-label="Plan: Warmtepomp plannen">Plan</button></div></details>
+<button type="button" class="kr-text" id="budget-sample">Vul rekenvoorbeeld in (€ 12.000, al € 3.000 gespaard, 60 maanden)</button>
+<p id="budget-note" role="status" hidden>Alleen uw egalinekosten zijn overgenomen. Vul de totale klusprijs in als u ook voor arbeid en andere materialen spaart.</p><form id="budget-form" novalidate><p id="budget-error" role="alert"></p>
             <div class="budget-fields">
-              <label>Welke klus plan je?
+              <label>Welke klus plant u?
                 <select id="budget-job">
-                  <option value="">Andere klus</option>
+                  <option value="">Eigen klus</option><option value="dakoppervlak">Dak en goten controleren</option><option value="radiator-vermogen">Verwarming controleren</option><option value="egaline">Vloer voorbereiden</option>
                   <option value="verf">Schilderwerk</option>
                   <option value="tegels">Tegelwerk</option>
                   <option value="isolatie">Isolatie of glas</option>
                   <option value="warmtepomp">Warmtepomp</option>
                 </select>
               </label>
-              <label>Verwachte kosten (€)<input type="number" id="budget-cost" min="0.01" max="99999999" step="0.01" inputmode="decimal" required></label>
-              <label>Al opzijgezet (€)<input type="number" id="budget-saved" min="0" max="99999999" step="0.01" inputmode="decimal" value="0" required></label>
-              <label>Over hoeveel maanden?<input type="number" id="budget-months" min="1" max="600" step="1" inputmode="numeric" required></label>
+              <label>Verwachte kosten (€)<input type="text" autocomplete="off" id="budget-cost" min="0.01" max="99999999" step="0.01" inputmode="decimal" required></label>
+              <label>Al opzijgezet (€)<input type="text" autocomplete="off" id="budget-saved" min="0" max="99999999" step="0.01" inputmode="decimal" value="0" required></label>
+              <label>Over hoeveel maanden?<input type="text" autocomplete="off" id="budget-months" min="1" max="600" step="1" inputmode="numeric" required></label>
             </div>
             <button type="submit" class="btn btn-dark">Bereken maandbedrag</button>
           </form>
           <div aria-live="polite" aria-atomic="true"><p class="budget-result" id="budget-answer" hidden></p></div>
           <div class="budget-result" id="budget-next" hidden>
-            <a id="budget-tool"></a> · <a id="budget-quote"></a>
-            <p>Bij een goedgekeurde offerteaanvraag kan Klusrekentools een vergoeding ontvangen. Je kiest op de calculatorpagina zelf of je een aanvraag doet.</p>
+            <a id="budget-tool"></a> <span id="budget-dot">· </span><a id="budget-quote"></a>
+            <p>Bij een goedgekeurde offerteaanvraag kan Klusrekentools een vergoeding ontvangen. U kiest op de calculatorpagina zelf of u een aanvraag doet.</p>
           </div>
-        </section>
-        <div class="tool-grid">
-          <figure class="screenshot-frame dark"><img src="/assets/images/woningdossier/opname.jpg" width="560" height="1172" loading="lazy" alt="Woningdossier Opname met ruimtes en per ruimte het aantal geselecteerde onderdelen om te controleren"><figcaption>Voorbeeldwoning</figcaption></figure>
-          <figure class="screenshot-frame dark"><img src="/assets/images/woningdossier/planning.jpg" width="560" height="1175" loading="lazy" alt="Woningdossier Planning met gepland onderhoud per jaar en indicatieve kosten"><figcaption>Voorbeeldwoning</figcaption></figure>
-          <figure class="screenshot-frame dark"><img src="/assets/images/woningdossier/kosten.jpg" width="560" height="1170" loading="lazy" alt="Woningdossier Kosten met een grafiek van verwachte onderhoudskosten en de grootste posten"><figcaption>Voorbeeldwoning</figcaption></figure>
+        </section><div class="kit-pair" role="group" aria-label="Android · Google Play">
+<a class="kit-link kit-tools" data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;hl=nl&amp;gl=NL&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dcalculator" target="_blank" rel="noopener noreferrer">
+<span class="kit-pic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 2h14v20H5z M8 6h8v3H8z M9 13h1m4 0h1m-6 4h1m4 0h1"/></svg></span>
+<strong>Klusrekentools</strong><span class="kit-info">Bereken hoeveel materiaal u nodig hebt en bewaar uw klus op uw telefoon.</span><span class="kit-cta">Bekijk op Google Play <span aria-hidden="true">↗</span></span></a>
+</div>
+
+        <div class="tool-grid"><div class="app-inkijk"><h2>Zo ziet uw onderhoudsplan eruit</h2></div>
+          <figure class="wd13-shot screenshot-frame"><img class="appfoto wd13-image" loading="lazy" decoding="async" src="/assets/wd20-nl-nl/02-360.webp" srcset="/assets/wd20-nl-nl/02-360.webp 360w, /assets/wd20-nl-nl/02-720.webp 720w" sizes="(max-width: 420px) 85vw, 320px" width="720" height="1280" alt="Woninggegevens en de staat van onderdelen en installaties."><figcaption>Onderdelen en installaties</figcaption></figure>
+          <figure class="wd13-shot screenshot-frame"><img class="appfoto wd13-image" loading="lazy" decoding="async" src="/assets/wd20-nl-nl/04-360.webp" srcset="/assets/wd20-nl-nl/04-360.webp 360w, /assets/wd20-nl-nl/04-720.webp 720w" sizes="(max-width: 420px) 85vw, 320px" width="720" height="1280" alt="Onderhoudsklussen per jaar met datums en geschatte kosten."><figcaption>De planning per jaar</figcaption></figure>
+          <figure class="wd13-shot screenshot-frame"><img class="appfoto wd13-image" loading="lazy" decoding="async" src="/assets/wd20-nl-nl/05-360.webp" srcset="/assets/wd20-nl-nl/05-360.webp 360w, /assets/wd20-nl-nl/05-720.webp 720w" sizes="(max-width: 420px) 85vw, 320px" width="720" height="1280" alt="Onderhoudsraming van € 5.250 voor vijf jaar. De hoogste kosten vallen in 2030."><figcaption>De kosten over vijf jaar</figcaption></figure>
         </div>
       </div>
     </section>
     <section class="section section-light">
       <div class="wrap info-layout">
         <article class="info-card">
-          <h2>Opname: je woning per ruimte</h2>
-          <p>Je kunt ruimtes toevoegen. Per ruimte selecteer je de onderdelen die je wilt controleren. Een teller laat zien hoeveel onderdelen je hebt geselecteerd, bijvoorbeeld 0/5. Je loopt per ruimte de onderdelen langs. Per onderdeel, zoals vloer, verwarming, ramen of sanitair, geef je de staat aan, voeg je een foto toe en noteer je gebreken met een kostenraming.</p>
-          <p>Facturen, garanties, handleidingen en foto's bewaar je bij het bijbehorende onderdeel.</p>
+          <h2>Opname: uw woning per ruimte</h2>
+          <p>Voeg de ruimtes van uw woning toe. Kies per ruimte de onderdelen die u wilt controleren. Leg de staat van bijvoorbeeld de vloer, ramen en verwarming vast met foto’s en een kostenraming.</p>
+          <p>Facturen, garanties, handleidingen en foto's bewaart u bij het bijbehorende onderdeel.</p>
           <h2>Planning: onderhoud per jaar</h2>
           <p>Planning heeft de tabbladen Gepland en Uitgevoerd. Bij geplande klussen staan een datum en een indicatieve kostenbandbreedte.</p>
           <h2>Kosten: de komende vijf jaar</h2>
-          <p>Kosten laat de verwachte kosten voor de komende vijf jaar zien. Een grafiek verdeelt de kosten over de jaren. Daaronder staan de grootste posten. Zo kun je bekijken in welke jaren meer onderhoudskosten worden verwacht en welke werkzaamheden daarin een groot aandeel hebben.</p>
-          <p>Vergelijk je twee verhuurpanden? Reken met huurinkomsten, leegstand en onderhoudskosten om het netto rendement per pand te vergelijken.</p>
-          <div class="actions"><a class="btn btn-primary" id="verhuurpandencalculator-etsy" href="https://www.etsy.com/nl/listing/4633857494" target="_blank" rel="noopener sponsored">Bekijk de verhuurpandencalculator op Etsy</a></div>
+          <p>Kosten laat de verwachte kosten voor de komende vijf jaar zien. Een grafiek verdeelt de kosten over de jaren. Daaronder staan de grootste posten. Zo kunt u bekijken in welke jaren meer onderhoudskosten worden verwacht en welke werkzaamheden daarin een groot aandeel hebben.</p>
+          <p>Vergelijkt u twee verhuurpanden? Reken met huurinkomsten, leegstand en onderhoudskosten om het netto rendement per pand te vergelijken.</p>
+          <div class="actions"></div>
           <h2>Vandaag: de volgende klus</h2>
-          <p>Vandaag geeft een overzicht met de volgende klus en een bedrag om per maand opzij te zetten. Voor de verdeling over meerdere jaren bekijk je Planning en Kosten.</p>
-          <p class="notice">De bedragen in de app zijn indicatieve bandbreedtes, geen offerte. De werkelijke kosten van een klus kunnen daarvan afwijken. Laat grote klussen beoordelen of offreren voordat je een besluit neemt.</p>
-          <h2>Gratis, zonder account</h2>
-          <p>Opname en het onderhoudsplan zijn gratis te gebruiken. Je hebt geen account nodig. Alle gegevens blijven op je eigen telefoon; niets gaat naar een server. Exporteren en delen van het pdf-rapport is een eenmalige aankoop, geen abonnement.</p>
-          <p>Wil je verduurzamingsmaatregelen doorrekenen? Gebruik de calculators op <a href="/duurzaam-wonen/">Duurzaam Rekenen</a>.</p>
+          <p>Vandaag geeft een overzicht met de volgende klus en een bedrag om per maand opzij te zetten. Voor de verdeling over meerdere jaren bekijkt u Planning en Kosten. Een klus die te laat is, staat er als Achterstallig met de oorspronkelijke datum.</p>
+          <p class="notice">De bedragen in de app zijn indicatieve bandbreedtes, geen offerte. De werkelijke kosten van een klus kunnen daarvan afwijken. Laat grote klussen beoordelen of offreren voordat u een besluit neemt.</p>
+          </article><article class="info-card"><h2>Gratis, zonder account</h2>
+          <p>U hebt geen account nodig. Uw dossier blijft op uw telefoon. Vanaf versie 1.1 kunt u gratis een pdf delen en een offerte aanvragen. Een offertepagina opent in uw browser zonder uw dossier of bedragen door te sturen.</p>
+          <p>Wilt u verduurzamingsmaatregelen doorrekenen? Gebruik de calculators op <a href="/duurzaam-wonen/">Duurzaam Rekenen</a>.</p>
           <div class="actions"><a data-analytics-cta="woningdossier_download" class="play-badge" href="https://play.google.com/store/apps/details?id=nl.woningdossier.woningdossier&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dwoningdossier_pagina" target="_blank" rel="noopener"><img src="/assets/images/google-play-badge-nl.png" width="646" height="250" alt="Download Woningdossier op Google Play"></a></div>
         </article>
       </div>
@@ -97,15 +138,18 @@
         const answer = byId('budget-answer');
         const next = byId('budget-next');
         const services = {
-          verf: ['Bereken je verfverbruik', 'Bekijk de offerteoptie voor schilderwerk'],
-          tegels: ['Bereken je aantal tegels', 'Bekijk de offerteoptie voor tegelwerk'],
+          'dakoppervlak': ['Bereken uw dakoppervlak'],
+          'radiator-vermogen': ['Bereken het radiatorvermogen'],
+          egaline: ['Bereken hoeveel egaline u nodig hebt'],
+          verf: ['Bereken uw verfverbruik', 'Bekijk de offerteoptie voor schilderwerk'],
+          tegels: ['Bereken uw aantal tegels', 'Bekijk de offerteoptie voor tegelwerk'],
           isolatie: ['Bereken isolatie of glas', 'Bekijk de offerteoptie voor isolatie of glas'],
-          warmtepomp: ['Bereken je warmtepompvermogen', 'Bekijk de offerteoptie voor een warmtepomp']
+          warmtepomp: ['Bereken uw warmtepompvermogen', 'Bekijk de offerteoptie voor een warmtepomp']
         };
         const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
         function measure(name) {
           if (window.KlusConsent?.getState() === 'granted' && typeof window.gtag === 'function') {
-            window.gtag('event', name);
+            window.gtag('event', name, window.krtPartnerEvent?.(name) || {});
           }
         }
         const quoteLink = byId('budget-quote');
@@ -113,21 +157,62 @@
         quoteLink.addEventListener('auxclick', event => {
           if (event.button === 1) measure('woningdossier_offerte_doorklik');
         });
-        form.addEventListener('input', () => {
+        const reset = () => {
+          byId('budget-error').textContent='';
+          answer.hidden = next.hidden = true;
+        };
+        form.addEventListener('change',reset);
+        document.querySelectorAll('[data-plan]').forEach(button=>button.onclick=()=>{
+          byId('budget-job').value=button.dataset.plan;
+          byId('budget-note').hidden=true;
+          reset();
+          byId('budget-job').focus();
+        });
+        byId('budget-sample').onclick=()=>{
+          reset();
+          byId('budget-note').hidden=true;
+          byId('budget-cost').value='12000';
+          byId('budget-saved').value='3000';
+          byId('budget-months').value='60';
+          byId('budget-cost').focus();
+        };
+        try {
+          const key='krt-eenmalig-v1',entry=JSON.parse(sessionStorage.getItem(key));
+          if(entry?.dest==='woningdossier'){
+            sessionStorage.removeItem(key);
+            if(Date.now()-entry.time<120000 && entry.value>0 && entry.value<=99999999){
+              byId('budget-job').value='egaline';
+              byId('budget-cost').value=String(entry.value).replace('.',',');
+              byId('budget-note').hidden=false;
+              requestAnimationFrame(()=>byId('budget-months').focus());
+            }
+          }
+        }catch{}
+        form.addEventListener('input', (e) => {
+          if(['budget-cost','budget-job'].includes(e.target.id))byId('budget-note').hidden=true;
+          reset();
           answer.hidden = true;
           next.hidden = true;
         });
         form.addEventListener('submit', event => {
           event.preventDefault();
-          const cost = Math.round(byId('budget-cost').valueAsNumber * 100);
-          const saved = Math.round(byId('budget-saved').valueAsNumber * 100);
-          const months = byId('budget-months').valueAsNumber;
+          reset();
+          const values=[];
+          for(const key of ['cost','saved','months']){
+            const input=byId('budget-'+key),text=input.value.trim(),n=Number(text.replace(',','.'));
+            if(!(key==='months'?/^\d{1,3}$/:/^\d{1,8}([.,]\d{1,2})?$/).test(text)||n<Number(input.min)||n>Number(input.max)){
+              byId('budget-error').textContent=key==='months'?'Vul 1 tot 600 hele maanden in.':'Controleer het bedrag. Gebruik geen duizendtallen en maximaal twee decimalen. De kosten moeten groter zijn dan nul.';
+              input.focus();return;
+            }
+            values.push(key==='months'?n:Math.round(n*100));
+          }
+          const [cost,saved,months]=values;
           const remaining = Math.max(0, cost - saved);
           const monthly = Math.ceil(remaining / months);
           answer.textContent = remaining === 0
-            ? 'Je hebt het geraamde bedrag al opzijgezet.'
-            : 'Zet ' + euro.format(monthly / 100) + ' per maand opzij. Je hebt nog ' + euro.format(remaining / 100) + ' nodig in ' + months + (months === 1 ? ' maand.' : ' maanden.');
-          answer.hidden = false;
+            ? 'U hebt genoeg gespaard. U hoeft nog € 0,00 per maand opzij te zetten.'
+            : 'Zet ' + euro.format(monthly / 100) + ' per maand opzij. U hebt nog ' + euro.format(remaining / 100) + ' nodig in ' + months + (months === 1 ? ' maand.' : ' maanden.');
+          answer.hidden = false; answer.scrollIntoView({block:'nearest'});
           measure('woningdossier_budget_berekend');
           const job = byId('budget-job').value;
           next.hidden = !services[job];
@@ -136,15 +221,18 @@
             const quote = byId('budget-quote');
             tool.href = '/' + job + '-berekenen/';
             quote.href = tool.pathname + '#offerte-aanvraag';
-            [tool.textContent, quote.textContent] = services[job];
-            tool.dataset.analyticsCta = 'next_step_' + job;
+            tool.textContent=services[job][0];
+            quote.textContent=services[job][1]||'';
+            quote.hidden=byId('budget-dot').hidden=next.querySelector('p').hidden=!services[job][1];
+            tool.dataset.analyticsCta = 'next_step_' + ({'radiator-vermogen':'radiator',dakoppervlak:'dak'}[job]||job);
           }
         });
         byId('onderhoudsbudget').hidden = false;
         document.querySelector('[data-budget-jump]').hidden = false;
       })();
     </script>
-  </main>
+  <aside id="voor-kantoren" class="section section-dark"><div class="wrap"><a href="/voor-makelaars/">Voor makelaars · Geef kopers een gratis onderhoudschecklist mee</a></div></aside><section class="wrap"><p><a id="verhuurpandencalculator-etsy" href="https://www.etsy.com/nl/listing/4633857494" target="_blank" rel="noopener sponsored">Bekijk de verhuurpandencalculator op Etsy</a></p></section>
+</main>
   <footer class="site-footer">
         <div class="wrap">
             <div class="footer-grid">
@@ -161,9 +249,9 @@
                     <div class="footer-links"><a href="/informatie/">Informatie</a><a href="/privacybeleid/">Privacy</a><a href="/contact/">Contact</a></div>
                 </div>
             </div>
-            <div class="footer-bottom"><span>© 2026 Klusrekentools.nl</span><span>Meten is weten.</span></div>
+            <div class="footer-bottom"><span>© Klusrekentools.nl</span><span>Meten is weten.</span></div>
         </div>
-    </footer>
+    <p><a href="/voor-makelaars/">Voor makelaars</a></p></footer>
 <script>
     (() => {
         const link = document.getElementById('verhuurpandencalculator-etsy');
