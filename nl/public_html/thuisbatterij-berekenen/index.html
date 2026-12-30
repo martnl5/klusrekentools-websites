@@ -81,7 +81,7 @@ html:has(#studio[open]),body:has(#studio[open]){overflow:hidden}
 #bat-plek{white-space:pre-line;font-size:.95rem;line-height:1.45;margin:8px 0}
 #bat-plek:empty{display:none}
 #resultPanel #open3{width:100%;background:#ffcf77;color:#163936}
-@media(max-width:480px){#open3{font-size:.9375rem;padding:10px 8px;width:100%}}
+@media(max-width:480px){#bat-start #open3{margin:4px 0 6px}#open3{font-size:.9375rem;padding:10px 8px;width:100%}}
 </style>
 </head>
 <body>
@@ -93,7 +93,7 @@ html:has(#studio[open]),body:has(#studio[open]){overflow:hidden}
     <div class="wrap">
         <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
         <span class="eyebrow">Duurzaam Rekenen</span>
-        <h1>Thuisbatterij berekenen: loont het vanaf 2027?</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a><div id="bat-start"></div>
+        <h1>Thuisbatterij berekenen: loont het vanaf 2027?</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a><div id="bat-start"></div><small id="uitleg3d" style="display:block;font:500 .9rem/1.35 Inter, sans-serif;margin:6px 0 12px">Meet je vrije plek en bekijk in 3D de ruimte rond een voorbeeldbatterij.</small>
         <p>Vanaf 1 januari 2027 kun je niet meer salderen. Bereken wat dit jou kost en of een thuisbatterij dat verlies compenseert &mdash; met je eigen opwek, verbruik en energieprijzen.</p>
 
         <div class="deadline-banner">&#9888;&nbsp; Geen saldering vanaf 1 januari 2027 &mdash; <a href="/salderen-stopt/">lees hier wat er verandert</a></div>
@@ -557,6 +557,6 @@ document.getElementById('header-offertes').addEventListener('click', event => {
 });
 </script>
 <dialog id="studio" aria-label="Mijn batterijplek"></dialog>
-<script src="/thuisbatterij-berekenen/plek-kr7nl/inbouw.js" integrity="sha384-rHiLYurbhiYy3e6yyt4L+pzg3SQ2XrAOz9O5GO96yR+P3LbRNWOsRILJ6HHH+DYE"></script>
+<script src="/thuisbatterij-berekenen/plek-kr7nl/inbouw-3eb0f056727425.js" integrity="sha384-0AOogl/L21SUKTB/twCuJ47dHbPYJSO1Q6pTOhDkDO89YKU2fEyZuYlcp4iCyYwb"></script>
 </body>
 </html>

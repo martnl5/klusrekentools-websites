@@ -1,3 +1,9 @@
+# NL-H2 · 30 december 2026 om 16.34.27 uur Nederlandse tijd
+
+Vijf bestaande Nederlandse rekenhulpen hebben nu een zichtbare uitleg over 3D in hun HTML. Bij Thuisbatterij verhuist die met de knop naar de uitkomst. Isolatie exporteert de berekening zonder navigatieteksten. Dakoppervlak en Zonnepanelen leggen de externe offertekeuze vooraf uit. Bij Airco blijft de waarschuwing over het niet meesturen van het plan behouden.
+
+De acht nieuwe middelen waren vanaf 16.34.03 uur beschikbaar. De oudere versies blijven staan. Het manifest vermeldt per planner de H2-paden en voor elk bestand de inhoudscontrole. Het pakket heeft SHA-256 f52dac2405d75a2afaa260f7ed993c9045415d8f434c0db808975f878316eea8. Voor herstel zijn de vijf oorspronkelijke pagina’s buiten de webmap bewaard. Geen wijziging aan rekenregels, prijzen, subsidieregels, metingen of algemene instellingen.
+
 # Vier optionele 3D-planners op vijf Nederlandse pagina’s · 30 december 2026
 
 De gewone rekenhulpen blijven het startpunt. De planner laadt op verzoek. De volgorde en alle veertig paden staan in `nl.planners` in het manifest.

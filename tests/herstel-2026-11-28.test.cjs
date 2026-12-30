@@ -191,7 +191,11 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
     if (nl) {
       const { createHash } = require('node:crypto');
       const planners = Object.values(nl.planners).flatMap(item => item.paths);
-      assert.equal(new Set(planners).size, 40);
+      assert.equal(new Set(planners).size, 48);
+      const h2 = Object.values(nl.planners).flatMap(item => item.correctie.paden);
+      assert.equal(new Set(h2).size, 13);
+      assert.equal(h2.filter(file => file.endsWith('/index.html')).length, 5);
+      assert.ok(h2.every(file => planners.includes(file)));
       for (const file of planners) {
         const data = fs.readFileSync(path.join(DIR.nl, file));
         const entry = nl.files.find(item => item.path === 'public_html/' + file);

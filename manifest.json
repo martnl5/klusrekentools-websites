@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 203,
+    "count": 211,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -49,8 +49,8 @@
       },
       {
         "path": "public_html/airco-berekenen/index.html",
-        "sha256": "2755659c2a869e0bc482f970d40f4f29b49f6a1a12300e5a60b04d3bdd2eb16a",
-        "bytes": 32644
+        "sha256": "5d6125f3ed35a66b256779b7a28b10809bcbdfeb8c9ace0cd9f529738ddd19a4",
+        "bytes": 32898
       },
       {
         "path": "public_html/api/slimster-catalogus.php",
@@ -569,8 +569,8 @@
       },
       {
         "path": "public_html/isolatie-berekenen/index.html",
-        "sha256": "8b81b57c9f848f870d070e5e1488b2072792ef6c9a3df8b66073d74a053e8d08",
-        "bytes": 52056
+        "sha256": "60061914cd794a088dc8900966acc7a318ba00d3fc42ebbfa2aa12c589dde816",
+        "bytes": 52265
       },
       {
         "path": "public_html/js/klinker-calculator.js",
@@ -629,8 +629,8 @@
       },
       {
         "path": "public_html/thuisbatterij-berekenen/index.html",
-        "sha256": "9e6706dfa81981256d97a8d27fc2ca444f4d05d4b725a5f57870e63da59db4b5",
-        "bytes": 59083
+        "sha256": "70bf90b9c6975a435a47f159c9110a80a6fea6fdb9d30986cb274a2551d80dad",
+        "bytes": 59312
       },
       {
         "path": "public_html/verf-berekenen/index.html",
@@ -654,8 +654,8 @@
       },
       {
         "path": "public_html/zonnepanelen-berekenen/index.html",
-        "sha256": "973b11ba1b55d417297937b552e0a2ec3aeb7f0d0076d6f88fb3bc191a9805e5",
-        "bytes": 107454
+        "sha256": "28eb038b79cf734310a8b16d6f5d4ebcc69cf0513b45e18c6bd20d355a613213",
+        "bytes": 107457
       },
       {
         "path": "public_html/assets/js/calc-inline.js",
@@ -714,8 +714,8 @@
       },
       {
         "path": "public_html/dakoppervlak-berekenen/index.html",
-        "sha256": "8323f232ea6985c17b06b3348238f2436aa0018a586b9657ba09a74f0f023bf1",
-        "bytes": 17454
+        "sha256": "a3e248f271537a8714fe1751d5af17f7a6e18137fce39aa2a40176f7fec5bcdf",
+        "bytes": 17525
       },
       {
         "path": "public_html/egaline-berekenen/index.html",
@@ -1016,6 +1016,46 @@
         "path": "public_html/dakoppervlak-berekenen/3d/zon-KR14.html",
         "sha256": "65dcd6db32fff5910d7d11eb24592e1787cc5b8c4cdea7a7692c478988d2aa04",
         "bytes": 599
+      },
+      {
+        "path": "public_html/isolatie-berekenen/huis-88a79e68fc7b08/studio-c245d8beb78b6c.js",
+        "sha256": "c245d8beb78b6c829e45fc4da84844dd851b683989a1ce19be90b543b9218be4",
+        "bytes": 45562
+      },
+      {
+        "path": "public_html/isolatie-berekenen/huis-88a79e68fc7b08/ingang-9a4c0b5071e772.js",
+        "sha256": "9a4c0b5071e77225718f4375680aea566f673bfb75ccce2fbfe3d5b5f7330598",
+        "bytes": 12989
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/assets/index-14474930415cb9.js",
+        "sha256": "02d0a7710c33a5462a17b19a96c87f39d2fc6c693918f3b05da2556254782f30",
+        "bytes": 311832
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/assets/view-14474930415cb9.js",
+        "sha256": "5e4187caf290da35c88445be468dfc3df0e25e09a734605629f1179e19f3d5f9",
+        "bytes": 581817
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/dak-KR14-ad5c96b5eedd.html",
+        "sha256": "ad5c96b5eedd18ea94b60ffb016ba67e2712dbbbb47facfec47f6aad470c2314",
+        "bytes": 890
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/zon-KR14-4d69eca4f98b.html",
+        "sha256": "4d69eca4f98b821028a8986e0fef807906115e0e28b25fecd09d11d70bac7d0b",
+        "bytes": 605
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/koppeling-c765d32895c79d.js",
+        "sha256": "c765d32895c79db65424d9ee835afb41332ba051c5fca55c6a9d1b9c0b86b64e",
+        "bytes": 8027
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/plek-kr7nl/inbouw-3eb0f056727425.js",
+        "sha256": "3eb0f056727425f48a83a2377b5b1ffaa3139d1cb862bcf2d4caa7c392ea34ce",
+        "bytes": 10565
       }
     ],
     "release": {
@@ -1229,8 +1269,17 @@
           "thuisbatterij-berekenen/plek-kr7nl/sheetjs.txt",
           "thuisbatterij-berekenen/plek-kr7nl/studio.css",
           "thuisbatterij-berekenen/plek-kr7nl/three-MIT.txt",
-          "thuisbatterij-berekenen/index.html"
-        ]
+          "thuisbatterij-berekenen/index.html",
+          "thuisbatterij-berekenen/plek-kr7nl/inbouw-3eb0f056727425.js"
+        ],
+        "correctie": {
+          "versie": "NL-H2",
+          "tijd": "2026-12-30T16:34:27+01:00",
+          "paden": [
+            "thuisbatterij-berekenen/index.html",
+            "thuisbatterij-berekenen/plek-kr7nl/inbouw-3eb0f056727425.js"
+          ]
+        }
       },
       "airco": {
         "version": "KR2 / KR10",
@@ -1244,7 +1293,14 @@
           "airco-berekenen/3d/view-nl3012a2.js",
           "s-diff.jpg",
           "airco-berekenen/index.html"
-        ]
+        ],
+        "correctie": {
+          "versie": "NL-H2",
+          "tijd": "2026-12-30T16:34:27+01:00",
+          "paden": [
+            "airco-berekenen/index.html"
+          ]
+        }
       },
       "isolatie": {
         "version": "KR2 / ISO-NL 1.0-rc4",
@@ -1255,8 +1311,19 @@
           "isolatie-berekenen/huis-88a79e68fc7b08/studio.js",
           "isolatie-berekenen/huis-88a79e68fc7b08/three-MIT.txt",
           "isolatie-berekenen/huis-88a79e68fc7b08/view3.js",
-          "isolatie-berekenen/index.html"
-        ]
+          "isolatie-berekenen/index.html",
+          "isolatie-berekenen/huis-88a79e68fc7b08/ingang-9a4c0b5071e772.js",
+          "isolatie-berekenen/huis-88a79e68fc7b08/studio-c245d8beb78b6c.js"
+        ],
+        "correctie": {
+          "versie": "NL-H2",
+          "tijd": "2026-12-30T16:34:27+01:00",
+          "paden": [
+            "isolatie-berekenen/index.html",
+            "isolatie-berekenen/huis-88a79e68fc7b08/studio-c245d8beb78b6c.js",
+            "isolatie-berekenen/huis-88a79e68fc7b08/ingang-9a4c0b5071e772.js"
+          ]
+        }
       },
       "dakZon": {
         "version": "KR3 / KR14",
@@ -1277,8 +1344,26 @@
           "dakoppervlak-berekenen/3d/model-d70b1d53b09b9de4.js",
           "dakoppervlak-berekenen/3d/zon-KR14.html",
           "dakoppervlak-berekenen/index.html",
-          "zonnepanelen-berekenen/index.html"
-        ]
+          "zonnepanelen-berekenen/index.html",
+          "dakoppervlak-berekenen/3d/assets/index-14474930415cb9.js",
+          "dakoppervlak-berekenen/3d/assets/view-14474930415cb9.js",
+          "dakoppervlak-berekenen/3d/dak-KR14-ad5c96b5eedd.html",
+          "dakoppervlak-berekenen/3d/koppeling-c765d32895c79d.js",
+          "dakoppervlak-berekenen/3d/zon-KR14-4d69eca4f98b.html"
+        ],
+        "correctie": {
+          "versie": "NL-H2",
+          "tijd": "2026-12-30T16:34:27+01:00",
+          "paden": [
+            "dakoppervlak-berekenen/index.html",
+            "zonnepanelen-berekenen/index.html",
+            "dakoppervlak-berekenen/3d/assets/index-14474930415cb9.js",
+            "dakoppervlak-berekenen/3d/assets/view-14474930415cb9.js",
+            "dakoppervlak-berekenen/3d/dak-KR14-ad5c96b5eedd.html",
+            "dakoppervlak-berekenen/3d/zon-KR14-4d69eca4f98b.html",
+            "dakoppervlak-berekenen/3d/koppeling-c765d32895c79d.js"
+          ]
+        }
       }
     }
   },
