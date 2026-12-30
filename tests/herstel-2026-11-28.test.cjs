@@ -194,18 +194,27 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       const tuin = nl.tuin.paths;
       const map = 'tuinaanleg/tuin3d/';
       assert.deepEqual(tuin, ['beeld.html', 'dm.woff2', 'licenties.txt', 'plan.js', 'tuin.css', 'tuin.js'].map(x => map + x).concat('tuinaanleg/index.html'));
-      for (const file of tuin) {
+      const schuttingen = nl.schuttingen.paths;
+      assert.deepEqual(schuttingen, ['schutting.css', 'schutting.js', 'tuin-skr5.js', 'beeld-skr5.html', 'plan-skr5.js'].map(x => map + x).concat('tuinaanleg/index.html'));
+      for (const file of new Set([...tuin, ...schuttingen])) {
         const entry = nl.files.find(item => item.path === 'public_html/' + file);
         const data = fs.readFileSync(path.join(DIR.nl, file));
         assert.equal(data.length, entry.bytes, file);
         assert.equal(createHash('sha256').update(data).digest('hex'), entry.sha256, file);
       }
       const page = fs.readFileSync(path.join(DIR.nl, 'tuinaanleg/index.html'), 'utf8');
-      const frame = fs.readFileSync(path.join(DIR.nl, map, 'beeld.html'), 'utf8');
+      const frame = fs.readFileSync(path.join(DIR.nl, map, 'beeld-skr5.html'), 'utf8');
       assert.match(page, /Bekijk mijn tuin in 3D/);
       assert.doesNotMatch(page, /tuintegels-k017|tt-resultaat/);
       assert.match(frame, /noindex/);
-      for (const [file, doc] of [['plan.js', page], ['tuin.js', frame], ['tuin.css', frame]]) {
+      const plan = fs.readFileSync(path.join(DIR.nl, map, 'plan-skr5.js'), 'utf8');
+      assert.ok(plan.includes('/tuinaanleg/tuin3d/beeld-skr5.html'));
+      const model = fs.readFileSync(path.join(DIR.nl, map, 'tuin-skr5.js'), 'utf8');
+      for (const file of ['schutting.js', 'schutting.css']) {
+        const hash = createHash('sha384').update(fs.readFileSync(path.join(DIR.nl, map, file))).digest('base64');
+        assert.ok(model.includes(file) && model.includes('sha384-' + hash), file);
+      }
+      for (const [file, doc] of [['plan-skr5.js', page], ['tuin-skr5.js', frame], ['tuin.css', frame]]) {
         const hash = createHash('sha384').update(fs.readFileSync(path.join(DIR.nl, map, file))).digest('base64');
         assert.ok(doc.includes(file + '" integrity="sha384-' + hash + '"'), file);
       }
@@ -255,12 +264,12 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       const html = fs.readFileSync(file, 'utf8');
       if (nl) {
         const rel = path.relative(DIR.nl, file).split(path.sep).join('/');
-        const published = nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel);
+        const published = nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel) || nl.schuttingen.paths.includes(rel);
         // Deze twee oude hulppagina's vallen buiten de 42 sitemaproutes.
         if (!published) assert.ok(['404.html', 'offline/index.html'].includes(rel), rel);
         for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]+?\.(?:js|css)(?:\?[^"]*)?)"/g)) {
           if (published) {
-            if (rel === 'tuinaanleg/index.html' && url === '/tuinaanleg/tuin3d/plan.js') {
+            if (rel === 'tuinaanleg/index.html' && url === '/tuinaanleg/tuin3d/plan-skr5.js') {
               assert.ok(cache.has('/assets/js/tuinplanner-20261223.d9dd29c2408c.js'));
               continue;
             }

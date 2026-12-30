@@ -1,3 +1,7 @@
+# Schuttingen in de Nederlandse tuinplanner • 30 december 2026
+
+Op [Tuinaanleg](https://klusrekentools.nl/tuinaanleg/) is om 07.31 uur de koppeling KR5 met Schuttingen KR9 in tuin KR11 geactiveerd. De zes vrijgegeven paden staan in `nl.schuttingen.paths`. De pagina vervangt de eerdere versie in `nl.tuin.paths`. De zes eerdere middelen blijven beschikbaar voor open sessies. De nieuwe scripts en het venster hebben eigen adressen. De bestaande 2D-terugval en serviceworker zijn behouden. De afgeschermde herstelkopie is vooraf gecontroleerd.
+
 # Nederlandse tuinplanner • 30 december 2026
 
 De [tuinplanner](https://klusrekentools.nl/tuinaanleg/) met KR2 en KR11 is op 30 december om 05.02 uur Nederlandse tijd geactiveerd. Alleen de zeven paden in `nl.tuin.paths` van het manifest horen bij deze wijziging. De zes bestanden onder `tuinaanleg/tuin3d/` zijn vóór de pagina geplaatst. De livebestanden zijn met en zonder cacheparameter gecontroleerd. De eerdere vermelding voor `tuinaanleg/index.html` in `nl.release.paths` verwijst nu naar de nieuwe pagina.

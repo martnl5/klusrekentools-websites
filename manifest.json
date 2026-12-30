@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 163,
+    "count": 168,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -764,8 +764,8 @@
       },
       {
         "path": "public_html/tuinaanleg/index.html",
-        "sha256": "1f7532c16abda0f289c38df86cd0662e92add0f81349fb636b9f907fa54c5ae6",
-        "bytes": 58303
+        "sha256": "367aaa9d46739c430d25270191be276638521e167352833bb9dfcf2d443a6b92",
+        "bytes": 59620
       },
       {
         "path": "public_html/tuinhuis-berekenen/index.html",
@@ -816,6 +816,31 @@
         "path": "public_html/tuinaanleg/tuin3d/tuin.js",
         "sha256": "00c49df8dabdd2bb807741c65d3a1e8f08e007af36e72adcddcb5e483f8a63d3",
         "bytes": 642345
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/schutting.css",
+        "sha256": "aed7885dcbf3ce3320c95d8c5685092e5f3a847591c5cd38e2a8eafb6b123342",
+        "bytes": 16431
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/schutting.js",
+        "sha256": "d0e9f1f0d9140538763177d6ce8b0ed63e79e27e2f910342416d66179b9e5948",
+        "bytes": 69443
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/tuin-skr5.js",
+        "sha256": "cf14216a47a2ef524b0d9510965f9a8bdf543666526986d245ee92a93922d369",
+        "bytes": 646355
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/beeld-skr5.html",
+        "sha256": "b73955b081160c1c52b7e8de58646466ad421a9b9e2c74f037bfa0e4df5b5ca4",
+        "bytes": 4700
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/plan-skr5.js",
+        "sha256": "0aae3895810e315c951b7be0b4f24a479c8529015dd0ee44ea7e18da711d35bc",
+        "bytes": 143346
       }
     ],
     "release": {
@@ -1000,6 +1025,18 @@
         "tuinaanleg/tuin3d/plan.js",
         "tuinaanleg/tuin3d/tuin.css",
         "tuinaanleg/tuin3d/tuin.js",
+        "tuinaanleg/index.html"
+      ]
+    },
+    "schuttingen": {
+      "id": "nl3012skr5",
+      "published": "2026-12-30T07:31:02+01:00",
+      "paths": [
+        "tuinaanleg/tuin3d/schutting.css",
+        "tuinaanleg/tuin3d/schutting.js",
+        "tuinaanleg/tuin3d/tuin-skr5.js",
+        "tuinaanleg/tuin3d/beeld-skr5.html",
+        "tuinaanleg/tuin3d/plan-skr5.js",
         "tuinaanleg/index.html"
       ]
     }

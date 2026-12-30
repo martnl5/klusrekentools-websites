@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/css/klusofferte.css?v=20261217-off1">
 <link rel="stylesheet" href="/assets/css/tuin-offerte-191226.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://klusrekentools.nl/"}, {"@type": "ListItem", "position": 2, "name": "Tuinaanleg", "item": "https://klusrekentools.nl/tuinaanleg/"}]}</script>
-<script defer blocking="render" src="/tuinaanleg/tuin3d/plan.js" integrity="sha384-5uZ47Vc4gy5Xy1lqWf1ZcnywFcFi9dmKIKCimwMTnHMoWRwFLYToHlHuiM+I7xk6"></script>
+<script defer blocking="render" src="/tuinaanleg/tuin3d/plan-skr5.js" integrity="sha384-P2YSDbcurKgSz/EEsT7UyyxqR5V4TS6yGC25Wsq4I56mDmGQ1siTPJ+6AW0sIXDQ"></script>
 <script>document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('#velden[hidden]')&&!document.getElementById('tuinvenster')){const js=document.createElement('script');js.src='/assets/js/tuinplanner-20261223.d9dd29c2408c.js';document.head.append(js)}},{once:true})</script>
 <script defer src="/assets/js/slimster-offertes.js?v=nl2812r2"></script>
 <script defer src="/assets/js/tuinplanner-offerte-20261223.js?v=nl2812r2"></script>
@@ -65,7 +65,11 @@ body:has(#tuinvenster[open]){overflow:hidden}
 @media(max-width:359px){#tuinzicht:not([hidden]){margin:6px 0}}
 
 #tuinzicht:not([hidden]){margin-bottom:0}
-#tuinzicht .tuinstart{display:flex;justify-content:center;align-items:center}
+#tuinzicht .tuinstart button#plaats:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#edf7ef;color:#134837;border:1px solid #accdbb;min-height:44px;max-width:100%;width:auto;text-decoration:none;font:inherit;font-size:.94rem;font-weight:650;border-radius:12px;padding:6px}
+@media(max-width:365px){#tuinzicht .tuinstart button#plaats:before{display:none}#tuinzicht .tuinstart button#plaats:not([hidden]){font-size:.875rem;padding:4px}#tuinzicht .tuinstart button:not([hidden]){min-width:52px;padding-inline:5px}}
+#plaats:before{content:'';width:19px;height:15px;background:repeating-linear-gradient(90deg,#235840 0 3px,transparent 3px 5px),linear-gradient(transparent 25%,#235840 25% 35%,transparent 35% 68%,#235840 68% 78%,transparent 78%)}
+#tuinzicht #plaats:focus-visible{outline:3px solid #006046;outline-offset:2px}
+#tuinzicht .tuinstart{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
 #tuinzicht .tuinstart button:not([hidden]),#terugTuin:not([hidden]){cursor:pointer;min-height:44px;min-width:64px;width:auto;padding:5px 16px;font:inherit;font-weight:650;font-size:.96rem;border:0;border-radius:20px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8fa89b;color:#154c3b;background:transparent}
 #tuinzicht .tuinstart button:hover,#terugTuin:hover{background:#e5f0e2}
 #tuinzicht button:focus-visible,#terugTuin:focus-visible{outline:3px solid #154c3b;outline-offset:2px}
@@ -75,6 +79,15 @@ body:has(#tuinvenster[open]){overflow:hidden}
  #tuinzicht:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:-6px 0 2px}
  #tuinzicht #open3{padding:3px 8px;max-width:162px;font-size:.95rem;gap:4px;line-height:1.16;border-radius:20px}
  #tuinzicht .tuinstart button:not([hidden]){padding:6px;min-width:57px}
+}
+@media(max-height:609px) and (max-width:365px) and (orientation:portrait){
+ #rond .top{height:52px;min-height:52px}
+ #main .kruimels{padding-top:0}
+ #main .tuinkop{padding-top:0}
+ #main .tuinkop h1{font-size:1.32rem;line-height:1.04}
+ #main .tuinmaten{margin-top:4px}
+ #main #atelier{margin-top:2px}
+ #main #open3{min-height:44px}
 }
 </style>
 </head><body><a class="skip-link" href="#main">Ga naar de inhoud</a>
@@ -120,10 +133,10 @@ body:has(#tuinvenster[open]){overflow:hidden}
    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7.4v9.2L12 22 2 16.6V7.4Z"/><path d="M2 7.4 12 13l10-5.6M12 13v9M7 4.7l10 5.55"/></svg>
    Bekijk mijn tuin in 3D
   </button>
-  <div class="tuinstart" role="group" aria-label="Direct in 3D">
+  <div class="tuinstart" role="group" aria-label="Kies een onderdeel">
    <button id="startTerras" type="button" aria-haspopup="dialog">Terras</button>
    <button id="startOprit" type="button" aria-haspopup="dialog">Oprit</button>
-  </div>
+  <button type="button" id="plaats" aria-haspopup="dialog">Schutting plaatsen</button></div>
   <span id="zichtbericht" role="status"></span>
  </div>
  <button type="button" id="terugTuin" hidden>Terug naar mijn tuin</button>
