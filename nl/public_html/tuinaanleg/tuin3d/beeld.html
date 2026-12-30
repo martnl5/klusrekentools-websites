@@ -1,0 +1,86 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src
+'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri
+'none'">
+<link rel="icon" href="data:,"><title>Mijn tuin in 3D · Klusrekentools</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tuin.css" integrity="sha384-hYspTHIcf/K1a7CmAPtkKTwtbUxFcxT3PjkIuuD8JjucYBfR4Oesa/MBssRHzWtS">
+<script type="module" src="tuin.js" integrity="sha384-t/wqTVoUoYtIRArTfk8U4azjOy6eS+grf8I6kUhBjT15nq+jI3OV89k+u0X5fBeA"></script>
+</head><body>
+<dialog id="garden" aria-labelledby="heading3">
+<div class="top3"><small id="versie10">KR2</small>
+<button id="back3" autofocus>←<span> Tuinplan</span></button><h2 id="heading3">Mijn tuin in 3D</h2>
+<label class="sel"><span>Vlak kiezen</span><select id="zone" aria-label="Kies een vlak"></select></label>
+<span id="plan3">
+</span>
+<button id="undo3" title="Ongedaan maken" aria-label="Ongedaan maken">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21"
+ stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-2"/>
+</svg>
+<span>Ongedaan maken</span>
+</button>
+</div>
+<div class="work3">
+<div class="left3">
+<div id="stage">
+<div id="photo"><canvas id="view"
+ aria-label="Tik op een bestraat vlak of gebruik Kies een vlak. Sleep of gebruik de
+pijltjestoetsen om te draaien." tabindex="0">
+</canvas>
+<canvas id="flat" hidden aria-label="Bovenaanzicht van dezelfde tuin" tabindex="0">
+</canvas>
+</div>
+<button id="door" title="Vanaf de achterdeur" aria-label="Vanaf de achterdeur">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-width="1.8" aria-hidden="true">
+<path d="M2 12Q12 -1 22 12Q12 25 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div class="tools">
+<button id="minus3" aria-label="Uitzoomen" title="Uitzoomen">−</button>
+<button id="plus3" aria-label="Inzoomen" title="Inzoomen">+</button>
+<button id="rotate" aria-label="Draai tuin 45 graden" title="Draaien">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"
+ stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6m6 0a8 8 0 1 0-2 7"/></svg></button>
+<button id="orbit">Naar 3D</button><button id="above" aria-label="Bovenaanzicht">Boven</button>
+<span id="hint3"></span>
+<button id="focus3">Bekijk vlak</button><button id="home3">Hele tuin</button>
+</div></div>
+<p id="fallback" hidden role="status">3D is niet beschikbaar. Je kunt in bovenaanzicht
+verder. <button id="retry">3D opnieuw proberen</button>
+</p>
+<section id="bill" aria-label="Materiaal voor zelf doen" aria-live="polite"></section></div>
+<div id="strook"><button id="fold" aria-expanded="true" aria-controls="panel3">Meer beeld</button><button id="aantal" aria-controls="bill" aria-expanded="false"></button></div>
+<aside id="panel3">
+<div id="tabs">
+<button id="material">Materiaal</button>
+<button id="edit">Maten</button>
+<button id="order">Hoeveelheid</button>
+</div>
+<div id="velden3"><section id="options"></section><div id="issue" role="alert"></div><div id="saved" role="status"></div>
+<details id="all"><summary>Alles voor deze tuin</summary>
+<div id="allBody"><h3>Zelf kopen</h3><div id="allRows"></div>
+<h3>Laten aanleggen · netto</h3><div id="netRows"></div>
+<button id="copyList">Kopieer lijst</button><button id="printList">Druk af</button>
+<span id="copyState" role="status"></span>
+<textarea hidden id="listText" aria-label="Kopieer de tuinlijst"></textarea>
+<a id="listFile" download="tuinlijst.json">Bewaar tuinlijst</a></div>
+<p id="waitList" hidden>Controleer je invoer of pas de nieuwe maten eerst toe.</p>
+</details><details id="more"><summary>Tuinmaten en vrije ruimte</summary><div id="zones"></div></details>
+<details>
+<summary>Laten aanleggen</summary>
+<p id="install">
+</p>
+<p>Bespreek afwatering, fundering, arbeid en levering apart. Je maten blijven in de planner.
+In deze proef wordt niets verstuurd.</p>
+<button id="offer">Naar de offerteopties</button></details>
+</div></aside></div></dialog>
+
+<dialog class="keuze4" id="pending" aria-labelledby="nieuw">
+<h2 id="nieuw">Wat wil je met de nieuwe maten?</h2>
+<button id="commit">Pas toe</button>
+<button id="discard">Niet toepassen</button>
+<button id="stay" autofocus>Blijf hier</button>
+</dialog><pre id="printable"></pre></body></html>

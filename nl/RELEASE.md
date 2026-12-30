@@ -1,3 +1,9 @@
+# Nederlandse tuinplanner • 30 december 2026
+
+De [tuinplanner](https://klusrekentools.nl/tuinaanleg/) met KR2 en KR11 is op 30 december om 05.02 uur Nederlandse tijd geactiveerd. Alleen de zeven paden in `nl.tuin.paths` van het manifest horen bij deze wijziging. De zes bestanden onder `tuinaanleg/tuin3d/` zijn vóór de pagina geplaatst. De livebestanden zijn met en zonder cacheparameter gecontroleerd. De eerdere vermelding voor `tuinaanleg/index.html` in `nl.release.paths` verwijst nu naar de nieuwe pagina.
+
+De bestaande serviceworker blijft staan. Het lokale plannerscript verzorgt 2D en opent het 3D-venster op verzoek. Bij een laadfout van het plannerscript kan de pagina het eerdere 2D-script gebruiken. De aparte tegelkaart valt buiten deze publicatie. Gebruik bij toekomstige wijzigingen nieuwe adressen voor langdurig gecachte bestanden en werk de integriteitswaarden van de bijbehorende pagina’s bij.
+
 # Nederlandse website, 28 december 2026
 
 Versie `nl2812r2` staat sinds 21.21 uur op klusrekentools.nl. Het is een update van een bestaande installatie. Gebruik voor deze versie uitsluitend de 59 paden uit `manifest.json` onder `nl.release.paths`, relatief aan `nl/public_html`. De volgorde is 15 gedeelde bestanden, 42 HTML-pagina’s, de sitemap en ten slotte de serviceworker. De controlesommen en aantallen bytes staan per pad in `nl.files`. De andere vermeldingen zijn historisch.

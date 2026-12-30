@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="nl"><head><meta name="tuin-versie" content="NL KR2 • KR11"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tuin ontwerpen: gratis online tuinplanner | Klusrekentools</title><meta name="description" content="Ontwerp je tuin gratis online. Teken terras, pad, gras, planten en tuinhuis op maat en zie meteen hoeveel materiaal je nodig hebt. Zonder account."><link rel="canonical" href="https://klusrekentools.nl/tuinaanleg/">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Klusrekentools">
 <meta property="og:title" content="Tuin ontwerpen: gratis online tuinplanner | Klusrekentools"><meta property="og:description" content="Ontwerp je tuin gratis online. Teken terras, pad, gras, planten en tuinhuis op maat en zie meteen hoeveel materiaal je nodig hebt. Zonder account."><meta property="og:url" content="https://klusrekentools.nl/tuinaanleg/">
@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="/assets/css/klusofferte.css?v=20261217-off1">
 <link rel="stylesheet" href="/assets/css/tuin-offerte-191226.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://klusrekentools.nl/"}, {"@type": "ListItem", "position": 2, "name": "Tuinaanleg", "item": "https://klusrekentools.nl/tuinaanleg/"}]}</script>
-<script defer blocking="render" src="/assets/js/tuinplanner-20261223.d9dd29c2408c.js"></script>
+<script defer blocking="render" src="/tuinaanleg/tuin3d/plan.js" integrity="sha384-5uZ47Vc4gy5Xy1lqWf1ZcnywFcFi9dmKIKCimwMTnHMoWRwFLYToHlHuiM+I7xk6"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('#velden[hidden]')&&!document.getElementById('tuinvenster')){const js=document.createElement('script');js.src='/assets/js/tuinplanner-20261223.d9dd29c2408c.js';document.head.append(js)}},{once:true})</script>
 <script defer src="/assets/js/slimster-offertes.js?v=nl2812r2"></script>
 <script defer src="/assets/js/tuinplanner-offerte-20261223.js?v=nl2812r2"></script>
 <style data-planner-nav>body a.garden-nav{min-height:44px;display:inline-flex;align-items:center}body a.garden-nav[aria-current="page"]{text-decoration:underline;text-underline-offset:.32em}body a.garden-nav:focus-visible{outline:3px solid currentColor;outline-offset:2px}@media(max-width:1210px){#rond nav{display:none}#rond .compact{display:block}#rond .actie{margin-left:auto}#rond .compact .keuzes{right:0;left:auto;max-height:75vh;overflow:auto}#rond .compact summary{font-size:23px;width:44px;min-height:44px;justify-content:center}#rond .compact summary:after{content:none}}</style><style>
@@ -42,7 +43,41 @@ h1,h2,h3,h4,h5,h6 {hyphens:none; overflow-wrap:anywhere;}
 }
 @media print {.tuin .tuinmaten {display:none!important;}}
 </style>
-<link rel="preload" as="image" href="/assets/images/bomen-v3.webp" fetchpriority="low"></head><body><a class="skip-link" href="#main">Ga naar de inhoud</a>
+<link rel="preload" as="image" href="/assets/images/bomen-v3.webp" fetchpriority="low"><style>
+#tuinzicht:not([hidden]){display:grid;justify-items:center;gap:0;margin:8px 0 10px}
+#open3{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 20px;max-width:100%;min-height:46px;border:1px solid #154c3b;border-radius:26px;background:#154c3b;color:white;cursor:pointer;font:inherit;font-weight:700;line-height:1.28;text-wrap:balance;box-shadow:0 2px 3px #15392819}
+#open3 svg{color:#f3be6c;flex:none}
+#open3:hover{background:#103c2f}
+#open3:focus-visible{outline:3px solid #154c3b;outline-offset:3px}
+#open3[aria-disabled=true]{cursor:wait}
+#zichtbericht:not(:empty){font-size:.94rem;margin-top:8px;text-align:center;line-height:1.4}
+#tuinvenster{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;overscroll-behavior:contain;background:#f6f4ea;color:#163f34}
+#tuinvenster iframe{display:block;width:100%;height:100%;border:0}
+#tuinvenster::backdrop{background:#163f34aa}
+#tuinvenster>p{position:absolute;inset:34% 10% auto;text-align:center;pointer-events:none}
+body:has(#tuinvenster[open]){overflow:hidden}
+@media print{#tuinzicht,#tuinvenster{display:none!important}}
+@media(min-width:720px){
+ .tekentafel .handelingen:has(#tuinzicht){display:flex;flex-wrap:wrap;align-items:center}
+ .handelingen #tuinzicht:not([hidden]){margin:0 auto 6px 0;min-width:0;max-width:100%;justify-items:start}
+ .handelingen #open3{width:auto;height:auto;white-space:normal;padding:10px 18px;font-size:1rem}
+}
+@media(max-width:359px){#tuinzicht:not([hidden]){margin:6px 0}}
+
+#tuinzicht:not([hidden]){margin-bottom:0}
+#tuinzicht .tuinstart{display:flex;justify-content:center;align-items:center}
+#tuinzicht .tuinstart button:not([hidden]),#terugTuin:not([hidden]){cursor:pointer;min-height:44px;min-width:64px;width:auto;padding:5px 16px;font:inherit;font-weight:650;font-size:.96rem;border:0;border-radius:20px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8fa89b;color:#154c3b;background:transparent}
+#tuinzicht .tuinstart button:hover,#terugTuin:hover{background:#e5f0e2}
+#tuinzicht button:focus-visible,#terugTuin:focus-visible{outline:3px solid #154c3b;outline-offset:2px}
+#tuinzicht [hidden],#terugTuin[hidden]{display:none!important}
+@media(min-width:720px){.handelingen #tuinzicht:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center}}
+@media(max-width:359px) and (max-height:600px){
+ #tuinzicht:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:-6px 0 2px}
+ #tuinzicht #open3{padding:3px 8px;max-width:162px;font-size:.95rem;gap:4px;line-height:1.16;border-radius:20px}
+ #tuinzicht .tuinstart button:not([hidden]){padding:6px;min-width:57px}
+}
+</style>
+</head><body><a class="skip-link" href="#main">Ga naar de inhoud</a>
   <header id="rond"><div class="top"><a href="/" class="woord"><svg width="44" height="46" viewBox="0 0 48 48" fill="none" stroke="#154c3b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 24 4l21 18M9 19v23h30V19"/><path stroke="#b9762b" d="M16 34h16M17 33v-6m7 6v-4m7 4v-6"/></svg>Klusrekentools</a><nav aria-label="Hoofdnavigatie"><details><summary>Rekentools</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details><a class="garden-nav " href="/tuinaanleg/" aria-current="page">Tuinaanleg</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a></nav><a class="actie" id="header-offertes" href="/#offertes">Offertes</a><details class="compact"><summary aria-label="Menu">☰</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a class="garden-nav " href="/tuinaanleg/" aria-current="page">Tuinaanleg</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details></div></header>
 <script>document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#rond details[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});document.addEventListener('click',e=>{if(!e.target.closest('#rond details'))document.querySelectorAll('#rond details[open]').forEach(d=>d.open=false)})</script>
   
@@ -80,6 +115,18 @@ h1,h2,h3,h4,h5,h6 {hyphens:none; overflow-wrap:anywhere;}
 
  </div>
  <div class="onderlijn"><span id="totaal"></span><span id="vrijruimte"></span></div>
+ <div id="tuinzicht" hidden>
+  <button type="button" id="open3" aria-haspopup="dialog">
+   <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 22 7.4v9.2L12 22 2 16.6V7.4Z"/><path d="M2 7.4 12 13l10-5.6M12 13v9M7 4.7l10 5.55"/></svg>
+   Bekijk mijn tuin in 3D
+  </button>
+  <div class="tuinstart" role="group" aria-label="Direct in 3D">
+   <button id="startTerras" type="button" aria-haspopup="dialog">Terras</button>
+   <button id="startOprit" type="button" aria-haspopup="dialog">Oprit</button>
+  </div>
+  <span id="zichtbericht" role="status"></span>
+ </div>
+ <button type="button" id="terugTuin" hidden>Terug naar mijn tuin</button>
  <div class="tuinvoorbeelden" role="group" aria-label="Voorbeeldtuinen" hidden>
   <button type="button" data-tuinvoorbeeld="klein">Kleine achtertuin · 5 × 8 m</button>
   <button type="button" data-tuinvoorbeeld="gezin">Gezinstuin · 6 × 10 m</button>
