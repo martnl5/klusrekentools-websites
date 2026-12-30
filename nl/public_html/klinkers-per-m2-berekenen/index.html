@@ -679,7 +679,7 @@
     <meta name="theme-color" content="#081321">
     <link rel="manifest" href="/manifest.webmanifest">
     
-    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=nl2812r2">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=ux3012e">
     <script src="/assets/js/consent.js?v=nl2812r2" defer></script>
     <script src="/assets/js/analytics.js?v=20261216-m2" defer></script>
     <script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
@@ -701,6 +701,12 @@
 table[data-mobile-fit] {width:100%; min-width:0; table-layout:fixed;}
 table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; padding-inline:.35rem;}
 }
+</style>
+<style>
+#main .tuin-stap{margin:6px 0 16px;line-height:1.45;grid-column:1/-1;text-align:left}
+#main .tuin-stap a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:700;line-height:1.35;color:#154c3b;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#main .tuin-stap a:focus-visible{outline:3px solid #a84208;outline-offset:3px}
+#main .tuin-stap small{display:block;color:#42594e;font-size:.95rem;line-height:1.45}
 </style>
 </head>
 
@@ -803,7 +809,7 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
                         <dt>Totaal besteladvies</dt>
                         <dd id="resultTotaal"></dd>
                     </div>
-                </dl>
+                </dl><div class="tuin-stap"><a href="/tuinaanleg/" target="_blank" rel="noopener" aria-describedby="tuin-vervolg">Ontwerp je oprit of terras in 3D</a><small id="tuin-vervolg">Vul zelf je maten in voor een boodschappenlijst. De planner opent in een nieuw tabblad.</small></div>
                 <p class="disclaimer">Deze berekening is een praktisch hulpmiddel. Het werkelijke aantal kan afwijken door legverband, paswerk, breuk, randafwerking en productspecificaties van de leverancier.</p>
             </aside>
         </section>

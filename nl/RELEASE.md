@@ -1,3 +1,9 @@
+# Nederland · variant A ux3012h · 30 december 2026 om 22.40.03 uur
+
+Eén Nederlandse levering van 57 paden inclusief de gewijzigde zoekfunctie, de drie kaarten op de homepage, 3D-bediening en cookiestijl. De websiteversie van 404.html is behouden met alleen de nieuwe stijlverwijzing uit de overdracht. Ook de actuele vloerplannervoorkant en offlinepagina zijn vanaf de hostingbasis gecontroleerd. De oudere isolatiekoppeling blijft beschikbaar.
+
+De elf middelen zijn eerst geplaatst en gecontroleerd. De 45 HTML-bestanden volgden en de serviceworker kwam als laatste. Het manifest vermeldt de hele set onder nl.ux. Bij herstel eerst de eerdere middelen en HTML, daarna de eerdere worker uit de verse hostingkopie van 49 bestanden. Behoud nieuwe bestanden die nog door browsers worden gebruikt.
+
 # Materialen M1.1-NL · 30 december 2026 om 17.18.27 uur Nederlandse tijd
 
 Tuinaanleg, Klinkers per m² en Grind hebben een boodschappenlijst. Tuinaanleg gebruikt de nieuwe koppeling bij de bestaande tuinplanner met schutting. De klinkerberekening werkt ook als de lijst ontbreekt. De vier middelen waren vanaf 17.18.07 uur beschikbaar. De eerdere tuinbestanden, gedeelde scripts en serviceworker zijn behouden.

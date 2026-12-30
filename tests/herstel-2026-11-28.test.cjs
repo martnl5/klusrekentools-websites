@@ -191,7 +191,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
     if (nl) {
       const { createHash } = require('node:crypto');
       const planners = Object.values(nl.planners).flatMap(item => item.paths);
-      assert.equal(new Set(planners).size, 48);
+      assert.equal(new Set(planners).size, 49);
       const h2 = Object.values(nl.planners).flatMap(item => item.correctie.paden);
       assert.equal(new Set(h2).size, 13);
       assert.equal(h2.filter(file => file.endsWith('/index.html')).length, 5);
@@ -251,15 +251,26 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       assert.equal(new Set(release.paths).size, release.paths.length);
       const shell = [...sw.matchAll(/^  '(\/[^']*)',?$/gm)].map(m => m[1]);
       assert.ok(sw.includes("const CACHE_NAME = '" + release.cache + "';"));
-      assert.equal(shell.length, 176);
+      assert.equal(shell.length, 177);
+      assert.equal(new Set(nl.ux.paths).size, 57);
+      assert.ok(release.cache.endsWith('-' + nl.ux.id));
+      for (const file of nl.ux.paths) {
+        const entry = nl.files.find(item => item.path === 'public_html/' + file);
+        const data = fs.readFileSync(path.join(DIR.nl, file));
+        assert.equal(data.length, entry.bytes, file);
+        assert.equal(createHash('sha256').update(data).digest('hex'), entry.sha256, file);
+      }
+      for (const [file, version] of Object.entries(nl.ux.versions)) {
+        assert.ok(shell.includes('/' + file + '?v=' + version), file);
+      }
       for (const url of shell) {
         const rel = url.split('?')[0].slice(1);
         const name = !rel || rel.endsWith('/') ? rel + 'index.html' : rel;
-        assert.ok(release.paths.includes(name) || /^[a-f0-9]{64}$/.test(release.baseFiles[name]), url);
+        assert.ok(release.paths.includes(name) || nl.ux.paths.includes(name) || /^[a-f0-9]{64}$/.test(release.baseFiles[name]), url);
         cache.add(url);
       }
       assert.equal(cache.size, shell.length);
-      assert.equal(Object.keys(release.baseFiles).length, 104);
+      assert.equal(Object.keys(release.baseFiles).length, 102);
       // Optionele controle van de apart bewaarde, ongewijzigde productiebasis.
       if (process.env.KRT_NL_BASE) {
         for (const [file, hash] of Object.entries(release.baseFiles)) {
@@ -274,7 +285,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
         assert.equal(data.length, entry.bytes, file);
         assert.equal(createHash('sha256').update(data).digest('hex'), entry.sha256, file);
         if (/\.(css|js)$/.test(file) && file !== 'service-worker.js') {
-          assert.ok(cache.has('/' + file + '?v=' + release.id), file);
+          assert.ok(cache.has('/' + file + '?v=' + (nl.ux.versions[file] || release.id)), file);
         }
       }
     }
@@ -313,9 +324,17 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
             }
             assert.ok(cache.has(url), rel + ' ontbreekt in precache: ' + url);
           } else {
-            assert.match(url, /\?v=20261130-rc-6$/, rel);
-            const current = url.replace(/\?v=.+$/, '?v=' + nl.release.id);
-            assert.ok(cache.has(url) || (/^\/assets\/(?:css|js)\/consent\./.test(url) && cache.has(current)), url);
+            // Behouden oudere verwijzingen op de twee hulppagina's.
+            const [, file, version] = url.match(/^\/([^?]+)\?v=([^?]+)$/) || [];
+            const consentVersion = rel === '404.html' ? '20261130-rc-6' : '20261227-compact1';
+            const expected = {
+              'assets/css/consent.css': nl.ux.versions['assets/css/consent.css'],
+              'assets/js/consent.js': consentVersion,
+              'assets/css/woonstijl.css': '20261218-nl2app',
+              'assets/css/rekenstand.css': '20261218-nl2app'
+            };
+            assert.equal(version, expected[file] || '20261130-rc-6', url);
+            assert.ok(cache.has(url) || (expected[file] && cache.has('/' + file + '?v=' + nl.release.id)), url);
           }
         }
         continue;

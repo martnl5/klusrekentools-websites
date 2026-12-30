@@ -1,11 +1,12 @@
 const CACHE_PREFIX = 'klusrekentools-';
-const CACHE_NAME = 'klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2';
+const CACHE_NAME = 'klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2-ux3012h';
 const APP_SHELL = [
+  '/assets/css/start-keuze.css?v=ux3012e',
   '/subsidies/check.css?v=skdb80459b5092',
   '/3d-vloerplanner/kamer.webp',
   '/huis/ingang.js?v=h35nl1',
   '/huis/keuze.js?v=h35nl1',
-  '/assets/js/subsidie-home.js?v=nl2812r2',
+  '/assets/js/subsidie-home.js?v=ux3012h',
   '/assets/js/analytics.js?v=h35nl1',
   '/warmtepomp-plaatsen/',
   '/warmtepomp-plaatsen/huis.jpg',
@@ -18,7 +19,7 @@ const APP_SHELL = [
   '/assets/js/slimster-warmtepomp.js?v=nl2812r2',
   '/3d-vloerplanner/',
   '/3d-vloerplanner/stijl.css?v=vloer-nl2-2812',
-  '/3d-vloerplanner/koppeling.js?v=vloer-nl2-2812',
+  '/3d-vloerplanner/koppeling.js?v=ux3012e',
   '/assets/js/analytics.js?v=vloer-nl2-2812',
   '/assets/js/slimster-offertes.js?v=nl2812r2',
   '/subsidies/investering.js?v=sp271226c',
@@ -135,7 +136,7 @@ const APP_SHELL = [
   '/assets/css/app-promo.css?v=20261130-rc-6',
   '/assets/css/bobex-offertes.css?v=20261130-rc-6',
   '/assets/css/calculator.css?v=20261130-rc-6',
-  '/assets/css/consent.css?v=nl2812r2',
+  '/assets/css/consent.css?v=ux3012e',
   '/assets/css/home-mockups.css?v=20261130-rc-6',
   '/assets/css/insulation-glass-expert.css?v=20261130-rc-6',
   '/assets/css/kosten-kort.css?v=20261130-rc-6',

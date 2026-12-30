@@ -68,7 +68,7 @@
   <link rel="stylesheet" href="/assets/css/calculator.css?v=20261130-rc-6">
   <link rel="stylesheet" href="/assets/css/app-promo.css?v=20261130-rc-6">
   <link rel="stylesheet" href="/assets/css/insulation-glass-expert.css?v=20261130-rc-6">
-  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=nl2812r2">
+  <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=ux3012e">
   <script src="/assets/js/consent.js?v=nl2812r2" defer></script>
   <script src="/assets/js/analytics.js?v=20261216-m2" defer></script>
   <script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
@@ -110,6 +110,39 @@ html:has(#studio[open]),body:has(#studio[open]){overflow:hidden;scroll-behavior:
 
 html[data-iso-route]{scroll-behavior:auto!important}
 </style>
+<style>
+#main .keuzes:has(>.naar-invoer){display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:14px 0 7px}
+#main .keuzes:has(>.naar-invoer) >#iso-ingang{margin:0;max-width:100%;min-width:0}
+#main .keuzes:has(>.naar-invoer) >#iso-ingang[hidden]{display:none}
+#main .keuzes:has(>.naar-invoer) .naar-invoer,#main #iso-ingang #open{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;max-width:100%;margin:0;padding:11px 16px;box-sizing:border-box;font:700 1.0625rem/1.35 Inter,"Segoe UI",sans-serif;text-decoration:none;border:2px solid #154c3b;border-radius:14px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#main .keuzes:has(>.naar-invoer) .naar-invoer{background:#154c3b;color:#fffef9}
+#main .keuzes:has(>.naar-invoer) .naar-invoer:hover{background:#163f34}
+#main #iso-ingang #open{color:#154c3b;background:#fffef9}
+#main #iso-ingang #open svg{display:none}
+#main #iso-ingang #open::before{content:"";flex:none;width:24px;height:24px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23154c3b' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 2 2 7.5v9L12 22l10-5.5v-9ZM2 7.5 12 13l10-5.5M12 13v9'/%3E%3C/svg%3E")}
+#main #iso-ingang #open:hover{background:#e6efe6}
+#main #uitleg3d{display:block;color:#42594e;font:500 .96rem/1.42 Inter,"Segoe UI",sans-serif;margin:8px 0 10px}
+#main .keuzes:has(>.naar-invoer) :focus-visible,#main summary:focus-visible{outline:3px solid #a84208;outline-offset:3px}
+@media(max-width:680px){
+ #main .keuzes:has(>.naar-invoer){flex-direction:column;align-items:stretch}
+ #main .keuzes:has(>.naar-invoer) .naar-invoer,#main #iso-ingang #open{width:100%;padding-inline:9px}
+}
+@media screen{
+ #krt-consent-banner .krt-consent-actions .krt-consent-choice{justify-content:center}
+ html:has(#krt-consent-banner:not([hidden])){scroll-padding-bottom:min(65dvh,max(150px,calc(14rem - 65px)))}
+}
+@media screen and (max-width:640px){
+ #krt-consent-banner .krt-consent-inner .krt-consent-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.9rem),1fr))}
+}
+</style><noscript><style>#main .reken-start,#main #uitleg3d{display:none!important}</style></noscript>
+<style>
+#main #iso-ingang #open:not([hidden]){display:inline-flex;align-items:center;justify-content:center;color:#154c3b;background:#fffef9;border:2px solid #154c3b;min-height:54px;gap:9px}
+#main #iso-ingang #open:hover{background:#e6efe6}
+#main #iso-ingang #open:focus-visible{outline:3px solid #a84208;outline-offset:3px}
+#main #iso-ingang #open[hidden]{display:none}
+
+.igx-method p,.igx-sources li,.igx-calculator-section details p{overflow-wrap:anywhere}
+</style>
 </head>
 <body class="light-page igx-page">
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
@@ -122,7 +155,7 @@ html[data-iso-route]{scroll-behavior:auto!important}
         <div>
           <a href="/duurzaam-wonen/" class="back-link">← Terug naar duurzaam rekenen</a>
           <span class="eyebrow">Bouwschil doorrekenen</span>
-          <h1>Isolatie en glas berekenen</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a><div id="iso-ingang" hidden><button type="button" aria-haspopup="dialog" aria-controls="studio" id="open">Mijn huis isoleren in 3D →</button></div><small id="uitleg3d" style="display:block;font:500 .9rem/1.35 Inter, sans-serif;margin:6px 0 12px">Vul in 3D de maten van je gevel, raam en deur in. Je ziet hoeveel m² gevel overblijft.</small><a class="sk-jump" href="#subsidie"><span class="sk-mini" style="background-position:0% 0%" aria-hidden="true"></span>Subsidie voor isolatie en glas ↓</a>
+          <h1>Isolatie en glas berekenen</h1><div class="keuzes reken-start"><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a><div id="iso-ingang" hidden><button type="button" aria-haspopup="dialog" aria-controls="studio" id="open" aria-describedby="uitleg3d">Mijn huis isoleren in 3D</button></div></div><small id="uitleg3d">3D is optioneel. Bekijk je gevel, raam en deur op maat.</small><a class="sk-jump" href="#subsidie"><span class="sk-mini" style="background-position:0% 0%" aria-hidden="true"></span>Subsidie voor isolatie en glas ↓</a>
           <p>Bereken de dikte, kosten en mogelijke besparing van isolatie of glas. Controleer ook je subsidie. Bij isolatie is een hogere Rd beter, bij glas een lagere Ug.</p>
 
         </div>
@@ -548,6 +581,6 @@ document.getElementById('header-offertes').addEventListener('click', event => {
 });
 </script>
 <dialog id="studio" aria-label="Mijn huis isoleren"><div id="iso-melding" hidden><p id="iso-bericht" role="status"></p><button id="iso-annuleer" type="button">Terug naar de rekenhulp</button><button type="button" id="iso-opnieuw" hidden>Opnieuw proberen</button></div></dialog>
-<script type="module" src="/isolatie-berekenen/huis-88a79e68fc7b08/ingang-9a4c0b5071e772.js" integrity="sha384-MDtd2zz+W1T2WBMBwS2M2RCHJu2udJ2f/Su4yS+orqTR/kDErihla60cYnWuNjEd"></script>
+<script type="module" src="/isolatie-berekenen/huis-88a79e68fc7b08/ingang-d7a10e5499b64d.js" integrity="sha384-/lNouZxHqJ+1QBDmLsedc4Cx1zwjb20lMXGVvNBqGPTdRhxmDAr+dd2JM5N004Y6"></script>
 </body>
 </html>

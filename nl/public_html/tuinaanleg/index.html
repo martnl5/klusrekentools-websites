@@ -5,7 +5,7 @@
 <meta property="og:title" content="Tuin ontwerpen: gratis online tuinplanner | Klusrekentools"><meta property="og:description" content="Ontwerp je tuin gratis online. Teken terras, pad, gras, planten en tuinhuis op maat en zie meteen hoeveel materiaal je nodig hebt. Zonder account."><meta property="og:url" content="https://klusrekentools.nl/tuinaanleg/">
 <meta property="og:image" content="https://klusrekentools.nl/klusrekentools-nl-18122026.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://klusrekentools.nl/klusrekentools-nl-18122026.jpg">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-huis39-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-huis39-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-huis39-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6"><link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=nl2812r2"><script src="/assets/js/consent.js?v=nl2812r2" defer></script><script src="/assets/js/analytics.js?v=20261219-tuin1" defer></script><script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-huis39-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-huis39-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-huis39-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6"><link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=ux3012e"><script src="/assets/js/consent.js?v=nl2812r2" defer></script><script src="/assets/js/analytics.js?v=20261219-tuin1" defer></script><script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
   <link rel="stylesheet" href="/assets/css/klusmaat.css?v=20261215-nl7a"><script src="/assets/js/mijn-klussen.js?v=20261215-nl7a" defer></script><script src="/assets/js/klusmaat.js?v=nl2812r2" defer></script>
 
 <link rel="stylesheet" href="/assets/css/woonstijl.css?v=nl2812r2">
@@ -75,19 +75,30 @@ body:has(#tuinvenster[open]){overflow:hidden}
 #tuinzicht button:focus-visible,#terugTuin:focus-visible{outline:3px solid #154c3b;outline-offset:2px}
 #tuinzicht [hidden],#terugTuin[hidden]{display:none!important}
 @media(min-width:720px){.handelingen #tuinzicht:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center}}
-@media(max-width:359px) and (max-height:600px){
- #tuinzicht:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:-6px 0 2px}
- #tuinzicht #open3{padding:3px 8px;max-width:162px;font-size:.95rem;gap:4px;line-height:1.16;border-radius:20px}
- #tuinzicht .tuinstart button:not([hidden]){padding:6px;min-width:57px}
-}
-@media(max-height:609px) and (max-width:365px) and (orientation:portrait){
- #rond .top{height:52px;min-height:52px}
- #main .kruimels{padding-top:0}
+@media screen and (max-width:365px) and (orientation:portrait){
+ #rond .top{height:auto;min-height:52px}
+ #main .kruimels{padding-top:2px}
  #main .tuinkop{padding-top:0}
- #main .tuinkop h1{font-size:1.32rem;line-height:1.04}
- #main .tuinmaten{margin-top:4px}
+ #main .tuinmaten{margin-top:5px}
  #main #atelier{margin-top:2px}
- #main #open3{min-height:44px}
+}
+</style>
+<style>
+@media screen{
+ #krt-consent-banner .krt-consent-actions .krt-consent-choice{justify-content:center}
+ html:has(#krt-consent-banner:not([hidden])){scroll-padding-bottom:min(65dvh,max(150px,calc(14rem - 65px)))}
+}
+@media screen and (max-width:640px){
+ #krt-consent-banner .krt-consent-inner .krt-consent-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.9rem),1fr))}
+}
+@media screen and (max-width:719px){
+ #atelier .tekentafel:has(#tuinzicht:not([hidden])),#atelier .tekentafel:has(#tuinzicht:not([hidden]))>.vlak{display:flex;flex-direction:column;align-items:stretch}
+ #atelier .tekentafel>.vlak{width:100%}
+ #atelier :is(.vlak,.tekentafel)>#tuinzicht:not([hidden]){display:contents}
+ #atelier #tuinzicht #open3{order:-2;align-self:center;margin:2px 0 6px;max-width:100%}
+ #atelier .vlak>.werkbeeld{width:100%;flex:none;order:-1}
+ #atelier #tuinzicht :is(.tuinstart,#zichtbericht){order:1}
+ #atelier .tekentafel:has(#tuinzicht:not([hidden]))>:is(.onderlijn,#terugTuin,.tuinvoorbeelden){order:2}
 }
 </style>
 </head><body><a class="skip-link" href="#main">Ga naar de inhoud</a>

@@ -9,10 +9,15 @@
 <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tuin.css" integrity="sha384-hYspTHIcf/K1a7CmAPtkKTwtbUxFcxT3PjkIuuD8JjucYBfR4Oesa/MBssRHzWtS">
 <script type="module" src="tuin-skr5.js" integrity="sha384-Ehz1e4riIBV8pP5sRgAVBrLyjqnhxJaZJqhcsSxTcnUF+IKIaY7dCsJtjAop5ZIw"></script>
+<style>
+#garden .top3 button#back3:after{content:none!important;display:none!important}
+html body #garden .top3 button#back3:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex-flow:row nowrap;gap:4px;min-width:54px;width:auto;min-height:44px;padding-inline:6px;font-size:.875rem;line-height:1.15}
+#garden[data-phone][data-compact] .top3 button#back3 span{display:none}
+</style>
 </head><body><div id="main"></div>
 <dialog id="garden" aria-labelledby="heading3">
-<div class="top3"><small id="versie10">KR2</small>
-<button id="back3" autofocus>←<span> Tuinplan</span></button><h2 id="heading3">Mijn tuin in 3D</h2>
+<div class="top3">
+<button id="back3" autofocus aria-label="Terug naar tuinplan"><span aria-hidden="true">←</span>Terug</button><h2 id="heading3">Mijn tuin in 3D</h2>
 <label class="sel"><span>Vlak kiezen</span><select id="zone" aria-label="Kies een vlak"></select></label>
 <span id="plan3">
 </span>

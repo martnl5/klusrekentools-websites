@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="/assets/css/site.css?v=20261130-rc-6">
     <link rel="stylesheet" href="/assets/css/calculator.css?v=20261130-rc-6">
-    <link rel="stylesheet" href="/assets/css/consent.css?v=nl2812r2">
+    <link id="krt-consent-styles" rel="stylesheet" href="/assets/css/consent.css?v=ux3012e">
     <script src="/assets/js/consent.js?v=nl2812r2" defer></script>
     <script src="/assets/js/analytics.js?v=20261216-m2" defer></script>
     <script src="/assets/js/site-shell.js?v=20261130-rc-6" defer></script>
@@ -57,6 +57,38 @@
 #aircoSamenvatting pre{user-select:text;-webkit-user-select:text}
 @media print{#kopieerPlan,#kopieStatus{display:none}}
 </style>
+<style>
+#main .keuzes:has(>.naar-invoer){display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:14px 0 7px}
+#main .keuzes:has(>.naar-invoer) >#airco3d{margin:0;max-width:100%;min-width:0}
+#main .keuzes:has(>.naar-invoer) >#airco3d[hidden]{display:none}
+#main .keuzes:has(>.naar-invoer) .naar-invoer,#main #airco3d .start3{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;max-width:100%;margin:0;padding:11px 16px;box-sizing:border-box;font:700 1.0625rem/1.35 Inter,"Segoe UI",sans-serif;text-decoration:none;border:2px solid #154c3b;border-radius:14px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#main .keuzes:has(>.naar-invoer) .naar-invoer{background:#154c3b;color:#fffef9}
+#main .keuzes:has(>.naar-invoer) .naar-invoer:hover{background:#163f34}
+#main #airco3d .start3{color:#154c3b;background:#fffef9}
+#main #airco3d .start3 svg{display:none}
+#main #airco3d .start3::before{content:"";flex:none;width:24px;height:24px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23154c3b' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 2 2 7.5v9L12 22l10-5.5v-9ZM2 7.5 12 13l10-5.5M12 13v9'/%3E%3C/svg%3E")}
+#main #airco3d .start3:hover{background:#e6efe6}
+#main #uitleg3d{display:block;color:#42594e;font:500 .96rem/1.42 Inter,"Segoe UI",sans-serif;margin:8px 0 10px}
+#main .keuzes:has(>.naar-invoer) :focus-visible,#main summary:focus-visible{outline:3px solid #a84208;outline-offset:3px}
+@media(max-width:680px){
+ #main .keuzes:has(>.naar-invoer){flex-direction:column;align-items:stretch}
+ #main .keuzes:has(>.naar-invoer) .naar-invoer,#main #airco3d .start3{width:100%;padding-inline:9px}
+}
+@media screen{
+ #krt-consent-banner .krt-consent-actions .krt-consent-choice{justify-content:center}
+ html:has(#krt-consent-banner:not([hidden])){scroll-padding-bottom:min(65dvh,max(150px,calc(14rem - 65px)))}
+}
+@media screen and (max-width:640px){
+ #krt-consent-banner .krt-consent-inner .krt-consent-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.9rem),1fr))}
+}
+</style><noscript><style>#main .reken-start,#main #uitleg3d{display:none!important}</style></noscript>
+<style>
+#main #airco3d .start3:not([hidden]){display:inline-flex;align-items:center;justify-content:center;color:#154c3b;background:#fffef9;border:2px solid #154c3b;min-height:54px;gap:9px}
+#main #airco3d .start3:hover{background:#e6efe6}
+#main #airco3d .start3:focus-visible{outline:3px solid #a84208;outline-offset:3px}
+#main #airco3d .start3[hidden]{display:none}
+
+</style>
 </head>
 
 <body><a class="skip-link" href="#main">Ga naar de inhoud</a>
@@ -66,11 +98,11 @@
         <header class="calc-hero igx-hero">
             <div class="wrap igx-hero-layout">
                 <div><a href="/duurzaam-wonen/" class="back-link">&larr; Terug naar Duurzaam Rekenen</a><span class="eyebrow">Duurzaam Rekenen</span>
-                    <h1>Airco berekenen: welk vermogen heb je nodig?</h1>
+                    <h1>Airco berekenen: welk vermogen heb je nodig?</h1><div class="keuzes reken-start"><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a>
 <div id="airco3d" hidden>
-<button class="start3" type="button" aria-haspopup="dialog" aria-describedby="eigen3"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7.5v9L12 22l10-5.5v-9ZM2 7.5 12 13l10-5.5M12 13v9"/></svg>Bekijk mijn kamer in 3D</button>
+<button class="start3" type="button" aria-haspopup="dialog" aria-describedby="uitleg3d eigen3"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7.5v9L12 22l10-5.5v-9ZM2 7.5 12 13l10-5.5M12 13v9"/></svg>Bekijk mijn kamer in 3D</button>
 <small id="eigen3"></small><span role="alert" id="aircoBericht"></span>
-</div><small id="uitleg3d" style="display:block;font:500 .9rem/1.35 Inter, sans-serif;margin:6px 0 12px">Kies een wand en bekijk in 3D de richting van de luchtstroom bij het bed.</small>
+</div></div><small id="uitleg3d">3D is optioneel. Bekijk waar de lucht naartoe stroomt.</small>
                     <p>Schat koelvermogen, BTU/h, stroomverbruik en een passende klasse met je eigen ruimte en gebruik.</p>
 
                 </div>
