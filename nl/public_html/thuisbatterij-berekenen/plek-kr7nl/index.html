@@ -1,0 +1,11 @@
+<!doctype html><html lang="nl" data-uitgave="website"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mijn batterijplek</title>
+<link rel="stylesheet" href="./studio.css" integrity="sha384-5xilNVEf214wBImEaxogzCSqgKRBlET9O0r7+VZ+JQqhTDqdO7/b+urcCFhbqV9m" onerror="parent.postMessage('batLoadError',location.origin)"></head>
+<body><i id="textSize" aria-hidden="true" style="position:fixed;visibility:hidden;width:1rem;height:1px"></i><div id="app">
+<header><button id="back">‹ Terug</button><b>Mijn batterijplek <small id="badge"></small></b><button id="undo"><span aria-hidden="true">↶ </span>Ongedaan maken</button></header>
+<div id="notice" role="status" hidden></div><main><div id="view"><div id="scene"></div><svg id="svg" aria-hidden="true"></svg><div id="labels"></div><button id="hit" aria-label="Batterij kiezen en verplaatsen"></button></div>
+<nav id="angles" aria-label="Aanzicht"></nav>
+<div id="result" role="status" aria-live="polite"></div></main>
+<aside><div id="handle"><div id="grip" aria-hidden="true"></div><nav id="tabs" aria-label="Bewerken"></nav><button id="fold" aria-expanded="true">Sluit</button></div>
+<section id="panel" aria-label="Instellingen"></section></aside>
+</div><script type="module" src="./app.js" integrity="sha384-DxshAENZImhhJ+qO67h9qh3L+Q2+EtH397mxPLmszzzOBbtKxLYSfCPZq4SS2Zmw" onerror="parent.postMessage('batLoadError',location.origin)"></script>
+</body></html>

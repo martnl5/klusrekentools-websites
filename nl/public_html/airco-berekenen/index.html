@@ -37,6 +37,26 @@
 <meta property="og:image" content="https://klusrekentools.nl/klusrekentools-nl-18122026.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<style id="aircoInbouw">#airco3d:not([hidden]){display:grid;justify-items:start;gap:6px;margin-block:14px 6px}
+#airco3d .start3,#aircoVenster button{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:#154c3b;color:white;min-height:50px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;text-align:left;line-height:1.35}
+#airco3d svg{flex:none}
+#airco3d small{font-size:.9rem;line-height:1.45;color:#374d45}
+#airco3d .start3:hover,#aircoVenster button:hover{background:#0d392d}
+#airco3d .start3:focus-visible,#aircoVenster button:focus-visible{outline:3px solid #975211;outline-offset:3px}
+#aircoBericht:empty{display:none}
+#aircoVenster{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;border:0;padding:0;margin:0;overflow:hidden;background:#fff}
+#aircoVenster iframe{display:block;width:100%;height:100%;border:0}
+#aircoVenster .aircoWacht:not([hidden]){position:absolute;inset:0;background:#f8faf6;display:grid;place-content:center;text-align:center;padding:12px;gap:16px;z-index:1}
+#aircoSamenvatting summary{display:flex;align-items:center;min-height:44px;text-decoration:underline;cursor:pointer}
+#aircoSamenvatting pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+@media print{#airco3d,#aircoVenster{display:none!important}}
+#airco3d .start3{scroll-margin-top:6px;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+#kopieerPlan{cursor:pointer;min-width:44px;min-height:48px;display:inline-flex;align-items:center;background:#154c3b;color:white;border:0;border-radius:10px;font:inherit;font-weight:700;padding:10px 14px;max-width:100%;overflow-wrap:anywhere}
+#kopieerPlan:focus-visible,#aircoSamenvatting pre:focus-visible{outline:3px solid #975211;outline-offset:3px}
+#kopieStatus:not(:empty){display:block;margin:.75rem 0}
+#aircoSamenvatting pre{user-select:text;-webkit-user-select:text}
+@media print{#kopieerPlan,#kopieStatus{display:none}}
+</style>
 </head>
 
 <body><a class="skip-link" href="#main">Ga naar de inhoud</a>
@@ -47,6 +67,10 @@
             <div class="wrap igx-hero-layout">
                 <div><a href="/duurzaam-wonen/" class="back-link">&larr; Terug naar Duurzaam Rekenen</a><span class="eyebrow">Duurzaam Rekenen</span>
                     <h1>Airco berekenen: welk vermogen heb je nodig?</h1>
+<div id="airco3d" hidden>
+<button class="start3" type="button" aria-haspopup="dialog" aria-describedby="eigen3"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7.5v9L12 22l10-5.5v-9ZM2 7.5 12 13l10-5.5M12 13v9"/></svg>Bekijk mijn kamer in 3D</button>
+<small id="eigen3"></small><span role="alert" id="aircoBericht"></span>
+</div>
                     <p>Schat koelvermogen, BTU/h, stroomverbruik en een passende klasse met je eigen ruimte en gebruik.</p>
 
                 </div>
@@ -88,7 +112,7 @@
                     </aside>
                 </div>
                 <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor airco aanvragen</a><span class="offerte-shortcut-partner">Via Slimster. Wij kunnen een vergoeding krijgen.</span></div>
-<div class="lead-slot" data-slimster-offerte="airco" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-airco-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-airco-heading">Wil je een airco laten installeren of onderhouden?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor installatie, onderhoud of reparatie van een airco. In twee korte stappen, gratis en vrijblijvend.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-airco-panel">Offerte voor airco aanvragen</button><div class="lead-cta-panel" id="offerte-airco-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
+<div class="lead-slot" data-slimster-offerte="airco" id="offerte-aanvraag" tabindex="-1"><section class="lead-cta" aria-labelledby="offerte-airco-heading"><span class="lead-cta-eyebrow">Werk laten uitvoeren</span><h2 class="lead-cta-title" id="offerte-airco-heading">Wil je een airco laten installeren of onderhouden?</h2><p class="lead-cta-text">Via Slimster kun je een aanvraag doen voor installatie, onderhoud of reparatie van een airco. In twee korte stappen, gratis en vrijblijvend.</p><button type="button" class="lead-cta-button" data-offerte-open aria-expanded="false" aria-controls="offerte-airco-panel">Offerte voor airco aanvragen</button><details hidden id="aircoSamenvatting"><summary>Bekijk je eigen aircoplan</summary><p>Je aircoplan gaat niet automatisch mee. Kopieer het als je het zelf wilt delen.</p><button id="kopieerPlan" type="button">Kopieer mijn aircoplan</button><span id="kopieStatus" role="status"></span><pre tabindex="0" aria-label="Je aircoplan"></pre></details><div class="lead-cta-panel" id="offerte-airco-panel" data-offerte-panel hidden></div><noscript><p>Voor het aanvraagformulier is JavaScript nodig. De calculator blijft beschikbaar.</p></noscript></section></div>
 <div class="kit-pair" role="group" aria-label="Android · Google Play">
 <a class="kit-link kit-tools" data-analytics-cta="download_android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;hl=nl&amp;gl=NL&amp;referrer=utm_source%3Dklusrekentools.nl%26utm_medium%3Dwebsite%26utm_campaign%3Dcalculator" target="_blank" rel="noopener noreferrer">
 <span class="kit-pic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 2h14v20H5z M8 6h8v3H8z M9 13h1m4 0h1m-6 4h1m4 0h1"/></svg></span>
@@ -282,6 +306,7 @@ document.getElementById('header-offertes').addEventListener('click', event => {
   button.click();
 });
 </script>
+<script defer src="/airco-berekenen/3d/koppeling-4baa222d0a2a7527.js" integrity="sha384-puPAjxJKr+g19v78UjGU2fpHH1Pd6eg0lwwbCtjWMtuyFtODd8AYZGlQwd6L5t4A"></script>
 </body>
 
 </html>

@@ -90,6 +90,26 @@ h1,h2,h3,h4,h5,h6 {hyphens:none; overflow-wrap:anywhere;}
 <link rel="stylesheet" href="/subsidies/check.css?v=rv281226a"><script src="/subsidies/regels.js?v=skdb80459b5092"></script><script type="module" src="/subsidies/later.js?v=nl2812r2"></script><meta property="og:image" content="https://klusrekentools.nl/klusrekentools-nl-18122026.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<style>
+#iso-ingang[hidden],#iso-downloads[hidden],#studio:not([open]),#studio [hidden]{display:none!important}
+#iso-ingang{display:block;margin:10px 0}
+#open,#iso-melding button,#iso-downloads button{box-sizing:border-box;cursor:pointer;min-height:48px;max-width:100%;border:1px solid #125441;border-radius:12px;padding:10px 15px;background:#125441;color:#fff;font:700 1rem/1.3 Inter,Arial,sans-serif;white-space:normal;overflow-wrap:anywhere}
+#open:hover,#iso-melding button:hover{background:#23655d}
+#open:focus-visible,#iso-melding button:focus-visible,#iso-downloads button:focus-visible{outline:3px solid #db890e;outline-offset:3px}
+#studio{padding:0;border:0;max-width:none;max-height:none;position:fixed;inset:auto;margin:0;overflow:hidden;color:#163d34;background:#f6f7f3}
+#studio::backdrop{background:#e8efeb}
+html:has(#studio[open]),body:has(#studio[open]){overflow:hidden;scroll-behavior:auto}
+#iso-melding{padding:18px;display:grid;align-content:safe center;justify-items:center;gap:12px;height:100%;box-sizing:border-box;overflow:auto}
+#iso-downloads{margin:12px 0}
+#iso-downloads button{background:white;color:#125441;margin:5px 5px 0 0}
+#summary{white-space:pre-line;overflow-wrap:anywhere}
+@media print{#iso-ingang,#studio,#iso-downloads{display:none!important}}
+
+#main>#iso-ingang,body>#iso-ingang{margin:0;padding:6px 14px;text-align:center}
+#iso-downloads summary{cursor:pointer;min-height:44px;padding:12px 0;box-sizing:border-box}
+
+html[data-iso-route]{scroll-behavior:auto!important}
+</style>
 </head>
 <body class="light-page igx-page">
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
@@ -102,7 +122,7 @@ h1,h2,h3,h4,h5,h6 {hyphens:none; overflow-wrap:anywhere;}
         <div>
           <a href="/duurzaam-wonen/" class="back-link">← Terug naar duurzaam rekenen</a>
           <span class="eyebrow">Bouwschil doorrekenen</span>
-          <h1>Isolatie en glas berekenen</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a><a class="sk-jump" href="#subsidie"><span class="sk-mini" style="background-position:0% 0%" aria-hidden="true"></span>Subsidie voor isolatie en glas ↓</a>
+          <h1>Isolatie en glas berekenen</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a><div id="iso-ingang" hidden><button type="button" aria-haspopup="dialog" aria-controls="studio" id="open">Mijn huis isoleren in 3D →</button></div><a class="sk-jump" href="#subsidie"><span class="sk-mini" style="background-position:0% 0%" aria-hidden="true"></span>Subsidie voor isolatie en glas ↓</a>
           <p>Bereken de dikte, kosten en mogelijke besparing van isolatie of glas. Controleer ook je subsidie. Bij isolatie is een hogere Rd beter, bij glas een lagere Ug.</p>
 
         </div>
@@ -416,7 +436,7 @@ h1,h2,h3,h4,h5,h6 {hyphens:none; overflow-wrap:anywhere;}
               <div data-platform-tip="ios" hidden><p>De webtool werkt volledig op iPhone en iPad. Je kunt hem via Deel toevoegen aan je beginscherm.</p><a class="btn btn-secondary" href="#insulationGlassForm">Verder in de webtool</a></div>
               <div data-platform-tip="desktop" hidden><p>Reken hier verder of gebruik de Android-app om projecten te bewaren, delen en exporteren.</p><div class="igx-action-row"><a class="btn btn-secondary" href="#insulationGlassForm">Webtool gebruiken</a><a data-analytics-cta="download_android" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Bekijk Android-app</a></div></div>
             </div>
-          </aside>
+          <details id="iso-downloads" hidden><summary>Berekening en overzicht bewaren</summary><p id="summary"></p><button id="calcDown" type="button" disabled>Download berekening</button><button id="quoteDown" type="button" disabled>Download overzicht</button></details></aside>
         </div>
 
         <div class="offerte-shortcut"><a class="offerte-shortcut-link" data-offerte-shortcut href="#offerte-aanvraag" aria-controls="offerte-aanvraag">Offerte voor isolatie of glas aanvragen</a><span class="offerte-shortcut-partner">Via Slimster. Wij kunnen een vergoeding krijgen.</span></div>
@@ -527,5 +547,7 @@ document.getElementById('header-offertes').addEventListener('click', event => {
   button.click();
 });
 </script>
+<dialog id="studio" aria-label="Mijn huis isoleren"><div id="iso-melding" hidden><p id="iso-bericht" role="status"></p><button id="iso-annuleer" type="button">Terug naar de rekenhulp</button><button type="button" id="iso-opnieuw" hidden>Opnieuw proberen</button></div></dialog>
+<script type="module" src="/isolatie-berekenen/huis-88a79e68fc7b08/ingang.js" integrity="sha384-q3IoX7QxofhGVio2P1HN7tDlb1TPIUXdpMOj3bE5sHytqXfYq2hBApReGDqo3Ril"></script>
 </body>
 </html>

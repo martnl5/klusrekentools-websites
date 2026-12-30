@@ -67,6 +67,22 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
 <meta property="og:image" content="https://klusrekentools.nl/klusrekentools-nl-18122026.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<style>
+#open3,#studio button{font:700 1rem/1.3 Inter,system-ui,sans-serif;cursor:pointer;min-height:48px;box-sizing:border-box;padding:11px 15px;border-radius:12px;border:1px solid #134b46;background:#134b46;color:white;max-width:100%;text-align:center;white-space:normal}
+#open3{display:block;margin:10px 0 12px;scroll-margin-block:65px var(--bat-safe,110px)}
+#open3:hover,#studio button:hover{background:#23655d}
+#open3:focus-visible,#studio button:focus-visible{outline:3px solid #db890e;outline-offset:3px}
+#studio{position:fixed;inset:auto;top:0;left:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;border:none;background:#f8f8f5;color:#163936}
+#studio iframe{width:100%;height:100%;display:block;border:none}
+html:has(#studio[open]),body:has(#studio[open]){overflow:hidden}
+#studio>p{margin:36px 20px 10px}
+#studio>button{margin:8px 0 0 20px;max-width:calc(100% - 40px)}
+#studio iframe.loading{visibility:hidden;position:absolute;inset:0}
+#bat-plek{white-space:pre-line;font-size:.95rem;line-height:1.45;margin:8px 0}
+#bat-plek:empty{display:none}
+#resultPanel #open3{width:100%;background:#ffcf77;color:#163936}
+@media(max-width:480px){#open3{font-size:.9375rem;padding:10px 8px;width:100%}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Ga naar de inhoud</a><header id="rond"><div class="top"><a href="/" class="woord"><svg width="44" height="46" viewBox="0 0 48 48" fill="none" stroke="#154c3b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 24 4l21 18M9 19v23h30V19"/><path stroke="#b9762b" d="M16 34h16M17 33v-6m7 6v-4m7 4v-6"/></svg>Klusrekentools</a><nav aria-label="Hoofdnavigatie"><details><summary>Rekentools</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a></nav><a class="actie" id="header-offertes" href="/#offertes">Offertes</a><details class="compact"><summary aria-label="Menu">☰</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details></div></header>
@@ -77,7 +93,7 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
     <div class="wrap">
         <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
         <span class="eyebrow">Duurzaam Rekenen</span>
-        <h1>Thuisbatterij berekenen: loont het vanaf 2027?</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a>
+        <h1>Thuisbatterij berekenen: loont het vanaf 2027?</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a><div id="bat-start"></div>
         <p>Vanaf 1 januari 2027 kun je niet meer salderen. Bereken wat dit jou kost en of een thuisbatterij dat verlies compenseert &mdash; met je eigen opwek, verbruik en energieprijzen.</p>
 
         <div class="deadline-banner">&#9888;&nbsp; Geen saldering vanaf 1 januari 2027 &mdash; <a href="/salderen-stopt/">lees hier wat er verandert</a></div>
@@ -472,7 +488,8 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
 
         const panel = document.getElementById('resultPanel');
         panel.style.display = 'block';
-        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if(document.getElementById('open3'))panel.dispatchEvent(new Event('bat-uitkomst'));
+        else panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function downloadExcel() {
@@ -512,6 +529,7 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
         const ws = XLSX.utils.aoa_to_sheet(wsData);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Thuisbatterij Berekening");
+        if(window.batteryRows)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(window.batteryRows()),"Mijn batterijplek");
         XLSX.writeFile(wb, "thuisbatterij-berekening.xlsx");
     }
 </script>
@@ -538,5 +556,7 @@ document.getElementById('header-offertes').addEventListener('click', event => {
   button.click();
 });
 </script>
+<dialog id="studio" aria-label="Mijn batterijplek"></dialog>
+<script src="/thuisbatterij-berekenen/plek-kr7nl/inbouw.js" integrity="sha384-rHiLYurbhiYy3e6yyt4L+pzg3SQ2XrAOz9O5GO96yR+P3LbRNWOsRILJ6HHH+DYE"></script>
 </body>
 </html>

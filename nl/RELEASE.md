@@ -1,3 +1,14 @@
+# Vier optionele 3D-planners op vijf Nederlandse pagina’s · 30 december 2026
+
+De gewone rekenhulpen blijven het startpunt. De planner laadt op verzoek. De volgorde en alle veertig paden staan in `nl.planners` in het manifest.
+
+- 15.18 uur [Thuisbatterij](https://klusrekentools.nl/thuisbatterij-berekenen/) KR4 met KR7
+- 15.20 uur [Airco](https://klusrekentools.nl/airco-berekenen/) KR2 met KR10
+- 15.21 uur [Isolatie](https://klusrekentools.nl/isolatie-berekenen/) KR2 met ISO-NL 1.0-rc4
+- 15.22 uur [Dak](https://klusrekentools.nl/dakoppervlak-berekenen/) en [Zonnepanelen](https://klusrekentools.nl/zonnepanelen-berekenen/) KR3 met KR14
+
+De site levert de modules van Thuisbatterij en Isolatie als .js voor het juiste bestandstype. De offertekeuze gebruikt de bestaande route. Prijzen, subsidie, glasberekening, meting en serviceworker zijn ongewijzigd. De vijf oorspronkelijke pagina’s zijn vooraf geverifieerd en buiten de webmap bewaard.
+
 # Schuttingen in de Nederlandse tuinplanner • 30 december 2026
 
 Op [Tuinaanleg](https://klusrekentools.nl/tuinaanleg/) is om 07.31 uur de koppeling KR5 met Schuttingen KR9 in tuin KR11 geactiveerd. De zes vrijgegeven paden staan in `nl.schuttingen.paths`. De pagina vervangt de eerdere versie in `nl.tuin.paths`. De zes eerdere middelen blijven beschikbaar voor open sessies. De nieuwe scripts en het venster hebben eigen adressen. De bestaande 2D-terugval en serviceworker zijn behouden. De afgeschermde herstelkopie is vooraf gecontroleerd.

@@ -131,7 +131,20 @@
 <meta property="og:image" content="https://klusrekentools.nl/klusrekentools-nl-18122026.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-</head>
+<style id="dakOpmaak">#dakStart{margin:12px 0 15px;max-width:100%;text-align:inherit}
+#dakStart[hidden],#dakVenster [hidden]{display:none!important}
+#dakStart .openDak,#dakVenster>div button{font:700 1rem/1.3 Inter,"Segoe UI",sans-serif;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;max-width:100%;background:#ffcf80;color:#123e34;border:1px solid #d49735;border-radius:12px;cursor:pointer;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+#dakStart .openDak:hover{background:#ffbd53}
+#dakStart svg{flex:none}
+#dakStart .openDak:focus-visible,#dakVenster>div button:focus-visible{outline:3px solid #a84208;outline-offset:3px}
+#dakStart small{display:block;font:500 .9rem/1.45 Inter,"Segoe UI",sans-serif;margin-top:6px;color:inherit}
+#dakStart [role=status]:empty{display:none}
+#dakVenster{margin:auto;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:#fff}
+#dakVenster iframe{display:block;width:100%;height:100%;border:0}
+#dakVenster>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;background:white;color:#123e34;z-index:1}
+html:has(#dakVenster[open]){overflow:hidden}
+html:has(#dakVenster[open]),body:has(#dakVenster[open]),#dakVenster,#dakVenster iframe{overscroll-behavior-x:none}
+</style></head>
 <body>
 <a class="skip-link" href="#main">Ga naar de inhoud</a><header id="rond"><div class="top"><a href="/" class="woord"><svg width="44" height="46" viewBox="0 0 48 48" fill="none" stroke="#154c3b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 24 4l21 18M9 19v23h30V19"/><path stroke="#b9762b" d="M16 34h16M17 33v-6m7 6v-4m7 4v-6"/></svg>Klusrekentools</a><nav aria-label="Hoofdnavigatie"><details><summary>Rekentools</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a></nav><a class="actie" id="header-offertes" href="/#offertes">Offertes</a><details class="compact"><summary aria-label="Menu">☰</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details></div></header>
 <script>document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#rond details[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});document.addEventListener('click',e=>{if(!e.target.closest('#rond details'))document.querySelectorAll('#rond details[open]').forEach(d=>d.open=false)})</script>
@@ -141,7 +154,7 @@
     <div class="wrap">
         <a href="/" class="back-link">&larr; Terug naar hoofdpagina</a>
         <span class="eyebrow">Duurzaam Rekenen</span>
-        <h1>Zonnepanelen kosten en terugverdientijd berekenen</h1><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a>
+        <h1>Zonnepanelen kosten en terugverdientijd berekenen</h1><div hidden id="dakStart"><button type="button" class="openDak" aria-haspopup="dialog" aria-describedby="dakUitleg"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l5-6 10 3 5 7-10-3-5-7m-3 5v9l10 4 6-4v-4m-6 8v-9M4 17l6-5"/></svg><span>Leg zonnepanelen in 3D</span></button><small id="dakUitleg">Alleen m² ingevuld? Dan zie je een voorbeelddak. Vul in 3D je eigen maten in.</small><small role="status"></small></div><a class="naar-invoer" href="#rekenstand">Meteen berekenen ↓</a>
         <p>Bereken hoeveel zonnepanelen je nodig hebt, wat je investering oplevert en wanneer ze zich hebben terugverdiend. Inclusief actuele energietarieven en wat het betekent dat de salderingsregeling op 1 januari 2027 stopt.</p>
 
         <div class="deadline-banner">&#9888;&nbsp; Geen saldering vanaf 1 januari 2027 &mdash; <a href="/salderen-stopt/">lees hier wat er verandert</a></div>
@@ -1364,5 +1377,5 @@ document.getElementById('header-offertes').addEventListener('click', event => {
   button.click();
 });
 </script>
-</body>
+<script defer src="/dakoppervlak-berekenen/3d/koppeling-bf9e616f14bbf6e3.js" integrity="sha384-NHmFoA3n9tVDHZHl02SvD9TpPTU7oDA3kigMcfal4urqWGdiSKpwmfef/+X0q3A4"></script></body>
 </html>

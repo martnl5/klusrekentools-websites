@@ -190,6 +190,14 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
     const cache = new Set();
     if (nl) {
       const { createHash } = require('node:crypto');
+      const planners = Object.values(nl.planners).flatMap(item => item.paths);
+      assert.equal(new Set(planners).size, 40);
+      for (const file of planners) {
+        const data = fs.readFileSync(path.join(DIR.nl, file));
+        const entry = nl.files.find(item => item.path === 'public_html/' + file);
+        assert.equal(createHash('sha256').update(data).digest('hex'), entry.sha256, file);
+        assert.equal(data.length, entry.bytes, file);
+      }
       const release = nl.release;
       const tuin = nl.tuin.paths;
       const map = 'tuinaanleg/tuin3d/';
@@ -264,11 +272,19 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       const html = fs.readFileSync(file, 'utf8');
       if (nl) {
         const rel = path.relative(DIR.nl, file).split(path.sep).join('/');
-        const published = nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel) || nl.schuttingen.paths.includes(rel);
+        const modules = Object.values(nl.planners).find(item => item.paths.includes(rel));
+        const published = !!modules || nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel) || nl.schuttingen.paths.includes(rel);
         // Deze twee oude hulppagina's vallen buiten de 42 sitemaproutes.
         if (!published) assert.ok(['404.html', 'offline/index.html'].includes(rel), rel);
         for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]+?\.(?:js|css)(?:\?[^"]*)?)"/g)) {
           if (published) {
+            // Nieuwe middelen worden op aanvraag geladen en afzonderlijk op inhoud getoetst.
+            if (modules && modules.paths.includes(url.slice(1))) {
+              const data = fs.readFileSync(path.join(DIR.nl, url.slice(1)));
+              const sri = require('node:crypto').createHash('sha384').update(data).digest('base64');
+              assert.ok(html.includes('sha384-' + sri), url);
+              continue;
+            }
             if (rel === 'tuinaanleg/index.html' && url === '/tuinaanleg/tuin3d/plan-skr5.js') {
               assert.ok(cache.has('/assets/js/tuinplanner-20261223.d9dd29c2408c.js'));
               continue;
