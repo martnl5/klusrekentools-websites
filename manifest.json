@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 211,
+    "count": 215,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -579,8 +579,8 @@
       },
       {
         "path": "public_html/klinkers-per-m2-berekenen/index.html",
-        "sha256": "731dde008e25851356dd05202c96672a4dbd4fc34dfd7bd462dc26a9c89e227d",
-        "bytes": 55061
+        "sha256": "7f511f0b9d313665cf621595c9fdd7643e154eb90325641ad5a6f94985597999",
+        "bytes": 60059
       },
       {
         "path": "public_html/laadpaal-berekenen/index.html",
@@ -729,8 +729,8 @@
       },
       {
         "path": "public_html/grind-berekenen/index.html",
-        "sha256": "5aafb8834e16d760479225f57433ba8a3d1a43c4a9d96cc22f76d8edd812dd10",
-        "bytes": 15437
+        "sha256": "5aa3560faffd9bf14573c5f8f9bf5617041e9a8f32a8f0248740679e867d0283",
+        "bytes": 15587
       },
       {
         "path": "public_html/hellingshoek-berekenen/index.html",
@@ -764,8 +764,8 @@
       },
       {
         "path": "public_html/tuinaanleg/index.html",
-        "sha256": "367aaa9d46739c430d25270191be276638521e167352833bb9dfcf2d443a6b92",
-        "bytes": 59620
+        "sha256": "41da76124d507b594e7dd4e472ce104ca55b2db5a82d3c959ab73fe6e6f0c3c5",
+        "bytes": 59878
       },
       {
         "path": "public_html/tuinhuis-berekenen/index.html",
@@ -1056,6 +1056,26 @@
         "path": "public_html/thuisbatterij-berekenen/plek-kr7nl/inbouw-3eb0f056727425.js",
         "sha256": "3eb0f056727425f48a83a2377b5b1ffaa3139d1cb862bcf2d4caa7c392ea34ce",
         "bytes": 10565
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/kaart.js",
+        "sha256": "46ddb520c127a11aba36f55a0054054c7937c63b362de7fa4158ee6d3683be97",
+        "bytes": 14544
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/plan.js",
+        "sha256": "f142cde7727acf1b9517ded2e877b833c8ee5a26b9d60236d25694a85ec7326a",
+        "bytes": 143820
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/start.js",
+        "sha256": "aeec7bcbd3b4beb4dafa8efefa08cd80c768c09bb649b738ac0ce7d944cf5ba2",
+        "bytes": 20198
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/stijl.css",
+        "sha256": "e490ab9cf953562712ff4ceb4d8e257a19720df4b7a19d05bac286790a849e11",
+        "bytes": 2536
       }
     ],
     "release": {
@@ -1365,6 +1385,19 @@
           ]
         }
       }
+    },
+    "materialen": {
+      "id": "M1.1-NL",
+      "published": "2026-12-30T17:18:27+01:00",
+      "paths": [
+        "assets/materialen-nl-m1-1/kaart.js",
+        "assets/materialen-nl-m1-1/plan.js",
+        "assets/materialen-nl-m1-1/start.js",
+        "assets/materialen-nl-m1-1/stijl.css",
+        "grind-berekenen/index.html",
+        "klinkers-per-m2-berekenen/index.html",
+        "tuinaanleg/index.html"
+      ]
     }
   },
   "de": {

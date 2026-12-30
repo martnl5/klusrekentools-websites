@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/css/klusofferte.css?v=20261217-off1">
 <link rel="stylesheet" href="/assets/css/tuin-offerte-191226.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://klusrekentools.nl/"}, {"@type": "ListItem", "position": 2, "name": "Tuinaanleg", "item": "https://klusrekentools.nl/tuinaanleg/"}]}</script>
-<script defer blocking="render" src="/tuinaanleg/tuin3d/plan-skr5.js" integrity="sha384-P2YSDbcurKgSz/EEsT7UyyxqR5V4TS6yGC25Wsq4I56mDmGQ1siTPJ+6AW0sIXDQ"></script>
+<script defer blocking="render" src="/assets/materialen-nl-m1-1/plan.js" integrity="sha384-o666iXIn3bpuaK3yAWvCzR4g60p4IaUU7LZPu2J7FGDGRlHnTZF1ppMejSyk6Fpp"></script>
 <script>document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('#velden[hidden]')&&!document.getElementById('tuinvenster')){const js=document.createElement('script');js.src='/assets/js/tuinplanner-20261223.d9dd29c2408c.js';document.head.append(js)}},{once:true})</script>
 <script defer src="/assets/js/slimster-offertes.js?v=nl2812r2"></script>
 <script defer src="/assets/js/tuinplanner-offerte-20261223.js?v=nl2812r2"></script>
@@ -97,7 +97,7 @@ body:has(#tuinvenster[open]){overflow:hidden}
 <main id="main" class="tuin plan" data-tool="plan">
 <div class="breed"><nav class="kruimels" aria-label="Kruimelpad"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Tuinaanleg</span></nav>
 <div class="tuinkop"><div><h1>Ontwerp je tuin gratis online</h1>
- <p>Sleep een rand of tik op een maat.</p></div><a href="#planner">Alle maten invullen ↓</a></div>
+ <p id="materiaal-intro" style="line-height:1.2;margin-bottom:0">Kies in 3D de materialen voor je terras of oprit en maak je boodschappenlijst.</p></div><a href="#planner">Alle maten invullen ↓</a></div>
 <div class="vakken tuinmaten" role="group" aria-label="Afmetingen van je tuin" hidden><label><span>Breedte</span><b><input form="velden" type="text" inputmode="decimal" autocomplete="off" id="breed" name="breed" value="6" data-unit="m" data-min="0.1" data-max="100" maxlength="12" aria-describedby="melding"><i>m</i></b></label><label><span>Diepte</span><b><input form="velden" type="text" inputmode="decimal" autocomplete="off" id="diep" name="diep" value="10" data-unit="m" data-min="0.1" data-max="100" maxlength="12" aria-describedby="melding"><i>m</i></b></label></div>
  <noscript><svg viewBox="0 0 476 366" role="img" aria-label="Voorbeeldtuin van zes bij tien meter, met links een pad naar de poort, in het midden gras en rechts een strook planten." xmlns="http://www.w3.org/2000/svg">
  <defs>
@@ -254,4 +254,5 @@ body:has(#tuinvenster[open]){overflow:hidden}
 <button type="button" class="lead-cta-button" data-offerte-open>Formulier opnieuw laden</button>
 <div data-offerte-panel></div>
 </div></section></div></dialog>
+<script defer src="/assets/materialen-nl-m1-1/start.js" integrity="sha384-gwD8RNet61BHJz/LXYXbB27oC2fx84XKXG22du5c+pNRqKzb7adDnToz+yhZuTsZ"></script>
 </body></html>

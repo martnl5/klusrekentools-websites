@@ -208,7 +208,11 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       assert.deepEqual(tuin, ['beeld.html', 'dm.woff2', 'licenties.txt', 'plan.js', 'tuin.css', 'tuin.js'].map(x => map + x).concat('tuinaanleg/index.html'));
       const schuttingen = nl.schuttingen.paths;
       assert.deepEqual(schuttingen, ['schutting.css', 'schutting.js', 'tuin-skr5.js', 'beeld-skr5.html', 'plan-skr5.js'].map(x => map + x).concat('tuinaanleg/index.html'));
-      for (const file of new Set([...tuin, ...schuttingen])) {
+      const materialen = nl.materialen.paths;
+      const materiaalMap = 'assets/materialen-nl-m1-1/';
+      const paginas = ['grind-berekenen/index.html', 'klinkers-per-m2-berekenen/index.html', 'tuinaanleg/index.html'];
+      assert.deepEqual(materialen, ['kaart.js', 'plan.js', 'start.js', 'stijl.css'].map(x => materiaalMap + x).concat(paginas));
+      for (const file of new Set([...tuin, ...schuttingen, ...materialen])) {
         const entry = nl.files.find(item => item.path === 'public_html/' + file);
         const data = fs.readFileSync(path.join(DIR.nl, file));
         assert.equal(data.length, entry.bytes, file);
@@ -217,6 +221,19 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       const page = fs.readFileSync(path.join(DIR.nl, 'tuinaanleg/index.html'), 'utf8');
       const frame = fs.readFileSync(path.join(DIR.nl, map, 'beeld-skr5.html'), 'utf8');
       assert.match(page, /Bekijk mijn tuin in 3D/);
+      assert.match(page, /id="materiaal-intro"/);
+      for (const file of paginas) {
+        const html = fs.readFileSync(path.join(DIR.nl, file), 'utf8');
+        if (file.startsWith('klinkers-')) assert.match(html, /id="m11-klinkers"/);
+        for (const script of file === 'tuinaanleg/index.html' ? ['plan.js', 'start.js'] : ['start.js']) {
+          const data = fs.readFileSync(path.join(DIR.nl, materiaalMap, script));
+          const hash = createHash('sha384').update(data).digest('base64');
+          assert.ok(html.includes('src="/' + materiaalMap + script + '" integrity="sha384-' + hash + '"'), file);
+        }
+      }
+      const koppeling = fs.readFileSync(path.join(DIR.nl, materiaalMap, 'plan.js'), 'utf8');
+      assert.ok(koppeling.includes('/tuinaanleg/tuin3d/beeld-skr5.html'));
+      assert.ok(!page.includes('plan-skr5.js'));
       assert.doesNotMatch(page, /tuintegels-k017|tt-resultaat/);
       assert.match(frame, /noindex/);
       const plan = fs.readFileSync(path.join(DIR.nl, map, 'plan-skr5.js'), 'utf8');
@@ -226,7 +243,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
         const hash = createHash('sha384').update(fs.readFileSync(path.join(DIR.nl, map, file))).digest('base64');
         assert.ok(model.includes(file) && model.includes('sha384-' + hash), file);
       }
-      for (const [file, doc] of [['plan-skr5.js', page], ['tuin-skr5.js', frame], ['tuin.css', frame]]) {
+      for (const [file, doc] of [['tuin-skr5.js', frame], ['tuin.css', frame]]) {
         const hash = createHash('sha384').update(fs.readFileSync(path.join(DIR.nl, map, file))).digest('base64');
         assert.ok(doc.includes(file + '" integrity="sha384-' + hash + '"'), file);
       }
@@ -289,7 +306,8 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
               assert.ok(html.includes('sha384-' + sri), url);
               continue;
             }
-            if (rel === 'tuinaanleg/index.html' && url === '/tuinaanleg/tuin3d/plan-skr5.js') {
+            if (nl.materialen.paths.includes(rel) && url === '/assets/materialen-nl-m1-1/start.js') continue;
+            if (rel === 'tuinaanleg/index.html' && url === '/assets/materialen-nl-m1-1/plan.js') {
               assert.ok(cache.has('/assets/js/tuinplanner-20261223.d9dd29c2408c.js'));
               continue;
             }

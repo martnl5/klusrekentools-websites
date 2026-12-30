@@ -1,0 +1,39 @@
+.krt-materialen{--krt-kaart:6;font:var(--krt-basis,medium)/1.44 system-ui,sans-serif;color:#173c34;background:#fffef9;overflow-wrap:anywhere;letter-spacing:normal}
+*{box-sizing:border-box}
+[hidden],p:empty{display:none!important}
+article{padding:clamp(12px,4vw,24px);padding-top:14px}
+h2,h3,p{margin:0}
+h2{font:700 1.48em/1.17 Georgia,serif;color:#0f4538}
+#context,#uitleg,#over,#aantal,#keuzetekst{font-size:.91em;margin-top:5px}
+#uitleg{color:#415e54;margin-top:10px}
+button,input,select,a,summary{min-height:44px;font:inherit;scroll-margin-block:85px 20px;max-width:100%}
+button,a,input,select{border:1px solid #79988b;border-radius:10px;padding:9px 11px;background:white;color:#0d493b}
+a,button,summary,select{cursor:pointer}
+a,button{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:650;line-height:1.24;text-decoration:none}
+button:hover,a:hover,summary:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #1464a3;outline-offset:3px}
+.tekst{color:#155a48;text-decoration:underline;border:0;background:transparent;text-align:left;padding:6px 0;font-size:.92em;justify-content:flex-start}
+label{display:block;font-weight:650;margin:10px 0 5px}
+select,input,textarea{width:100%;min-width:0}
+select{white-space:normal;text-overflow:ellipsis}
+.bon{margin-top:14px;background:#e6f2e7;border:1px solid #c5decd;border-radius:14px;padding:13px 15px}
+#controle:not(:empty){font-size:.92em;line-height:1.35;margin-top:8px;padding-left:9px;border-left:3px solid #957220;color:#443714}
+#bron{font-size:.92em}
+#som{font-weight:620}
+h3{font-size:1.32em;line-height:1.22;color:#0c4938;border-top:1px solid #a6c4ac;margin-top:10px;padding-top:10px}
+#aantal{font-size:1.02em;font-weight:600}
+#over{color:#214e40}
+#fout{color:#992e17;font-weight:600;margin-top:6px}
+#artikel{display:block;margin:12px 0 4px}
+#link{margin:8px 0}
+.doen{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.doen>*{flex:1 1 7.7em;padding:9px 6px}
+#kopie{color:white;background:#0e503f;border-color:#0e503f}
+summary{padding:11px 0;color:#174e3c;font-weight:600}
+textarea{font:inherit;background:white;border:1px solid #66877a;border-radius:8px;padding:9px;color:#163932}
+#melding:not(:empty){padding:9px 0}
+details{border-bottom:1px solid #cfdcd4}
+@media (forced-colors:active){button,a,input,select,.bon{border:2px solid ButtonText}:focus-visible{outline:3px solid Highlight}}
+article{container-type:inline-size}
+#gekozen{display:none;margin-top:5px;font-size:.92em}
+@container(max-width:17em){#gekozen{display:block}}

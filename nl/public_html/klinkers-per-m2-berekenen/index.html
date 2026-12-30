@@ -772,35 +772,36 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
                 <button class="btn-calculate" type="submit">Bereken klinkers</button>
             </form>
 
-            <aside class="result-panel igx-result" id="resultPanel" aria-live="polite">
+            <p id="rekenstatus" role="status">Berekenen lukt nu niet. Controleer of JavaScript is ingeschakeld en laad de pagina opnieuw.</p>
+            <aside class="result-panel igx-result" id="resultPanel" hidden aria-live="polite">
                 <div class="result-label">Aantal per vierkante meter</div>
-                <div class="result-value" id="klinkersPerM2">50</div>
+                <div class="result-value" id="klinkersPerM2"></div>
                 <div class="result-unit">klinkers per m&sup2;</div>
-                <p class="result-summary" id="resultSummary">Voor 24 m&sup2; heb je ongeveer 1.200 klinkers nodig. Inclusief 5% snijverlies adviseren we <strong>1.260 klinkers</strong>.</p>
+                <p class="result-summary" id="resultSummary"></p>
                 <dl class="result-grid">
                     <div class="result-row">
                         <dt>Ingevoerd formaat</dt>
-                        <dd id="resultFormaat">20 &times; 10 cm</dd>
+                        <dd id="resultFormaat"></dd>
                     </div>
                     <div class="result-row">
                         <dt>Voegbreedte</dt>
-                        <dd id="resultVoeg">0 mm</dd>
+                        <dd id="resultVoeg"></dd>
                     </div>
                     <div class="result-row">
                         <dt>Oppervlak</dt>
-                        <dd id="resultOppervlak">24 m&sup2;</dd>
+                        <dd id="resultOppervlak"></dd>
                     </div>
                     <div class="result-row">
                         <dt>Netto aantal</dt>
-                        <dd id="resultNetto">1.200 klinkers</dd>
+                        <dd id="resultNetto"></dd>
                     </div>
                     <div class="result-row">
                         <dt>Extra door snijverlies</dt>
-                        <dd id="resultExtra">60 klinkers</dd>
+                        <dd id="resultExtra"></dd>
                     </div>
                     <div class="result-row">
                         <dt>Totaal besteladvies</dt>
-                        <dd id="resultTotaal">1.260 klinkers</dd>
+                        <dd id="resultTotaal"></dd>
                     </div>
                 </dl>
                 <p class="disclaimer">Deze berekening is een praktisch hulpmiddel. Het werkelijke aantal kan afwijken door legverband, paswerk, breuk, randafwerking en productspecificaties van de leverancier.</p>
@@ -959,7 +960,107 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
 <details class="krt-gids"><summary>Verduurzamen en besparen</summary><nav aria-label="Rekentools voor verduurzaming"><a href="/subsidies/">Subsidiecheck</a><a href="/warmtepomp-berekenen/">Warmtepomp</a><a href="/isolatie-berekenen/">Isolatie en glas</a><a href="/thuisbatterij-berekenen/">Thuisbatterij</a><a href="/zonnepanelen-berekenen/">Zonnepanelen</a></nav></details>
 <footer><div class="wrap"><p><a href="/voor-makelaars/">Voor makelaars</a></p></div></footer>
 
-    <script src="/js/klinker-calculator.js?v=20261130-rc-6"></script>
+    <script id="m11-klinkers">
+(function (global) {
+    'use strict';
+
+function tel(a,l,b,f,r){
+ const voeg=maal(breuk(f),breuk(.1))
+ const oppervlak=maal(plus(breuk(l),voeg),plus(breuk(b),voeg))
+ const netto=boven(maal(breuk(a),breuk(10000)),oppervlak)
+ return {netto,totaal:per(netto,r,1)}
+}
+const eis=(ok,bericht)=>{if(!ok)throw new RangeError(bericht)}
+const getal=(n,naam,max,min=Number.MIN_VALUE)=>{
+ eis(typeof n==='number'&&Number.isFinite(n),naam+' ontbreekt of is geen getal.')
+ eis(n>=min&&n<=max,naam+' valt buiten bereik.')
+ return n
+}
+const heel=(n,naam,max=Number.MAX_SAFE_INTEGER)=>{
+ getal(n,naam,max);eis(Number.isSafeInteger(n),naam+' moet een heel getal zijn.');return n
+}
+const schoon=x=>Number(x.toPrecision(14))
+// Vergelijk decimale maten als breuken bij het afronden op een verpakking.
+function breuk(x){
+ const [m,e=0]=String(x).split('e'),[a,b='']=m.split('.'),n=b.length-Number(e)
+ return [BigInt(a+b)*10n**BigInt(Math.max(-n,0)),10n**BigInt(Math.max(n,0))]
+}
+const maal=([a,b],[c,d])=>[a*c,b*d]
+const plus=([a,b],[c,d])=>[a*d+b*c,b*d]
+const boven=([a,b],[c,d])=>heel(Number((a*d+b*c-1n)/(b*c)),'Aantal')
+const met=(x,r)=>maal(breuk(x),plus(breuk(100),breuk(r)))
+const per=(x,r,y)=>boven(met(x,r),maal(breuk(y),breuk(100)))
+
+    function parseDutchNumber(value) {
+        if (typeof value === 'number') return Number.isFinite(value) ? value : NaN;
+        var text = String(value == null ? '' : value).trim().replace(/\s/g, '');
+        if (!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(text)) return NaN;
+        if (/^[1-9]\d{0,2}\.\d{3}$/.test(text)) return NaN;
+        text = text.replace(',', '.');
+        var number = Number(text);
+        return Number.isFinite(number) ? number : NaN;
+    }
+
+    function calculateKlinkers(input) {
+        var lengteCm = parseDutchNumber(input.lengteCm);
+        var breedteCm = parseDutchNumber(input.breedteCm);
+        var voegMm = parseDutchNumber(input.voegMm);
+        var oppervlakM2 = parseDutchNumber(input.oppervlakM2);
+        var snijverliesPct = parseDutchNumber(input.snijverliesPct);
+        var errors = {};
+
+        if (!(lengteCm > 0)) errors.lengteCm = 'Vul een lengte groter dan 0 cm in.';
+        else if (lengteCm > 1000) errors.lengteCm = 'Vul een lengte van maximaal 1.000 cm in.';
+        if (!(breedteCm > 0)) errors.breedteCm = 'Vul een breedte groter dan 0 cm in.';
+        else if (breedteCm > 1000) errors.breedteCm = 'Vul een breedte van maximaal 1.000 cm in.';
+        if (!(voegMm >= 0)) errors.voegMm = 'Vul een voegbreedte van 0 mm of meer in.';
+        else if (voegMm > 100) errors.voegMm = 'Vul een voegbreedte van maximaal 100 mm in.';
+        if (!(oppervlakM2 > 0)) errors.oppervlakM2 = 'Vul een oppervlakte groter dan 0 m² in.';
+        else if (oppervlakM2 > 1000000) errors.oppervlakM2 = 'Vul een oppervlakte van maximaal 1.000.000 m² in.';
+        if (!(snijverliesPct >= 0 && snijverliesPct <= 50)) errors.snijverliesPct = 'Kies een snijverlies tussen 0% en 50%.';
+
+        if (Object.keys(errors).length) return { valid: false, errors: errors };
+
+        var effectieveLengteCm = lengteCm + voegMm / 10;
+        var effectieveBreedteCm = breedteCm + voegMm / 10;
+        var klinkersPerM2 = 10000 / (effectieveLengteCm * effectieveBreedteCm);
+        var nettoAantal, totaalBesteladvies;
+        try {
+            var telwerk = tel(oppervlakM2,lengteCm,breedteCm,voegMm,snijverliesPct);
+            nettoAantal = telwerk.netto; totaalBesteladvies = telwerk.totaal;
+        } catch (_) { nettoAantal = NaN; }
+
+        if (![effectieveLengteCm, effectieveBreedteCm, klinkersPerM2, nettoAantal, totaalBesteladvies].every(Number.isFinite) || klinkersPerM2 <= 0 || nettoAantal <= 0 || totaalBesteladvies <= 0) {
+            return {
+                valid: false,
+                errors: { oppervlakM2: 'Met deze waarden kan geen bruikbaar besteladvies worden berekend.' }
+            };
+        }
+
+        return {
+            valid: true,
+            errors: {},
+            lengteCm: lengteCm,
+            breedteCm: breedteCm,
+            voegMm: voegMm,
+            oppervlakM2: oppervlakM2,
+            snijverliesPct: snijverliesPct,
+            effectieveLengteCm: effectieveLengteCm,
+            effectieveBreedteCm: effectieveBreedteCm,
+            klinkersPerM2: klinkersPerM2,
+            nettoAantal: nettoAantal,
+            extraSnijverlies: totaalBesteladvies - nettoAantal,
+            totaalBesteladvies: totaalBesteladvies
+        };
+    }
+
+    global.KlinkerCalculator = {
+        parseDutchNumber: parseDutchNumber,
+        calculateKlinkers: calculateKlinkers
+    };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
     <script>
         (function() {
             const form = document.getElementById('klinkerForm');
@@ -974,6 +1075,7 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
                 maximumFractionDigits: 1
             });
             const api = window.KlinkerCalculator;
+            if (!api || typeof api.calculateKlinkers !== "function") return;
 
             function getInput() {
                 return fields.reduce(function(values, field) {
@@ -985,6 +1087,7 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
             function setError(field, message) {
                 const input = document.getElementById(field);
                 const error = document.getElementById(field + '-error');
+                if(message && /^\d{1,3}\.\d{3}$/.test(input.value.trim())) message='Gebruik een komma voor decimalen of schrijf duizendtallen zonder punt.';
                 input.setAttribute('aria-invalid', message ? 'true' : 'false');
                 error.textContent = message || '';
             }
@@ -1059,6 +1162,7 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
             });
 
             render(false);
+            document.getElementById('rekenstatus').remove();
         })();
     </script>
     <section class="app-download-strip">
@@ -1076,6 +1180,7 @@ document.getElementById('header-offertes').addEventListener('click', event => {
   button.click();
 });
 </script>
+<script defer src="/assets/materialen-nl-m1-1/start.js" integrity="sha384-gwD8RNet61BHJz/LXYXbB27oC2fx84XKXG22du5c+pNRqKzb7adDnToz+yhZuTsZ"></script>
 </body>
 
 </html>

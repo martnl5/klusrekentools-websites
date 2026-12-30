@@ -1,3 +1,9 @@
+# Materialen M1.1-NL · 30 december 2026 om 17.18.27 uur Nederlandse tijd
+
+Tuinaanleg, Klinkers per m² en Grind hebben een boodschappenlijst. Tuinaanleg gebruikt de nieuwe koppeling bij de bestaande tuinplanner met schutting. De klinkerberekening werkt ook als de lijst ontbreekt. De vier middelen waren vanaf 17.18.07 uur beschikbaar. De eerdere tuinbestanden, gedeelde scripts en serviceworker zijn behouden.
+
+Pakket met SHA-256 da6118c562927fc7b7c94fad2532156e83dcd10e06edd022592f9f2fa420d573. De drie oorspronkelijke pagina’s zijn apart bewaard. Laat na plaatsing of herstel elke pagina online laden om een eerdere cache te vervangen. Houd bij herstel de vier middelen beschikbaar voor open sessies.
+
 # NL-H2 · 30 december 2026 om 16.34.27 uur Nederlandse tijd
 
 Vijf bestaande Nederlandse rekenhulpen hebben nu een zichtbare uitleg over 3D in hun HTML. Bij Thuisbatterij verhuist die met de knop naar de uitkomst. Isolatie exporteert de berekening zonder navigatieteksten. Dakoppervlak en Zonnepanelen leggen de externe offertekeuze vooraf uit. Bij Airco blijft de waarschuwing over het niet meesturen van het plan behouden.
