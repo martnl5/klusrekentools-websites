@@ -18,7 +18,7 @@
   };
   const wrap = shortcut.closest('.offerte-shortcut');
   const panel = document.getElementById('resultPanel');
-  const question = IN_RESULT[slot.getAttribute('data-slimster-offerte')];
+  const question = IN_RESULT[slot.dataset.slimsterOfferte || slot.dataset.bobexOfferte];
   if (wrap && panel && question) {
     const lead = document.createElement('span');
     lead.className = 'offerte-shortcut-lead';

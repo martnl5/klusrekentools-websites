@@ -10,7 +10,7 @@
 
   const STORAGE_KEY = 'klusrekentools_project_items_v1';
   const LEGACY_STORAGE_KEY = 'kluscoach-checklist';
-  const CATEGORIES = Object.freeze({ overig: 'Overig', tegels: 'Tegels', lijm: 'Lijm', voegmiddel: 'Voegmiddel', voegzand: 'Voegzand', klinkers: 'Klinkers', laminaat: 'Laminaat', ondervloer: 'Ondervloer', verf: 'Verf', beton: 'Beton', metselstenen: 'Metselstenen', mortel: 'Mortel', cement: 'Cement', zand: 'Zand', grind: 'Grind', gereedschap: 'Gereedschap' });
+  const CATEGORIES = Object.freeze({ overig: 'Overig', tegels: 'Tegels', lijm: 'Lijm', voegmiddel: 'Voegmiddel', voegzand: 'Voegzand', klinkers: 'Klinkers', laminaat: 'Laminaat', ondervloer: 'Ondervloer', verf: 'Verf', beton: 'Beton', metselstenen: 'Metselstenen', mortel: 'Mortel', cement: 'Cement', zand: 'Zand', grind: 'Grind', split: 'Split', grond: 'Grond', egaline: 'Egaline', gereedschap: 'Gereedschap' });
   const validCategory = (value) => Object.prototype.hasOwnProperty.call(CATEGORIES, value);
   const MAX_ITEMS = 100;
   const MAX_TEXT_LENGTH = 120;

@@ -40,6 +40,43 @@
     }
   });
 
+  // Compact menu on mobile. Preserve the original anchors and app tab state.
+  const tabs = document.querySelector('.platform-header .product-tabs');
+  if (tabs && !tabs.querySelector('.nav-short')) {
+    const labels = {
+      '/duurzaam-wonen/': 'Duurzaam', '#duurzaam': 'Duurzaam',
+      '/digitale-klusgereedschappen/': 'Klustools', '#klusgereedschappen': 'Klustools',
+      '/digitale-waterpas/': 'Waterpas', '#waterpas': 'Waterpas'
+    };
+    const style = document.createElement('style');
+    style.textContent = `
+    .product-tabs .nav-short { display: none; }
+    @media (max-width: 760px) {
+      .product-tabs .nav-full { display: none; }
+      .product-tabs .nav-short { display: inline; }
+      .platform-topbar { flex-wrap: wrap; align-items: center; gap: 6px; }
+      .platform-topbar .brand { flex-wrap: wrap; column-gap: 5px; row-gap: 0; line-height: 1.15; }
+      .platform-topbar .utility-primary { padding-inline: 7px; white-space: nowrap; }
+      .platform-nav-row { grid-template-columns: minmax(0, 1fr) 48px; gap: 6px; }
+      .platform-nav-row .projects-button { width: 48px; min-height: 58px; padding: 0; gap: 0; border-radius: 16px; }
+      .product-tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 16px; }
+      .product-tabs a { flex: 1 1 0; min-width: max-content; min-height: 48px; padding: 8px 3px; border-radius: 12px; hyphens: none; }
+    }
+  `;
+    document.head.append(style);
+    tabs.querySelectorAll('a').forEach(link => {
+      const label = labels[link.getAttribute('href')] || (link.textContent.includes('Duurzaam') ? 'Duurzaam' : '');
+      if (!label) return;
+      const full = document.createElement('span');
+      full.className = 'nav-full';
+      full.append(...link.childNodes);
+      const short = document.createElement('span');
+      short.className = 'nav-short';
+      short.textContent = label;
+      link.append(full, short);
+    });
+  }
+
   const navRow = document.querySelector('.platform-nav-row');
   if (navRow && !navRow.querySelector('.projects-button')) {
     const projectsButton = document.createElement('a');

@@ -122,6 +122,7 @@
     try {
       const input = readInput();
       const result = engine.calculate(input);
+    document.dispatchEvent(new CustomEvent('plan-ready',{detail:{input,result}}));
       error.textContent = '';
       renderResult(result, input);
       publish(source, input, result);

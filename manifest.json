@@ -29,8 +29,8 @@
       },
       {
         "path": "public_html/manifest.webmanifest",
-        "sha256": "1efb408a6aaadfe19c1665d244f9d2a02dc7dbfe8fbba9decdbd5e329d0c184b",
-        "bytes": 1065
+        "sha256": "d9b11a98243986ae647aa8f3de2c336af77726bf28ae4614e200be2cb21b6cf8",
+        "bytes": 1032
       },
       {
         "path": "public_html/robots.txt",
@@ -399,8 +399,8 @@
       },
       {
         "path": "public_html/assets/js/analytics.js",
-        "sha256": "84a21df64a9c52f752ba55417eaa8ec688f9909381984c0a1d069d053cc35454",
-        "bytes": 21402
+        "sha256": "051dd66affbe67dfc7dc9b8c17ed3c730b91ba0c3eda70b5f24b2a29be781cc7",
+        "bytes": 27178
       },
       {
         "path": "public_html/assets/js/bobex-offertes.js",
@@ -444,8 +444,8 @@
       },
       {
         "path": "public_html/assets/js/heat-pump-expert.js",
-        "sha256": "0e14d966ef850578e4b3222f4e31cc1d6fa112ef509652d68d6ac353aea2506a",
-        "bytes": 7200
+        "sha256": "2e6e95d0d34c8b39b9159e4f9b028cf8c641ec8517373d789ff7f3fb5b024517",
+        "bytes": 7456
       },
       {
         "path": "public_html/assets/js/insulation-glass-calculator.js",
@@ -469,13 +469,13 @@
       },
       {
         "path": "public_html/assets/js/mijn-klussen.js",
-        "sha256": "7d7153aebfcd13affb9e294038b787fd032b5147e90e8c8f17367ccb8d0cb4ea",
-        "bytes": 15075
+        "sha256": "2a46bdbb3f5a3db70419755b0bd66a75dee6d876a4eb0527776df03b093bcf13",
+        "bytes": 15127
       },
       {
         "path": "public_html/assets/js/offerte-shortcut.js",
-        "sha256": "e822f048a24914f3f77c8ed23f15c321760e4b913aebd24329304e258fe3ab30",
-        "bytes": 1480
+        "sha256": "a1ddbdf5dd91a35a83df1f6ee8cd6b10d4a37d6626f81d7381376e91b1a3a81e",
+        "bytes": 2517
       },
       {
         "path": "public_html/assets/js/result-placeholder.js",
@@ -489,8 +489,8 @@
       },
       {
         "path": "public_html/assets/js/site-shell.js",
-        "sha256": "e02bc0c7ba4568cb3089c46bc4d756439eca119934bafec5b328ff99d4b83d68",
-        "bytes": 4584
+        "sha256": "b59c4713abcc87db80afd3755d68f602ea2f5d807a4c73b68d87cbb9afa1f487",
+        "bytes": 6510
       },
       {
         "path": "public_html/assets/js/slimster-offertes.js",

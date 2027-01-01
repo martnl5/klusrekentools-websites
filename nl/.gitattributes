@@ -62,3 +62,9 @@
 /public_html/api/slimster-offertes.php -text
 /public_html/api/slimster-catalogus.php -text
 /public_html/assets/js/tuinhuis-offerte-h1.js -text
+/public_html/manifest.webmanifest -text
+/public_html/assets/js/analytics.js -text
+/public_html/assets/js/heat-pump-expert.js -text
+/public_html/assets/js/mijn-klussen.js -text
+/public_html/assets/js/offerte-shortcut.js -text
+/public_html/assets/js/site-shell.js -text
