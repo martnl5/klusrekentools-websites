@@ -1,0 +1,48 @@
+/* Eén vervolgstap per materiaal. Gebruik de ruimte van het paneel, ook op een breed scherm. */
+body details.tp-keuze {
+  grid-column:1/-1; width:100%; min-width:0; box-sizing:border-box;
+  background:#f3f8f0; border:1px solid #d5e4d4; color:#194c38;
+  border-radius:12px; margin:12px 0 4px; padding:0; font:inherit;
+}
+body details.tp-keuze>summary {
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  padding:12px 14px; cursor:pointer; font:inherit; font-weight:700; font-size:1rem;
+  line-height:1.4; list-style:none; color:inherit; text-align:left;
+}
+body details.tp-keuze>summary::-webkit-details-marker {display:none}
+body details.tp-keuze>summary::after {
+  content:"";flex:none; width:8px; height:8px; margin:-4px 3px 0;
+  border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+body details.tp-keuze[open]>summary::after {transform:rotate(225deg);margin-top:4px}
+body details.tp-keuze>section {display:block; padding:0 14px 14px; margin:0; border:0;background:transparent}
+body details.tp-keuze p,body details.tp-keuze label {
+  display:block; font-size:.94rem; font-weight:400;line-height:1.45; color:#314e42;
+  margin:0 0 9px; padding:0; background:none; border:0;
+}
+body :is(#gras-winkel,#tuin-winkel,#vrij-materialen,#tuinruimte) details.tp-keuze p:empty {display:none}
+body details.tp-keuze select {display:block; width:100%; min-width:0; margin-top:5px; padding:8px; min-height:44px; font-size:16px; background-color:white; color:#194c38; border-radius:8px;border:1px solid #9db8a9}
+body :is(#gras-winkel,#tuin-winkel,#vrij-materialen,#tuinruimte) details.tp-keuze p.tp-som {font-size:1.05rem; font-weight:750; color:#103e2c;font-variant-numeric:tabular-nums}
+body details.tp-keuze p:is(.tp-info,.tp-partner) {font-size:.865rem}
+body :is(#gras-winkel,#tuin-winkel,#vrij-materialen,#tuinruimte) details.tp-keuze a {
+  display:block; box-sizing:border-box; width:100%; padding:11px 8px; min-height:44px;
+  border-radius:9px; background:#155a41; color:#fff; font-size:.96rem; font-weight:700;
+  line-height:1.45; text-decoration:none; text-align:center;
+}
+body :is(#gras-winkel,#tuin-winkel,#vrij-materialen,#tuinruimte) details.tp-keuze a:hover {background:#0d422f;text-decoration:underline}
+body details.tp-keuze :focus-visible {outline:3px solid #986300;outline-offset:3px}
+#vrij-materialen>div:has(.tp-keuze){grid-template-columns:minmax(0,1fr) auto}
+@media print{body details.tp-keuze{display:none!important}}
+
+#tuin-winkel:empty,#gras-winkel:empty {display:none}
+#keuze:has(#tuin-winkel .tp-keuze) #volgende .knop {
+  background:transparent; color:#15563e; border:0; text-decoration:underline;
+  padding:10px 0; min-height:44px; margin:4px 0 0; text-align:left; justify-content:start;
+}
+
+/* Op een telefoon krijgt de boodschappenlijst de ruimte. Bewerken brengt de tekening terug. */
+@media(max-width:740px) {
+  #vrij-ontwerp .v-mainrow:has(#v-zelf:not([hidden])) {display:flex;flex-direction:column}
+  #vrij-ontwerp .v-mainrow:has(#v-zelf:not([hidden])) .v-canvas {display:none}
+  #vrij-ontwerp .v-mainrow:has(#v-zelf:not([hidden])) .v-paneel {flex:1;height:auto}
+}

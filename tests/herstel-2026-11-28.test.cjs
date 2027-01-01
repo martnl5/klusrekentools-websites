@@ -212,7 +212,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       const materiaalMap = 'assets/materialen-nl-m1-1/';
       const paginas = ['grind-berekenen/index.html', 'klinkers-per-m2-berekenen/index.html', 'tuinaanleg/index.html'];
       assert.deepEqual(materialen, ['kaart.js', 'plan.js', 'start.js', 'stijl.css'].map(x => materiaalMap + x).concat(paginas));
-      for (const file of new Set([...tuin, ...schuttingen, ...materialen])) {
+      for (const file of new Set([...tuin, ...schuttingen, ...materialen, ...nl.tuinplanner.paths, ...nl.tuinplant.paths, ...nl.tuinplant.dependencies])) {
         const entry = nl.files.find(item => item.path === 'public_html/' + file);
         const data = fs.readFileSync(path.join(DIR.nl, file));
         assert.equal(data.length, entry.bytes, file);
@@ -225,7 +225,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       for (const file of paginas) {
         const html = fs.readFileSync(path.join(DIR.nl, file), 'utf8');
         if (file.startsWith('klinkers-')) assert.match(html, /id="m11-klinkers"/);
-        for (const script of file === 'tuinaanleg/index.html' ? ['plan.js', 'start.js'] : ['start.js']) {
+        for (const script of file === 'tuinaanleg/index.html' ? ['plan-tp010127.js', 'start-tuin-tg010127.js'] : ['start.js']) {
           const data = fs.readFileSync(path.join(DIR.nl, materiaalMap, script));
           const hash = createHash('sha384').update(data).digest('base64');
           assert.ok(html.includes('src="/' + materiaalMap + script + '" integrity="sha384-' + hash + '"'), file);
@@ -234,6 +234,27 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       const koppeling = fs.readFileSync(path.join(DIR.nl, materiaalMap, 'plan.js'), 'utf8');
       assert.ok(koppeling.includes('/tuinaanleg/tuin3d/beeld-skr5.html'));
       assert.ok(!page.includes('plan-skr5.js'));
+      const shop = fs.readFileSync(path.join(DIR.nl, 'graszoden-berekenen/index.html'), 'utf8');
+      const current = fs.readFileSync(path.join(DIR.nl, materiaalMap, 'plan-tp010127.js'), 'utf8');
+      assert.ok(current.includes('/tuinaanleg/tuin3d/beeld-skr5-tg010127.html'));
+      assert.ok(current.includes('vrijMaterialen3'));
+      assert.doesNotMatch(current, /Lokale proef/);
+      assert.match(page, /id="tuin-winkel"/);
+      assert.match(shop, /id="gras-winkel"/);
+      assert.ok(shop.includes('/assets/js/gras-tuinplant-tp010127.js'));
+      for (const html of [page, shop]) {
+        assert.ok(html.includes('/assets/js/analytics-tp010127.js'));
+        for (const item of ['assets/css/tuinplant-tp010127.css', 'assets/js/tuinplant-tp010127.js']) {
+          const hash = createHash('sha384').update(fs.readFileSync(path.join(DIR.nl, item))).digest('base64');
+          assert.ok(html.includes('"/' + item + '" integrity="sha384-' + hash + '"'), item);
+        }
+      }
+      const gardenFrame = fs.readFileSync(path.join(DIR.nl, map, 'beeld-skr5-tg010127.html'), 'utf8');
+      assert.match(gardenFrame, /noindex/);
+      for (const file of ['tuin-skr5-tg010127.js', 'tuin.css']) {
+        const hash = createHash('sha384').update(fs.readFileSync(path.join(DIR.nl, map, file))).digest('base64');
+        assert.ok(gardenFrame.includes(file + '" integrity="sha384-' + hash + '"'), file);
+      }
       assert.doesNotMatch(page, /tuintegels-k017|tt-resultaat/);
       assert.match(frame, /noindex/);
       const plan = fs.readFileSync(path.join(DIR.nl, map, 'plan-skr5.js'), 'utf8');
@@ -326,12 +347,18 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
           assert.match(html, /noindex/);
           continue;
         }
-        const published = !!modules || nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel) || nl.schuttingen.paths.includes(rel);
+        const garden = nl.tuinplant.paths.includes(rel) || nl.tuinplanner.paths.includes(rel);
+        const published = garden || !!modules || nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel) || nl.schuttingen.paths.includes(rel);
         // Deze twee oude hulppagina's vallen buiten de 42 sitemaproutes.
         if (!published) assert.ok(['404.html', 'offline/index.html'].includes(rel), rel);
         for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]+?\.(?:js|css)(?:\?[^"]*)?)"/g)) {
           if (published) {
             // Nieuwe middelen worden op aanvraag geladen en afzonderlijk op inhoud getoetst.
+            // Versiegebonden tuinbestanden staan buiten de bestaande precache.
+            if (garden && (nl.tuinplant.paths.includes(url.slice(1)) || nl.tuinplanner.paths.includes(url.slice(1)))) {
+              assert.ok(fs.existsSync(path.join(DIR.nl, url.slice(1))), url);
+              continue;
+            }
             if (modules && modules.paths.includes(url.slice(1))) {
               const data = fs.readFileSync(path.join(DIR.nl, url.slice(1)));
               const sri = require('node:crypto').createHash('sha384').update(data).digest('base64');

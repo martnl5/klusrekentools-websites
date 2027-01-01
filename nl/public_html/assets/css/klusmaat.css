@@ -1,0 +1,73 @@
+.kr-home main,.kr-home .btn,.kr-home .tool-grid,.kr-home .info-card,.kr-home .actions,.kr-home .section-head,.kr-home .budget-result,.kr-home .kr-check label,.kr-home .info-layout>*,body:has(.kr-nav) .footer-grid>*,body:has(#rekentool) .footer-grid>*,.kr-home .footer-grid>*{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.kr-home .section-head h1{font-size:clamp(1.8rem,5vw,3.8rem)}
+.kr-home .kr-check label{flex:1}
+.kr-home .screenshot-frame{margin:0}
+#rekentool,.kr-nav,#onderhoudsbudget{overflow-wrap:anywhere}
+#rekentool *,.kr-nav *,#onderhoudsbudget *{min-width:0}
+#rekentool [hidden],#onderhoudsbudget [hidden]{display:none!important}
+#rekentool{background:linear-gradient(180deg,var(--navy) 0 23rem,var(--cream) 23rem);padding:clamp(22px,4vw,54px) 0}
+#rekentool>.wrap{max-width:1080px}
+#rekentool h1{font-size:clamp(2rem,4.2vw,3.8rem);letter-spacing:-.04em;line-height:1.04;margin:.4em 0 .24em;color:white}
+#rekentool h2,#rekentool h3,.kr-nav h2{line-height:1.18;margin:0 0 .75rem;letter-spacing:-.025em;font-size:clamp(1.25rem,2.4vw,1.7rem)}
+.kr-intro{margin:0 0 1.65rem;max-width:66ch;color:#d4deea;font-size:1.12rem}
+.kr-shell{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+.kr-pad,.kr-aside,.kr-copy{padding:clamp(17px,3vw,32px);border-radius:20px;box-shadow:0 12px 32px #07172912}
+.kr-pad,.kr-copy{background:white;color:var(--ink)}
+.kr-aside{background:#13263c;color:#fff}
+.kr-aside a,.kr-aside button.kr-text{color:#ffd137}
+.kr-aside svg{display:block;width:100%;max-height:160px;color:#ffcc24;background-image:radial-gradient(#38516c 1px, transparent 1px);background-size:13px 13px;border-radius:12px;margin:0 0 1em}
+.kr-aside p{color:#d5e0ed;margin:.25rem 0}
+.kr-aside small{font-weight:bold;letter-spacing:.11em;color:#ffcf24}
+.kr-grid,#invoer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:16px}
+#invoer>fieldset,#invoer>details,#invoer>.kr-grid,.kr-hint,#invoer>#vlak{grid-column:1/-1}
+.kr-row,.kr-unit{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;margin-bottom:8px}
+.kr-unit{grid-template-columns:1fr 5.4rem;margin:0}
+.kr-row:has(label:only-of-type){grid-template-columns:1fr auto}
+#rekensom label{display:flex;flex-direction:column;gap:5px;font-weight:700;line-height:1.35;font-size:.95rem;align-self:stretch}
+#rekensom :is(input,select){margin-top:auto;width:100%;min-height:48px;padding:.65rem;border:1px solid #8797ab;border-radius:10px;color:var(--ink);background:#fafbfc;font:inherit;font-weight:500;font-size:1rem}
+#rekensom fieldset,#rekensom details,#onderhoudsbudget details{border:1px solid #d5dce3;padding:13px;border-radius:12px;margin:0}
+#rekensom legend,#rekensom summary,#onderhoudsbudget summary{font-weight:750;cursor:pointer}
+#rekensom details[open] summary{margin-bottom:15px}
+.kr-hint{margin:0;color:#465571;font-size:.96rem}
+.kr-text,.kr-remove{font:inherit;font-weight:700;cursor:pointer;color:#143f65;text-decoration:underline;border:0;background:none;min-height:44px;padding:.35rem 0}
+.kr-remove{border-radius:10px;text-decoration:none;background:#eef1f5;width:44px;font-size:1.35rem}
+.kr-remove:disabled{display:none}
+#rekensom>.btn{width:100%;margin-top:16px;cursor:pointer;font-size:1.05rem}
+#rekentool :focus-visible,#onderhoudsbudget :focus-visible{outline:3px solid #1787d9;outline-offset:3px}
+#rekensom [aria-invalid]{border:2px solid #a12018}
+#fout,#budget-error{color:#a12018;font-weight:bold}
+#bericht:empty,#fout:empty,#budget-error:empty{display:none}
+#uitkomst{margin-top:1.1rem;background:#edf8f1;border-radius:14px;padding:1.2rem;scroll-margin:20px}
+#hoofd{display:block;font-weight:850;font-size:clamp(1.8rem,4vw,2.6rem);color:#075b42;line-height:1.1}
+#regels{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#regels dd{text-align:right;font-weight:700;margin:0}
+#uitkomst a,.kr-copy a,#budget-next a{color:#15476e;text-decoration:underline;font-weight:bold}
+.kr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.kr-actions a,.kr-actions button{cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.kr-copy{margin-top:18px;line-height:1.7}
+.kr-copy p{max-width:78ch;margin:.5rem 0 1rem}
+.kr-nav{color:var(--ink);background:#f3f1ec;padding:24px 0}
+.kr-nav .wrap{padding:20px;background:#fff;border-radius:16px}
+.kr-nav a{background:#eef1f6;padding:.6em .95em;border-radius:10px;font-weight:700;color:#163956;text-decoration:none}
+.kr-nav a:hover,.kr-nav a:focus-visible{background:var(--yellow)}
+#onderhoudsbudget .kr-check{display:flex;gap:.6em;align-items:start;margin-top:12px;font-weight:500}
+#onderhoudsbudget .kr-check input{width:1.35em;min-height:1.35em;flex:none;accent-color:#164965}
+#onderhoudsbudget .kr-check span{flex:1}
+#onderhoudsbudget .kr-check button{margin-left:auto}
+#onderhoudsbudget details{background:white}
+#onderhoudsbudget .budget-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#onderhoudsbudget .budget-fields :is(input,select){margin-top:auto}
+@media(max-width:780px){
+.kr-shell{grid-template-columns:100%}
+.kr-aside svg{max-height:128px}
+#rekentool h1{font-size:clamp(1.7rem,7.8vw,2.5rem)}
+#onderhoudsbudget .budget-fields{grid-template-columns:100%}
+}
+@media(max-width:520px){
+.kr-row{grid-template-columns:1fr auto;padding-bottom:10px;border-bottom:1px solid #ddd}
+.kr-row label{grid-column:1}
+.kr-actions>.btn{width:100%}
+#onderhoudsbudget .kr-check{flex-wrap:wrap}
+#onderhoudsbudget .kr-check span{flex-basis:72%}
+#regels{font-size:.93rem}
+}

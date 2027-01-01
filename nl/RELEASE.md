@@ -1,3 +1,11 @@
+# Nederland · tuinplanner tg010127 en Tuinplant tp010127 · 1 januari 2027
+
+De basisweergave, plattegrond en 3D-weergave delen één tuinontwerp. Je kunt vrije ruimte direct invullen, onderdelen verplaatsen en de maten aanpassen. De materialenlijst rekent graszoden voor de hele tuin en biedt per plantvak of voor alle vakken samen een keuze voor zon, schaduw of een haag. De graszodencalculator toont de partneroptie bij een rolmaat van 40 × 250 cm.
+
+Gebruik de paden onder nl.tuinplanner en nl.tuinplant in manifest.json. Voor de gedeelde tuinpagina geldt de nieuwste versie tp010127. De vier bestaande stijlen onder dependencies zijn meegeleverd. De vijf nieuwe middelen van tp010127 zijn samen met de bestaande bestanden van tg010127 nodig voordat beide pagina’s beschikbaar kunnen worden gemaakt. De serviceworker is ongewijzigd.
+
+De prijscontrole van 1 januari geldt zeven dagen. Daarna blijven de productlinks beschikbaar en vervallen de bedragen tot hercontrole van de winkelprijzen, staffels en leveringsvoorwaarden. De bezoeker vult zelf het aantal in bij de leverancier. De prijs is exclusief bezorging.
+
 # Nederland · ux3012h-tuinhuis1-prijzen1a · 1 januari 2027
 
 De 3D-vloerplanner toont direct de hoeveelheden. Prijzen voor laminaat, ondervloer en plinten zijn optioneel. Bij onvolledige invoer ziet de bezoeker een subtotaal. Bij oude ontwerpen zijn bedragen die gelijk zijn aan de vroegere standaardprijzen weer leeg. De overdracht naar de offerte gebruikt het netto oppervlak.

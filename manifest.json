@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 250,
+    "count": 270,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -724,8 +724,8 @@
       },
       {
         "path": "public_html/graszoden-berekenen/index.html",
-        "sha256": "230d8c04a2e0a3d14e9730abb30b3f8362cc4d2eb87c19020cc4156d7c5929ee",
-        "bytes": 23806
+        "sha256": "6de890137e401e5dafc74d1f8c2e25f31e65b70ff9bdb5955d471ee0ed4c993b",
+        "bytes": 24131
       },
       {
         "path": "public_html/grind-berekenen/index.html",
@@ -764,8 +764,8 @@
       },
       {
         "path": "public_html/tuinaanleg/index.html",
-        "sha256": "5e0321f19b3bcd2b523ced15d0fdaa8a6db38cc52b2b3104eb61893354960286",
-        "bytes": 60461
+        "sha256": "9415d999955cbdea5c4db6859b79fcc401f7876890f6d344220987ef50bb2243",
+        "bytes": 61919
       },
       {
         "path": "public_html/tuinhuis-berekenen/index.html",
@@ -1251,6 +1251,106 @@
         "path": "public_html/assets/js/behang-calculator.js",
         "sha256": "12e47e2f4dd0c02454ed04ba86c94dc71ba5f5c0e30f91c64247323bf69004cd",
         "bytes": 4377
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/beeld-skr5-tg010127.html",
+        "sha256": "57228d04dae405b4b71fb75349f6dcc2fdce006503ca9efccd83a706fd885139",
+        "bytes": 14713
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/tuin-skr5-tg010127.js",
+        "sha256": "84dc657e78c0a6f1a22da8100539c68efa6b58aaaf9c782254fb10f9f56954d5",
+        "bytes": 672784
+      },
+      {
+        "path": "public_html/assets/css/tuinstart-tg010127.css",
+        "sha256": "9ecf28b097934df2388da073cc883fba9f818d010c9d79627e53d74ebfea9acb",
+        "bytes": 20877
+      },
+      {
+        "path": "public_html/assets/css/tuinvoorstel-tg010127.css",
+        "sha256": "7736504ed3c161543dd5c40c4f80e0d36fc798cd8073ce715c11233f6679709e",
+        "bytes": 1844
+      },
+      {
+        "path": "public_html/assets/css/vrij-tg010127.css",
+        "sha256": "12503caeb948134989afb56eb9dbebadb0ea03f9bd8cd8442f8f43fb0eb7a764",
+        "bytes": 10967
+      },
+      {
+        "path": "public_html/assets/js/analytics-tg010127.js",
+        "sha256": "f169875ef1e991f4fd9bf051fbf48690c31fa7ab66e234e9319b86987ec3c071",
+        "bytes": 27771
+      },
+      {
+        "path": "public_html/assets/js/slimster-offertes-tg010127.js",
+        "sha256": "3338665d207a901d7497c2ffa95b97ef26d3216e76f14e09f42b4d435d3e9e1d",
+        "bytes": 28881
+      },
+      {
+        "path": "public_html/assets/js/tuinplanner-offerte-20261223-tg010127.js",
+        "sha256": "a3d181b26444d5bf30db1c15db1ad73a9cd7f76a698747516873c0207b08542f",
+        "bytes": 8586
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/kaart-tuin-tg010127.js",
+        "sha256": "077eb1558364a8b3daa5f18258d92296712390303c3d5b00aef05d9e24fa5609",
+        "bytes": 14721
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/plan-tg010127.js",
+        "sha256": "ccab412799ec65318981df57f6a827170ff9c1e4c7477d57eebc27da7e47cc11",
+        "bytes": 227494
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/start-tuin-tg010127.js",
+        "sha256": "ee3ab92a4d13444731ea5c646b4efa4b29453fd20770b365b5811b9a3075f50f",
+        "bytes": 21497
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/plan-tp010127.js",
+        "sha256": "0c0aac270b3c74b66d96640380828bb436095b8664e395714f4ad90b8a1446bd",
+        "bytes": 231604
+      },
+      {
+        "path": "public_html/assets/js/analytics-tp010127.js",
+        "sha256": "63da82bf72a32a307ab5aef1c594088f2607e23bc1d778f9a311fa05c0206968",
+        "bytes": 27847
+      },
+      {
+        "path": "public_html/assets/js/tuinplant-tp010127.js",
+        "sha256": "ca1f70b6dad7f707196e65ae335010cf9a28158112dc5928a2360cd3b8a919b9",
+        "bytes": 7048
+      },
+      {
+        "path": "public_html/assets/css/tuinplant-tp010127.css",
+        "sha256": "fd5c06b97435e6990d44cb3fa963243dd1568e0481a4a13a1c6fd1e6a299787b",
+        "bytes": 3185
+      },
+      {
+        "path": "public_html/assets/js/gras-tuinplant-tp010127.js",
+        "sha256": "23778906c6678b9f59109df3978c33c903d8ccafc96a23bfddb848c4f3cf7cf2",
+        "bytes": 123039
+      },
+      {
+        "path": "public_html/assets/css/klusmaat.css",
+        "sha256": "d46bee21069d1cfa9d6690ffa1b69fefcaa85e54af6606c95ace3783ad7668d9",
+        "bytes": 5503
+      },
+      {
+        "path": "public_html/assets/css/klusofferte.css",
+        "sha256": "ae20953cb28eddee259c47c03bc4300e1fd8c84d01e64599fa8a968361bc1796",
+        "bytes": 2513
+      },
+      {
+        "path": "public_html/assets/css/tuin-191226-v7.css",
+        "sha256": "7b573b9ce5edf56a065e8ffa6cf8a0e54741a88e8d017e2fb5e64507010ef460",
+        "bytes": 31226
+      },
+      {
+        "path": "public_html/assets/css/tuin-offerte-191226.css",
+        "sha256": "d93a8849ee796e0970b7bed2f840d4a5a0e6744c06bd1bbc83edb78de0b8264d",
+        "bytes": 2042
       }
     ],
     "release": {
@@ -1686,6 +1786,43 @@
         "3d-vloerplanner/studio/s-rough.jpg"
       ],
       "id": "prijzen1a"
+    },
+    "tuinplanner": {
+      "id": "tg010127",
+      "published": "2027-01-01T11:58:20+01:00",
+      "paths": [
+        "tuinaanleg/index.html",
+        "tuinaanleg/tuin3d/beeld-skr5-tg010127.html",
+        "tuinaanleg/tuin3d/tuin-skr5-tg010127.js",
+        "assets/css/tuinstart-tg010127.css",
+        "assets/css/tuinvoorstel-tg010127.css",
+        "assets/css/vrij-tg010127.css",
+        "assets/js/analytics-tg010127.js",
+        "assets/js/slimster-offertes-tg010127.js",
+        "assets/js/tuinplanner-offerte-20261223-tg010127.js",
+        "assets/materialen-nl-m1-1/kaart-tuin-tg010127.js",
+        "assets/materialen-nl-m1-1/plan-tg010127.js",
+        "assets/materialen-nl-m1-1/start-tuin-tg010127.js"
+      ]
+    },
+    "tuinplant": {
+      "id": "tp010127",
+      "published": "2027-01-01T13:32:41+01:00",
+      "paths": [
+        "assets/materialen-nl-m1-1/plan-tp010127.js",
+        "assets/js/analytics-tp010127.js",
+        "assets/js/tuinplant-tp010127.js",
+        "assets/css/tuinplant-tp010127.css",
+        "assets/js/gras-tuinplant-tp010127.js",
+        "tuinaanleg/index.html",
+        "graszoden-berekenen/index.html"
+      ],
+      "dependencies": [
+        "assets/css/klusmaat.css",
+        "assets/css/klusofferte.css",
+        "assets/css/tuin-191226-v7.css",
+        "assets/css/tuin-offerte-191226.css"
+      ]
     }
   },
   "de": {

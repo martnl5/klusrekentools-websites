@@ -1,0 +1,149 @@
+/* Fase 3: eigen werkruimte, gedeelde Nederlandse materialen. */
+#vrij-start:not([hidden]){display:flex;align-items:center;text-align:left;width:100%;margin:12px 0;padding:10px 16px;border:1px solid #aac9b5;border-radius:14px;background:#e6f4ea;color:#124935;gap:14px;cursor:pointer;font:inherit;line-height:1.28}
+#vrij-start span{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#vrij-start b{margin-left:auto;font-size:1.5rem}
+#vrij-start:hover{background:#d7eddf}
+body:has(#vrij-ontwerp[open]){overflow:hidden}
+#vrij-ontwerp{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;margin:0;padding:0;border:0;color:#153f32;background:#f6f7f2;font:inherit;line-height:1.3}
+#vrij-ontwerp *{box-sizing:border-box}
+#vrij-ontwerp [hidden]{display:none!important}
+#vrij-ontwerp button,#vrij-ontwerp input,#vrij-ontwerp select{border:1px solid #c9d9cf;color:inherit;min-width:0;background:#fff;cursor:pointer;min-height:44px;font:inherit;line-height:1.12;font-weight:650;padding:9px 13px;border-radius:11px;touch-action:manipulation}
+#vrij-ontwerp button:hover:not(:disabled){border-color:#236046}
+#vrij-ontwerp button:disabled{opacity:.48;cursor:default}
+#vrij-ontwerp :focus-visible{outline:3px solid #c7810a;outline-offset:2px}
+#vrij-ontwerp .v-main,#vrij-ontwerp nav button[aria-pressed=true]{background:#145b44;color:white;border-color:#145b44}
+.v-shell{display:flex;flex-direction:column;max-width:1480px;height:100%;min-height:490px;margin:auto;padding:0 20px 20px}
+#vrij-ontwerp header{display:flex;align-items:center;gap:12px;padding:14px 0;position:static;background:none;box-shadow:none;border:0}
+#vrij-ontwerp h2,#vrij-ontwerp h3{margin:0;color:inherit;font:inherit;font-weight:750;line-height:1.12}
+#vrij-ontwerp h2{margin-right:auto;font-size:1.45rem}
+#vrij-ontwerp h3{font-size:1.13rem;margin:6px 0 14px}
+.v-mainrow{display:grid;grid-template-columns:1fr minmax(350px,30%);min-height:0;flex:1;gap:16px}
+.v-canvas,.v-paneel{display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid #d5e0d5;border-radius:21px;overflow:hidden;background:white}
+.v-canvas{background:radial-gradient(#bacdbc88 .85px,transparent 1px) center/18px 18px,#eaf1e9}
+.v-meta,.v-onder{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.95rem;margin:14px 16px 0}
+.v-meta>*{background:#ffffffeb;font-weight:650;padding:7px 12px;border-radius:12px}
+#vrij-rest{color:#106341}
+.v-onder{margin:0 12px 12px;padding:12px 16px;background:#ffffffef;border-radius:14px;min-height:68px}
+#vrij-maat{white-space:nowrap}
+#vrij-tip{font-size:.875rem;max-width:360px}
+#vrij-tip.v-warning{color:#904015;font-weight:650}
+#vrij-ruimte{flex:1;min-height:0;display:grid;place-items:center}
+#vrij-tuin{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;filter:drop-shadow(0 6px 8px #2c493a23)}
+#vrij-grond,#vrij-vakken{position:absolute;inset:0}
+#vrij-grond{background:repeating-linear-gradient(45deg,transparent 0 8px,#bea97522 8px 9px),#f9f4e3;box-shadow:inset 0 0 0 1px #cabda3}
+.v-gevel{font-weight:650;font-size:.82rem;position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);letter-spacing:.03em}
+#vrij-vakken button,#vrij-vakken .v-vast{position:absolute;display:grid;place-items:center;padding:0;min-height:0;overflow:hidden;touch-action:none;border-radius:0;border:0;cursor:grab;box-shadow:inset 0 0 0 1px #27372947,inset 0 2px 6px #32362121}
+#vrij-vakken button span{padding:4px 7px;border-radius:7px;font-size:.78rem;color:#153d2b;background:#fffcf2ec;box-shadow:0 1px 5px #152b2330}
+#vrij-vakken .v-vast{cursor:default;background:repeating-linear-gradient(135deg,#799383 0 5px,#9bb4a4 5px 10px)}
+#vrij-ontwerp [data-zone="0"],#vrij-ontwerp [data-staal="0"]{background:linear-gradient(90deg,#77674c66 1px,transparent 1px) 0 0/24px 24px,linear-gradient(#77674c66 1px,transparent 1px) 0 0/24px 24px,linear-gradient(128deg,#e3daca,#bdaf9c)}
+#vrij-ontwerp [data-zone="1"],#vrij-ontwerp [data-staal="1"]{background:linear-gradient(#73381f88 1px,transparent 1px) 0 0/20px 10px,linear-gradient(90deg,#73381f88 1px,transparent 1px) 0 0/20px 20px,linear-gradient(115deg,#db9771,#b96d50)}
+#vrij-ontwerp [data-zone="2"],#vrij-ontwerp [data-staal="2"]{background:repeating-linear-gradient(90deg,#fff1 0 22px,#274e2910 22px 44px),linear-gradient(132deg,#a4c673,#60924f)}
+#vrij-ontwerp [data-zone="3"],#vrij-ontwerp [data-staal="3"]{background:radial-gradient(circle at 30% 25%,#efcf92 0 2px,#467454 3px 8px,transparent 9px) 0 0/26px 28px,radial-gradient(circle at 66% 70%,#dfb1ca 0 2px,#7a9c5e 3px 10px,transparent 11px) 0 0/26px 28px,#314d31}
+#vrij-ontwerp [data-zone="4"],#vrij-ontwerp [data-staal="4"]{background:repeating-linear-gradient(0deg,#102c361c 0 2px,transparent 2px 9px),linear-gradient(90deg,#647e78 49%,#405950 51%)}
+#vrij-tuin.v-bezig button{cursor:grabbing}
+#vrij-rand{position:absolute;outline:3px solid #103e30;box-shadow:inset 0 0 0 2px white;pointer-events:none}
+#vrij-rand button{position:absolute;pointer-events:auto;touch-action:none;display:grid;place-items:center;transform:translate(50%,50%);padding:0;min-height:44px;height:44px;width:44px;background:#0d4936;border:6px solid transparent;background-clip:padding-box;border-radius:50%;color:white;font-size:20px;box-shadow:inset 0 0 0 2px white;right:0;bottom:0;cursor:nwse-resize}
+#vrij-rand button:hover:not(:disabled){border-color:transparent;background-color:#166849}
+#vrij-rand [data-grip=e]{bottom:50%;cursor:ew-resize}
+#vrij-rand [data-grip=s]{right:50%;cursor:ns-resize}
+#vrij-rand [data-grip=se]{background-color:#ffca6c;color:#153d2b}
+.v-paneel{padding:12px 0 0}
+#vrij-ontwerp nav{background:#edf2ed;margin:0 12px;display:flex;gap:3px;padding:4px;border-radius:14px}
+#vrij-ontwerp nav button{flex:1;background:none;border:0;font-size:.88rem;padding:5px}
+.v-scroll{padding:14px 18px;overflow:auto;overscroll-behavior:contain}
+#vrij-lijst,#vrij-offertes{display:grid;gap:6px}
+#vrij-lijst button,#vrij-offertes button{display:flex;align-items:center;text-align:left;gap:10px;padding:8px 10px;font-size:.95rem;min-height:50px}
+#vrij-lijst button[aria-pressed=true]{background:#e8f4eb;border-color:#206d4a}
+#vrij-lijst i{width:32px;height:32px;border-radius:7px}
+#vrij-lijst span{margin-left:auto;font-size:.85rem}
+#vrij-keus{display:none}
+.v-acties,#vrij-precies>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#vrij-ontwerp .v-acties button{padding:6px;font-size:.94rem}
+#vrij-ontwerp #vrij-verwijder{color:#953d29}
+#vrij-toevoegen{grid-column:span 2}
+#vrij-precies label{font-size:.875rem;font-weight:650}
+#vrij-precies input{margin-top:5px;width:100%;font-size:16px;cursor:text}
+#vrij-precies button,#vrij-download{width:100%}
+#vrij-ontwerp p,#vrij-ontwerp footer{font:inherit;font-size:.87rem;color:#486457;line-height:1.42;margin:12px 0}
+#vrij-ontwerp footer{display:grid;gap:6px;padding:12px 0 0;background:none;border-top:1px solid #d5e0d5}
+#vrij-ontwerp #vrij-reset{background:none;border:none;text-decoration:underline;padding:4px 0;text-align:left}
+#vrij-materialen>div{display:grid;grid-template-columns:1fr auto;gap:5px;border-bottom:1px solid #dfe6dc;padding:10px 0}
+#vrij-materialen small{grid-column:span 2;line-height:1.48}
+#vrij-download{margin-top:14px}
+@media(max-width:950px){
+ .v-shell{padding:0 8px 8px}.v-mainrow{gap:8px;grid-template-columns:1fr 320px}
+ .v-onder{flex-direction:column;justify-content:center;text-align:center;gap:3px;min-height:75px;padding:6px}
+ .v-meta{font-size:.83rem;margin:10px 10px 0}
+ #vrij-ontwerp header button span{display:none}
+}
+@media(max-width:740px){
+ #vrij-start span{display:block}#vrij-start small{display:block;font-size:.8rem}#vrij-start{gap:9px}
+ .v-mainrow{display:flex;flex-direction:column;gap:6px}
+ .v-shell{padding:0 5px 5px;min-height:540px}
+ #vrij-ontwerp header{gap:6px;padding:6px 2px}
+ #vrij-ontwerp h2{font-size:1.04rem}
+ #vrij-ontwerp header button{min-width:44px;padding:7px}
+ #vrij-ontwerp #vrij-undo,#vrij-ontwerp #vrij-terug{font-size:1.25rem}
+ .v-canvas{flex:1;border-radius:15px}
+ .v-meta{font-size:.8rem;margin:6px 6px 0}
+ .v-meta>*{padding:5px 8px}
+ .v-onder{min-height:63px;margin:0 5px 5px;font-size:.87rem}
+ #vrij-tip{font-size:.79rem}
+ .v-paneel{border-radius:15px;flex:none;height:clamp(178px,29dvh,278px);padding:5px 0 0}
+ #vrij-ontwerp nav{margin:0 5px}
+ #vrij-ontwerp nav button{font-size:.82rem;padding:4px 2px}
+ .v-scroll{padding:6px 9px 14px}
+ #vrij-lijst,#v-edit h3{display:none}
+ #vrij-keus{display:block}
+ #vrij-kies{width:100%;font-size:16px}
+ .v-acties{margin:6px 0}
+ #vrij-ontwerp .v-acties button{font-size:.87rem}
+ .v-paneel:has(#vrij-precies:not([hidden])):has(#v-edit:not([hidden])){height:clamp(235px,42dvh,345px)}
+}
+@media(max-height:500px) and (min-width:560px){
+ .v-shell{min-height:320px}
+ .v-mainrow{display:grid;grid-template-columns:1fr 270px}
+ .v-paneel{height:auto!important}
+ .v-meta{margin:3px}
+ .v-onder{min-height:48px;margin:3px}
+ #vrij-tip{font-size:.72rem}
+ #vrij-ontwerp header{padding:3px 0}
+}
+
+#vrij-rand [data-grip=n]{right:50%;bottom:100%;cursor:ns-resize}
+.v-gevel{top:calc(100% + 15px);font-size:.76rem}
+#vrij-tuin:has([data-zone="0"][data-keuze=true]) .v-gevel{left:22%}
+@media(max-width:740px){
+ #vrij-extra:empty{display:none}
+ #vrij-ontwerp #vrij-extra{font-size:.82rem}
+ #vrij-ontwerp .v-paneel:has(#v-zelf:not([hidden])),#vrij-ontwerp .v-paneel:has(#v-laten:not([hidden])){height:clamp(200px,40dvh,385px)}
+}
+@media(max-height:700px) and (max-width:740px){
+ .v-meta{position:absolute;inset:0 0 auto;z-index:1;pointer-events:none}
+ .v-canvas{position:relative}
+ #vrij-ruimte{padding-top:15px}
+ .v-onder{min-height:53px;padding:4px}
+ #vrij-ontwerp .v-onder #vrij-tip{font-size:.74rem}
+}
+
+#vrij-rand [data-grip=move]{right:100%;bottom:100%;transform:translate(36%,36%);cursor:move;font-size:21px}
+
+#vrij-tuin:has([data-grip=move]:not([hidden])) [data-grip=se]{transform:translate(64%,64%)}
+@media(max-height:700px) and (max-width:740px){
+ .v-gevel{top:calc(100% + 10px);font-size:.7rem}
+}
+
+#vrij-start:not([hidden]){display:inline-flex;vertical-align:middle;width:calc(100% - 167px);min-height:59px;margin-right:8px}
+#vrij-direct:not([hidden]){display:inline-flex;height:59px;width:159px;background:#145b44;color:#fff;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-weight:700;vertical-align:middle}
+#vrij-direct:hover{background:#0d4834}
+@media(max-width:680px){
+ #vrij-start:not([hidden]){width:calc(100% - 138px);padding:8px;justify-content:center}
+ #vrij-start small,#vrij-start b{display:none}
+ #vrij-direct:not([hidden]){width:130px}
+ #vrij-start svg,#vrij-direct svg{width:24px}
+}
+
+#vrij-direct:not([hidden]){padding:5px 8px;white-space:nowrap}
+@media(max-width:680px){
+ #vrij-start:not([hidden]),#vrij-direct:not([hidden]){width:calc(50% - 4px);gap:6px;white-space:nowrap;font-size:.95rem}
+}

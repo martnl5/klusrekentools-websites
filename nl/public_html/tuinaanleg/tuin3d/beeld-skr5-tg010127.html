@@ -1,0 +1,208 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src
+'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri
+'none'">
+<link rel="icon" href="data:,"><title>Mijn tuin in 3D · Klusrekentools</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tuin.css" integrity="sha384-hYspTHIcf/K1a7CmAPtkKTwtbUxFcxT3PjkIuuD8JjucYBfR4Oesa/MBssRHzWtS">
+<script type="module" src="tuin-skr5-tg010127.js" integrity="sha384-wYC81onZR+C0GYUPHGqB/ZOzWk9rf7SR599zSZkwJoOfHgTdkrGfMup3Ixv7qaMt"></script>
+<style>
+#garden .top3 button#back3:after{content:none!important;display:none!important}
+html body #garden .top3 button#back3:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex-flow:row nowrap;gap:4px;min-width:54px;width:auto;min-height:44px;padding-inline:6px;font-size:.875rem;line-height:1.15}
+#garden[data-phone][data-compact] .top3 button#back3 span{display:none}
+#garden .offer3{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;flex-wrap:wrap;font-size:.88rem;color:#134739;border-bottom:1px solid #d5e0d9;padding:5px 0}
+#garden .offer3 span{font-weight:650}
+#garden .offer3 #offer{font-family:inherit;color:#123e34;background:#fac36c;border:1px solid #ecb858;min-height:44px;width:auto;min-width:0;padding:5px 9px;margin:0;font-size:inherit;line-height:1.15}
+#garden #interactie{margin:6px 0;font-size:.88rem;line-height:1.3;color:#37594e}
+#garden #interactie:empty,#garden [hidden],#garden.zonder3 #tabs,#garden.zonder3 #bill,#garden.zonder3 #aantal,#garden.zonder3 #all,#garden.zonder3 .sel{display:none!important}
+#garden.zonder3[data-phone] #panel3{display:flex;flex-direction:column}
+#garden.zonder3 #strook{grid-template-columns:1fr}
+#garden #tuinTekst{display:inline-block;font:inherit;font-weight:650;color:#124c39;padding:10px 0}
+#garden .lengte3{display:flex;flex-direction:column;justify-content:space-between;font-weight:650;color:#224e42}
+#garden .lengte3 b{display:flex;min-height:44px;align-items:center;padding:5px 9px;background:#eff5f0;border-radius:10px}
+#garden #grepen{pointer-events:none;position:absolute;inset:0;overflow:hidden;z-index:3;touch-action:none}
+#garden #grepen button{touch-action:none;pointer-events:auto;display:grid;place-items:center;position:absolute;min-width:42px;width:42px;min-height:42px;height:42px;padding:0;border:none;background:none;transform:translate(-50%,-50%);cursor:grab;margin:0;user-select:none;box-shadow:none}
+#garden #grepen button span{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px #062e2452;background:#124536;display:grid;place-items:center;color:#fff;font:bold 21px/1 system-ui}
+#garden #grepen button.zacht span{background:#f9fff9eb;color:#174b3c;border:1px solid #174b3c}
+#garden #grepen button:active span,#garden #grepen button:focus-visible span{background:#ffd287;color:#123f31}
+#garden #grepen button:active{cursor:grabbing}
+#garden #grepen svg{width:100%;height:100%;position:absolute;inset:0}
+#garden #grepen output{position:absolute;background:#133e34;color:white;padding:6px 11px;border:1px solid white;margin:auto;left:8px;right:8px;top:6px;max-width:95%;width:max-content;border-radius:8px;text-align:center;line-height:1.25;font-size:.95rem;font-weight:650}
+#garden #grepen[data-actief] button:not(:active){opacity:.25}
+#garden #grepen output.fout{background:#82301a}
+#garden #stage .tools,#garden #stage #door{z-index:4}
+#garden[data-mode="edit"] #interactie{display:none}
+#garden[data-phone] #offerteVlak{font-size:.87rem!important}
+#garden[data-phone] .offer3{flex-wrap:nowrap}
+#garden[data-phone] .offer3 #offer{flex:0 1 auto;padding-inline:6px;max-width:54%}
+#garden[data-phone] #opt-m-terrasBreedte,#garden[data-phone] #opt-m-terras,#garden[data-phone] #opt-m-pad,#garden[data-phone] #opt-m-diep{min-height:44px;width:100%;font-size:16px}
+#garden[data-phone][data-mode="edit"] #options h3{display:none}
+#garden[data-phone][data-mode="edit"] #options .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+#garden[data-phone][data-mode="edit"] #options .acties{margin-top:5px}
+#garden[data-phone][data-mode="edit"] #options .pair label{font-size:.84rem;margin:0;min-width:0}
+#garden[data-phone][data-compact] .offer3{font-size:.81rem}
+#garden[data-phone][data-compact][data-mode="edit"] .offer3{display:none}
+
+/* Vrije indeling: alle schermruimte voor het voorbeeld en de kijkknoppen. */
+dialog#garden.vrij3[open] {
+ display:flex!important;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px);
+}
+#garden.vrij3 :is(#panel3,#bill,#strook,#undo3){display:none!important}
+#garden.vrij3 .top3{flex:none}
+#garden.vrij3 .work3,#garden.vrij3 .left3{display:contents!important}
+#garden.vrij3 #stage {
+ flex:1 1 0%!important;min-height:0;inset:auto;position:relative;
+ width:100%;height:auto!important;max-height:none;border:0;border-radius:0
+}
+#garden.vrij3 #stage #photo{flex:1 1 0%!important;min-height:0;height:auto!important;max-height:none}
+#garden.vrij3 #fallback{margin:0 auto;width:100%;text-align:center}
+#garden.vrij3 .tools{padding-inline:clamp(6px,1vw,20px)}
+#garden.vrij3.zonder3 .top3 #heading3{display:block;font-size:1rem}
+
+#garden.vrij3 #stage .maatbeeld{pointer-events:none;cursor:default}
+#garden.vrij3[data-phone] #fallback{padding:4px 8px;line-height:1.2}
+
+#vrijBalk{display:none}
+#garden.vrij3 #vrijBalk{display:flex;align-items:center;gap:12px;padding:8px 14px;background:white;border-top:1px solid #d5dfd6;color:#184836;justify-content:space-between}
+#garden.vrij3 #vrijBalk button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid #c8d7ce;border-radius:11px;font-weight:650;background:#fff;color:#134534}
+#garden.vrij3 #vrijBalk button[aria-pressed=true]{background:#184836;color:white}
+#garden.vrij3 #vrijHulp{font-size:.94rem;text-align:center;line-height:1.28}
+#garden.vrij3 #vrijHulp.grens{color:#8e3314;font-weight:650}
+#garden.vrij3 #grepen button{width:44px;height:44px}
+#garden.vrij3 #grepen [data-vrij=se] span{background:#ffcb6b;color:#144633}
+#garden.vrij3 #grepen [data-vrij=move] span{background:white;color:#114535;border:2px solid #114535}
+#garden.vrij3 :is(#view,#flat){touch-action:none}
+#garden.vrij3 #stage .maatbeeld{display:none!important}
+#garden.vrij3 #grepen svg{pointer-events:none}
+#garden.vrij3 #grepen[data-actief] button{opacity:.3}
+@media(max-width:740px){
+ #garden.vrij3 #vrijBalk{gap:6px;padding:5px 6px;min-height:67px}
+ #garden.vrij3 #vrijBalk button{padding:5px 8px;font-size:.86rem}
+ #garden.vrij3 #vrijBalk #vrijUndo3{font-size:1.3rem;min-width:44px;justify-content:center}
+ #garden.vrij3 #vrijUndo3 span{display:none}
+ #garden.vrij3 #vrijHulp{font-size:.8rem}
+}
+
+#garden.vrij3 #vrijBalk button{flex:none;white-space:nowrap;justify-content:center}
+#garden.vrij3 #vrijHulp{flex:1;min-width:0}
+#garden.vrij3 #vrijCamera{min-width:87px}
+#garden.vrij3 #view,#garden.vrij3 #flat{cursor:grab}
+#garden.vrij3 #view:active,#garden.vrij3 #flat:active{cursor:grabbing}
+
+#garden.vrij3 #vrijBalk [hidden]{display:none!important}
+#garden.vrij3 #back3{touch-action:manipulation}
+
+#garden.vrij3 #vrijBalk #vrijOnderdelen{background:#145b44;color:white;border-color:#145b44;gap:4px}
+#garden.vrij3 #vrijOnderdelen span{font-size:1.2em;line-height:1}
+#vrijMenu3{position:fixed;inset:0;width:min(420px,calc(100% - 16px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;box-sizing:border-box;padding:12px 20px 16px;border:1px solid #d6e0d9;border-radius:20px;box-shadow:0 12px 60px #123b2b35;color:#153f32;background:#fffefa;font:inherit;line-height:1.3;overflow:auto;overscroll-behavior:contain}
+#vrijMenu3::backdrop{background:#102e2475}
+#vrijMenu3>div,#vrijMenu3 li{display:flex;align-items:center;gap:12px}
+#vrijMenu3 h2{font-size:1.25rem;font-weight:750;margin:0 auto 0 0;color:inherit}
+#vrijMenu3 button{font:inherit;font-weight:650;font-size:.94rem;min-height:44px;min-width:44px;padding:7px 12px;border-radius:10px;border:1px solid #cad9cf;cursor:pointer;background:white;color:#174e3c;touch-action:manipulation}
+#vrijMenu3 button[aria-label="Sluiten"]{font-size:1.45rem;padding:3px}
+#vrijMenu3 button:focus-visible{outline:3px solid #e8ab3b;outline-offset:1px}
+#vrijMenu3 ul{padding:0;margin:0;list-style:none}
+#vrijMenu3 li{padding:10px 0;border-top:1px solid #dce5db}
+#vrijMenu3 li div{margin-right:auto;min-width:0}
+#vrijMenu3 strong,#vrijMenu3 small{display:block}
+#vrijMenu3 small{margin-top:3px;color:#476654;font-size:.84rem}
+#vrijMenu3 li i{height:34px;width:34px;border-radius:8px;flex-shrink:0;box-shadow:inset 0 0 0 1px #0f332316}
+#vrijMenu3 [data-vak=terras] i{background:linear-gradient(90deg,transparent 47%,#938572 47% 52%,transparent 52%),linear-gradient(transparent 47%,#938572 47% 52%,transparent 52%),#d6c9b8}
+#vrijMenu3 [data-vak=pad] i{background:linear-gradient(90deg,#915338 1px,transparent 1px) 0 0/17px 9px,linear-gradient(#915338 1px,transparent 1px) 0 0/17px 9px,#cb845c}
+#vrijMenu3 [data-vak=gras] i{background:repeating-linear-gradient(90deg,#94ba65 0 9px,#84ae5d 9px 18px)}
+#vrijMenu3 [data-vak=border] i{background:radial-gradient(circle,#f5c670 2px,#7bac66 3px 7px,transparent 8px) 0 0/17px 17px,#43694c}
+#vrijMenu3 [data-vak=huis] i{background:repeating-linear-gradient(#a74a351a 0 2px,transparent 2px 6px),linear-gradient(90deg,#c3764d 50%,#9f4f32 50%)}
+#vrijMenu3 button.weghalen{color:#993923;border-color:#e4cfc5}
+#vrijMenu3 button.toevoegen{background:#145b44;color:white;border-color:#145b44}
+#vrijMenu3 p{font-size:.89rem;line-height:1.4;margin:8px 0 12px;color:#426453}
+#vrijMenu3 #vrijMelding3{margin:4px 0 0;background:#edf5ee;border-radius:10px;padding:10px}
+#vrijMenu3 #vrijMelding3.grens{background:#fff0df;color:#8a3816}
+@media(max-width:740px){
+ #garden.vrij3 #vrijBalk{display:grid;grid-template-columns:1fr auto auto;gap:4px 6px;padding:4px 6px 6px}
+ #garden.vrij3 #vrijHulp{grid-area:1/1/2/-1;min-height:2.55em;display:grid;align-items:center}
+ #garden.vrij3 #vrijBalk #vrijUndo3{grid-column:3}
+ #garden.vrij3 #vrijBalk #vrijOnderdelen{padding-inline:4px}
+}
+@media(max-width:380px){
+ #vrijMenu3{padding:9px 12px 12px}
+ #vrijMenu3 li{gap:7px;padding:7px 0}
+ #vrijMenu3 li i{width:26px;height:26px}
+ #vrijMenu3 button{padding-inline:8px;font-size:.85rem}
+}
+
+#vrijMenu3 #vrijInvullen{display:block;width:100%;text-align:left;background:#e8f4e8;color:#144c39;padding:10px 12px;border:1px solid #b6d2ba;font:inherit;font-weight:650;cursor:pointer;border-radius:10px;min-height:44px}
+#vrijMenu3 #vrijInvullen[hidden]{display:none}
+
+</style>
+</head><body><div id="main"></div>
+<dialog id="garden" aria-labelledby="heading3">
+<div class="top3">
+<button id="back3" autofocus aria-label="Terug naar tuinplan"><span aria-hidden="true">←</span>Terug</button><h2 id="heading3">Mijn tuin in 3D</h2>
+<label class="sel"><span>Vlak kiezen</span><select id="zone" aria-label="Kies een vlak"></select></label>
+<span id="plan3">
+</span>
+<button id="undo3" title="Ongedaan maken" aria-label="Ongedaan maken">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21"
+ stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-2"/>
+</svg>
+<span>Ongedaan maken</span>
+</button>
+</div>
+<div class="work3">
+<div class="left3">
+<div id="stage">
+<div id="photo"><canvas id="view"
+ aria-label="Tik op een bestraat vlak of gebruik Kies een vlak. Sleep of gebruik de
+pijltjestoetsen om te draaien." tabindex="0">
+</canvas>
+<canvas id="flat" hidden aria-label="Bovenaanzicht van dezelfde tuin" tabindex="0">
+</canvas>
+</div>
+<button id="door" title="Vanaf de achterdeur" aria-label="Vanaf de achterdeur">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+ stroke-width="1.8" aria-hidden="true">
+<path d="M2 12Q12 -1 22 12Q12 25 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div class="tools">
+<button id="minus3" aria-label="Uitzoomen" title="Uitzoomen">−</button>
+<button id="plus3" aria-label="Inzoomen" title="Inzoomen">+</button>
+<button id="rotate" aria-label="Draai tuin 45 graden" title="Draaien">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"
+ stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6m6 0a8 8 0 1 0-2 7"/></svg></button>
+<button id="orbit">Naar 3D</button><button id="above" aria-label="Bovenaanzicht">Boven</button>
+<span id="hint3"></span>
+<button id="focus3">Bekijk vlak</button><button id="home3">Hele tuin</button>
+</div></div>
+<p id="fallback" hidden role="status">3D is niet beschikbaar. Je kunt in bovenaanzicht
+verder. <button id="retry">3D opnieuw proberen</button>
+</p>
+<section id="bill" aria-label="Materiaal voor zelf doen" aria-live="polite"></section></div>
+<div id="strook"><button id="fold" aria-expanded="true" aria-controls="panel3">Meer beeld</button><button id="aantal" aria-controls="bill" aria-expanded="false"></button></div>
+<aside id="panel3">
+<div id="tabs">
+<button id="material">Materiaal</button>
+<button id="edit">Maten</button>
+<button id="order">Hoeveelheid</button>
+</div>
+<div id="velden3"><div class="offer3"><span id="offerteMaat3"></span><button id="offer">Offerte voor je tuin</button></div><p id="interactie"></p><section id="options"></section><div id="issue" role="alert"></div><div id="saved" role="status"></div>
+<details id="all"><summary>Alles voor deze tuin</summary>
+<div id="allBody"><h3>Zelf kopen</h3><div id="allRows"></div>
+<h3>Laten aanleggen · netto</h3><div id="netRows"></div>
+<button id="copyList">Kopieer lijst</button><button id="printList">Druk af</button>
+<span id="copyState" role="status"></span>
+<textarea hidden id="listText" aria-label="Kopieer de tuinlijst"></textarea>
+<a id="listFile" download="tuinlijst.json">Download JSON</a><a id="tuinTekst" download="tuinlijst.txt">Download tuinlijst (.txt)</a></div>
+<p id="waitList" hidden>Controleer je invoer of pas de nieuwe maten eerst toe.</p>
+</details><details id="more"><summary>Tuinmaten en vrije ruimte</summary><div id="zones"></div></details>
+<p id="install" hidden></p>
+</div></aside></div></dialog>
+
+<dialog class="keuze4" id="pending" aria-labelledby="nieuw">
+<h2 id="nieuw">Wat wil je met de nieuwe maten?</h2>
+<button id="commit">Pas toe</button>
+<button id="discard">Niet toepassen</button>
+<button id="stay" autofocus>Blijf hier</button>
+</dialog><pre id="printable"></pre></body></html>

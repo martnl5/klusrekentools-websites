@@ -1,0 +1,25 @@
+.ko-box,.ko-dialog,.ko-box *,.ko-dialog *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+.ko-box[hidden],.ko-box [hidden],.ko-dialog [hidden]{display:none!important}
+.ko-box{display:grid;gap:.55rem;margin:1rem 0;padding:1rem;background:#fff;border:1px solid #c9d6dd;border-radius:14px;color:#14283d;text-align:left;line-height:1.4}
+.ko-box .ko-title{display:block;color:#14283d;font-size:1rem;font-weight:700;line-height:1.35}
+.ko-box .ko-note{color:#48596a;font-size:.84rem;line-height:1.45}
+.ko-box .ko-select,.ko-box .ko-button,#uitkomst .ko-button,.ko-dialog .ko-header button{font:inherit;font-weight:700;font-size:1rem;cursor:pointer;min-height:46px;color:#10273c;border:0;border-radius:10px;padding:.7rem .85rem;background:#ffcf38;display:block;width:100%;text-align:center;line-height:1.35;text-decoration:none;white-space:normal;height:auto}
+.ko-box .ko-select{background:white;border:1px solid #8295a9;text-align:left;font-weight:500;max-width:100%;padding-inline:.4rem}
+.ko-box .ko-button:hover,#uitkomst .ko-button:hover{background:#ffde72}
+.ko-box :focus-visible,.ko-dialog :focus-visible{outline:3px solid #0963b3;outline-offset:2px}
+.ko-dialog{color:#12283c;background:white;width:min(42rem,96vw);max-width:96vw;max-height:92vh;max-height:92dvh;border:0;padding:0;border-radius:18px;margin:auto;overflow:hidden}
+.ko-dialog[open]{display:flex;flex-direction:column}
+.ko-dialog::backdrop{background:#081b30a8}
+body:has(.ko-dialog[open]){overflow:hidden}
+.ko-header{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;gap:.5rem;border-bottom:1px solid #dae2eb}
+.ko-header h2{color:#12283c;font-size:1.15rem;line-height:1.3;margin:0}
+.ko-dialog .ko-header button{background:#edf3f8;width:auto;flex-shrink:0;font-size:.94rem}
+.ko-body{overflow:auto;overscroll-behavior:contain;padding:clamp(.65rem,3vw,1.35rem);line-height:1.5}
+.ko-body [data-slimster-offerte],.ko-body .lead-cta{margin:0;padding:0;border:0;box-shadow:none;background:#fff;color:#12283c}
+.ko-body .lead-cta-button{background:#ffcf38;color:#12283c;font:inherit;font-weight:700;border-radius:9px;padding:.75rem 1rem;cursor:pointer;border:none;white-space:normal}
+.ko-body .lead-cta-button:disabled{opacity:.6}
+.ko-body a{color:#15476e;text-decoration:underline}
+.ko-body iframe{display:block;width:100%;height:900px;margin-top:1rem;border:0}
+.ko-body fieldset{margin-inline:0;max-width:100%}
+.ko-body .lead-form select{font-size:1rem}
+@media print{.ko-box,.ko-dialog[open]{display:none!important}}

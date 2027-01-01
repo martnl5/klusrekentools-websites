@@ -1,0 +1,274 @@
+.tuin.plan .tuinkop{align-items:center;padding:8px 0 16px}
+.tuin.plan .tuinkop h1{font-size:clamp(1.7rem,3.2vw,3rem);line-height:1.09;letter-spacing:-.025em}
+.tuin.plan .tuinkop p{font-size:1rem;margin-top:6px}
+.tuin .tuinkop>a{margin-left:auto}
+.tuin #bewaar-boven{font-size:.87rem;font-weight:600;color:#426553}
+.tuin #tuinzicht:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:12px;margin:0;justify-items:stretch;position:relative}
+.tuin #tuinzicht[data-plan=oprit]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tuin #tuinzicht>button:not([hidden]){display:flex;align-items:center;justify-content:flex-start;gap:13px;border:1px solid #c8d7ca;color:#154637;background:#fff;border-radius:14px;cursor:pointer;text-align:left;min-width:0;padding:14px 18px;font:inherit;line-height:1.2;box-shadow:0 2px 6px #143c2910;text-decoration:none;white-space:normal}
+.tuin #tuinzicht>button:not([hidden]):hover{background:#edf5ee;border-color:#42765d}
+.tuin #tuinzicht>button#open3:not([hidden]){color:white;background:#154c3b;border-color:#154c3b}
+.tuin #tuinzicht>button#open3:not([hidden]):hover{background:#096249}
+.tuin #tuinzicht>button[hidden],.tuin #opnieuw[hidden],.tuin #keuze.start-verborgen,.tuin #planoverzicht[hidden],.tuin .tuinvoorbeelden[hidden],.tuin #startacties button[hidden],.tuin #maatprobleem[hidden],.tuin .start-hoek[hidden]{display:none!important}
+.tuin #tuinzicht svg{flex:none}
+.tuin #tuinzicht strong{display:block;font-weight:750;font-size:1.1rem}
+.tuin #tuinzicht small{display:block;font-size:.88rem;margin-top:3px;color:inherit;font-weight:450}
+.tuin #tuinzicht button:disabled{opacity:.55;cursor:default}
+.tuin #zichtbericht:empty{display:none}
+.tuin #zichtbericht{grid-column:1/-1}
+#startmaat,.start-hoek{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#startmaat{justify-content:space-between;margin:16px 0 4px}
+#main #startmaat .tuinmaten{display:grid;grid-template-columns:minmax(90px,1fr) minmax(90px,1fr) minmax(130px,1.1fr);margin:0;gap:10px;width:min(100%,555px);max-width:100%;flex:1 1 373px}
+#main #startmaat .tuinmaten>label{min-width:0}
+#startmaat select,.start-hoek input{color:#143f32;border:1px solid #7c9b8a;background:white;border-radius:9px;min-height:44px;width:100%;padding:5px 8px;font:inherit;font-weight:650}
+#startacties{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-end}
+#startacties button,#maatprobleem button,#indeling-terug,#plan-kiezen button{border:1px solid #b8d0c0;color:#194938;background:#fff;cursor:pointer;padding:9px 13px;border-radius:10px;font:inherit;font-size:.93rem;font-weight:650;line-height:1.2;min-height:44px}
+#startacties #verder-plan,#maatprobleem #pasindeling,#plan-kiezen .gekozen{color:#fff;background:#15563e;border-color:#15563e}
+#startacties button:hover,#plan-kiezen button:hover,#maatprobleem button:hover{border-color:#15563e;box-shadow:0 0 0 1px #15563e}
+.start-hoek{margin:8px 0;align-items:end}
+.start-hoek label{display:grid;gap:4px;width:130px}
+.start-hoek>span{align-self:center}
+#maatprobleem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff2df;padding:12px 14px;border:1px solid #e6bb76;border-radius:12px;margin:10px 0}
+#maatprobleem span{flex:1 1 300px;color:#712e13;font-weight:600}
+.tuin .werkbeeld.ongeldig #land{opacity:.46;pointer-events:none}
+.tuin .werkbeeld.ongeldig #erf{visibility:visible}
+#planoverzicht{grid-area:paneel;background:white;border:1px solid #cfddcf;border-radius:18px;padding:20px;margin-top:14px;color:#174537;box-shadow:0 5px 18px #204a3310}
+#planoverzicht h2{font-size:1.6rem;letter-spacing:-.02em;margin:0}
+#planoverzicht p{margin:6px 0 13px;font-size:.97rem}
+#planoverzicht button{display:flex;align-items:center;text-align:left;gap:12px;font:inherit;cursor:pointer;background:transparent;color:inherit;width:100%;border:0;border-top:1px solid #e2e8de;min-height:47px;padding:10px 3px;border-radius:0}
+#planoverzicht button[hidden]{display:none}
+#planoverzicht button:before{content:'';border-radius:4px;width:16px;height:16px;background:#d9cebb}
+#planoverzicht [data-start=pad]:before{background:#b86249}
+#planoverzicht [data-start=gazon]:before{background:#9abd57}
+#planoverzicht [data-start=border]:before{background:#4f874e}
+#planoverzicht [data-start=schuur]:before{background:#34675c}
+#planoverzicht [data-start=vrij]:before{background:#f1ddba}
+#planoverzicht button:hover{background:#f4f7f1}
+#planoverzicht strong{margin-left:auto;font-size:.94rem}
+#planoverzicht i{font-size:1.3rem;line-height:1;font-style:normal}
+#indeling-terug{border:0;padding:0;min-height:36px;margin-bottom:8px;text-decoration:underline;text-underline-offset:3px}
+#atelier.start-overzicht .deelvlag,#atelier.start-overzicht [data-handle=pad],#atelier.start-overzicht [data-edge=pad],#atelier.start-overzicht [data-field=pad]{display:none}
+#plan-kiezen{width:min(440px,94vw);max-height:91dvh;padding:0;border:1px solid #d5e0d4;border-radius:20px;background:#fffefa;color:#173f32;box-shadow:0 10px 72px #0e312c30}
+#plan-kiezen::backdrop{background:#153f347a}
+#plan-kiezen>div{padding:24px}
+#plan-kiezen h2{font-size:1.52rem;line-height:1.2;margin:0}
+#plan-kiezen p{font:inherit;margin:12px 0}
+#plan-kiezen svg{width:100%;height:130px;margin:15px auto 0}
+#plan-kiezen button{display:block;width:100%;margin-top:8px}
+#plan-kiezen button.terug{border-color:transparent;background:none}
+#startmaat :focus-visible,#planoverzicht :focus-visible,#plan-kiezen :focus-visible{outline:3px solid #a35416;outline-offset:2px}
+@media(max-width:980px){
+ #planoverzicht{margin:0}
+ .tuin #tuinzicht>button:not([hidden]){gap:9px;padding:12px}
+ .tuin #tuinzicht small{font-size:.81rem}
+ .tuin #tuinzicht svg{width:25px;height:25px}
+ .tuin #tuinzicht>button span{min-width:0}
+}
+@media(max-width:760px){
+ .tuin #tuinzicht:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .tuin #tuinzicht>button:not([hidden]){min-height:54px;padding:9px 10px;gap:8px;border-radius:11px}
+ .tuin #tuinzicht strong{font-size:1rem}
+ .tuin #tuinzicht small{font-size:.75rem;line-height:1.15}
+ .tuin.plan .tuinkop{padding:5px 0 10px;gap:4px}
+ .tuin.plan .tuinkop h1{font-size:clamp(1.36rem,6.1vw,1.8rem)}
+ .tuin.plan .tuinkop p{font-size:.89rem}
+ .tuin.plan .tuinkop a{display:inline-flex!important;align-items:center;min-height:32px;margin:0 auto 0 0}
+ .tuin #bewaar-boven{font-size:.78rem}
+ #startmaat{margin:10px 0 0;gap:5px}
+ #main #startmaat .tuinmaten{grid-template-columns:1fr 1fr 1.28fr;gap:7px}
+ #startmaat select{font-size:16px;padding:3px}
+ #startacties{width:100%;gap:5px}
+ #startacties button{padding:6px 8px;font-size:.84rem;flex:auto}
+ .start-hoek{gap:6px;margin-bottom:4px}
+ .start-hoek label{width:calc(50% - 5px)}
+ .start-hoek>span{width:100%}
+ #maatprobleem{padding:10px;font-size:.9rem}
+ #maatprobleem button{padding:7px;font-size:.85rem}
+}
+@media(max-width:365px){
+ .tuin #tuinzicht small{display:none}
+ .tuin #tuinzicht svg{width:21px;height:21px}
+ .tuin #tuinzicht strong{font-size:.92rem}
+ #startacties button{font-size:.8rem;padding:5px}
+ #startmaat select{font-size:.87rem}
+}
+@media print{#startmaat,#planoverzicht,#tuinzicht,#bewaar-boven,#indeling-terug,#plan-kiezen,#maatprobleem,.start-hoek{display:none!important}}
+
+#tuinzicht #plaats::before{display:none!important;content:none!important}
+@media(min-width:1050px){#main #startmaat .tuinmaten{max-width:660px}}
+
+#startmelding:not(:empty){border-left:3px solid #c88925;padding:8px 12px;background:#fff2df;color:#643501;margin-top:8px}
+
+/* Hoofdonderdelen op de basispagina */
+#planoverzicht .basis-rij{display:flex;align-items:center;border-top:1px solid #e1e9e1;gap:6px}
+#planoverzicht .basis-rij[hidden],#basis-detail-weg[hidden],#planoverzicht button[hidden],#planoverzicht i[hidden]{display:none!important}
+#planoverzicht .basis-rij button{border:0;gap:9px;min-width:0;min-height:46px}
+#planoverzicht .basis-rij button::before{flex:none}
+#planoverzicht [data-start] span{font-weight:600}
+#planoverzicht button[data-verwijder],#basis-detail-weg{background:none;color:#923b26;cursor:pointer;font:inherit;font-weight:600;font-size:.86rem;border:0;min-height:44px;width:auto;flex:none;border-radius:8px;padding:6px 8px}
+#planoverzicht button[data-verwijder]:hover,#basis-detail-weg:hover{background:#ffefe8}
+#planoverzicht button[data-verwijder]::before,#basis-melding button::before{display:none}
+#planoverzicht button[data-leeg=ja] strong{color:#116145}
+#basis-melding:not(:empty){border-radius:10px;padding:8px 10px;color:#164934;background:#edf6ee;font-size:.9rem}
+#basis-melding button{display:inline-flex;font:inherit;font-weight:700;color:inherit;width:auto;border:0;min-height:44px;padding:3px;text-decoration:underline}
+#keuze #basis-detail-weg{float:right}
+#keuze .keuzetitel{clear:both}
+#basis-detail-weg:focus-visible{outline:3px solid #a35416;outline-offset:1px}
+@media(max-width:420px){
+ #planoverzicht{padding:12px}
+ #planoverzicht .basis-rij{gap:2px}
+ #planoverzicht .basis-rij button{font-size:.92rem;gap:5px}
+ #planoverzicht .basis-rij button[data-verwijder]{padding-inline:5px;font-size:.82rem}
+ #planoverzicht strong{font-size:.86rem}
+ #planoverzicht button:before{width:12px;height:12px}
+}
+
+.tuin:has(#tuinzicht[data-plan="tuin"]) #atelier.start-overzicht .onderdelen,
+.tuin .projecten .basis-weg{display:none!important}
+#planoverzicht #basis-hek{gap:9px;font-weight:600}
+#planoverzicht #basis-hek::before{background:repeating-linear-gradient(90deg,#ae7a4c 0 4px,#774d2a 4px 5px)}
+#planoverzicht #basis-hek strong{font-size:.87rem;font-weight:600}
+#basis-melding:not(:empty){display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:space-between;padding:1px 9px;min-height:44px}
+@media(max-width:420px){#planoverzicht #basis-hek{font-size:.92rem;gap:5px}}
+
+/* Tuinwerkplek */
+.tuin.plan:has(#tuinpaneel) .tuinkop{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 22px}
+#main .tuinkop #materiaal-intro{font-size:1rem;line-height:1.45;color:#436052;max-width:70ch}
+#tuinacties{display:flex;align-items:center;gap:12px;flex-shrink:0}
+#tuinmeer{position:relative;padding:0;margin:0;border:none;background:none;z-index:8}
+#tuinmeer summary,#tuinacties #vrij-direct:not([hidden]),#tuinacties #terugTuin:not([hidden]){display:flex;justify-content:center;align-items:center;gap:9px;font:inherit;font-weight:700;cursor:pointer;width:auto;height:48px;line-height:1.2;padding:0 20px;list-style:none;border-radius:12px;white-space:nowrap;margin:0}
+#tuinmeer summary{border:1px solid #c7d7cc;color:#1b493a;background:#fff}
+#tuinacties #terugTuin:not([hidden]),#tuinacties #vrij-direct:not([hidden]){background:#124d3b;color:white;border:1px solid #124d3b}
+#tuinacties #vrij-direct svg{width:24px;color:#ffd18b}
+#tuinacties #vrij-direct:hover{background:#096249}
+#tuinacties [hidden]{display:none!important}
+#tuinmeer summary::marker,#tuinmeer summary::-webkit-details-marker{display:none}
+#tuinmeer summary:after,#tuinmeer summary:before{display:none}
+#tuinmeer[open] summary svg{transform:rotate(180deg)}
+#tuinkeuzes{position:absolute;right:0;top:calc(100% + 6px);width:min(340px,90vw);border:1px solid #d5dfd4;background:white;padding:12px;border-radius:16px;box-shadow:0 12px 45px #143f3225;max-height:clamp(170px,100dvh - 270px,525px);overflow:auto}
+#tuinkeuzes #tuinzicht,#tuinkeuzes #startacties{display:block;width:100%;margin:0;padding:0}
+#tuinkeuzes #tuinzicht>button:not([hidden]),#tuinkeuzes #vrij-start:not([hidden]),#tuinkeuzes #startacties button:not([hidden]),#main #tuinkeuzes>a{display:flex!important;align-items:center;justify-content:flex-start;background:none;color:#154637;border:0;box-shadow:none;padding:10px 12px;gap:12px;border-radius:8px;font:inherit;font-weight:600;min-height:44px;width:100%;margin:0;cursor:pointer;line-height:1.25;text-decoration:none}
+#tuinkeuzes #tuinzicht button svg,#tuinkeuzes #vrij-start svg{width:25px;height:25px}
+#tuinkeuzes #vrij-start span,#tuinkeuzes #tuinzicht strong{display:block;font-size:1rem}
+#tuinkeuzes #vrij-start small,#tuinkeuzes #vrij-start b,#tuinkeuzes #tuinzicht small{display:none}
+#tuinkeuzes #startacties{border-bottom:1px solid #dfe8df;padding-bottom:6px;margin-bottom:6px}
+#tuinacties #tuinkeuzes button:not([hidden]):hover,#main #tuinkeuzes>a:hover,#tuinmeer summary:hover{background:#edf5ee}
+#tuinacties :focus-visible,#tuinpaneel :focus-visible{outline:3px solid #ab6119;outline-offset:1px}
+#atelier:has(#tuinpaneel){grid-template-areas:"beeld paneel";grid-template-columns:minmax(0,1fr) clamp(354px,30vw,415px);gap:0;align-items:start;background:#fff;border:1px solid #d5e0d5;border-radius:22px;box-shadow:0 9px 36px #133f3210;isolation:isolate;overflow:clip;position:relative}
+#atelier:has(#tuinpaneel) .onderdelen,#atelier:has(#tuinpaneel) .onderlijn,#atelier.start-overzicht:has(#tuinpaneel) .maatlint{display:none!important}
+#atelier:has(#tuinpaneel) .tekentafel{background:radial-gradient(ellipse at 48% 44%,#fdfcf4 8%,#edf3e6 83%);align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;padding:48px 12px 12px;position:relative}
+#atelier:has(#tuinpaneel) .vlak{position:static;background:none;border:0;box-shadow:none;padding:0;margin:0}
+#atelier:has(#tuinpaneel) .handelingen{position:absolute;inset:6px 16px auto;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0;margin:0;border:none;height:auto;background:none;z-index:2}
+#atelier #bewaar-boven{font-size:.875rem;display:flex;align-items:center;gap:7px;line-height:1.22}
+#atelier #herstel{white-space:nowrap;font-size:.88rem;margin-left:auto}
+#atelier #herstel:disabled{visibility:hidden}
+#atelier:has(#tuinpaneel) #erf{max-height:clamp(395px,61vh,610px);width:100%;background:none}
+#tuinpaneel{grid-area:paneel;padding:22px 24px;min-width:0;border-left:1px solid #d5e0d5;background:white;align-self:stretch}
+#tuinpaneel #startmaat{margin:0}
+#main #tuinpaneel #startmaat .tuinmaten{grid-template-columns:1fr 1fr 1.48fr;gap:8px;width:100%;min-width:0}
+#tuinpaneel #startmaat .tuinmaten label span{font-size:.86rem;color:#355347;margin-bottom:5px}
+#tuinpaneel #startmaat .tuinmaten :is(b,input,select){border-color:#b9ccbf;border-radius:9px;background:#fcfdfb}
+#tuinpaneel #startmaat .tuinmaten :is(input,select){font-size:1rem;padding-left:9px}
+#tuinpaneel #startmaat .tuinmaten input{padding-right:23px}
+#tuinpaneel #startmaat .tuinmaten i{right:7px;color:#607765}
+#tuinpaneel #planoverzicht,#tuinpaneel #keuze{padding:0;margin:20px 0 0;border:none;box-shadow:none;background:none;width:100%;min-width:0;position:static}
+#tuinpaneel #planoverzicht h2{font-size:1.47rem;margin-bottom:12px}
+#tuinpaneel #planoverzicht p,#tuinpaneel #planoverzicht button:before{display:none}
+#tuinpaneel #planoverzicht .basis-rij{gap:0}
+#tuinpaneel #planoverzicht button{border-radius:8px;min-height:49px;gap:12px;font-weight:600;padding:5px 6px}
+#tuinpaneel #planoverzicht .basis-rij [data-verwijder]{width:44px;min-width:44px;justify-content:center;color:#5d7467}
+#tuinpaneel #planoverzicht .basis-rij [data-verwijder]:hover{color:#923b26;background:#fff2ec}
+#tuinpaneel #planoverzicht svg{width:27px;height:27px;order:-1;flex:none}
+#tuinpaneel #planoverzicht [data-verwijder] svg{width:23px;height:23px;stroke-width:2}
+#tuinpaneel #planoverzicht [data-leeg=ja] svg{opacity:.5}
+#tuinpaneel #planoverzicht i{font-size:1.25rem;color:#50715e}
+#tuinpaneel #planoverzicht strong{font-weight:550;font-size:.9rem}
+#tuinpaneel #basis-hek{border-radius:0!important}
+#tuinpaneel .start-hoek label{width:calc(50% - 8px)}
+@media(max-width:980px){
+ #atelier:has(#tuinpaneel){grid-template-areas:"beeld" "paneel";grid-template-columns:100%}
+ #tuinpaneel{border-left:0;border-top:1px solid #d5e0d5}
+ #atelier:has(#tuinpaneel) .tekentafel{padding:44px 4px 8px}
+ #atelier:has(#tuinpaneel) #erf{max-height:42vh}
+ #main .tuinkop #materiaal-intro{font-size:.93rem}
+ #tuinacties{gap:8px}
+ #tuinmeer summary,#tuinacties #vrij-direct:not([hidden]),#tuinacties #terugTuin:not([hidden]){padding-inline:13px;font-size:.93rem;gap:6px}
+}
+@media(max-width:760px){
+ .tuin.plan:has(#tuinpaneel) .tuinkop{display:block;padding:7px 0 12px}
+ #main.tuin.plan:has(#tuinpaneel) .tuinkop h1{font-size:1.92rem}
+ #main .tuinkop #materiaal-intro{margin:5px 0 12px;line-height:1.35}
+ #tuinacties>*{flex:1}
+ #tuinkeuzes{right:auto;left:0}
+ #tuinmeer summary,#tuinacties #vrij-direct:not([hidden]),#tuinacties #terugTuin:not([hidden]){height:44px;padding:0 6px;font-size:.9rem}
+ #tuinacties #vrij-direct svg{width:21px}
+ #atelier:has(#tuinpaneel){border-radius:16px}
+ #atelier:has(#tuinpaneel) .handelingen{inset:0 12px auto;min-height:44px}
+ #atelier #herstel,#atelier #bewaar-boven{font-size:.8rem}
+ #tuinpaneel{padding:15px}
+ #tuinpaneel #planoverzicht,#tuinpaneel #keuze{margin-top:15px}
+ #tuinpaneel #planoverzicht h2{font-size:1.32rem}
+ #tuinpaneel #planoverzicht button{min-height:46px;gap:8px}
+ #tuinpaneel #startmaat .tuinmaten select{padding-inline:3px;font-size:.91rem}
+}
+@media(max-width:370px){
+ #tuinpaneel{padding:11px}
+ #main #tuinpaneel #startmaat .tuinmaten{gap:5px}
+ #tuinacties #terugTuin:not([hidden]){font-size:.8rem;white-space:normal}
+ #tuinpaneel #planoverzicht button{font-size:.89rem;gap:5px}
+ #tuinpaneel #planoverzicht svg{width:23px}
+}
+@media print{#tuinacties{display:none}}
+
+#main #tuinacties{padding-top:2px}
+#main #tuinacties #tuinzicht #open3:not([hidden]){background:none;color:#154637;border:0}
+#main #tuinacties #tuinzicht #open3:not([hidden]):hover{background:#edf5ee}
+#main #tuinacties:has(#verder-plan:not([hidden])) #verder-plan{font-size:.92rem}
+#atelier:not(.start-overzicht) #tuinpaneel:not(.tuin-fout) :is(#startmaat,.start-hoek){display:none}
+#atelier:not(.start-overzicht) #tuinpaneel #keuze{margin-top:0}
+#tuinblad[hidden]{display:none!important}
+#planner:has(#tuinblad[hidden]) .werkblad{display:block;max-width:880px}
+#planner:has(#tuinblad[hidden]) #uitkomst{margin:0;width:100%}
+#main #atelier:has(#tuinpaneel){margin-bottom:0}
+#tuinvervolg{display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin:8px 0 20px}
+#tuinvervolg button,#main #rekentools-tuin summary{display:flex;cursor:pointer;align-items:center;gap:8px;background:none;border:0;font:inherit;font-size:.95rem;font-weight:650;color:#265241;padding:0;min-height:44px;list-style:none}
+#tuinvervolg button:before,#main #rekentools-tuin summary:before{content:'+';font-size:1.28rem}
+#tuinvervolg button[aria-expanded=true]:before,#main #rekentools-tuin[open] summary:before{content:'−'}
+#main #rekentools-tuin{margin:0;border:none;padding:0;max-width:100%}
+#main #rekentools-tuin[open]{width:100%}
+#main #rekentools-tuin summary:after,#main #rekentools-tuin summary::-webkit-details-marker{display:none}
+#main #rekentools-tuin .projecten{margin:0}
+@media(max-width:760px){
+ #main #tuinacties{padding-top:12px}
+ #tuinvervolg{display:block;margin-bottom:12px}
+ #tuinvervolg button,#main #rekentools-tuin summary{font-size:.91rem}
+}
+
+#tuinacties{display:grid;grid-template-columns:1fr auto;row-gap:7px}
+#tuinvariant{grid-column:1/-1;font-size:.81rem;text-align:right;color:#456251}
+#tuinmeer .tuin-groep{display:block;color:#546c5c;font-size:.85rem;padding:10px 12px 4px;margin-top:5px;border-top:1px solid #dfe8df}
+#tuinmeer #tuinkeuzes #open3 svg{color:#154637}
+#tuinacties #tuinkeuzes #startacties button{font-weight:600}
+@media(max-width:760px){
+ #tuinacties{grid-template-columns:1fr 1.1fr}
+ #tuinvariant{text-align:center}
+ #tuinacties #vrij-direct:not([hidden]),#tuinacties #terugTuin:not([hidden]){width:100%}
+}
+
+@media(min-width:761px) and (max-width:980px){
+ #main.tuin.plan:has(#tuinpaneel) .tuinkop>div:first-child{min-width:0;flex:1}
+}
+
+#tuinruimte{width:min(410px,94vw);padding:20px;max-height:90dvh;border:1px solid #c5d8c6;border-radius:18px;color:#143f32;background:#fffefa;box-shadow:0 12px 54px #133f3230}
+#tuinruimte::backdrop{background:#123d3659}
+#tuinruimte header{display:flex;align-items:center;justify-content:space-between;background:none;position:static;border:0;gap:6px}
+#tuinruimte h2{margin:0;font-size:1.45rem;line-height:1.18}
+#tuinruimte label{margin-top:12px}
+#tuinruimte select,#tuinruimte button{min-height:44px;border:1px solid #b7cdbf;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;padding:7px;color:inherit;background:#fff;width:100%}
+#tuinruimte header button{width:44px;flex:none;font-size:1.4rem;background:none;border:0}
+#tuinruimte div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tuinruimte div button:hover,#tuinruimte button:focus-visible{background:#145337;color:white}
+#tuinruimte p{margin:12px 0;line-height:1.4}
+#tuinruimte small:not(:empty){display:block;color:#a33e28;margin-top:12px}
+#vrij-ontwerp #vrij-rest{border:0;color:#15583e;background:none;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#tuinpaneel #planoverzicht [data-start="vrij"]{color:#115a40}

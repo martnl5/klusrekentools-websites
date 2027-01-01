@@ -1,0 +1,38 @@
+.tuin .tuin-offerte {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d9dfd4;
+  color: #214e3d;
+  line-height: 1.45;
+}
+.tuin .tuin-offerte details { margin: 0; padding: 0; border: 0; background: none; }
+.tuin .tuin-offerte summary { cursor: pointer; font-weight: 600; padding: .7rem 0; }
+.tuin .tuin-offerte p { font-size: .96rem; margin: 0 0 .65rem; }
+.tuin .tuin-offerte button {
+  background: #eaf2e8;
+  color: #164b38;
+  border: 1px solid #b6cfb9;
+  padding: .58rem .9rem;
+  max-width: 100%;
+  white-space: normal;
+}
+.tuin .tuin-offerte button:hover { color: white; background: #235b45; }
+.tuin .tuin-offerte small { display: block; font-size: .88rem; color: #455e53; margin-top: .55rem; }
+#tuin-gesprek .ko-header h2 { font-size: 1.15rem; line-height: 1.3; color: #174937; }
+#tuin-gesprek .ko-header button { color: #174937; background: #eaf2e8; }
+#tuin-gesprek .lead-cta-button { background: #1b543f; color: white; }
+#tuin-gesprek :focus-visible, .tuin .tuin-offerte :focus-visible { outline: 3px solid #995400; outline-offset: 3px; }
+@media print { .tuin .tuin-offerte { display: none !important; } }
+
+.tuin .tuin-offerte.bobex-offertes { margin-bottom: 0; }
+.tuin .tuin-offerte.bobex-offertes h3 { margin: 0 0 .45rem; line-height: 1.24; }
+.tuin .tuin-offerte.bobex-offertes button { margin: .15rem 0 .7rem; }
+.tuin .tuin-offerte :is(.bobex-disclosure, .bobex-links) { font-size: .88rem; line-height: 1.48; color: #455e53; }
+.tuin .tuin-offerte .bobex-links { margin: 0; }
+.tuin .tuin-offerte a, #tuin-bobex a { color: #15583f; text-decoration: underline; text-underline-offset: .15em; }
+#tuin-bobex .ko-header h2 { color: #174937; }
+#tuin-bobex .ko-header button { color: #174937; background: #eaf2e8; }
+#tuin-bobex p { margin: 0 0 .45rem; line-height: 1.4; }
+#tuin-bobex [role=status], #tuin-bobex [data-terugval] { font-size: .9rem; }
+#tuin-bobex .bobex-frame { height: 58vh; height: clamp(22rem,58dvh,48rem); margin-top: .8rem; }
+#tuin-bobex :focus-visible { outline: 3px solid #995400; outline-offset: 3px; }
