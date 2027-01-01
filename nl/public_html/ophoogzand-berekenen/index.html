@@ -129,4 +129,66 @@ document.getElementById('header-offertes').addEventListener('click', event => {
   button.click();
 });
 </script>
-</body></html>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ let rit
+ try{
+   rit=JSON.parse(sessionStorage.getItem('krt-zand-oprit'))
+   sessionStorage.removeItem('krt-zand-oprit')
+ }catch{return}
+ const veld=id=>document.getElementById(id)
+ const maat=id=>Number(veld(id).value.replace(',','.'))
+ const getal=n=>n.toLocaleString('nl-NL',{maximumFractionDigits:3})
+ if(!rit||!veld('overname').textContent.includes('overgenomen')||rit.lengte!==maat('lengte')||rit.breed!==maat('breed'))return
+ const donker=['#a75f49','#644d49','#c28a55','#51575a'].includes(rit.kleur)?rit.kleur:null
+ if(donker){
+   const ns='http://www.w3.org/2000/svg'
+   function maak(el,tag,attributen){
+     const n=document.createElementNS(ns,tag)
+     for(const [naam,v] of Object.entries(attributen))n.setAttribute(naam,v)
+     el.append(n)
+     return n
+   }
+   const tegel=maak(document.body,'svg',{width:0,height:0,'aria-hidden':true,style:'position:absolute'})
+   const verhouding=Number.isFinite(rit.verhouding)?Math.min(3,Math.max(1.5,rit.verhouding)):2
+   const kort=8,lang=kort*verhouding,haaks=rit.vorm==='elbow'
+   const pat=maak(maak(tegel,'defs',{}),'pattern',{id:'opritsteen',patternUnits:'userSpaceOnUse',width:haaks?32:lang*2,height:32,patternTransform:rit.dwars?'rotate(90)':'rotate(0)'})
+   function steen(x,y,width,height,i){
+     maak(pat,'rect',{x,y,width,height,fill:donker,stroke:'#222320','stroke-width':.8})
+     if(i%2)maak(pat,'rect',{x:x+1,y:y+1,width:width-2,height:height-2,fill:'#fff',opacity:.09})
+   }
+   for(let r=-1;r<4;r++)for(let c=-1;c<4;c++){
+     if(haaks){
+       const draai=(c-r+40)%4
+       if(draai===0||draai===3)steen(c*kort,r*kort,draai?kort:lang,draai?lang:kort,r+c)
+     }else steen((c+(rit.vorm==='half'&&r%2?.5:0))*lang,r*kort,lang,kort,c+r)
+   }
+   const stijl=document.createElement('style')
+   stijl.textContent='#detailtekening [fill="url(#waaltjes)"]{fill:url(#opritsteen);stroke:#45453e}#detailtekening [fill="url(#klei)"]{fill:'+donker+';stroke:#353732}#detailtekening [stroke="#764731"]{stroke:#33342e}'
+   document.head.append(stijl)
+ }
+ const start=document.querySelector('main h1')
+ start.textContent='Ophoogzand voor je oprit'
+ start.nextElementSibling.textContent='Je oprit is '+getal(rit.breed)+' × '+getal(rit.lengte)+' m. Controleer de laagdikte en de toeslag voor je bestelt.'
+ veld('overname').textContent='De maten van je oprit zijn overgenomen. Pas de laagdikte aan je situatie aan.'
+ for(const id of ['lengte','breed'])veld(id).labels[0].querySelector('span').textContent=id==='lengte'?'Opritlengte':'Opritbreedte'
+ const keuze=document.createElement('section')
+ keuze.id='zand-oprit'
+ keuze.style.cssText='padding:16px 0;margin-top:12px;border-top:1px solid #ceded2;line-height:1.55'
+ keuze.innerHTML='<a href="/tuinaanleg/?oprit=1">← Terug naar mijn oprit</a><p><strong>Laten bestraten? (optioneel)</strong></p><p></p><a class="knop" href="/tuinaanleg/?oprit=1#offerte-tuinaanleg">Bekijk de offerteoptie voor je oprit →</a>'
+ if(rit.overname===true){
+   for(const a of keuze.querySelectorAll('a'))a.search='?oprit=1&klinker=18x8'
+ }
+ const toelichting=keuze.querySelector('p+p')
+ function tekst(){
+   const gelijk=maat('lengte')===rit.lengte&&maat('breed')===rit.breed
+   toelichting.textContent=(gelijk?'':'Je hebt de zandmaten aangepast. ')+'Voor de offerte kun je de oorspronkelijke oprit van '+getal(rit.breed)+' × '+getal(rit.lengte)+' m in de planner controleren.'
+ }
+ tekst()
+ veld('velden').addEventListener('input',tekst)
+ veld('velden').addEventListener('reset',()=>queueMicrotask(tekst))
+ const grond=document.querySelector('[data-bron=ophoogzand]')
+ if(grond)grond.before(keuze)
+ else veld('uitkomst').append(keuze)
+})
+</script></body></html>

@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 270,
+    "count": 282,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -559,8 +559,8 @@
       },
       {
         "path": "public_html/energiebesparing-berekenen/index.html",
-        "sha256": "472c16550218010a1cef9a7e69cddff4c82c0402eeb65942494f2524a7f8745a",
-        "bytes": 27798
+        "sha256": "fb86948ba950dc1c974eb94b2981bfa43fb4be4459957edd8ef7c266cefe66ae",
+        "bytes": 29377
       },
       {
         "path": "public_html/informatie/index.html",
@@ -579,8 +579,8 @@
       },
       {
         "path": "public_html/klinkers-per-m2-berekenen/index.html",
-        "sha256": "2e71fe6d275ba442c39e4e523adc9a917f3cd36d00b0fc9ad74d603dfab194aa",
-        "bytes": 60809
+        "sha256": "d1bd078feaa2a98148e1f8d3446c07bc040621ea9fd01acfa72f8994511290ae",
+        "bytes": 61534
       },
       {
         "path": "public_html/laadpaal-berekenen/index.html",
@@ -619,8 +619,8 @@
       },
       {
         "path": "public_html/salderen-stopt/index.html",
-        "sha256": "3e4311a5320a561e949d9f8c64d1fe6cb5d4e3b35a8885dfb575a202fc801184",
-        "bytes": 22890
+        "sha256": "9768223d2a6395c01f00054b2046134daedd20102c3d342567ccb6d833bcb943",
+        "bytes": 22892
       },
       {
         "path": "public_html/tegels-berekenen/index.html",
@@ -654,8 +654,8 @@
       },
       {
         "path": "public_html/zonnepanelen-berekenen/index.html",
-        "sha256": "378a4e6a782be66b53cb12c6f0f967dd920681c02fc76f4e957363d94a0f395c",
-        "bytes": 111288
+        "sha256": "e58a9e427b27e0703a66f14752e7f0f54a65b2ce51cf7ddd122a376e65e0d248",
+        "bytes": 110971
       },
       {
         "path": "public_html/assets/js/calc-inline.js",
@@ -744,8 +744,8 @@
       },
       {
         "path": "public_html/ophoogzand-berekenen/index.html",
-        "sha256": "1b97f5746449756269531b432515077dcfc76e914407d186c213df0b39c02c42",
-        "bytes": 25511
+        "sha256": "7e35bff255244cccdd30bad6970900a3c179eaefdeeae66912b2c9bc58b46296",
+        "bytes": 29206
       },
       {
         "path": "public_html/radiator-vermogen-berekenen/index.html",
@@ -764,8 +764,8 @@
       },
       {
         "path": "public_html/tuinaanleg/index.html",
-        "sha256": "9415d999955cbdea5c4db6859b79fcc401f7876890f6d344220987ef50bb2243",
-        "bytes": 61919
+        "sha256": "c45237799dbe1895fcb240037c33c3bd9653fde2d14327a7079e640bf1ad7940",
+        "bytes": 63212
       },
       {
         "path": "public_html/tuinhuis-berekenen/index.html",
@@ -1351,6 +1351,66 @@
         "path": "public_html/assets/css/tuin-offerte-191226.css",
         "sha256": "d93a8849ee796e0970b7bed2f840d4a5a0e6744c06bd1bbc83edb78de0b8264d",
         "bytes": 2042
+      },
+      {
+        "path": "public_html/assets/css/tuinstart-nl010127r1.css",
+        "sha256": "a5c14aa878ba612017893f7657043b8ea8a347cf806ac281d670487eb31d6135",
+        "bytes": 25055
+      },
+      {
+        "path": "public_html/assets/css/zonnepanelen-kr15-b2cff47408fed6.css",
+        "sha256": "b2cff47408fed6fc0711999c399b958aac91e466dafd84f48109136d273cd6df",
+        "bytes": 14956
+      },
+      {
+        "path": "public_html/assets/js/zonnepanelen-kr15-78bb531aed0262.js",
+        "sha256": "78bb531aed0262562e588af13ea0abc617ba9c42214006a0f05d42ad9faff994",
+        "bytes": 10272
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/plan-nl010127r1.js",
+        "sha256": "166f7b55533474ecdf85eda7835a854fababbb80fb7ca0ba4ce2c62f42e73586",
+        "bytes": 242665
+      },
+      {
+        "path": "public_html/assets/materialen-nl-m1-1/start-tuin-nl010127r1.js",
+        "sha256": "6f911136f8f1f0aaaed8973d32735f1efb644abaed5ff244fbdf3a58608c1435",
+        "bytes": 21662
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/assets/index-B7HpM9wk.js",
+        "sha256": "2ad56a2d8698b96303748396a759ed8133f808548decc90454dc70b690862f3b",
+        "bytes": 317101
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/assets/index-o5MB-LDz.css",
+        "sha256": "5880f2abf2580caaa0acfc4890edec23d383581d4d2f23ff6b1e39b6575145e5",
+        "bytes": 27521
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/assets/view-CmG5TPOl.js",
+        "sha256": "dba3551840483aeb42154c6ac6de804f98037c262f1e347311e1f37ed85acc09",
+        "bytes": 581811
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/koppeling-zon-b21f76ec80388c.js",
+        "sha256": "b21f76ec80388c5dc854156efea0d13b165129c5ef1e8713c294a7443b905935",
+        "bytes": 8056
+      },
+      {
+        "path": "public_html/dakoppervlak-berekenen/3d/zon-KR15-9679f4b67684d1.html",
+        "sha256": "9679f4b67684d10691b49a71827350761941613c0eb02bbf67646e5c960e7cb0",
+        "bytes": 599
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/beeld-skr5-nl010127r1.html",
+        "sha256": "d7f6cf0e7df99dafc7974a070f7ce0e4b147b1f593acf2d34659aaf08f376495",
+        "bytes": 15467
+      },
+      {
+        "path": "public_html/tuinaanleg/tuin3d/tuin-skr5-nl010127r1.js",
+        "sha256": "f12c1dac17093c47a61e206b54d4b7c597e90ac13c1f5290cc6b167d463c2628",
+        "bytes": 676711
       }
     ],
     "release": {
@@ -1822,6 +1882,30 @@
         "assets/css/klusofferte.css",
         "assets/css/tuin-191226-v7.css",
         "assets/css/tuin-offerte-191226.css"
+      ]
+    },
+    "r1": {
+      "id": "nl010127r1",
+      "published": "2027-01-01T23:19+01:00",
+      "paths": [
+        "assets/css/tuinstart-nl010127r1.css",
+        "assets/css/zonnepanelen-kr15-b2cff47408fed6.css",
+        "assets/js/zonnepanelen-kr15-78bb531aed0262.js",
+        "assets/materialen-nl-m1-1/plan-nl010127r1.js",
+        "assets/materialen-nl-m1-1/start-tuin-nl010127r1.js",
+        "dakoppervlak-berekenen/3d/assets/index-B7HpM9wk.js",
+        "dakoppervlak-berekenen/3d/assets/index-o5MB-LDz.css",
+        "dakoppervlak-berekenen/3d/assets/view-CmG5TPOl.js",
+        "dakoppervlak-berekenen/3d/koppeling-zon-b21f76ec80388c.js",
+        "dakoppervlak-berekenen/3d/zon-KR15-9679f4b67684d1.html",
+        "energiebesparing-berekenen/index.html",
+        "klinkers-per-m2-berekenen/index.html",
+        "ophoogzand-berekenen/index.html",
+        "salderen-stopt/index.html",
+        "tuinaanleg/index.html",
+        "tuinaanleg/tuin3d/beeld-skr5-nl010127r1.html",
+        "tuinaanleg/tuin3d/tuin-skr5-nl010127r1.js",
+        "zonnepanelen-berekenen/index.html"
       ]
     }
   },

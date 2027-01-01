@@ -1,3 +1,11 @@
+# Nederland · R1 · 1 januari 2027
+
+De 18 paden onder nl.r1 in manifest.json hebben voorrang op eerdere versies. Publiceer eerst de twaalf nieuwe middelen en daarna de zes pagina’s. Behoud eerdere middelen voor geopende sessies.
+
+De tuinplanner heeft vier directe keuzes en aparte opritmaten. De klinkerkeuze en zandberekening sluiten daarop aan. De energiebesparingscalculator verwijst naar de subsidiecheck. De uitleg over salderen is bijgewerkt. Zonnepanelen gebruikt KR15 met de bestaande Bobex-keuze en een link naar Mijn klussen. Dakoppervlak blijft op KR14.
+
+De gepubliceerde bestanden zijn gecontroleerd op desktop en gesimuleerd mobiel. Er is geen aanvraag verstuurd.
+
 # Nederland · tuinplanner tg010127 en Tuinplant tp010127 · 1 januari 2027
 
 De basisweergave, plattegrond en 3D-weergave delen één tuinontwerp. Je kunt vrije ruimte direct invullen, onderdelen verplaatsen en de maten aanpassen. De materialenlijst rekent graszoden voor de hele tuin en biedt per plantvak of voor alle vakken samen een keuze voor zon, schaduw of een haag. De graszodencalculator toont de partneroptie bij een rolmaat van 40 × 250 cm.

@@ -809,7 +809,7 @@ table[data-mobile-fit] :is(th,td) {white-space:normal; overflow-wrap:anywhere; p
                         <dt>Totaal besteladvies</dt>
                         <dd id="resultTotaal"></dd>
                     </div>
-                </dl><div class="tuin-stap"><a href="/tuinaanleg/" target="_blank" rel="noopener" aria-describedby="tuin-vervolg">Ontwerp je oprit of terras in 3D</a><small id="tuin-vervolg">Vul zelf je maten in voor een boodschappenlijst. De planner opent in een nieuw tabblad.</small></div>
+                </dl><div class="tuin-stap"><a id="klinker-oprit" href="/tuinaanleg/?oprit=1" target="_blank" rel="noopener" aria-describedby="tuin-vervolg">Ontwerp je oprit →</a><a href="/tuinaanleg/" target="_blank" rel="noopener" aria-describedby="tuin-vervolg">Ontwerp je terras in 3D</a><small id="tuin-vervolg">Meet de breedte en lengte van je oprit apart. De planner opent in een nieuw tabblad.</small></div>
                 <p class="disclaimer">Deze berekening is een praktisch hulpmiddel. Het werkelijke aantal kan afwijken door legverband, paswerk, breuk, randafwerking en productspecificaties van de leverancier.</p>
             </aside>
         </section>
@@ -1187,6 +1187,20 @@ document.getElementById('header-offertes').addEventListener('click', event => {
 });
 </script>
 <script defer src="/assets/materialen-nl-m1-1/start.js" integrity="sha384-gwD8RNet61BHJz/LXYXbB27oC2fx84XKXG22du5c+pNRqKzb7adDnToz+yhZuTsZ"></script>
-</body>
+<script>
+(()=>{
+ const link=document.getElementById('klinker-oprit')
+ function formaat(){
+   const cm=id=>Number(document.getElementById(id).value.trim().replace(',','.'))
+   const passend=cm('lengteCm')===18&&cm('breedteCm')===8
+   link.href='/tuinaanleg/?oprit=1'+(passend?'&klinker=18x8':'')
+   link.textContent=passend?'Oprit met 18 × 8 cm ontwerpen →':'Ontwerp je oprit →'
+ }
+ for(const evt of ['input','change','reset'])document.addEventListener(evt,()=>queueMicrotask(formaat))
+ window.addEventListener('pageshow',formaat)
+ link.addEventListener('click',formaat)
+ formaat()
+})()
+</script></body>
 
 </html>
