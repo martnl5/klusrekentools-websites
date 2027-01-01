@@ -59,3 +59,6 @@
 /public_html/sitemap.xml -text
 /public_html/service-worker.js -text
 /public_html/tuinaanleg/tuin3d/* -text
+/public_html/api/slimster-offertes.php -text
+/public_html/api/slimster-catalogus.php -text
+/public_html/assets/js/tuinhuis-offerte-h1.js -text

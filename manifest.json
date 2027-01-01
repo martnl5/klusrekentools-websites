@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 224,
+    "count": 225,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -39,8 +39,8 @@
       },
       {
         "path": "public_html/service-worker.js",
-        "sha256": "51680b52d0af2926387e72b81f2b750bc669720cc41e8d1b464c0ad9ebd2395f",
-        "bytes": 9835
+        "sha256": "5b07f78f1f84a054b9cc01df1d18be965bddb133e769ee23ddc0e219f3d09ef3",
+        "bytes": 9884
       },
       {
         "path": "public_html/sitemap.xml",
@@ -54,13 +54,13 @@
       },
       {
         "path": "public_html/api/slimster-catalogus.php",
-        "sha256": "0f376bc8e2bb9fd3eae0177781e5f7030a67d9c43816b178be10db34548c8b8d",
-        "bytes": 46792
+        "sha256": "6113ce16d70818d6a0efe6903d8e634bc68afda60ae2c4c7949d5493b6700df8",
+        "bytes": 48693
       },
       {
         "path": "public_html/api/slimster-offertes.php",
-        "sha256": "5590d083e0932977ccc0c82ed093662a50fa2cb765a2e77040d3313554ad4a19",
-        "bytes": 16560
+        "sha256": "e37173bd6b3e8735002c17f35e831cce44a3fa40f7f17cf535ef2f6de0386768",
+        "bytes": 16725
       },
       {
         "path": "public_html/api/slimster-warmtepomp.php",
@@ -769,8 +769,8 @@
       },
       {
         "path": "public_html/tuinhuis-berekenen/index.html",
-        "sha256": "6a7a8bfe419f8be02c9b5d29d0b8e89940a2f5d688e2b5afb84b0a0d3cc896d0",
-        "bytes": 36180
+        "sha256": "3a01ed4febdd0955bbd81d35b3e1a0f8dc7937ef90655c10f6b43cff2a645869",
+        "bytes": 37873
       },
       {
         "path": "public_html/vierkante-meter-berekenen/index.html",
@@ -1121,6 +1121,11 @@
         "path": "public_html/isolatie-berekenen/huis-88a79e68fc7b08/ingang-d7a10e5499b64d.js",
         "sha256": "d7a10e5499b64d658d3775be585aefbc98e928f6fc4a882cf889f65d440f7fb0",
         "bytes": 12981
+      },
+      {
+        "path": "public_html/assets/js/tuinhuis-offerte-h1.js",
+        "sha256": "fd2d6c83fa20cea13541f1b9e95f3f8622416783237e49bf9fb9ebc9ea603c3d",
+        "bytes": 3484
       }
     ],
     "release": {
@@ -1187,7 +1192,7 @@
         "sitemap.xml",
         "service-worker.js"
       ],
-      "cache": "klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2-ux3012h",
+      "cache": "klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2-ux3012h-tuinhuis1",
       "baseFiles": {
         "3d-vloerplanner/kamer.webp": "514fab3b2d853721cd806e5e7d031345438101e1a782cde382ca964ffdf3c69f",
         "3d-vloerplanner/stijl.css": "e1743a35c78976f5a9740d6fd2310cea6913a5f520390dca86e31b63c4d10dde",
@@ -1511,6 +1516,17 @@
         "3d-vloerplanner/koppeling.js": "ux3012e",
         "assets/css/start-keuze.css": "ux3012e"
       }
+    },
+    "tuinhuis": {
+      "id": "tuinhuis1",
+      "published": "2027-01-01T05:41:36+01:00",
+      "paths": [
+        "api/slimster-offertes.php",
+        "api/slimster-catalogus.php",
+        "assets/js/tuinhuis-offerte-h1.js",
+        "tuinhuis-berekenen/index.html",
+        "service-worker.js"
+      ]
     }
   },
   "de": {

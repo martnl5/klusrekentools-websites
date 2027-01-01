@@ -251,10 +251,13 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       assert.equal(new Set(release.paths).size, release.paths.length);
       const shell = [...sw.matchAll(/^  '(\/[^']*)',?$/gm)].map(m => m[1]);
       assert.ok(sw.includes("const CACHE_NAME = '" + release.cache + "';"));
-      assert.equal(shell.length, 177);
+      assert.equal(shell.length, 178);
       assert.equal(new Set(nl.ux.paths).size, 57);
-      assert.ok(release.cache.endsWith('-' + nl.ux.id));
-      for (const file of nl.ux.paths) {
+      assert.equal(new Set(nl.tuinhuis.paths).size, 5);
+      assert.ok(release.cache.endsWith('-' + nl.ux.id + '-' + nl.tuinhuis.id));
+      assert.ok(shell.includes('/assets/js/tuinhuis-offerte-h1.js'));
+      assert.ok(!shell.some(url => url.startsWith('/api/')));
+      for (const file of new Set([...nl.ux.paths, ...nl.tuinhuis.paths])) {
         const entry = nl.files.find(item => item.path === 'public_html/' + file);
         const data = fs.readFileSync(path.join(DIR.nl, file));
         assert.equal(data.length, entry.bytes, file);
@@ -266,7 +269,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       for (const url of shell) {
         const rel = url.split('?')[0].slice(1);
         const name = !rel || rel.endsWith('/') ? rel + 'index.html' : rel;
-        assert.ok(release.paths.includes(name) || nl.ux.paths.includes(name) || /^[a-f0-9]{64}$/.test(release.baseFiles[name]), url);
+        assert.ok(release.paths.includes(name) || nl.ux.paths.includes(name) || nl.tuinhuis.paths.includes(name) || /^[a-f0-9]{64}$/.test(release.baseFiles[name]), url);
         cache.add(url);
       }
       assert.equal(cache.size, shell.length);

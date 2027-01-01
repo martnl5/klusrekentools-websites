@@ -71,6 +71,11 @@ function offerte_validate(array $data, array $definition): array {
         }
     }
     if($errors)return [$errors,null];
+    // Slimster gebruikt PatioRoof ook voor tuinhuizen. Benoem de klus altijd.
+    if (($definition['path'] ?? '') === 'tuinhuis-berekenen' && $definition['product'] === 'PatioRoof') {
+        $comments = trim("Tuinhuis leveren en plaatsen.\n" . trim($comments));
+        if (preg_match_all('/./us', $comments) > 5000) return [['comments'=>'Maak de toelichting iets korter.'], null];
+    }
     return [[],array_merge([
         'discr'=>$definition['product'],'given_name'=>$values['givenName'],'family_name'=>$values['familyName'],
         'address'=>['country'=>'NL','postal_code'=>preg_replace('/^(\d{4}) ?([A-Z]{2})$/','$1 $2',strtoupper($values['postcode'])),'house_number'=>$values['houseNumber'],...(trim($addition)!==''?['house_number_addition'=>trim($addition)]:[]),'street'=>$values['street'],'city'=>$values['city']],

@@ -1,3 +1,7 @@
+# Nederland · ux3012h-tuinhuis1 · 1 januari 2027
+
+Tuinhuis biedt bij de uitkomst een Slimster-aanvraag voor levering en plaatsing. De bezoeker kan buitenmaten in centimeters overnemen en corrigeren. Het serverformulier benoemt het tuinhuis bij PatioRoof. De vijf paden staan onder nl.tuinhuis in het manifest. De twee PHP-bestanden zijn eerst geplaatst, daarna het script, de pagina en de worker. Terugzetten via de vorige vier bestanden en daarna alleen het eigen nieuwe script opruimen zodra geen eerdere cache het meer nodig heeft. Er is geen echte aanvraag verstuurd.
+
 # Nederland · variant A ux3012h · 30 december 2026 om 22.40.03 uur
 
 Eén Nederlandse levering van 57 paden inclusief de gewijzigde zoekfunctie, de drie kaarten op de homepage, 3D-bediening en cookiestijl. De websiteversie van 404.html is behouden met alleen de nieuwe stijlverwijzing uit de overdracht. Ook de actuele vloerplannervoorkant en offlinepagina zijn vanaf de hostingbasis gecontroleerd. De oudere isolatiekoppeling blijft beschikbaar.
