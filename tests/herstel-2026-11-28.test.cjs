@@ -251,13 +251,24 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       assert.equal(new Set(release.paths).size, release.paths.length);
       const shell = [...sw.matchAll(/^  '(\/[^']*)',?$/gm)].map(m => m[1]);
       assert.ok(sw.includes("const CACHE_NAME = '" + release.cache + "';"));
-      assert.equal(shell.length, 178);
+      assert.equal(shell.length, 179);
       assert.equal(new Set(nl.ux.paths).size, 57);
       assert.equal(new Set(nl.tuinhuis.paths).size, 5);
-      assert.ok(release.cache.endsWith('-' + nl.ux.id + '-' + nl.tuinhuis.id));
+      assert.ok(release.cache.endsWith('-' + nl.ux.id + '-' + nl.tuinhuis.id + '-' + nl.vloerplanner.id));
       assert.ok(shell.includes('/assets/js/tuinhuis-offerte-h1.js'));
       assert.ok(!shell.some(url => url.startsWith('/api/')));
-      for (const file of new Set([...nl.ux.paths, ...nl.tuinhuis.paths])) {
+      const floor = nl.vloerplanner;
+      assert.equal(floor.paths.length, 14);
+      assert.equal(floor.dependencies.length, 12);
+      assert.equal(new Set([...floor.paths, ...floor.dependencies]).size, 26);
+      const planner = fs.readFileSync(path.join(DIR.nl, '3d-vloerplanner/index.html'), 'utf8');
+      assert.doesNotMatch(planner, /voorbeeldprij/i);
+      assert.match(planner, /Prijzen invullen/);
+      for (const resource of ['stijl.css?v=prijzen1', 'koppeling.js?v=prijzen1']) {
+        assert.ok(planner.includes('"' + resource + '"'));
+        assert.ok(shell.includes('/3d-vloerplanner/' + resource));
+      }
+      for (const file of new Set([...nl.ux.paths, ...nl.tuinhuis.paths, ...floor.paths, ...floor.dependencies])) {
         const entry = nl.files.find(item => item.path === 'public_html/' + file);
         const data = fs.readFileSync(path.join(DIR.nl, file));
         assert.equal(data.length, entry.bytes, file);
@@ -269,11 +280,11 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       for (const url of shell) {
         const rel = url.split('?')[0].slice(1);
         const name = !rel || rel.endsWith('/') ? rel + 'index.html' : rel;
-        assert.ok(release.paths.includes(name) || nl.ux.paths.includes(name) || nl.tuinhuis.paths.includes(name) || /^[a-f0-9]{64}$/.test(release.baseFiles[name]), url);
+        assert.ok(release.paths.includes(name) || nl.ux.paths.includes(name) || nl.tuinhuis.paths.includes(name) || nl.vloerplanner.paths.includes(name) || /^[a-f0-9]{64}$/.test(release.baseFiles[name]), url);
         cache.add(url);
       }
       assert.equal(cache.size, shell.length);
-      assert.equal(Object.keys(release.baseFiles).length, 102);
+      assert.equal(Object.keys(release.baseFiles).length, 101);
       // Optionele controle van de apart bewaarde, ongewijzigde productiebasis.
       if (process.env.KRT_NL_BASE) {
         for (const [file, hash] of Object.entries(release.baseFiles)) {
@@ -308,6 +319,13 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       if (nl) {
         const rel = path.relative(DIR.nl, file).split(path.sep).join('/');
         const modules = Object.values(nl.planners).find(item => item.paths.includes(rel));
+        if (rel === '3d-vloerplanner/studio/index.html') {
+          assert.ok(nl.vloerplanner.paths.includes(rel));
+          const entry = html.match(/src="[/](3d-vloerplanner[/]studio[/]assets[/]index-[a-zA-Z0-9_-]+[.]js)"/);
+          assert.ok(entry && nl.vloerplanner.paths.includes(entry[1]));
+          assert.match(html, /noindex/);
+          continue;
+        }
         const published = !!modules || nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel) || nl.schuttingen.paths.includes(rel);
         // Deze twee oude hulppagina's vallen buiten de 42 sitemaproutes.
         if (!published) assert.ok(['404.html', 'offline/index.html'].includes(rel), rel);

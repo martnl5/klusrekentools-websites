@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'klusrekentools-';
-const CACHE_NAME = 'klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2-ux3012h-tuinhuis1';
+const CACHE_NAME = 'klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2-ux3012h-tuinhuis1-prijzen1a';
 const APP_SHELL = [
   '/assets/css/start-keuze.css?v=ux3012e',
   '/subsidies/check.css?v=skdb80459b5092',
@@ -18,7 +18,8 @@ const APP_SHELL = [
   '/assets/js/analytics.js?v=wp4nl2812',
   '/assets/js/slimster-warmtepomp.js?v=nl2812r2',
   '/3d-vloerplanner/',
-  '/3d-vloerplanner/stijl.css?v=vloer-nl2-2812',
+  '/3d-vloerplanner/stijl.css?v=prijzen1',
+  '/3d-vloerplanner/koppeling.js?v=prijzen1',
   '/3d-vloerplanner/koppeling.js?v=ux3012e',
   '/assets/js/analytics.js?v=vloer-nl2-2812',
   '/assets/js/slimster-offertes.js?v=nl2812r2',

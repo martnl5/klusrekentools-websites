@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 225,
+    "count": 250,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -39,8 +39,8 @@
       },
       {
         "path": "public_html/service-worker.js",
-        "sha256": "5b07f78f1f84a054b9cc01df1d18be965bddb133e769ee23ddc0e219f3d09ef3",
-        "bytes": 9884
+        "sha256": "b32f49f81b7c973402d59d36481795ca0c619c77c030813b0cb6cdaa86c95156",
+        "bytes": 9934
       },
       {
         "path": "public_html/sitemap.xml",
@@ -114,8 +114,8 @@
       },
       {
         "path": "public_html/assets/css/lead-module.css",
-        "sha256": "79dfdcd41b685ec0e311f6f80aa61b2007ec8f049990e6aaf6185f467d2411d1",
-        "bytes": 3581
+        "sha256": "b20fbe35798e931acf8908dca8b035120bb44242bf6bc09caeebcc72fbeaf811",
+        "bytes": 4212
       },
       {
         "path": "public_html/assets/css/materiaal-overdracht.css",
@@ -129,8 +129,8 @@
       },
       {
         "path": "public_html/assets/css/offerte-shortcut.css",
-        "sha256": "61ab8cb2687101ad2901397198ea6fb42191ac25ff8a9caf1b2bc4132f49e897",
-        "bytes": 888
+        "sha256": "aa5ed1a0c2581dadee0e6270171eeda9957ba106d11302d34ad3347c7193f63e",
+        "bytes": 1695
       },
       {
         "path": "public_html/assets/css/site.css",
@@ -704,8 +704,8 @@
       },
       {
         "path": "public_html/3d-vloerplanner/index.html",
-        "sha256": "6fccb8b1ace71c189c6de45581d85cac506870a1eea6ec98131d57d9cbf724c8",
-        "bytes": 11253
+        "sha256": "08744ebd8821b64e4a5b8c03422edc0e9c2319fd03977395ece4a62510a0b79c",
+        "bytes": 11817
       },
       {
         "path": "public_html/behang-berekenen/index.html",
@@ -1079,8 +1079,8 @@
       },
       {
         "path": "public_html/3d-vloerplanner/koppeling.js",
-        "sha256": "fd80a7c1dec5de5b210f33186c499167c4ddadd330539ffdacd72b8154d81473",
-        "bytes": 9085
+        "sha256": "e58b15333432a46679c1b3991d86478d42fd37764b2fba1fcb6f1e887705b46e",
+        "bytes": 9526
       },
       {
         "path": "public_html/assets/css/start-keuze.css",
@@ -1126,6 +1126,131 @@
         "path": "public_html/assets/js/tuinhuis-offerte-h1.js",
         "sha256": "fd2d6c83fa20cea13541f1b9e95f3f8622416783237e49bf9fb9ebc9ea603c3d",
         "bytes": 3484
+      },
+      {
+        "path": "public_html/3d-vloerplanner/deel.jpg",
+        "sha256": "ffc6ea6ae70e2f6389e6a4914645a657803249be5a04b12a2b010066ab60d854",
+        "bytes": 93438
+      },
+      {
+        "path": "public_html/3d-vloerplanner/donker.webp",
+        "sha256": "aee3d744e6b710f5731d14bf825344d6fe525067e93bc995ea3805a5d251debe",
+        "bytes": 40802
+      },
+      {
+        "path": "public_html/3d-vloerplanner/kamer.webp",
+        "sha256": "514fab3b2d853721cd806e5e7d031345438101e1a782cde382ca964ffdf3c69f",
+        "bytes": 43412
+      },
+      {
+        "path": "public_html/3d-vloerplanner/licht.webp",
+        "sha256": "ef4a2312f1f358f5f942249cfe45042104feb1956cb7a3a0bc14b88dbf70db6a",
+        "bytes": 42790
+      },
+      {
+        "path": "public_html/3d-vloerplanner/stijl.css",
+        "sha256": "704847b9e6812f60539f6244474a69da08b75dd7cd8deba6c3b35ebb8b71d63c",
+        "bytes": 7912
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/RoomView-D8F5cN9G.js",
+        "sha256": "6b20dfb581b293ccff384e0de0a7e96c838df7fc516270b0ef57a0d34aeab307",
+        "bytes": 892397
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/Studio-BTibo7Qh.js",
+        "sha256": "3bda82d85a017b8b3465f78378c6e1d75c57d212907ccda5b0612aaeffd6ee30",
+        "bytes": 30546
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/html2canvas-CnRVBmkV.js",
+        "sha256": "64344be6ef565ed2a8fe1a54e4a722989b1746496897b18db8ce9223ea099edc",
+        "bytes": 198519
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/index-JKDA6IEY.js",
+        "sha256": "3d809e5e2bbf14d1876f6bc3206ca92cce0c52e8584e6163a5327b683a9b74eb",
+        "bytes": 233388
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/index.es-Mf82pR8k.js",
+        "sha256": "8ed3bb6fb2fa6d334ce2243040f9821c66c65a973846387550cedd165fbb395c",
+        "bytes": 160371
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/jspdf.es.min-CdDKqKfZ.js",
+        "sha256": "70b8465e5a71f3ea2ee40b05acee11e86b3714dfe9f9ab1f851960393ada8c10",
+        "bytes": 398030
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/main-0w2LoRCQ.js",
+        "sha256": "471a8f935b5093562e26c28812cd5e27cd8d46bd08fa7277faf4683c14f742c4",
+        "bytes": 184769
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/main-DZd18gFW.css",
+        "sha256": "40c5b48e0e869e5dbed4e0737fcb63144bc21ddb57802fd67005e97f68ce8fe2",
+        "bytes": 39675
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/purify.es-tjoRqKlB.js",
+        "sha256": "b0206df7d4d026135928be1fd8c33f6cd323ae8ada58a1c7b812890b6cfd229e",
+        "bytes": 32052
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/assets/worker-BMHIRHIP.js",
+        "sha256": "716e82552c2b7158c4522c9f11e7cd5ee1bd6ca4d43863eed452c555df17107b",
+        "bytes": 90468
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/detail.webp",
+        "sha256": "96bd686a25649c7dde663a651deecc0bb778bce14419c3fea7e5ad3733b8eb82",
+        "bytes": 551062
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/geist0.woff2",
+        "sha256": "3e202996e48d06daec2a1e70414902897107df770d6330c4c599190fa3fa9831",
+        "bytes": 29836
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/geist1.woff2",
+        "sha256": "a61e6c81744ffbabae3b0fffca3e2369e6512c91ec9dcb762e4c24bd7ee53999",
+        "bytes": 23364
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/index.html",
+        "sha256": "34f5d69c59d4d90f503639fbb825eb8e21401d5dc1d016d561236f26c3fc8f4a",
+        "bytes": 477
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/licenties.txt",
+        "sha256": "313aa6d6242ede56f4ff00952041264082b645cf4fddf7dceb38551efc97a84f",
+        "bytes": 59907
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/s-diff.jpg",
+        "sha256": "6a4dbe85e59f182ed0aa50726339e4d87732aa26f529c0991c5b2948196f0e2e",
+        "bytes": 160052
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/s-nor_gl.jpg",
+        "sha256": "a79a67075c1aa5a182de01fc7237bc262a36f1f666434dc5d6a12ca7a7b8e901",
+        "bytes": 60560
+      },
+      {
+        "path": "public_html/3d-vloerplanner/studio/s-rough.jpg",
+        "sha256": "e9e69c44a45c22a50cfa756c1182ff64aa8055b92b8880645bf66c688c8d25fa",
+        "bytes": 257614
+      },
+      {
+        "path": "public_html/assets/css/kosten-kort.css",
+        "sha256": "d0c6c72f2da4d05d446a51925c8d8e389d8f06357b4053b271654ea1f5b7e434",
+        "bytes": 3879
+      },
+      {
+        "path": "public_html/assets/js/behang-calculator.js",
+        "sha256": "12e47e2f4dd0c02454ed04ba86c94dc71ba5f5c0e30f91c64247323bf69004cd",
+        "bytes": 4377
       }
     ],
     "release": {
@@ -1192,10 +1317,9 @@
         "sitemap.xml",
         "service-worker.js"
       ],
-      "cache": "klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2-ux3012h-tuinhuis1",
+      "cache": "klusrekentools-20261218-nl2app-wd20b13-voet1-apptekst1-tuin7-tuinlink1-tuinofferte1-tuinbobex1-menu1-strook1-huis39-hamerschep40-geentuinbobex-sp271226c-release1-cookie1-etsy1-vloer2812-rv281226a-wp4nl2812-home-h35nl1-seo2812-nl2812r2-ux3012h-tuinhuis1-prijzen1a",
       "baseFiles": {
         "3d-vloerplanner/kamer.webp": "514fab3b2d853721cd806e5e7d031345438101e1a782cde382ca964ffdf3c69f",
-        "3d-vloerplanner/stijl.css": "e1743a35c78976f5a9740d6fd2310cea6913a5f520390dca86e31b63c4d10dde",
         "apple-touch-icon.png": "f6c09585a63668bfac0723114d1235271cccde7d56c8cdd6faa1a5924b41ab20",
         "assets/css/app-material-list.css": "f8299c081ca719c01642dd7316a5f935c005a7f316c90b4c1948b0af062eb039",
         "assets/css/app-promo.css": "8669fcd2fa4c51788acead23495331441fdea74c2e41f1e2861e9557d01c97dd",
@@ -1527,6 +1651,41 @@
         "tuinhuis-berekenen/index.html",
         "service-worker.js"
       ]
+    },
+    "vloerplanner": {
+      "version": "ux3012h-tuinhuis1-prijzen1a",
+      "published": "2027-01-01T07:08+01:00",
+      "paths": [
+        "3d-vloerplanner/studio/assets/RoomView-D8F5cN9G.js",
+        "3d-vloerplanner/studio/assets/Studio-BTibo7Qh.js",
+        "3d-vloerplanner/studio/assets/html2canvas-CnRVBmkV.js",
+        "3d-vloerplanner/studio/assets/index-JKDA6IEY.js",
+        "3d-vloerplanner/studio/assets/index.es-Mf82pR8k.js",
+        "3d-vloerplanner/studio/assets/jspdf.es.min-CdDKqKfZ.js",
+        "3d-vloerplanner/studio/assets/main-0w2LoRCQ.js",
+        "3d-vloerplanner/studio/assets/main-DZd18gFW.css",
+        "3d-vloerplanner/studio/assets/worker-BMHIRHIP.js",
+        "3d-vloerplanner/studio/index.html",
+        "3d-vloerplanner/koppeling.js",
+        "3d-vloerplanner/stijl.css",
+        "3d-vloerplanner/index.html",
+        "service-worker.js"
+      ],
+      "dependencies": [
+        "3d-vloerplanner/deel.jpg",
+        "3d-vloerplanner/donker.webp",
+        "3d-vloerplanner/kamer.webp",
+        "3d-vloerplanner/licht.webp",
+        "3d-vloerplanner/studio/assets/purify.es-tjoRqKlB.js",
+        "3d-vloerplanner/studio/detail.webp",
+        "3d-vloerplanner/studio/geist0.woff2",
+        "3d-vloerplanner/studio/geist1.woff2",
+        "3d-vloerplanner/studio/licenties.txt",
+        "3d-vloerplanner/studio/s-diff.jpg",
+        "3d-vloerplanner/studio/s-nor_gl.jpg",
+        "3d-vloerplanner/studio/s-rough.jpg"
+      ],
+      "id": "prijzen1a"
     }
   },
   "de": {

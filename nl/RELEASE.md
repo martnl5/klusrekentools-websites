@@ -1,3 +1,11 @@
+# Nederland · ux3012h-tuinhuis1-prijzen1a · 1 januari 2027
+
+De 3D-vloerplanner toont direct de hoeveelheden. Prijzen voor laminaat, ondervloer en plinten zijn optioneel. Bij onvolledige invoer ziet de bezoeker een subtotaal. Bij oude ontwerpen zijn bedragen die gelijk zijn aan de vroegere standaardprijzen weer leeg. De overdracht naar de offerte gebruikt het netto oppervlak.
+
+De offlinecache bevat zowel de verwijzing vanuit de laminaatcalculator als de nieuwe verwijzing vanuit de planner. De studio wordt na een online bezoek beschikbaar voor offlinegebruik. De houtkaarten komen volgens de projectadministratie van [Poly Haven](https://polyhaven.com/a/oak_veneer_01) onder CC0. De beelden zijn gerenderd met de eigen 3D-scène. De software- en lettertypelicenties staan in studio/licenties.txt.
+
+De 14 gepubliceerde paden staan onder nl.vloerplanner in manifest.json. Voor een nieuwe installatie zijn ook de 12 ongewijzigde bestanden onder dependencies nodig. Plaats eerst de middelen van de studio en als laatste de serviceworker. Bewaar oudere bundels op de server voor eerdere browsersessies. Alle negen browserproeven en 42 downloads zijn gecontroleerd. De offerte is tot en met het overnemen van de maten getest zonder deze te verzenden.
+
 # Nederland · ux3012h-tuinhuis1 · 1 januari 2027
 
 Tuinhuis biedt bij de uitkomst een Slimster-aanvraag voor levering en plaatsing. De bezoeker kan buitenmaten in centimeters overnemen en corrigeren. Het serverformulier benoemt het tuinhuis bij PatioRoof. De vijf paden staan onder nl.tuinhuis in het manifest. De twee PHP-bestanden zijn eerst geplaatst, daarna het script, de pagina en de worker. Terugzetten via de vorige vier bestanden en daarna alleen het eigen nieuwe script opruimen zodra geen eerdere cache het meer nodig heeft. Er is geen echte aanvraag verstuurd.

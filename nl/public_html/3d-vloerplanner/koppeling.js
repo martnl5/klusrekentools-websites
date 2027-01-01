@@ -97,7 +97,14 @@ for(const option of options)option.onclick=async()=>{
   $('#tint').textContent=woods[id];
   for(const button of options)button.setAttribute('aria-pressed',String(option===button));
 };
-function disable(text){current=null;quote.disabled=true;status.textContent=text}
+const prices=$('#prijzen');
+let priceBlocked=true, editingPrices=false;
+function syncActions(){
+  prices.disabled=priceBlocked||!current;
+  quote.disabled=editingPrices||!current;
+}
+prices.onclick=()=>frame?.dispatchEvent(new Event('vloer-prijzen'));
+function disable(text){prices.disabled=true;current=null;quote.disabled=true;status.textContent=text}
 // Eén stap voor de planner. Geen maten of invoer in URL of geschiedenis.
 const floorKey='krtVloerNL';
 let origin,leaving=false;
@@ -105,7 +112,7 @@ function finish(){
   if(!dialog.open)return;
   clearTimeout(timeout);
   dialog.close();
-  disable('Planner laden…');
+  priceBlocked=true;editingPrices=false;disable('Planner laden…');
   frame?.remove();frame=null;tint=null;
   opener?.focus({preventScroll:true});
   if(origin)window.scrollTo({top:origin.y,left:origin.x,behavior:'instant'});
@@ -129,6 +136,13 @@ function open(example=false,restore=false,fromLink=false){
     history.pushState(state,'',fromLink?'#planner':location.href);
   }
   frame=document.createElement('iframe');frame.title='Ontwerp en legplan';frame.room=room;frame.tint=restore?null:example?$('.tinten [aria-pressed=true]').dataset.tint:room?null:tint;
+  frame.addEventListener('prijsstatus',e=>{
+    if(e.target!==frame)return;
+    const {editing,blocked,filled}=e.detail;
+    priceBlocked=blocked;editingPrices=editing;
+    prices.querySelector('span').textContent=filled?'Prijzen aanpassen':'Prijzen invullen';
+    syncActions();
+  });
   frame.addEventListener('studio-update',e=>{
     if(e.target!==frame)return;
     const p=e.detail;
@@ -139,8 +153,8 @@ function open(example=false,restore=false,fromLink=false){
       return;
     }
     if(!plan(p)){disable('Wacht op de berekening');return}
-    clearTimeout(timeout);current=p;quote.disabled=false;
-    status.textContent=summary(p)+' · Voorbeeldprijzen';
+    clearTimeout(timeout);current=p;syncActions();
+    status.textContent=summary(p);
   });
   frame.src='studio/';
   dialog.showModal();$('#werk').append(frame);
