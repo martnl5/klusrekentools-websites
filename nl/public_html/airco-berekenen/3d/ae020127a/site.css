@@ -1,0 +1,27 @@
+@font-face{font-family:Inter;src:url('/assets/fonts/inter/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+#airco-eenvoud{display:block;position:relative;background:#f8f9f5}
+#airco-eenvoud[hidden],.met-aircokamer #main .calc-hero,.met-aircokamer #main .offerte-shortcut,.met-aircokamer #offerte-aanvraag[hidden]{display:none!important}
+.met-aircokamer #main{padding-top:0!important}
+.met-aircokamer #main .calc-section{padding-top:0!important}
+#airco-eenvoud #rond{position:relative!important;z-index:20;inset:auto!important;margin:0!important;padding:0!important;border:none!important;box-shadow:none;background:white;width:auto;flex:0 1 auto}
+#airco-eenvoud #rond .top{display:flex;align-items:center;gap:12px;padding:0!important;margin:0!important;min-height:44px!important;height:auto!important;max-width:none;width:auto}
+#airco-eenvoud #rond .woord{display:flex;align-items:center;gap:6px;min-height:44px;font:800 21px Inter,Arial;letter-spacing:-.05em;color:#103e34}
+#airco-eenvoud #rond .woord svg{width:32px;height:34px}
+#airco-eenvoud #rond nav,#airco-eenvoud #rond .actie{display:none!important}
+#airco-eenvoud #rond details.compact{display:block!important;position:relative}
+#airco-eenvoud #rond .compact>summary::after{display:none!important}
+#airco-eenvoud #rond .compact>summary{display:grid;place-items:center;box-sizing:border-box;cursor:pointer;min-height:44px;min-width:44px;margin:0;padding:0;font:600 19px Inter;color:#103e34}
+#airco-eenvoud #rond .compact .keuzes{position:absolute;right:auto;left:0;width:min(290px,90vw);max-height:70dvh;overflow:auto;top:100%;background:white;padding:10px;box-shadow:0 12px 30px #19352325;border-radius:12px}
+#airco-eenvoud #rond .compact[open] .keuzes{display:grid}
+#airco-eenvoud #rond .compact .keuzes a{display:flex;align-items:center;padding:4px 8px;min-height:44px;color:#154c3b}
+#airco-standaard{margin:12px auto 24px;scroll-margin-top:78px}
+#airco-standaard>summary,#airco-standaard>button{cursor:pointer;background:white;border-radius:14px;color:#154c3b;font:650 16px Inter,Arial;min-height:48px;padding:14px 18px;border:1px solid #c9ddd1}
+#airco-standaard>button{margin-top:8px;background:#08684e;color:white}
+@media(max-width:700px){
+ #airco-eenvoud #rond .top{gap:1px}
+ #airco-eenvoud #rond .woord{font-size:15px;gap:3px}
+ #airco-eenvoud #rond .woord svg{width:25px;height:27px}
+ #airco-eenvoud #rond .compact .keuzes{left:auto;right:-110px;width:min(260px,86vw)}
+}
+@media(max-width:365px){#airco-eenvoud #rond .woord{font-size:0;min-width:44px;justify-content:center}#airco-eenvoud #rond .compact .keuzes{left:-43px;right:auto}}
+@media print{body.met-aircokamer>*:not(#airco-eenvoud),#rond{display:none!important}}

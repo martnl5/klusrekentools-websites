@@ -202,6 +202,20 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
         assert.equal(createHash('sha256').update(data).digest('hex'), entry.sha256, file);
         assert.equal(data.length, entry.bytes, file);
       }
+      const aircoBase = 'airco-berekenen/3d/' + nl.airco.id + '/';
+      const aircoPages = ['airco-berekenen/index.html', 'airco-berekenen/3d/index.html'];
+      assert.equal(new Set(nl.airco.paths).size, 59);
+      assert.deepEqual(nl.airco.paths.filter(file => !file.startsWith(aircoBase)).sort(), aircoPages.slice().sort());
+      for (const [index, pageName] of aircoPages.entries()) {
+        const html = fs.readFileSync(path.join(DIR.nl, pageName), 'utf8');
+        assert.ok(html.includes('id="airco-eenvoud"'));
+        for (const asset of ['site.css', index ? 'direct.js' : 'kamer.js']) {
+          const file = aircoBase + asset;
+          assert.ok(nl.airco.paths.includes(file));
+          const integrity = createHash('sha384').update(fs.readFileSync(path.join(DIR.nl, file))).digest('base64');
+          assert.ok(html.includes('/' + file + '" integrity="sha384-' + integrity + '"'), file);
+        }
+      }
       const release = nl.release;
       const tuin = nl.tuin.paths;
       const map = 'tuinaanleg/tuin3d/';
@@ -212,7 +226,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       const materiaalMap = 'assets/materialen-nl-m1-1/';
       const paginas = ['grind-berekenen/index.html', 'klinkers-per-m2-berekenen/index.html', 'tuinaanleg/index.html'];
       assert.deepEqual(materialen, ['kaart.js', 'plan.js', 'start.js', 'stijl.css'].map(x => materiaalMap + x).concat(paginas));
-      for (const file of new Set([...tuin, ...schuttingen, ...materialen, ...nl.tuinplanner.paths, ...nl.tuinplant.paths, ...nl.tuinplant.dependencies, ...nl.r1.paths])) {
+      for (const file of new Set([...tuin, ...schuttingen, ...materialen, ...nl.tuinplanner.paths, ...nl.tuinplant.paths, ...nl.tuinplant.dependencies, ...nl.r1.paths, ...nl.airco.paths, ...nl.airco.dependencies])) {
         const entry = nl.files.find(item => item.path === 'public_html/' + file);
         const data = fs.readFileSync(path.join(DIR.nl, file));
         assert.equal(data.length, entry.bytes, file);
@@ -365,7 +379,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
         for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]+?\.(?:js|css)(?:\?[^"]*)?)"/g)) {
           if (published) {
             // Nieuwe middelen worden op aanvraag geladen en afzonderlijk op inhoud getoetst.
-            if (nl.r1.paths.includes(rel) && nl.r1.paths.includes(url.slice(1))) {
+            if ([nl.r1, nl.airco].some(version => version.paths.includes(rel) && version.paths.includes(url.slice(1)))) {
               const data = fs.readFileSync(path.join(DIR.nl, url.slice(1)));
               const sri = require('node:crypto').createHash('sha384').update(data).digest('base64');
               assert.ok(html.includes('"' + url + '" integrity="sha384-' + sri + '"'), url);

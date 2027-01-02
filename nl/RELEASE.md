@@ -1,3 +1,9 @@
+# Nederland · Airco Eenvoud 01 · 2 januari 2027
+
+Gebruik de 59 paden van nl.airco in manifest.json bovenop R1. De twee indexpagina’s vervangen de oude ingangen onder /airco-berekenen/ en /airco-berekenen/3d/. De 57 bestanden in 3d/ae020127a/ moeten vóór de pagina’s beschikbaar zijn. Behoud de vorige 3D-bestanden voor bestaande sessies. De historische gegevens onder nl.planners.airco beschrijven de eerdere publicatie.
+
+De kamer gebruikt de bestaande rekenkern en de bestaande Slimster-keuze. Het plan gaat niet automatisch mee. De vijf bestanden onder dependencies zijn ongewijzigd gecontroleerd. De publicatie bevat geen aanvragen of lokale testgegevens.
+
 # Nederland · R1 · 1 januari 2027
 
 De 18 paden onder nl.r1 in manifest.json hebben voorrang op eerdere versies. Publiceer eerst de twaalf nieuwe middelen en daarna de zes pagina’s. Behoud eerdere middelen voor geopende sessies.

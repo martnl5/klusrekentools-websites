@@ -89,12 +89,12 @@
 #main #airco3d .start3[hidden]{display:none}
 
 </style>
-</head>
+<link rel="stylesheet" href="/airco-berekenen/3d/ae020127a/site.css" integrity="sha384-PDFJER2/a1h/FXcle/DWNYAr5J7HdRIUfHtFKpqNjAAac/kHCP9S0ufBnXQfPIcX"></head>
 
 <body><a class="skip-link" href="#main">Ga naar de inhoud</a>
     <header id="rond"><div class="top"><a href="/" class="woord"><svg width="44" height="46" viewBox="0 0 48 48" fill="none" stroke="#154c3b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 24 4l21 18M9 19v23h30V19"/><path stroke="#b9762b" d="M16 34h16M17 33v-6m7 6v-4m7 4v-6"/></svg>Klusrekentools</a><nav aria-label="Hoofdnavigatie"><details><summary>Rekentools</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a></nav><a class="actie" id="header-offertes" href="/#offertes">Offertes</a><details class="compact"><summary aria-label="Menu">☰</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details></div></header>
 <script>document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#rond details[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});document.addEventListener('click',e=>{if(!e.target.closest('#rond details'))document.querySelectorAll('#rond details[open]').forEach(d=>d.open=false)})</script>
-    <main id="main">
+    <div id="airco-eenvoud"></div><main id="main">
         <header class="calc-hero igx-hero">
             <div class="wrap igx-hero-layout">
                 <div><a href="/duurzaam-wonen/" class="back-link">&larr; Terug naar Duurzaam Rekenen</a><span class="eyebrow">Duurzaam Rekenen</span>
@@ -133,7 +133,7 @@
                         <div class="field"><label for="extra">Extra warmtebronnen</label><input id="extra" value="0" type="number" aria-describedby="extra-error"><span class="unit">W</span><span class="field-error" id="extra-error" hidden></span></div>
                         <div class="field"><label for="seer">SEER</label><input id="seer" value="5.4" type="number" step="0.01" aria-describedby="seer-error"><span class="field-error" id="seer-error" hidden></span></div>
                         <div class="field"><label for="hours">Gebruiksuren per jaar</label><input id="hours" value="500" type="number" aria-describedby="hours-error"><span class="field-error" id="hours-error" hidden></span></div>
-                        <div class="field"><label for="price">Stroomprijs</label><input id="price" value="0.28" type="number" step="0.0001" aria-describedby="price-error"><span class="unit">&euro;/kWh</span><span class="field-error" id="price-error" hidden></span></div><p class="form-status" id="airco-status" role="alert" hidden></p><button class="calc-btn">Bereken indicatie</button>
+                        <div class="field"><label for="price">Stroomprijs</label><input id="price" value="0.00" type="number" step="0.0001" aria-describedby="price-error"><span class="unit">&euro;/kWh</span><span class="field-error" id="price-error" hidden></span></div><p class="form-status" id="airco-status" role="alert" hidden></p><button class="calc-btn">Bereken indicatie</button>
                     </form>
                     <aside class="calc-result igx-result"><span class="result-eyebrow">Jouw indicatie</span>
                         <h2>Koelen in beeld</h2>
@@ -325,7 +325,7 @@
             }
             statusBox.hidden = true;
             statusBox.textContent = '';
-            result.innerHTML = '<dt>Koelvermogen</dt><dd>' + nlDecimal(r.requiredCoolingKw.toFixed(1)) + ' kW</dd><dt>BTU/h</dt><dd>' + nlWhole(Math.round(r.btuPerHour)) + '</dd><dt>Jaarverbruik</dt><dd>' + nlWhole(Math.round(r.electricityUseKwh)) + ' kWh</dd><dt>Jaarkosten</dt><dd>&euro; ' + nlWhole(r.yearlyElectricityCost.toFixed(0)) + '</dd>';
+            result.innerHTML = '<dt>Koelvermogen</dt><dd>' + nlDecimal(r.requiredCoolingKw.toFixed(1)) + ' kW</dd><dt>BTU/h</dt><dd>' + nlWhole(Math.round(r.btuPerHour)) + '</dd><dt>Jaarverbruik</dt><dd>' + nlWhole(Math.round(r.electricityUseKwh)) + ' kWh</dd><dt>Jaarkosten</dt><dd>' + (v('price')>0?'&euro; '+nlWhole(r.yearlyElectricityCost.toFixed(0)):'Vul je stroomprijs in') + '</dd>';
         };
         })();
     </script>
@@ -338,7 +338,7 @@ document.getElementById('header-offertes').addEventListener('click', event => {
   button.click();
 });
 </script>
-<script defer src="/airco-berekenen/3d/koppeling-4baa222d0a2a7527.js" integrity="sha384-puPAjxJKr+g19v78UjGU2fpHH1Pd6eg0lwwbCtjWMtuyFtODd8AYZGlQwd6L5t4A"></script>
+<script type="module" src="/airco-berekenen/3d/ae020127a/kamer.js" integrity="sha384-Pfuiy6hBG/smB1F6s84UkrREA2Cr5kFJhq24Gvwn2MS36lO5OuAfaDyAxz6XlbT2"></script>
 </body>
 
 </html>

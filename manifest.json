@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 282,
+    "count": 339,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -49,8 +49,8 @@
       },
       {
         "path": "public_html/airco-berekenen/index.html",
-        "sha256": "b3e57b654250a574d79eada6301a123de528e7290ec69d91d3f8ee5430612ad2",
-        "bytes": 35555
+        "sha256": "e0ebade03bb77b2ce4a907be00fe77016306bbb598fbf97be461aa3f56a0ed0a",
+        "bytes": 35777
       },
       {
         "path": "public_html/api/slimster-catalogus.php",
@@ -899,8 +899,8 @@
       },
       {
         "path": "public_html/airco-berekenen/3d/index.html",
-        "sha256": "37160d8d42b12962ddff0d220aceb96616efa729c9df4cd3ec06a93cc36409a5",
-        "bytes": 781
+        "sha256": "9743a2b61fbef69704a48c24b0a4c05035d7386a8fdaa93fd0fc8bc239b322bb",
+        "bytes": 871
       },
       {
         "path": "public_html/airco-berekenen/3d/koppeling-4baa222d0a2a7527.js",
@@ -1411,6 +1411,291 @@
         "path": "public_html/tuinaanleg/tuin3d/tuin-skr5-nl010127r1.js",
         "sha256": "f12c1dac17093c47a61e206b54d4b7c597e90ac13c1f5290cc6b167d463c2628",
         "bytes": 676711
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/Warmtepomp/src/art/build-site.js",
+        "sha256": "45aa7990d0e0a7aa19834d10eedd3dfe0f239b2d5d6977ef4e78eccdaa554faa",
+        "bytes": 43252
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/Warmtepomp/src/art/furnish.js",
+        "sha256": "ac890f9607e9758eb97cdf53f20bcb24cee58566386d14afca3b240ca1c49d1c",
+        "bytes": 14226
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/Warmtepomp/src/art/materials.js",
+        "sha256": "98f0bc68bf435fdf7500519c1861c8844319fc5e5f9dc2f0d92c9a1f5abc34b6",
+        "bytes": 17721
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/Warmtepomp/src/art/meshes.js",
+        "sha256": "a738882a4b383ff914b754ad3b28164ba16d76b6e18277bdf1de2b452056ead9",
+        "bytes": 12609
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/app/details.js",
+        "sha256": "a8cf41a9577fa6bcbfcf435cd6149acb868022bd307a4390bcaba35eac275b7e",
+        "bytes": 15129
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/app/dress.js",
+        "sha256": "4995da7ba556ea8e3271f8d5a9cc59c6ed1608530ea0aaa6492784ae50fb3d19",
+        "bytes": 5192
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/app/icons.js",
+        "sha256": "e77321ca2c66f7ffa2f078cae8239c46c3b04dc29b8c8e536bff7221d2fb442b",
+        "bytes": 6603
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/app/maat.js",
+        "sha256": "033796e39687b6cf2174f5bfd20e2a6c9f57021d6b01f21524740b24bc04b740",
+        "bytes": 8806
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/app/main.js",
+        "sha256": "30d81f15e32a46198d2ee52b60f623b792c80b5ea5440304f3a56fc022f6d1ed",
+        "bytes": 11053
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/app/room.js",
+        "sha256": "34502c170a8e9a1543c7ed3be7593fbc9e16d00830ed2fd45d0fcb68a7f0e9a0",
+        "bytes": 2322
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/Controls.js",
+        "sha256": "433c4fff713f0927a844352d7b4fef82b703bdc7ba4c1817dda938db357abc35",
+        "bytes": 5462
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/Plan.js",
+        "sha256": "87f6300b49ee5f2bb8b8f3d6d4b3f2099e03c84f9b7b391d5cb850206aa6a079",
+        "bytes": 6184
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/Stage.js",
+        "sha256": "06e3165e4ca383bc63d8ac0b19e4733b56ddcc7eedfb927746a40e6bdd2dec29",
+        "bytes": 6980
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/art.js",
+        "sha256": "d66ca278a89f0f88fee6b25aeb52ad7acb4368943e4e3c09af089624d1b9bbea",
+        "bytes": 13906
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/calc.js",
+        "sha256": "bfe0892070d3f5e1945ab8ef278b16fa2f39b8107a62b6518bc75dad49bd8dbb",
+        "bytes": 1323
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/core/wall.js",
+        "sha256": "f6e2fb519f37e233e83cf6e7d415346b96f16f19a328f8d418a6a108b7bc97c8",
+        "bytes": 2157
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/fields.js",
+        "sha256": "664d6e0d4b46007eff0a1c536ae2f02f9a03832f3fc9a5394a9860ae29d98a98",
+        "bytes": 7184
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/frame.js",
+        "sha256": "7155a015097156e367181fdbd8984cc0a26a12d7506c8be952d33febfcd6005c",
+        "bytes": 2730
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/furniture.js",
+        "sha256": "0e9d481768ad688b14385b2f2b9074a05462e4af099cdbf48400f6123dada163",
+        "bytes": 3912
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/geometry.js",
+        "sha256": "be55fa5b5e9ec90df0bebd4fba95f58d16c2125ff22e05b4e35d7ea2b05ac410",
+        "bytes": 8994
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/grips.js",
+        "sha256": "18a6903a3e06ac002db2ccbf18463d7e2d0dcc23d5825dbef7cd95ace2c108d7",
+        "bytes": 11694
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/inputs.js",
+        "sha256": "9acf12f8b2f0470c141d4f08b857ca054027b33e7169c71dd50381d0a873297b",
+        "bytes": 3498
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/model.js",
+        "sha256": "e40a085571169d90dd5eeba6428d38e18973809ef759e2b735b033a28bf72fb4",
+        "bytes": 4005
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/nl.js",
+        "sha256": "d35833eb661aa21441ee8106f7b8998d79f97908fc4e6dcda28afbcb3a7b1781",
+        "bytes": 2527
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/picture.js",
+        "sha256": "97d50598c6d9551b9ecd81e0852dff107445503ad2d00107f853204c5ebae3de",
+        "bytes": 2708
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/price.js",
+        "sha256": "8dcbab62a1214b9ade651c2b622405afdafcd90da77b2dbdbd27552e8973d909",
+        "bytes": 148
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/report.js",
+        "sha256": "13bd5f33484dddca6bfcb199396614b938c1295735b7301c72b92b20d023608a",
+        "bytes": 5624
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/storage.js",
+        "sha256": "298eae39bd88b4788658c41c23c2744c14e720c4dfbcb83c5b600d1340d7cc1c",
+        "bytes": 3621
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/surfaces.js",
+        "sha256": "bb9d1a0bc9fe7aecaa6fd9676f27515b100faa72c8f89bc1d71c20d6935e3973",
+        "bytes": 3530
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/useDesign.js",
+        "sha256": "641271ed7c2aeb2cef3c2fabbc2a8651dbd4bfeb982b3b922f52529ae12f9d48",
+        "bytes": 7942
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/basis/view.js",
+        "sha256": "bd4cd4c6909070f555ab30612d2a439233b1fbb8bf2fe2b5854865fb26b46112",
+        "bytes": 13473
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/direct.js",
+        "sha256": "f396acb3c57aa2f6db2ce9b30da2878e3f84232b020f5aa7a51f36609264cf2b",
+        "bytes": 549
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/kamer.css",
+        "sha256": "4fa15eaa2162bf713b995afc322154c94c82cfcc4e0e513a71ca32975834c99e",
+        "bytes": 24765
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/kamer.js",
+        "sha256": "874139bf2917352be687200bd922f24c89f6031bf938a67a6fcee0ff4a5d0b8f",
+        "bytes": 3660
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/react-dom-client.js",
+        "sha256": "c0b1286e639ff5e5e81a43dbfcaec2fb47d2ff3a95ca75916fbb518ac6d67174",
+        "bytes": 625399
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/react-dom.js",
+        "sha256": "d46a93e8da476f38d0b79295d6ffb2890ae143388d49ccd1cfcfe5423331c09e",
+        "bytes": 7427
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/react-jsx-runtime.js",
+        "sha256": "5c7521cb31f85c69a4cca0584b1c0dc460daf0b2377111dcb70da622bcee86e7",
+        "bytes": 1080
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/react.js",
+        "sha256": "a894ea5cf8166b6f5ab59e2f84f4786a6ae005f75b5bb27e9fa1ac3bd8765718",
+        "bytes": 18203
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/scheduler.js",
+        "sha256": "f93075bda2632bffbe54ce035863cb2238df75806e6f56f17d3cb08aa94a06aa",
+        "bytes": 10244
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/three/build/three.core.js",
+        "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
+        "bytes": 1500994
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/three/build/three.module.js",
+        "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
+        "bytes": 675006
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/three/examples/jsm/controls/OrbitControls.js",
+        "sha256": "84ccbcaf385c7c2eb5b0cd55d219e0ff2452994cf657e925705067a5ad330978",
+        "bytes": 41104
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/three/examples/jsm/environments/RoomEnvironment.js",
+        "sha256": "b14593b966baf92986cc274ff88ac65f2b35d44f278be85695b5fe57e9ebffaa",
+        "bytes": 5076
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/three/examples/jsm/geometries/RoundedBoxGeometry.js",
+        "sha256": "6f797aa6b49846fec3ac1a65a3662f3b4b133ed9592220011ffd1bc915e129d9",
+        "bytes": 6566
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/three/examples/jsm/lights/RectAreaLightTexturesLib.js",
+        "sha256": "3c7e32e3868f513886afc8911b1b1c3d8e36b0203f071ad2459d1616e80031dc",
+        "bytes": 314860
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/three/examples/jsm/lights/RectAreaLightUniformsLib.js",
+        "sha256": "cc1bf6c1bb8edc741b2f8e174a9a446a52cfc20fc60e4b38436ec7a1d49afa8c",
+        "bytes": 1110
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/lib/three/examples/jsm/utils/BufferGeometryUtils.js",
+        "sha256": "b8828a09b72b633b96b662923c5ead27e50d82d3e05034d7c95d72bdb4480b59",
+        "bytes": 41608
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/licenties.txt",
+        "sha256": "da8674d46bea2b04db705f5fb2f8917ff10629c14af27674a4ba0ee25be1088a",
+        "bytes": 8890
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/shared/core/context.js",
+        "sha256": "e64c24baba025f38df1cfb4ff8dcf4692ec77ad94a215ffffff350b340103076",
+        "bytes": 177
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/shared/core/language.js",
+        "sha256": "0b391baa873d1b590e3e79750279a2242993a59c89dcc7321b1323f7266a2a1e",
+        "bytes": 11529
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/shared/core/legacy.js",
+        "sha256": "f81901856ff33d808de6a6ad1bf5e9261ecf52cc06c66b9ca5593e9b6e1e261f",
+        "bytes": 373
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/shared/core/openings.js",
+        "sha256": "f2c35d5626ff7cc374f9f3d46601cad993f4f4872b329ad7df99f4a49727ca04",
+        "bytes": 4809
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/shared/core/polygon.js",
+        "sha256": "8f4b260b2f270257a988dbc69de43a116f33e84f99b7d8ed6945991d8501bfe7",
+        "bytes": 10154
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/shared/core/room.js",
+        "sha256": "da0172a250cf58267f797bfa3464fad2f22cef56b4c025238981ea412fe557b4",
+        "bytes": 2724
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/shared/core/store.js",
+        "sha256": "9593d4fda7e26603d13f654263299e736ef6315b573bcd656e1d7262f2f8b3e7",
+        "bytes": 1703
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/shared/rendering/engine.js",
+        "sha256": "adfa0e567a1d40675f92b210ea9a811c3ec64ad1708708201f9fa75330f0d6ff",
+        "bytes": 58402
+      },
+      {
+        "path": "public_html/airco-berekenen/3d/ae020127a/site.css",
+        "sha256": "adbea0132d9a17b9ed50a68e89f2c8313f6a8772a105e4a34f205317c72176ef",
+        "bytes": 2711
       }
     ],
     "release": {
@@ -1906,6 +2191,79 @@
         "tuinaanleg/tuin3d/beeld-skr5-nl010127r1.html",
         "tuinaanleg/tuin3d/tuin-skr5-nl010127r1.js",
         "zonnepanelen-berekenen/index.html"
+      ]
+    },
+    "airco": {
+      "id": "ae020127a",
+      "version": "Airco Eenvoud 01",
+      "published": "2027-01-02T13:24+01:00",
+      "paths": [
+        "airco-berekenen/3d/ae020127a/Warmtepomp/src/art/build-site.js",
+        "airco-berekenen/3d/ae020127a/Warmtepomp/src/art/furnish.js",
+        "airco-berekenen/3d/ae020127a/Warmtepomp/src/art/materials.js",
+        "airco-berekenen/3d/ae020127a/Warmtepomp/src/art/meshes.js",
+        "airco-berekenen/3d/ae020127a/app/details.js",
+        "airco-berekenen/3d/ae020127a/app/dress.js",
+        "airco-berekenen/3d/ae020127a/app/icons.js",
+        "airco-berekenen/3d/ae020127a/app/maat.js",
+        "airco-berekenen/3d/ae020127a/app/main.js",
+        "airco-berekenen/3d/ae020127a/app/room.js",
+        "airco-berekenen/3d/ae020127a/basis/Controls.js",
+        "airco-berekenen/3d/ae020127a/basis/Plan.js",
+        "airco-berekenen/3d/ae020127a/basis/Stage.js",
+        "airco-berekenen/3d/ae020127a/basis/art.js",
+        "airco-berekenen/3d/ae020127a/basis/calc.js",
+        "airco-berekenen/3d/ae020127a/basis/core/wall.js",
+        "airco-berekenen/3d/ae020127a/basis/fields.js",
+        "airco-berekenen/3d/ae020127a/basis/frame.js",
+        "airco-berekenen/3d/ae020127a/basis/furniture.js",
+        "airco-berekenen/3d/ae020127a/basis/geometry.js",
+        "airco-berekenen/3d/ae020127a/basis/grips.js",
+        "airco-berekenen/3d/ae020127a/basis/inputs.js",
+        "airco-berekenen/3d/ae020127a/basis/model.js",
+        "airco-berekenen/3d/ae020127a/basis/nl.js",
+        "airco-berekenen/3d/ae020127a/basis/picture.js",
+        "airco-berekenen/3d/ae020127a/basis/price.js",
+        "airco-berekenen/3d/ae020127a/basis/report.js",
+        "airco-berekenen/3d/ae020127a/basis/storage.js",
+        "airco-berekenen/3d/ae020127a/basis/surfaces.js",
+        "airco-berekenen/3d/ae020127a/basis/useDesign.js",
+        "airco-berekenen/3d/ae020127a/basis/view.js",
+        "airco-berekenen/3d/ae020127a/direct.js",
+        "airco-berekenen/3d/ae020127a/kamer.css",
+        "airco-berekenen/3d/ae020127a/kamer.js",
+        "airco-berekenen/3d/ae020127a/lib/react-dom-client.js",
+        "airco-berekenen/3d/ae020127a/lib/react-dom.js",
+        "airco-berekenen/3d/ae020127a/lib/react-jsx-runtime.js",
+        "airco-berekenen/3d/ae020127a/lib/react.js",
+        "airco-berekenen/3d/ae020127a/lib/scheduler.js",
+        "airco-berekenen/3d/ae020127a/lib/three/build/three.core.js",
+        "airco-berekenen/3d/ae020127a/lib/three/build/three.module.js",
+        "airco-berekenen/3d/ae020127a/lib/three/examples/jsm/controls/OrbitControls.js",
+        "airco-berekenen/3d/ae020127a/lib/three/examples/jsm/environments/RoomEnvironment.js",
+        "airco-berekenen/3d/ae020127a/lib/three/examples/jsm/geometries/RoundedBoxGeometry.js",
+        "airco-berekenen/3d/ae020127a/lib/three/examples/jsm/lights/RectAreaLightTexturesLib.js",
+        "airco-berekenen/3d/ae020127a/lib/three/examples/jsm/lights/RectAreaLightUniformsLib.js",
+        "airco-berekenen/3d/ae020127a/lib/three/examples/jsm/utils/BufferGeometryUtils.js",
+        "airco-berekenen/3d/ae020127a/licenties.txt",
+        "airco-berekenen/3d/ae020127a/shared/core/context.js",
+        "airco-berekenen/3d/ae020127a/shared/core/language.js",
+        "airco-berekenen/3d/ae020127a/shared/core/legacy.js",
+        "airco-berekenen/3d/ae020127a/shared/core/openings.js",
+        "airco-berekenen/3d/ae020127a/shared/core/polygon.js",
+        "airco-berekenen/3d/ae020127a/shared/core/room.js",
+        "airco-berekenen/3d/ae020127a/shared/core/store.js",
+        "airco-berekenen/3d/ae020127a/shared/rendering/engine.js",
+        "airco-berekenen/3d/ae020127a/site.css",
+        "airco-berekenen/3d/index.html",
+        "airco-berekenen/index.html"
+      ],
+      "dependencies": [
+        "assets/fonts/inter/inter-latin.woff2",
+        "assets/js/airco-calculator.js",
+        "assets/js/offerte-shortcut.js",
+        "assets/js/slimster-offertes.js",
+        "s-diff.jpg"
       ]
     }
   },
