@@ -202,6 +202,21 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
         assert.equal(createHash('sha256').update(data).digest('hex'), entry.sha256, file);
         assert.equal(data.length, entry.bytes, file);
       }
+      const battery = nl.thuisbatterij;
+      const base = 'thuisbatterij-berekenen/' + battery.id + '/';
+      const pageName = 'thuisbatterij-berekenen/index.html';
+      assert.equal(new Set(battery.paths).size, 47);
+      assert.deepEqual(battery.paths.filter(file => !file.startsWith(base)), [pageName]);
+      const entryPage = fs.readFileSync(path.join(DIR.nl, pageName), 'utf8');
+      assert.ok(entryPage.includes('src="/' + base + 'start.js"'));
+      assert.ok(entryPage.includes('id="tb-template"'));
+      assert.ok(!entryPage.includes('Lokale proef'));
+      for (const asset of ['start.js', 'app.js', 'plek.html', 'plaats.js', 'ruimte3d.js', 'export.js']) {
+        assert.ok(battery.paths.includes(base + asset), asset);
+      }
+      const room = fs.readFileSync(path.join(DIR.nl, base, 'plek.html'), 'utf8');
+      assert.ok(room.includes('data-uitgave="website"'));
+      assert.ok(room.includes('src="/' + base + 'plaats.js"'));
       const aircoBase = 'airco-berekenen/3d/' + nl.airco.id + '/';
       const aircoPages = ['airco-berekenen/index.html', 'airco-berekenen/3d/index.html'];
       assert.equal(new Set(nl.airco.paths).size, 59);
@@ -226,7 +241,7 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
       const materiaalMap = 'assets/materialen-nl-m1-1/';
       const paginas = ['grind-berekenen/index.html', 'klinkers-per-m2-berekenen/index.html', 'tuinaanleg/index.html'];
       assert.deepEqual(materialen, ['kaart.js', 'plan.js', 'start.js', 'stijl.css'].map(x => materiaalMap + x).concat(paginas));
-      for (const file of new Set([...tuin, ...schuttingen, ...materialen, ...nl.tuinplanner.paths, ...nl.tuinplant.paths, ...nl.tuinplant.dependencies, ...nl.r1.paths, ...nl.airco.paths, ...nl.airco.dependencies])) {
+      for (const file of new Set([...tuin, ...schuttingen, ...materialen, ...nl.tuinplanner.paths, ...nl.tuinplant.paths, ...nl.tuinplant.dependencies, ...nl.r1.paths, ...nl.airco.paths, ...nl.airco.dependencies, ...battery.paths, ...battery.dependencies])) {
         const entry = nl.files.find(item => item.path === 'public_html/' + file);
         const data = fs.readFileSync(path.join(DIR.nl, file));
         assert.equal(data.length, entry.bytes, file);
@@ -373,11 +388,16 @@ test('NL/BE: hreflang wederzijds, eigen canonical behouden, versies per markt en
           }
         }
         const garden = nl.tuinplant.paths.includes(rel) || nl.tuinplanner.paths.includes(rel);
-        const published = nl.r1.paths.includes(rel) || garden || !!modules || nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel) || nl.schuttingen.paths.includes(rel);
+        const published = nl.thuisbatterij.paths.includes(rel) || nl.r1.paths.includes(rel) || garden || !!modules || nl.release.paths.includes(rel) || nl.tuin.paths.includes(rel) || nl.schuttingen.paths.includes(rel);
         // Deze twee oude hulppagina's vallen buiten de 42 sitemaproutes.
         if (!published) assert.ok(['404.html', 'offline/index.html'].includes(rel), rel);
         for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]+?\.(?:js|css)(?:\?[^"]*)?)"/g)) {
           if (published) {
+            // Deze versie laadt de planner op aanvraag. De hashes zijn hierboven gecontroleerd.
+            if (nl.thuisbatterij.paths.includes(rel) && url.startsWith('/thuisbatterij-berekenen/' + nl.thuisbatterij.id + '/')) {
+              assert.ok(nl.thuisbatterij.paths.includes(url.slice(1)), url);
+              continue;
+            }
             // Nieuwe middelen worden op aanvraag geladen en afzonderlijk op inhoud getoetst.
             if ([nl.r1, nl.airco].some(version => version.paths.includes(rel) && version.paths.includes(url.slice(1)))) {
               const data = fs.readFileSync(path.join(DIR.nl, url.slice(1)));

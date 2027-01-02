@@ -1,0 +1,11 @@
+<!doctype html><html lang="nl" data-uitgave="website"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mijn batterijplek</title>
+<link rel="stylesheet" href="/thuisbatterij-berekenen/tb0201a/studio.css"><link rel="stylesheet" href="/thuisbatterij-berekenen/tb0201a/batterij.css"><style>#app:not(.large):not(.wide):not(.low) main{grid-template-rows:minmax(calc(50dvh + 23px),1fr) auto auto}#app:not(.large):not(.wide):not(.low):not(.fold) aside{height:clamp(132px,calc(50dvh - 174px),265px)!important;min-height:132px}#app.short:not(.large):not(.wide):not(.low) header{padding-block:0}#app.short:not(.large) #result{min-height:38px;line-height:1.04}#app:not(.large) #labels span{padding-inline:6px}#app:not(.large):not(.wide):not(.low) #angles{padding-block:0}#app:not(.large):not(.wide):not(.low) #result{padding-block:2px;min-height:39px}#app:not(.large):not(.wide):not(.low) #panel>[data-do=suggest]{margin-top:2px}[data-do=suggest]:not([hidden]){background:#08684e!important;color:white!important}[data-do=suggest][hidden]{display:none!important}@container(max-width:600px){#kamer{display:block;font-size:.81rem;line-height:1.04}#app header #undo{font-size:.77rem}#badge{padding:1px 3px;display:inline-block}#app.large #kamer{font-size:.54rem}}#app:not(.large) #badge{max-width:none}</style></head>
+<body><i id="textSize" aria-hidden="true" style="position:fixed;visibility:hidden;width:1rem;height:1px"></i><div id="app">
+<header><button id="back">‹ Terug</button><b><span id="kamer"></span> <small id="badge"></small></b><button id="undo"><span aria-hidden="true">↶ </span>Ongedaan</button></header>
+<div id="notice" role="status" hidden></div><main><div id="view"><div id="scene"></div><svg id="svg" aria-hidden="true"></svg><div id="labels"></div><button id="hit" aria-label="Batterij kiezen en verplaatsen"></button></div>
+<nav id="angles" aria-label="Aanzicht"></nav>
+<div id="result" role="status" aria-live="polite"></div></main>
+<aside><div id="handle"><div id="grip" aria-hidden="true"></div><nav id="tabs" aria-label="Bewerken"></nav><button id="fold" aria-expanded="true">Sluit</button></div>
+<section id="panel" aria-label="Instellingen"></section></aside>
+</div><script type="module" src="/thuisbatterij-berekenen/tb0201a/plaats.js"></script>
+</body></html>

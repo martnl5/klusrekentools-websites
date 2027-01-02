@@ -1,3 +1,9 @@
+# Nederland · Thuisbatterij Eenvoud 01 · 2 januari 2027
+
+De 47 bestanden onder nl.thuisbatterij in manifest.json horen bij de gepubliceerde versie tb0201a. De 46 middelen in thuisbatterij-berekenen/tb0201a/ moeten vóór de nieuwe index.html beschikbaar zijn. Laat plek-kr7nl en de bestaande serviceworker staan. De eerdere koppeling onder nl.planners.thuisbatterij blijft beschikbaar als terugval.
+
+De woning toont de opslag als illustratie. De kamer rekent met eigen of expliciet gekozen voorbeeldmaten. De vier gedeelde bestanden onder dependencies zijn ongewijzigd gecontroleerd. De twee offerte-ingangen verwijzen naar de bestaande Bobex-keuze. Er is geen aanvraag verstuurd.
+
 # Nederland · Airco Eenvoud 01 · 2 januari 2027
 
 Gebruik de 59 paden van nl.airco in manifest.json bovenop R1. De twee indexpagina’s vervangen de oude ingangen onder /airco-berekenen/ en /airco-berekenen/3d/. De 57 bestanden in 3d/ae020127a/ moeten vóór de pagina’s beschikbaar zijn. Behoud de vorige 3D-bestanden voor bestaande sessies. De historische gegevens onder nl.planners.airco beschrijven de eerdere publicatie.

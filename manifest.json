@@ -1,6 +1,6 @@
 {
   "nl": {
-    "count": 339,
+    "count": 385,
     "files": [
       {
         "path": "public_html/.htaccess",
@@ -629,8 +629,8 @@
       },
       {
         "path": "public_html/thuisbatterij-berekenen/index.html",
-        "sha256": "816be60c104beab5648bcfb0d114bb72448c6357098a464ac4ece0e5764aabe6",
-        "bytes": 62696
+        "sha256": "16510120df13cecea5afe63c6e06c4a26806017ba748ee3d501c277a80dab77c",
+        "bytes": 98000
       },
       {
         "path": "public_html/verf-berekenen/index.html",
@@ -1696,6 +1696,236 @@
         "path": "public_html/airco-berekenen/3d/ae020127a/site.css",
         "sha256": "adbea0132d9a17b9ed50a68e89f2c8313f6a8772a105e4a34f205317c72176ef",
         "bytes": 2711
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/app.js",
+        "sha256": "e68d611345ff5f0175dee446644004d81c8bf26f2c0d19dd683cfc7d31db057a",
+        "bytes": 9916
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/art.js",
+        "sha256": "4ac1d416a1366fc3580770ca0d2ac558e9f958a75b33ae9e91dfb807543bfac8",
+        "bytes": 2765
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/batterij.css",
+        "sha256": "bc890de8ae5a4bcaea985f46f288e05cf035fd65fbd33df30d5b5796e78cee94",
+        "bytes": 2244
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/batterij.js",
+        "sha256": "5f594375a062c81631e848219b159e12cba6c7bdec8aff5e36c024c698c9535e",
+        "bytes": 2318
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/connect.js",
+        "sha256": "8777751ae37a238d15ed47280ba1c55a79b0d9adbc0f488b390481d30124bc4c",
+        "bytes": 9132
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/copy.js",
+        "sha256": "d5c31bc73fea121132d0e0088d8412dcbd8db187748f6edf7076cc20d89ee7e8",
+        "bytes": 3874
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/day.webp",
+        "sha256": "c09cb4aaaf4e03952343a9f70f38415112d26b86a346483a95a716fcdf686755",
+        "bytes": 208620
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/day1.webp",
+        "sha256": "6c2143eeea13020456822586e41029ebe3c0be2cec498586bd5aa2b06f6ee6ab",
+        "bytes": 206886
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/day2.webp",
+        "sha256": "bb42c95e97cef0fa6844496b0cef2e979fe656c10ac6dd9e06164d35a223a6f6",
+        "bytes": 205556
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/day3.webp",
+        "sha256": "b42c16ac4cf172df98bd7c720a25015c621121c76ed8ad9d483125f92574db52",
+        "bytes": 203120
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/drawing.js",
+        "sha256": "c133a534fe850ed1bfed32d94c57f44736022d04b1687439ebb6d7a1553b5426",
+        "bytes": 9665
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/energy.js",
+        "sha256": "4d3be71f1fee93fe527503a00cc20edcfc2231c5334eb2e48ddc7cd3f9183dd7",
+        "bytes": 3142
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/evening.webp",
+        "sha256": "be7da9c10211f465b0987fa79b93db6d654794a1235bf4b122516563f445d5fd",
+        "bytes": 216218
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/evening1.webp",
+        "sha256": "934f57de4ea9b8d6442b756899c6fcea2e60ca0096fab580998aa855b5335a0c",
+        "bytes": 214454
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/evening2.webp",
+        "sha256": "df61cb6d8a523ed350ba13a94ee2c20c1f849315d70ee4ead005b82e5f5c1635",
+        "bytes": 212866
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/evening3.webp",
+        "sha256": "3c95506cd262b6a0252029fff9db1096af5f99fde52bc30c4487a50b59b6fc7f",
+        "bytes": 210668
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/export.js",
+        "sha256": "680bfbe6fc9984e811a2b3bc1acbbb6cbc5d7405ad7372da773700734eb9e22e",
+        "bytes": 16872
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/geometry.js",
+        "sha256": "f259dee8bf7fe2034ae1cce7597ec58e9ee14df8ab8c0957ec254f6929b56b91",
+        "bytes": 4533
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/house.js",
+        "sha256": "baeb55595611001495406a5c5b4bb3bc33067f16d71c9a93307d88a223c5cbd5",
+        "bytes": 10701
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/illustratie.js",
+        "sha256": "26ee00b536ddeb2c68c42c6b40d53af357ecdc17ac5f7caeef3177d8206a088f",
+        "bytes": 1434
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/interior.js",
+        "sha256": "5b2a8e0c361345c4818bcd94771877fb716ea516c617bc2aef87d13b5b01df1c",
+        "bytes": 4802
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/language.js",
+        "sha256": "d5fb766c665e6780e965871091cada52aa77c71f3b57732935dec733c6ba6e9a",
+        "bytes": 11238
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/night.webp",
+        "sha256": "ff378a93e1fb32be18c5ff78ca541bd414d58c6815d73d22893f5c3ebf294039",
+        "bytes": 183768
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/night1.webp",
+        "sha256": "d03b7133b3ab9db5b80ed36311139a9ad7450141693c1784c098b77a58de4e37",
+        "bytes": 175300
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/night2.webp",
+        "sha256": "6dedb570ff68de4ca3bbe7cdbd28949932092872373c860c0de4e56c5174b3f4",
+        "bytes": 173026
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/night3.webp",
+        "sha256": "4a17478f828c9aa175557b315c71ab4a4ce0b7353e099a6b5a626e94b7f03d32",
+        "bytes": 171482
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/pinch.js",
+        "sha256": "590a1ced894347f7bbe97ed7f4fd76d5f08cfa5c05590e0b8c7fd33599cea9fd",
+        "bytes": 2686
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/plaats.js",
+        "sha256": "bc375530cfb59c0a59bb6aabd063b3da77ac465778dccbdd14bcf62e1faf9c1e",
+        "bytes": 30798
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/plek.html",
+        "sha256": "8e9c9e518963034e3d55a60de74ec630b9ae138155bc8e33399384fbcf65d000",
+        "bytes": 2331
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/points.json",
+        "sha256": "3436e65a3d56d47bfe4943bebf78b2dfb329af5e4316bfe802dfe22090ba2067",
+        "bytes": 850
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/position.js",
+        "sha256": "c3fad76f7f110e0c7eab145c3e012e7a2049ecea4fded081059a79f9916ef810",
+        "bytes": 1095
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/render.js",
+        "sha256": "65849a6b663923660f9e3f2d460c5daed3dc1851162f730f8dfa454b68e6a228",
+        "bytes": 2715
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/rooms.js",
+        "sha256": "c488439dfe138c05bc476fbe6c9838c2017cbc7c9de05a2ad88ef9b4d6a01f8f",
+        "bytes": 3584
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/ruimte-0.webp",
+        "sha256": "b49e2e2d5b07980d93f298a8f738072b61305cb0081ef7cb6428214125ccfac4",
+        "bytes": 15332
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/ruimte-1.webp",
+        "sha256": "7ca70a948fcad0461c51df2b706a2972d7652f05a44951f761981529a963e1ee",
+        "bytes": 13018
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/ruimte-2.webp",
+        "sha256": "3aaae52bfe0af68e23026cc6f6e14378b0959b2194983747027691d1ca74afbc",
+        "bytes": 13554
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/ruimte-3.webp",
+        "sha256": "c27f2acf681ae4a42466d1e717da75dba08df9f74a0700a056896504d5512787",
+        "bytes": 12416
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/ruimte3d.js",
+        "sha256": "016b6f8a930e3cd13c85443deb481609750f0640767635e401cb18494ffdc4ae",
+        "bytes": 649501
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/start.js",
+        "sha256": "4a126c44a9550ce0bd68f442f1d4ce6bf1885bb8a34f8418b08b63e8a4542124",
+        "bytes": 1963
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/state.js",
+        "sha256": "e50518634e8f90faad78fad75a872e6ec40fd2c0e779ea82761068baf30d8254",
+        "bytes": 2909
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/store.js",
+        "sha256": "d531b2123af2e2292f3e432793fc5c3720ef3eac3653a5f084478ce453c24154",
+        "bytes": 1863
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/studio.css",
+        "sha256": "017b34cc83f9bf7d94ecc1081c76f103afac99d673a088cc33a319abcc241edc",
+        "bytes": 11482
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/three.core.js",
+        "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
+        "bytes": 1500994
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/three.module.js",
+        "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
+        "bytes": 675006
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/visual.js",
+        "sha256": "3a750d9bf845f09b7c4af0455cd6eaa873ba052a2ece26330b28ed1f3ba38589",
+        "bytes": 7915
+      },
+      {
+        "path": "public_html/thuisbatterij-berekenen/tb0201a/workspace.js",
+        "sha256": "155d937d9946a7f22e6d238bc1a29ba26630d330b9f169a9f62c5f2925895afd",
+        "bytes": 2065
       }
     ],
     "release": {
@@ -2264,6 +2494,66 @@
         "assets/js/offerte-shortcut.js",
         "assets/js/slimster-offertes.js",
         "s-diff.jpg"
+      ]
+    },
+    "thuisbatterij": {
+      "id": "tb0201a",
+      "version": "Thuisbatterij Eenvoud 01",
+      "published": "2027-01-02",
+      "paths": [
+        "thuisbatterij-berekenen/index.html",
+        "thuisbatterij-berekenen/tb0201a/app.js",
+        "thuisbatterij-berekenen/tb0201a/art.js",
+        "thuisbatterij-berekenen/tb0201a/batterij.css",
+        "thuisbatterij-berekenen/tb0201a/batterij.js",
+        "thuisbatterij-berekenen/tb0201a/connect.js",
+        "thuisbatterij-berekenen/tb0201a/copy.js",
+        "thuisbatterij-berekenen/tb0201a/day.webp",
+        "thuisbatterij-berekenen/tb0201a/day1.webp",
+        "thuisbatterij-berekenen/tb0201a/day2.webp",
+        "thuisbatterij-berekenen/tb0201a/day3.webp",
+        "thuisbatterij-berekenen/tb0201a/drawing.js",
+        "thuisbatterij-berekenen/tb0201a/energy.js",
+        "thuisbatterij-berekenen/tb0201a/evening.webp",
+        "thuisbatterij-berekenen/tb0201a/evening1.webp",
+        "thuisbatterij-berekenen/tb0201a/evening2.webp",
+        "thuisbatterij-berekenen/tb0201a/evening3.webp",
+        "thuisbatterij-berekenen/tb0201a/export.js",
+        "thuisbatterij-berekenen/tb0201a/geometry.js",
+        "thuisbatterij-berekenen/tb0201a/house.js",
+        "thuisbatterij-berekenen/tb0201a/illustratie.js",
+        "thuisbatterij-berekenen/tb0201a/interior.js",
+        "thuisbatterij-berekenen/tb0201a/language.js",
+        "thuisbatterij-berekenen/tb0201a/night.webp",
+        "thuisbatterij-berekenen/tb0201a/night1.webp",
+        "thuisbatterij-berekenen/tb0201a/night2.webp",
+        "thuisbatterij-berekenen/tb0201a/night3.webp",
+        "thuisbatterij-berekenen/tb0201a/pinch.js",
+        "thuisbatterij-berekenen/tb0201a/plaats.js",
+        "thuisbatterij-berekenen/tb0201a/plek.html",
+        "thuisbatterij-berekenen/tb0201a/points.json",
+        "thuisbatterij-berekenen/tb0201a/position.js",
+        "thuisbatterij-berekenen/tb0201a/render.js",
+        "thuisbatterij-berekenen/tb0201a/rooms.js",
+        "thuisbatterij-berekenen/tb0201a/ruimte-0.webp",
+        "thuisbatterij-berekenen/tb0201a/ruimte-1.webp",
+        "thuisbatterij-berekenen/tb0201a/ruimte-2.webp",
+        "thuisbatterij-berekenen/tb0201a/ruimte-3.webp",
+        "thuisbatterij-berekenen/tb0201a/ruimte3d.js",
+        "thuisbatterij-berekenen/tb0201a/start.js",
+        "thuisbatterij-berekenen/tb0201a/state.js",
+        "thuisbatterij-berekenen/tb0201a/store.js",
+        "thuisbatterij-berekenen/tb0201a/studio.css",
+        "thuisbatterij-berekenen/tb0201a/three.core.js",
+        "thuisbatterij-berekenen/tb0201a/three.module.js",
+        "thuisbatterij-berekenen/tb0201a/visual.js",
+        "thuisbatterij-berekenen/tb0201a/workspace.js"
+      ],
+      "dependencies": [
+        "assets/css/inter.css",
+        "assets/fonts/inter/inter-latin.woff2",
+        "assets/js/energy-rules.js",
+        "assets/vendor/sheetjs/0.20.1/xlsx.full.min.js"
       ]
     }
   },

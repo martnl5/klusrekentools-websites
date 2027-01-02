@@ -130,11 +130,576 @@ html:has(#studio[open]),body:has(#studio[open]){overflow:hidden}
 #main #open3[hidden]{display:none}
 
 </style>
-</head>
+<!-- The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<style>
+body.tb-active #main,body.tb-active #rond,body.tb-active>.skip-link,body:not(.tb-active) #tb-info{display:none!important}
+body.tb-active{margin:0;padding:0!important;background:#f8f9f5}
+body.tb-lock{overflow:hidden}
+body.tb-active #tb-app{display:block;width:100%;margin:0;padding:0;max-width:none}
+#tb-info{margin:0 auto 2rem;width:min(92%,1200px);font:1rem/1.5 Inter,Arial,sans-serif}
+#tb-info summary{padding:14px 0;font-weight:700;cursor:pointer}
+#tb-info nav a{display:inline-flex;align-items:center;margin-right:1rem;min-height:44px}
+#tb-info table{display:block;max-width:100%;overflow:auto}
+</style><script type="module" src="/thuisbatterij-berekenen/tb0201a/start.js"></script></head>
 <body>
 <a class="skip-link" href="#main">Ga naar de inhoud</a><header id="rond"><div class="top"><a href="/" class="woord"><svg width="44" height="46" viewBox="0 0 48 48" fill="none" stroke="#154c3b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 24 4l21 18M9 19v23h30V19"/><path stroke="#b9762b" d="M16 34h16M17 33v-6m7 6v-4m7 4v-6"/></svg>Klusrekentools</a><nav aria-label="Hoofdnavigatie"><details><summary>Rekentools</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a></nav><a class="actie" id="header-offertes" href="/#offertes">Offertes</a><details class="compact"><summary aria-label="Menu">☰</summary><div class="keuzes"><a href="/">Startpagina</a><a href="/#offertes">Alle rekentools en offertes</a><a class="garden-nav " href="/tuinaanleg/">Tuinaanleg</a><a href="/digitale-klusgereedschappen/">Digitale klusgereedschappen</a><a data-analytics-cta="digital_level" data-section="waterpas" href="/digitale-waterpas/">Digitale waterpas</a><a data-analytics-cta="sustainable_living" data-section="duurzaam" href="/duurzaam-wonen/">Verduurzamen</a><a href="/subsidies/">Subsidiecheck</a><a href="/3d-vloerplanner/">3D-vloerplanner</a><a href="/warmtepomp-plaatsen/">Warmtepomp in 3D</a><a href="/woningdossier/">Woningdossier</a><a href="/mijn-klussen/">Mijn klussen</a><a href="/informatie/">Informatie</a><a href="/webapp/">Webapp</a><a data-analytics-cta="download_android" class="rond-android" href="https://play.google.com/store/apps/details?id=nl.klusrekentools.app&amp;referrer=utm_source%3Dklusrekentools.nl" target="_blank" rel="noopener">Android-app</a></div></details></div></header>
 <script>document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#rond details[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});document.addEventListener('click',e=>{if(!e.target.closest('#rond details'))document.querySelectorAll('#rond details[open]').forEach(d=>d.open=false)})</script>
 
+<div id="tb-app" hidden></div><template id="tb-template"><style>*{box-sizing:border-box}
+#tb-body{--ink:#123b32;--muted:#526c64;--teal:#08684e;--accent:#f6b92e;--edge:#dce5de;--fog:#edf3ef;color:var(--ink);font:16px/1.45 Inter,Arial,sans-serif;background:#f8f9f5;font-synthesis:none;scroll-padding-top:12px}
+#tb-body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;min-height:44px;min-width:44px;border:0;background:transparent}
+button,a{cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;font-size:.925rem;padding:0 12px;border-radius:12px;transition:background .16s,box-shadow .16s,color .16s;text-decoration:none;color:inherit;min-height:44px}
+button:hover:enabled,a:hover{background:#e2eee6}
+button:active:enabled{box-shadow:inset 0 0 0 2px #11684e30}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #1977b0;outline-offset:2px}
+svg{display:block;flex:none}
+.icon{width:20px;height:20px}
+i{display:inline-block;flex:none}
+i svg{width:100%;height:auto}
+.wrap{width:min(92%,1336px);margin:auto}
+header{background:white;border-bottom:1px solid var(--edge);position:relative;z-index:5}
+.top,.row,.sub,.choose,nav,.tools,.sliderhead,.track,.footline,.legend,#turn,.actionrow,.under,.quote,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top{min-height:76px;padding:0 14px}
+.brand{font-size:1.55rem;font-weight:800;letter-spacing:-.055em;padding:0}
+#menu{display:none}
+nav a,#plain{font-size:.96rem;font-weight:540}
+.sub{min-height:50px;border-bottom:1px solid var(--edge)}
+.sub>*{font-size:.875rem}
+.sub .local{margin-right:auto;font-size:.73rem;color:var(--muted);font-weight:550}
+.crumb{padding:0 6px 0 0;font-weight:800;color:#105841}
+.crumb:before{content:'‹';font-size:18px}
+#help{border:1px solid var(--edge)}
+.choose{min-height:88px;padding:12px 0}
+h1,h2,h3,.sliderhead{letter-spacing:-.045em;line-height:1.16}
+h1{font-size:clamp(1.7rem,2.4vw,2.21rem);font-weight:820}
+h2{font-size:1.6rem;font-weight:790}h3{font-size:1.12rem}
+#times button{min-height:62px;padding:0 18px;font-size:1rem;gap:10px;border:2px solid transparent;border-radius:16px}
+#times i{width:42px}
+#times [aria-pressed=true],#alternatives [aria-pressed=true]{border-color:#087b57;background:#e1f1e7}
+.planner{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(390px,1fr);background:white;border:1px solid var(--edge);border-radius:28px;overflow:hidden;box-shadow:0 12px 45px #2948310a,0 1px 5px #29483106}
+.visual{--ground:#edf3ee;position:relative;min-width:0;background:radial-gradient(#315d5010 1px,transparent 1.15px) center/18px 18px,var(--ground);display:flex;flex-direction:column;isolation:isolate;padding:12px 18px 15px;transition:background-color .45s}
+.visual[data-mode=evening]{--ground:#f9eddb}
+.visual[data-mode=night]{--ground:#183947;color:#f8fcff;background-image:radial-gradient(#e9ffff25 .85px,transparent 1px)}
+.tools{justify-content:flex-start;z-index:2}
+.tools button,#turn button{background:white;color:var(--ink);padding:0;box-shadow:0 2px 8px #1831280c;border:1px solid #1b45350d}
+.tools #pause{padding:0 12px;font-size:.855rem}
+.tools>span{font-size:.82rem;font-weight:550;opacity:.82}
+#toggle{margin-left:auto}
+#viewport{flex:1;position:relative;min-height:clamp(345px,40vh,520px);touch-action:pan-y;cursor:grab}
+#viewport:active{cursor:grabbing}
+#house{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:1.32;width:var(--size,84%);max-width:100%;user-select:none;-webkit-user-select:none}
+#house:before{content:'';position:absolute;inset:62% 6% 6%;background:#102e22;opacity:.24;transform:rotate(6deg);border-radius:45%;filter:blur(19px)}
+#house>canvas,#house>img,#flow{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#flow{overflow:visible}
+#power{position:absolute;left:2%;top:84%;background:#103e34;color:white;font-size:.94rem;border-radius:32px;min-height:44px;box-shadow:0 5px 15px #1c36242b;gap:4px;padding:0 14px}
+#power svg{color:#ffcb54;fill:#ffcb54}
+#power:hover{background:#08684e}
+.run{stroke-dasharray:3 31;animation:move 1.7s linear infinite}
+@keyframes move{to{stroke-dashoffset:-68}}
+.paused .run{animation-play-state:paused}
+.legend{position:relative;z-index:2;min-height:48px}
+#tip{font-size:.9rem;font-weight:590;display:flex;align-items:center;gap:8px;line-height:1.3}
+#tip svg{color:#168663}
+[data-mode=night] #tip svg{color:#fad26b}
+.slider{background:white;color:var(--ink);border:1px solid #dfeae3;border-radius:18px;padding:6px 16px 5px;box-shadow:0 4px 18px #253c3010;z-index:1}
+.sliderhead{font-size:1.14rem;font-weight:730;letter-spacing:-.035em}
+.exact{display:flex;align-items:center;gap:5px;color:var(--teal);font-weight:680;cursor:text;letter-spacing:-.02em}
+.exact input{width:4ch;padding:0;text-align:right;font-size:1.16rem;font-weight:730;min-width:44px}
+.exact .icon{width:16px}
+.track{gap:16px;margin:2px 0 7px}
+.track button{border:1px solid #c5dace;box-shadow:0 2px 3px #14271a0b;border-radius:99px;width:44px;padding:0;flex:none}
+#capSlider{width:100%;margin:0;appearance:none;cursor:pointer;background:linear-gradient(to right,#08684e var(--fill),#e2ebe6 var(--fill)) no-repeat center/100% 8px}
+#capSlider::-webkit-slider-thumb{appearance:none;width:34px;height:34px;border-radius:100%;background:linear-gradient(90deg,transparent 39%,white 40% 43%,transparent 44% 56%,white 57% 60%,transparent 61%) center/100% 15px no-repeat var(--teal);border:3px solid white;box-shadow:0 2px 9px #0f423637}
+#capSlider::-moz-range-thumb{width:28px;height:28px;border-radius:100%;background:var(--teal);border:3px solid white;box-shadow:0 2px 9px #0f423637}
+.footline{border-top:1px solid var(--edge);font-size:.85rem;min-height:36px;color:#436558}
+#jump{padding:0 2px;font-size:.85rem;color:var(--teal);min-height:44px}
+aside{padding:17px 21px 10px;display:flex;flex-direction:column;justify-content:center;min-width:0;gap:5px}
+#reset{padding:0;color:var(--muted)}
+.field label{display:flex;align-items:center;gap:9px;font-weight:635;font-size:.935rem;line-height:1.25;margin:1px 0 6px}
+.field i{width:32px}
+.input{display:flex;align-items:center;gap:8px;border:1px solid #c8dcd1;border-radius:11px;background:#fdfefc;min-height:48px;padding:0 13px;color:var(--muted)}
+.input input{font-size:1.04rem;width:100%;padding:0;font-weight:580;color:var(--ink);outline:none}
+.input:focus-within{outline:2px solid #168066}
+.input:has([aria-invalid=true]),.exact:has([aria-invalid=true]){outline:2px solid #b14217}
+.link{padding:0 2px;color:var(--teal);font-weight:570}
+#sample{font-size:.79rem;color:var(--muted)}
+.out{position:relative;background:#eff5ec;border-radius:17px;padding:16px;margin:0 0 5px}
+.out h3{font-size:1.03rem;letter-spacing:-.023em;font-weight:640}
+.out i{position:absolute;right:13px;width:72px;top:10px}
+#total{font-size:2rem;font-weight:810;letter-spacing:-.055em;line-height:1.22;margin:3px 0}
+#total small{font-size:.88rem;font-weight:560;letter-spacing:0}
+.out p{font-size:.885rem;line-height:1.4;margin-top:6px}
+#annual{font-weight:650}
+button.outline{border:1px solid #abd4bd;background:white;width:100%;margin-top:11px}
+.primary{min-height:52px;color:white;background:var(--teal);width:100%;font-size:1rem;border-radius:13px;padding:6px 11px}
+.primary:hover:enabled{background:#07553e}
+.actionrow a,.actionrow button,.under button{font-size:.88rem;padding:0 3px;color:var(--teal)}
+.under{color:var(--muted);font-size:.855rem;margin:10px 4px}
+#notice:empty{display:none}#placeText,#notice{font-size:.875rem;color:var(--muted);white-space:pre-line}
+#warning,.error{background:#ffeadc;color:#813411;font-size:.94rem;padding:8px 12px;border-radius:10px}
+.block{padding:42px 0 34px;border-top:1px solid var(--edge);margin-top:30px}
+.kicker{font-weight:730;font-size:.9rem;color:var(--teal);margin-bottom:7px}
+.block h2{font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:12px}
+.compare{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:20px}
+.chart,.options,.quote,#faq{background:white;border-radius:20px;border:1px solid var(--edge);padding:24px}
+.block h3{font-size:1.24rem;line-height:1.3;margin-bottom:8px}
+.compare p,#details,.quote p,details p,#intro{color:#435f56;font-size:.94rem;line-height:1.55}
+#bars .row{margin:21px 0 7px;flex-wrap:wrap;font-size:.95rem}
+.bar{height:24px;border-radius:7px;overflow:hidden;display:flex;background:#e7eeea}
+.bar i{transition:width .25s}
+.bar i:first-child,.key span:first-child:before{background:#edb339}
+.bar i:nth-child(2),.key span:nth-child(2):before{background:#087753}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:15px 0;font-size:.875rem}
+.key span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;background:#d9e6de;margin-right:5px}
+#alternatives{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}
+#alternatives button{padding:12px 3px;flex-direction:column;border:1px solid var(--edge);font-size:.96rem;gap:4px}
+#alternatives small{font-size:.8rem;font-weight:500}
+.quote{display:grid;grid-template-columns:85px 1fr auto;gap:18px;margin-top:18px;background:#eff5ec}
+.quote i{width:80px}.quote button{padding-inline:26px}
+#faq{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:14px 0;font-weight:650;min-height:66px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';margin-left:auto;font-size:1.4rem}
+details[open] summary:after{content:'−'}
+summary i{width:40px}
+details{border-bottom:1px solid var(--edge)}
+details p{padding:0 0 22px}
+details a{display:block;padding:10px 0;color:var(--teal);text-decoration:underline}
+footer{padding:24px 0;border-top:1px solid var(--edge)}
+dialog{background:white;border:1px solid var(--edge);border-radius:22px;color:var(--ink);padding:0 22px;width:min(95vw,545px);max-width:100vw;max-height:91dvh}
+dialog::backdrop{background:#09291fb0}
+#tb-body:has(dialog[open]){overflow:hidden}
+dialog .row{position:sticky;top:0;padding:13px 0;background:white;z-index:2}
+dialog #close{background:var(--fog);padding:0}
+#contents p{margin:8px 0 16px;font-size:.965rem}
+#contents .field{margin:15px 0}
+#contents small{display:block;margin-top:5px;color:var(--muted)}
+#done{position:sticky;bottom:0;box-shadow:0 0 0 9px white;margin:8px 0 17px}
+#studio{padding:0;border:0;border-radius:0;width:100%;height:100%;max-height:100dvh}
+#studio iframe{display:block;border:0;width:100%;height:100%}
+.skip{position:fixed;top:-200px;z-index:20;background:white}
+.skip:focus{top:0}
+.simple .planner{grid-template-columns:1fr;max-width:620px;margin:auto}
+.simple :is(#viewport,.legend,.tools,#times,.under){display:none}
+.simple .visual{padding:10px}
+@media(min-width:881px){#jump{display:none}.footline{justify-content:center}.field{margin-top:3px}}
+@media(max-width:1020px){nav a{font-size:.86rem}#nav{gap:0}.top{padding:0}#times button{padding:0 9px}#times i{width:34px}}
+@media(max-width:880px){
+ .wrap{width:min(100%,660px)}.top,.sub,.choose,.block,footer .wrap{padding-inline:14px}
+ .top{min-height:48px}.brand{font-size:1.27rem;gap:5px}.brand svg{width:30px}
+ #nav{display:none;position:absolute;top:100%;right:6px;border:1px solid var(--edge);border-radius:15px;background:white;box-shadow:0 8px 24px #123b321a;padding:10px;align-items:stretch}
+ #nav.show{display:flex;flex-direction:column}
+ #menu{display:flex;padding:0}.local{display:none}
+ .sub{min-height:44px;gap:2px}.crumb{margin-right:auto}.sub>*{font-size:.82rem}
+ #help{padding:0;border:0}#help span{display:none}
+ .choose{display:block;padding-block:6px}.choose h1{font-size:1.28rem;margin-bottom:5px}
+ #times{gap:4px}#times button{min-height:46px;font-size:.83rem;padding:0 4px;gap:4px;flex:1;border-radius:11px}#times i{width:28px}
+ .planner,.compare,#faq{display:block}.planner{border:0;border-radius:0}
+ .visual{padding:5px 10px 10px}
+ #viewport{min-height:0;flex:none;height:52dvh}
+ .tools{gap:5px}.tools>span{font-size:.76rem}
+ .legend{min-height:44px;gap:3px}
+ #tip{font-size:.79rem;gap:4px}
+ #turn{gap:3px}.slider{padding:2px 10px 0;border-radius:15px;margin-top:4px}
+ .sliderhead{font-size:1rem}.exact input{font-size:1rem}
+ .track{gap:10px;margin:0 0 5px}
+ .footline{line-height:1.24;font-size:.79rem;gap:4px}
+ #jump{font-size:.78rem;flex:none}
+ aside{padding:18px 14px}
+ .under{display:block;margin:10px 14px}
+ .block{margin-top:4px;padding-block:25px}.chart,.options,.quote{padding:16px;margin-top:14px}
+ .quote{grid-template-columns:1fr}.quote i{display:none}
+ #faq{padding:0 13px}.brand{padding:0}
+ #modal{padding-inline:15px}
+ #modal h2{font-size:1.28rem}
+}
+@media(max-height:740px) and (max-width:880px){
+ .sub{position:absolute;top:1px;right:max(51px,calc(50vw - 280px));width:auto;z-index:6;border:0;padding:0;gap:0}.sub .crumb{display:none}
+ #undo{font-size:0;gap:0;padding:0}.visual{padding-top:2px}.choose{padding-block:3px}
+ .choose h1{font-size:1.15rem;margin-bottom:2px}
+ #viewport{height:51dvh}
+ .slider{margin:0}.tools>span{font-size:.75rem}
+}
+@media(max-width:355px){.brand{font-size:1.075rem}.top{padding-inline:8px}.brand svg{width:27px}.sub{right:47px}#times i{width:23px}#times button{font-size:.78rem}.out i{width:52px}.sliderhead{font-size:.94rem}.exact{font-size:.88rem}.exact .icon{display:none}.field label{font-size:.87rem}.actionrow>*{font-size:.8rem!important}#alternatives{gap:4px}#alternatives button{font-size:.8rem}}
+@media(max-height:520px) and (orientation:landscape){#viewport{height:65dvh;min-height:210px}.visual{padding-inline:16px}}
+.visual.big{position:fixed;inset:0;background-color:var(--ground);z-index:10;overflow:auto;max-width:none}.visual.big #viewport{flex:1;min-height:48dvh}
+#tb-body:has(.visual.big){overflow:hidden}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#fit{margin-left:0}.big #fit{padding-inline:10px}.big #jump{display:none}
+#target{position:absolute;width:10%;height:17%;transform:translate(-50%,-50%);padding:0}
+#target:hover{background:#ffffff16;outline:2px solid white}
+#power{font-size:.875rem;padding:0 10px}
+#net,#zon{position:absolute;background:#fff;color:#19483c;padding:5px 10px;box-shadow:0 2px 6px #18312814;font-size:.81rem;font-weight:650;border-radius:20px;pointer-events:none}
+#flow polygon{transition:fill .55s}
+#flow polygon:nth-of-type(even){transition-delay:.12s}
+.confirm{display:flex;align-items:center;gap:12px;margin:15px 0;font-size:.91rem;cursor:pointer;flex-wrap:wrap}
+.confirm input{margin:0;accent-color:var(--teal);width:44px;min-width:44px;height:44px}
+.confirm span{flex:1}
+#contents a{color:var(--teal);text-decoration:underline}
+#places{width:min(94vw,630px);padding-bottom:18px}
+#places p{font-size:.91rem;color:#486052;margin:0 0 15px}
+.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:15px}
+.spot{display:grid;grid-template-columns:41px 1fr;align-items:start;gap:9px;padding:14px;border:1px solid #c9dcd3;text-align:left;font-weight:500;line-height:1.55;font-size:.85rem}
+.spot svg:first-child{width:41px}
+.spot b,.spot small,.spot strong{display:block}
+.spot b{font-size:1rem}
+.spot small{font-size:.78rem;color:#526c64}
+.spot .icon{display:none}
+.spot strong{font-weight:620}.conflict{color:#993811}
+.device{padding:10px;background:#edf3ef;border-radius:12px;margin-bottom:12px;font-weight:620;font-size:.9rem}
+#places .row button{background:#eef3ed}
+#places .row h2{font-size:1.45rem}
+#placeText{font-size:.82rem;line-height:1.4;padding-bottom:8px}
+#studio .loading{visibility:hidden}
+#studio p,#studio #loadBack{margin:15px}
+@media(max-width:600px){
+ #places{padding-inline:12px}
+ .rooms{display:flex;flex-direction:column;gap:6px}
+ .spot{grid-template-columns:33px 1fr auto;align-items:center;padding:9px;gap:6px;font-size:.8rem}
+ .spot svg:first-child{width:33px}.spot .icon{display:block}
+ .spot small{display:inline}.spot b{display:inline;font-size:.92rem}
+ .spot strong{line-height:1.3}
+}
+@media(max-width:880px){
+ #viewport{margin-inline:-10px;height:54dvh}
+ #house{max-width:99%}
+ #power{font-size:.8rem;padding:0 8px;top:88%!important}
+ #net,#zon{font-size:.76rem;padding:4px 8px;transform:translateY(-65%)}
+ #zon{top:-3%!important}#net{top:14%!important}
+ .out i{width:48px}
+}
+@media(max-width:880px) and (max-height:740px){
+ #viewport{height:55dvh}
+ .footline{min-height:44px}
+}
+@media(max-width:880px) and (max-height:669px){
+ .legend{order:3;margin-top:3px}
+ #viewport{height:56dvh}
+ #power{top:83%!important}
+ .choose{min-height:0}
+ #times button{min-height:44px}
+ .sliderhead{line-height:1.05}
+ .slider{padding-top:0}
+}
+@media(max-width:880px) and (max-height:599px){
+ .tools{order:4;margin-top:5px}
+ .choose h1{font-size:1.08rem}
+ .big .tools{order:0}
+}
+@media(min-width:881px) and (max-height:849px){
+ .top{min-height:49px}.brand{font-size:1.3rem}
+ .sub{min-height:44px}.choose{min-height:56px;padding:3px 0}#times button{min-height:47px}#times i{width:32px}
+ .visual{padding:8px 12px;align-self:start;width:100%}
+ #viewport{flex:none;min-height:280px;height:calc(100dvh - 405px)}
+ .big #viewport{flex:1}
+ aside{padding:6px 15px;gap:1px}
+ .planner{background:var(--fog)}
+ aside{background:white}
+ .field i{width:25px}.field label{margin-bottom:3px}.out{padding:12px}
+ .out p{margin-top:3px}
+ button.outline{margin-top:6px}
+}
+@media(max-width:880px) and (orientation:landscape) and (max-height:520px){
+ #viewport{height:68dvh;min-height:220px}
+ #zon,#net{transform:none}
+ #power{top:74%!important}
+}
+
+#power small{display:block;font-weight:450;font-size:.76rem}
+#power{line-height:1.2}
+#flow{pointer-events:none}
+#tip svg{flex:none}
+@media(min-width:881px){
+ .out i{width:55px}
+ #net,#zon{transform:translateY(-28%)}
+ .sliderhead{min-height:44px}
+}
+@media(max-width:880px) and (min-height:741px) and (max-height:812px){
+ .sub{position:absolute;top:1px;right:max(51px,calc(50vw - 280px));width:auto;z-index:6;border:0;padding:0;gap:0}
+ .sub .crumb{display:none}#undo{font-size:0;gap:0;padding:0}
+}
+@media(max-width:880px) and (max-height:740px){
+ .brand{font-size:1.07rem}
+}
+
+@media(max-width:880px) and (orientation:portrait){
+ .wrap{width:100%}
+ #viewport{height:calc(50dvh + 44px)}
+ .sub{right:52px}
+}
+@media(min-width:480px) and (max-width:880px) and (orientation:portrait){
+ #viewport{height:calc(50dvh + 39px)}
+ .sub{right:58px}
+}
+@media(max-width:880px) and (min-height:670px) and (max-height:900px){
+ .legend{order:3;margin-top:3px}
+}
+@media(max-width:880px) and (max-height:680px){
+ .tools{order:4;margin-top:3px}
+ .big .tools{order:0}
+}
+@media(max-width:880px) and (orientation:landscape) and (max-height:520px){
+ #zon{top:6%!important;left:8%!important}
+ #net{top:14%!important}
+ .wrap{width:100%}
+ .sub{right:56px}
+ .visual:not(.big){display:grid;grid-template-columns:55% 45%;align-items:center}
+ .visual:not(.big) #viewport{grid-area:1/1/3/2;margin:0}
+ .visual:not(.big) .tools{grid-area:1/2}
+ .visual:not(.big) .slider{grid-area:2/2}
+ .visual:not(.big) .legend{grid-column:1/-1}
+}
+@media(max-width:675px) and (orientation:landscape) and (max-height:520px){
+ .visual:not(.big){grid-template-columns:50% 50%}
+ .tools>span{display:none}
+}
+@media(max-width:360px) {
+ .tools>span{font-size:12px}
+ #pause{padding:0 6px!important}
+ .exact input{min-width:45px}
+}
+#alternatives button{min-width:0;overflow-wrap:anywhere}
+#alternatives small{white-space:normal}
+#total{padding-right:40px}
+.out h3{padding-right:46px}
+#notice{overflow-wrap:anywhere}
+#fit[aria-label=Terug]{padding-inline:7px}
+#toggle{flex:none}
+.large .sub{position:static;width:auto;gap:6px;padding:4px 10px;justify-content:flex-end;flex-wrap:wrap}
+.large .sub .crumb{display:none}
+.large #undo{font-size:.8rem;gap:4px;padding:4px}
+.large #times,.large .tools,.large .quote,.large .choose,.large .top,.large .sliderhead,.large .row,.large .footline,.large .actionrow,.large .legend,.large footer .wrap{flex-wrap:wrap}
+.large #times button{flex-direction:column;gap:2px;font-size:.73rem;line-height:1.15;padding-block:6px}
+.large .brand{font-size:clamp(22px,6.3vw,1.5rem)}
+.large .visual:not(.big){display:flex}
+.large .out i{display:none}
+.large .out h3,.large #total{padding:0}
+.large .visual #house #power{font-size:clamp(18px,4vw,.8rem);top:85%!important;max-width:85%}
+.large #power small,.large #net,.large #zon{font-size:clamp(17px,3vw,.76rem)}
+.large .visual #viewport{min-height:360px}
+.large .visual #net{top:14%!important}
+.large .visual #zon{left:6%!important;top:0%!important}
+.large .tools span{display:none}
+.large .tools button{padding-inline:5px}
+.large #alternatives,.large .rooms,.large .compare,.large #faq{grid-template-columns:1fr}
+.large .sliderhead,.large #times button,.large .input,.large .quote,.large footer,.large .spot,.large h1,.large h2,.large h3,.large .block,.large .row,.large #total,.large #places{overflow-wrap:anywhere}
+.large .planner{grid-template-columns:1fr}
+.large #total{font-size:1.45rem}
+.large #alternatives button{padding:8px;flex-direction:row;gap:10px}
+.large .legend{justify-content:center}
+.large .exact input{width:5ch}
+.large .spot{grid-template-columns:1fr}
+.large .spot svg{display:none}
+.large #modal .row,.large #places .row,.large #done{position:static}
+.large #modal .row h2,.large #places .row h2{flex:1}
+.large #times{display:flex;width:100%}
+.large #times button{min-width:100px}
+.large details summary{gap:7px}
+.large .quote{display:flex}
+.large .top{padding:2px}
+.large .top .brand{max-width:calc(100% - 55px)}
+.large .sub{padding-inline:8px}
+.large .block{padding-inline:10px}
+.large .input span{font-size:.81rem}
+.large .tools #pause{font-size:.76rem}
+.large .actionrow a{max-width:100%}
+.large #jump{flex:0 1 auto}
+.large .visual #house{max-width:96%}
+.large .brand{letter-spacing:-.06em}
+.large .footline,.large .sliderhead{justify-content:center}
+
+#state{line-height:1.15;max-width:185px}
+@media(max-width:480px){#state{max-width:114px;text-align:center}}
+@media(max-width:355px){#state{max-width:90px}}
+@media(max-width:880px) and (max-height:680px) and (orientation:portrait){
+ #times button[aria-pressed=true]{background:#e1f1e7}
+ #times:before{content:'Voorbeeld';position:absolute;top:56px;right:13px;font-size:12px;color:#496452}
+ .large #times:before{display:none}
+}
+@media(max-width:354px) and (max-height:680px) and (orientation:portrait){
+ #times:before{right:7px;top:56px}
+ .choose h1{font-size:1.01rem}
+}
+
+/* De batterij en de uitleg vormen samen de ingang naar de vier kamers. */
+#state small{display:block;font-size:.76rem;line-height:1.28;margin-top:3px;font-weight:650}
+#house #power{top:var(--pin-top);height:auto;min-height:54px;padding:5px 15px 5px 9px;border-radius:17px;font-size:.96rem;text-align:left;gap:9px;line-height:1.22;box-shadow:0 3px 12px #162f292e,0 0 0 2px #fff}
+#house #power strong{font-weight:730}
+#house #power small{color:#ffdc81;font-size:.845rem;font-weight:590;margin-top:1px}
+#house #power svg{flex:none}
+#house #power:hover,#house:has(#target:is(:hover,:focus-visible)) #power{background:#08684e}
+#house #target{border-radius:8px;isolation:isolate}
+#leader{position:absolute;pointer-events:none;width:2px;bottom:calc(98% - var(--pin-top));background:#ffca44;box-shadow:0 0 0 1px #163c38}
+#leader:after{content:'';position:absolute;left:-5px;top:-5px;width:8px;height:8px;background:#ffca44;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #143f32}
+#house:has(#power:is(:hover,:focus-visible)) #target,#target:is(:hover,:focus-visible){outline:3px solid #ffca44;outline-offset:3px;box-shadow:0 0 0 3px #153d32}
+#places{width:min(94vw,800px)}
+#places .row{padding-block:10px}
+#places .row h2{font-size:1.54rem}
+#places p{margin-bottom:11px}
+.rooms{gap:12px}
+.spot{grid-template-columns:32% minmax(0,1fr) 20px;align-items:center;font-size:.89rem;gap:12px;padding:12px 10px 12px 12px;line-height:1.36;min-width:0}
+.spot img{display:block;width:100%;border-radius:10px;box-shadow:0 0 0 1px #103e3412}
+.spot .icon{display:block;color:#076447}
+.spot b{font-size:1.05rem}
+.spot small{font-weight:550;margin:2px 0}
+.spot .dims{display:block}
+.spot strong{margin-top:3px}
+.spot:hover{box-shadow:inset 0 0 0 1px #106449}
+@media(max-width:760px){
+ #places{width:min(96vw,495px);padding-inline:13px}
+ #places .row h2{font-size:1.33rem}
+ .rooms{display:flex;flex-direction:column;gap:8px}
+ .spot{grid-template-columns:25% minmax(0,1fr) 19px;gap:9px;padding:9px 7px 9px 9px;font-size:.835rem}
+ .spot b{display:inline;font-size:1rem}
+ .spot small{display:inline}
+ .spot .dims{margin-top:3px}
+ .spot strong{line-height:1.28}
+}
+@media(max-width:355px){
+ #places{padding-inline:10px}
+ #places .row h2{font-size:1.13rem}
+ .spot{gap:7px;grid-template-columns:24% minmax(0,1fr) 16px;font-size:.79rem}
+ .spot .icon{width:16px}
+ .spot small{font-size:.75rem}
+ .spot b{font-size:.93rem}
+}
+@media(max-width:880px){
+ #house #power{min-height:48px;gap:6px;padding:5px 11px 5px 7px;font-size:.86rem;border-radius:15px}
+ #house #power small{font-size:.78rem}
+ #house #power svg{width:28px;height:28px}
+ #house{--pin-top:88%!important}
+ #state{max-width:155px}
+}
+@media(max-width:880px) and (orientation:portrait){
+ #viewport{height:calc(50dvh + 50px)}
+}
+@media(max-width:355px) and (orientation:portrait){
+ #viewport{height:calc(50dvh + 55px)}
+ #house #power{min-height:46px;font-size:.81rem}
+}
+@media(max-width:880px) and (orientation:landscape) and (max-height:520px){
+ #house #power{top:77%!important}
+ #house{--pin-top:77%!important}
+}
+.large .spot img{max-width:110px}
+.large #house #power{font-size:.65rem;max-width:96%}
+.large #house #power small{font-size:.57rem}
+.large #state{display:none}
+
+@media(max-width:880px) and (max-height:669px) and (orientation:portrait){
+ #house{--pin-top:83%!important}
+}
+@media(max-width:760px) and (max-height:670px){
+ #places{max-height:96dvh}
+ #places .row{padding-block:3px}
+ #places p{font-size:.84rem;margin-bottom:8px}
+ #places .device{font-size:.8rem;margin-bottom:7px;padding:7px}
+ .spot{padding-block:6px}
+ .rooms{gap:6px}
+}
+.large #house{--pin-top:85%!important}
+.large #house #power{padding-inline:6px}
+
+#viewport #house{--pin-top:var(--label-y,86%)!important}
+#viewport #house #power{top:var(--pin-top)!important}
+
+:host{display:block;text-align:left;letter-spacing:normal}
+:host([hidden]){display:none!important}
+#tb-body{display:flow-root;position:relative}
+#tb-body .local{margin-right:auto}
+#tb-body .sub .crumb{margin-right:auto}
+#tb-body .visual.big{z-index:10001}
+#tb-body #plain svg{flex-shrink:0}
+#tb-body #site-links{display:none}
+@media(max-width:880px){#tb-body #site-links{display:flex}}
+#tb-body .actionrow,#tb-body .block,#tb-body #invoer{scroll-margin:20px}
+</style><div id="tb-body">
+<a class=skip href="#invoer">Direct naar je verbruik</a>
+<header><div class="wrap top">
+<a class=brand href="/"><svg viewBox="0 0 42 39" width="40" aria-hidden="true"><path stroke="#10523f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none" d="M2 19 21 3l19 16M8 15v20h26V15"/><path fill="#cb7620" d="M13 21h3v5h4v-3h3v3h4v-5h3v8H13Z"/></svg>Klusrekentools</a>
+<nav id=nav aria-label="Op deze pagina"><a href="#invoer">Jouw stroom</a><a href="#vergelijk">Vergelijken</a><a href="#uitleg">Veelgestelde vragen</a><a id="offerte-link" href="#offerte-aanvraag">Offertes</a><button data-ico="table" id=plain>Gewone rekenhulp</button><a id="site-links" href="/#offertes">Alle rekentools</a></nav>
+<button data-ico="menu" id=menu aria-label="Menu" aria-expanded="false" aria-controls=nav></button>
+</div></header>
+<main id=boven class=wrap>
+<div class=sub><a href="/duurzaam-wonen/" class=crumb>Duurzaam wonen</a><button id=undo aria-label="Ongedaan maken" data-ico="undo" disabled>Ongedaan</button><button data-ico="help" id=help aria-label="Hulp"><span>Hulp</span></button></div>
+<div class=choose><h1>Wat doet een thuisbatterij?</h1><nav id=times aria-label="Tijdstip in het voorbeeld">
+<button data-time="day" aria-pressed=true><i data-art="day"></i>Overdag</button><button data-time="evening" aria-pressed=false><i data-art="evening"></i>Avond</button><button data-time="night" aria-pressed=false><i data-art="night"></i>Nacht</button></nav></div>
+<div class=planner>
+<section class=visual id=visual aria-label="Stroom in huis">
+<div class=tools><button id=pause>Pauze</button><span id=state><span>Voorbeeld</span><small></small></span><button id=toggle title="Wissel tussen 2D en 3D">2D</button><button data-ico="full" id=fit aria-label="Groter bekijken" title="Groter bekijken"></button></div>
+<div id=viewport aria-label="Woning met zonnepanelen, batterij, apparaten en een stroomaansluiting">
+<div id=house><img id=still src="/thuisbatterij-berekenen/tb0201a/day.webp" alt="" fetchpriority=high><canvas id=canvas hidden aria-hidden="true"></canvas><svg id=flow aria-hidden=true viewBox="0 0 1000 757.576"></svg>
+<span id=net>Stroomnet</span><span id=zon>Zonnepanelen</span><span id=leader aria-hidden=true></span><button id=target aria-label="Batterij. Bekijk vier plekken in huis" aria-haspopup="dialog" aria-controls=places></button>
+<button class=pin id=power aria-haspopup="dialog" aria-controls=places>
+<svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ffce58"/><g stroke="#0f392f" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13a5 5 0 1 1 9-3M13 21l-4-3c-2-1-3 1-2 2l6 6h9l2-5v-6c0-2-3-2-3 0v1-2c0-2-3-2-3 0v1-2c0-2-3-2-3 0v2-6a1.5 1.5 0 0 0-3 0v11"/></g></svg>
+<span><strong id=invite>Klik op de batterij</strong><small>Bekijk 4 plekken →</small></span>
+</button>
+</div></div>
+<div class=legend><span id=tip aria-live=polite></span><div id=turn><button id=left aria-label="Draai de woning naar links" data-ico=left></button><button id=right aria-label="Draai de woning naar rechts" data-ico=right></button></div></div>
+<div class=slider>
+<div class=sliderhead><label for=capaciteit>Hoe groot wil je je thuisbatterij?</label><div class=exact><input inputmode=decimal id=capaciteit aria-label="Precieze capaciteit in kWh" value=5><span>kWh</span><span data-ico=pencil></span></div></div>
+<div class=track><button id=minus data-ico=minus aria-label="Een halve kWh minder"></button><input id=capSlider type=range aria-label="Batterijcapaciteit in kWh" min=0.5 max=20 step=0.1 value=5><button id=plus data-ico=plus aria-label="Een halve kWh meer"></button></div>
+<div class=footline><span id=mini></span><a href="#invoer" id=jump>Jouw stroom ↓</a></div>
+</div></section>
+<aside id=invoer aria-label="Je stroomverbruik">
+<div class=row><h2>Jouw stroom</h2><button id=reset aria-label="Terug naar het voorbeeld" title="Terug naar het voorbeeld" data-ico=reset></button></div>
+<div class=field><label for=verbruik><i data-art=house></i>Hoeveel stroom gebruik je per jaar?</label><div class=input><input id=verbruik inputmode=decimal value=2900 aria-describedby=sample><span>kWh</span></div></div>
+<div class=field><label for=opwek><i data-art=panel></i>Hoeveel wekken je panelen per jaar op?</label><div class=input><input id=opwek inputmode=decimal value=3500 aria-describedby=sample><span>kWh</span></div></div>
+<div class=row><button class=link id=more data-ico=tune>Meer opties</button><small id=sample>Voorbeeld</small></div>
+<div id=warning role=alert hidden></div>
+<section class=out><i data-art=battery></i><h3>Minder stroom inkopen</h3><div id=total aria-live=polite></div>
+<p id=self></p><p id=annual></p><button id=prices class=outline>Bereken in euro’s</button></section>
+<button id=open3 class=primary data-ico=cube>Vergelijk batterijplekken in 3D</button>
+<div class=actionrow><a href="#vergelijk">Vergelijk batterijen ↓</a><button id=download data-ico=download>Excel</button></div>
+<div id=placeText hidden></div><div id=notice role=status></div>
+</aside></div>
+<div class=under><span>Stroom en batterijgrootte zijn voorbeelden. De echte maten verschillen per model.</span><button id=how data-ico=help>Hoe is dit berekend?</button></div>
+<section id=vergelijk class=block>
+<div class=kicker>Jouw jaarverbruik</div><h2>Wat verandert er met een batterij?</h2>
+<p id=intro></p>
+<div class=compare>
+<div class=chart><h3>Waar komt je stroom vandaan?</h3>
+<div id=bars></div><div class=key><span>Direct van je panelen</span><span>Uit de batterij</span><span>Van het net</span></div>
+<div id=details></div></div>
+<div class=options><h3>Welke capaciteit past bij je?</h3>
+<p>Kies een maat om het verschil te zien.</p><div id=alternatives></div><p id=delta></p></div>
+</div>
+<div class=quote><i data-art=house></i><div><h3>Wat kost een vaste thuisbatterij bij jou?</h3><p>Vraag via Bobex offertes inclusief installatie aan. Wij kunnen hiervoor een vergoeding krijgen.</p></div><button id=offer class=primary data-ico=file>Offerte aanvragen</button></div>
+</section>
+<section class=block id=uitleg><div class=kicker>Goed om te weten</div><h2>Thuisbatterij berekenen</h2>
+<div id=faq></div></section>
+</main>
+<footer><div class=wrap><strong>Klusrekentools</strong><a href="#boven">Terug naar de planner ↑</a></div></footer>
+<dialog id=modal aria-labelledby=dialogTitle><div class=row><h2 id=dialogTitle></h2><button id=close data-ico=close aria-label=Sluiten></button></div>
+<div id=contents></div><button class=primary id=done>Terug naar de planner</button></dialog>
+<dialog id=places aria-labelledby=where></dialog><dialog id=studio aria-label="Mijn batterijplek"></dialog>
+</div></template>
+<div id="tb-info"><details id="tb-extra"><summary>Meer uitleg, voorbeelden en bronnen</summary></details><div id="tb-nav"></div></div>
 <main id="main"><noscript><div class="wrap"><p>Zet JavaScript aan om te rekenen. De uitleg en voorbeelden kun je hier al lezen.</p></div></noscript>
 <header class="calc-hero">
     <div class="wrap">

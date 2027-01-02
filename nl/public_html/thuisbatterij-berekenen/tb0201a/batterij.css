@@ -1,0 +1,25 @@
+.packs .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#panel .samples button{margin:0;padding:5px 1px;display:grid;gap:3px;place-content:center;text-align:center;line-height:1.2;font-size:1rem}
+.samples span{font-size:.82rem;font-weight:500}
+#panel .packs p{margin:6px 0 10px;line-height:1.32;font-size:.88rem}
+.storage{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#panel .storage button{min-width:44px;width:44px;margin:0;padding:0;text-align:center;justify-content:center;font-size:1.4rem}
+.storage output{font-weight:bold;font-variant-numeric:tabular-nums}
+#app.large .samples{grid-template-columns:1fr}
+#app.large .storage strong{width:100%}
+#panel .packs h2{margin-top:0}
+#panel .replace{padding:8px;background:#fff2df}
+#panel .replace button{margin-top:5px}
+
+#panel .adjust{margin:0 0 10px}
+#panel .adjust label{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:1rem;font-weight:700;line-height:1.2}
+.adjust output{color:#08684e;font-variant-numeric:tabular-nums}
+.adjustLine{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-top:3px}
+#panel .adjust button{display:grid;place-content:center;margin:0;padding:0;width:44px;min-height:44px;font-size:1.45rem;border-radius:12px;background:#e6f4ee;color:#075d49;border:1px solid #aaced0}
+#panel .adjust button:active{background:#08684e;color:white}
+#panel #heightSlider{--ink:#08684e;appearance:none;display:block;margin:0;padding:0;height:44px;width:100%;min-width:0;background:linear-gradient(to right,var(--ink) var(--part),#dce7e1 var(--part)) center/100% 8px no-repeat;cursor:pointer;touch-action:pan-y;border:0;border-radius:0}
+#heightSlider::-webkit-slider-thumb{appearance:none;width:30px;height:30px;background:var(--ink);border-radius:50%;border:3px solid white;box-shadow:0 1px 5px #00342c66}
+#heightSlider::-moz-range-thumb{width:24px;height:24px;background:var(--ink);border-radius:50%;border:3px solid white;box-shadow:0 1px 5px #00342c66}
+#heightSlider:focus-visible{outline:3px solid #af5000;outline-offset:1px}
+@media(forced-colors:active){#panel #heightSlider{appearance:auto}}
+#app.short .adjust{margin-bottom:6px}
